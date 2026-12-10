@@ -75,6 +75,568 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: 'r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1',
     },
   ],
+  conceptSections: [
+    {
+      id: 'tvm-c1',
+      number: '01',
+      title: 'Timelines, Compounding & Discounting Lump Sums',
+      subtitle: 'How money changes value across time—moving cash forward (FV) or backward (PV), and solving for I or N.',
+      intuition: [
+        'Suppose someone offers you $1,000 today or $1,000 in five years. Even without inflation, $1,000 today is worth strictly more because you can place it in a bank account or bond today and let interest earn interest on itself—a mechanism Albert Einstein famously called compounding. Notice how the gain accelerates over time: if you earn 10% on $1,000, Year 1 adds $100, Year 2 adds $110 (10% of $1,100), and by Year 20 that same $1,000 grows to $6,727.50.',
+        'Discounting is simply compounding run in reverse. Asking "What is $1,000 five years from now worth to me today if my opportunity cost is 8%?" really asks: "How much cash would I need to deposit today at 8% so it compounds into exactly $1,000 in Year 5?" Whenever cash sits further in the future or the discount rate rises, its Present Value shrinks—just like viewing an object through a longer telescope makes it look smaller.',
+        'Every time value problem starts with a timeline drawn from t = 0 (today) to t = N. Think of tick marks as exact calendar boundaries: "t = 1" means one full period has elapsed from today. Counting the gaps between tick marks eliminates virtually every off-by-one exam error when deposits start at Year 1 or Year 2 instead of Year 0.',
+      ],
+      formulaLatex: 'FV_N = PV(1 + I)^N \\qquad PV = \\frac{FV_N}{(1 + I)^N} \\qquad I = \\left(\\frac{FV_N}{PV}\\right)^{1/N} - 1 \\qquad N = \\frac{\\ln(FV_N / PV)}{\\ln(1 + I)}',
+      formulaNote: 'Four algebra rearrangements of the exact same single cash-flow equation',
+      symbolLegend: [
+        { symbol: 'PV', meaning: 'Present Value today (t = 0) or at the start of the window' },
+        { symbol: 'FV_N', meaning: 'Future Value at the end of period N' },
+        { symbol: 'I', meaning: 'Opportunity cost / periodic interest rate per period (as decimal)' },
+        { symbol: 'N', meaning: 'Number of compounding periods between PV and FV dates' },
+      ],
+      deepExplanation: [
+        'On any single lump-sum problem, four variables appear in the equation (PV, FV_N, I, and N), with PMT fixed at 0. Given any three, you can solve cleanly for the fourth. Algebraically, solving for N requires natural logarithms ln(FV/PV) / ln(1 + I), while solving for I uses the N-th root (FV/PV)^(1/N) - 1.',
+        'Never confuse simple total percentage growth with compound annual growth rate (CAGR)! If a company doubles earnings from $6M to $12M over 5 years, total growth is 100%, so a careless student divides 100% / 5 = 20% per year. In reality, 20% compounded for 5 years yields (1.20)^5 - 1 = 148.8%! Using exact TVM math, (12/6)^(1/5) - 1 = 14.87% per year.',
+        'Mental sanity check on exams — Rule of 72: to estimate how long it takes money to double, divide 72 by the annual percentage rate (for example, at 8%, doubling takes roughly 72 / 8 = 9 years; exact answer ln(2)/ln(1.08) = 9.006 years!). Always do this 3-second check so sign-flip errors or misplaced decimals stand out immediately.',
+      ],
+      walkthrough: {
+        title: 'Doubling Money & Solving Growth Over 10 Years',
+        sourceRef: 'Brigham & Ehrhardt 16e · Prob 4-10 & 4-22',
+        scenario: 'You invest $500 today for 10 years at 6% annually. Separately, Washington-Pacific invests $4 million in timberland and expects to sell it in 10 years for $8 million. Find (a) FV of the $500, and (b) W-P’s compound annual rate of return.',
+        steps: [
+          {
+            label: 'Step 1: Compound $500 forward 10 years at 6%',
+            detail: 'Multiply initial PV by (1 + 0.06)^10 = 1.790848.',
+            formulaLatex: 'FV_{10} = \\$500(1.06)^{10} = \\$500(1.790848) = \\$895.42',
+          },
+          {
+            label: 'Step 2: Solve for implied annual return I on timberland',
+            detail: 'Set FV = $8M, PV = $4M, N = 10, take the 10th root of (8/4) = 2.0, and subtract 1.',
+            formulaLatex: 'I = \\left(\\frac{\\$8\\text{M}}{\\$4\\text{M}}\\right)^{1/10} - 1 = 2^{0.10} - 1 = 1.07177 - 1 = 7.18\\%',
+          },
+        ],
+        finalAnswer: '(a) $895.42 · (b) 7.18% per year',
+        calculatorKeystrokes: 'N=10, PV=-4, PMT=0, FV=8 → CPT I/Y = 7.18%',
+      },
+      commonMistake: {
+        trap: 'Entering PV and FV with the SAME sign on a financial calculator',
+        whyWrong: 'Your BA II Plus computes cash-flow equations PV + FV/(1+I)^N = 0. If both PV and FV are entered positive, no positive return can make them cancel out, causing Error 5.',
+        howToAvoid: 'Always make an outflow negative (-PV when investing today) and the future inflow positive (+FV when withdrawing later).',
+      },
+      practice: {
+        mcq: {
+          id: 'tvm_c1_mcq',
+          question: 'Hanebury Corp.’s sales grew from $6 million to $12 million over 5 years. Why is its annual compound growth rate LESS than 100% / 5 = 20%?',
+          options: [
+            'Because corporate taxes reduce reported revenue growth each year',
+            'Because annual growth compounds on top of prior years’ larger base, so 14.87% per year compounded 5 times already doubles sales',
+            'Because sales growth uses simple interest while stock returns use compound interest',
+            'Because future sales must be discounted back to t = 0 before dividing by 5',
+          ],
+          correctIndex: 1,
+          explanation: 'Compounding earns growth on previous growth. Starting at 1.00, (1.1487)^5 = 2.00, whereas (1.20)^5 = 2.488 (+148.8%). Always solve (FV/PV)^(1/N) - 1 rather than dividing total growth by N.',
+        },
+        numerical: {
+          id: 'tvm_c1_num',
+          title: 'Problems 4-3 & 4-4 · Retirement Rate & Doubling Time',
+          sourceRef: '16e Problems 4-3 & 4-4',
+          difficulty: 'Core',
+          marks: 6,
+          prompt: 'Part A (4-3): Your parents currently have $250,000 and want $1,000,000 when they retire in 18 years without saving extra money. What annual compound rate must they earn?\nPart B (4-4): If you deposit money today at 6.5% annual interest, how many years will it take to double?',
+          parts: [
+            { id: 'rate', label: 'A. Required annual return (%)', unit: '%', expected: 8.01, tolerance: 0.05, decimals: 2 },
+            { id: 'years', label: 'B. Years to double at 6.5% (yrs)', unit: 'yrs', expected: 11.01, tolerance: 0.05, decimals: 2 },
+          ],
+          hints: [
+            'Part A: Solve (1,000,000 / 250,000)^(1/18) - 1 = 4^(1/18) - 1.',
+            'Part B: N = ln(2) / ln(1.065). Check Rule of 72: 72 / 6.5 ≈ 11.1 years!',
+          ],
+          calculatorKeystrokes: 'A: N=18, PV=-250000, PMT=0, FV=1000000 → CPT I/Y | B: I/Y=6.5, PV=-1, PMT=0, FV=2 → CPT N',
+          solutionSteps: [
+            {
+              label: 'Part A: Solve Compound Return I',
+              detail: 'Money must quadruple (4×) over 18 years.',
+              formulaLatex: 'I = (4)^{1/18} - 1 = 1.08006 - 1 = 8.01\\%',
+            },
+            {
+              label: 'Part B: Solve Exact Doubling Periods N',
+              detail: 'Use logarithms with ratio 2 and growth factor 1.065.',
+              formulaLatex: 'N = \\frac{\\ln(2)}{\\ln(1.065)} = \\frac{0.693147}{0.062975} = 11.01\\text{ years}',
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'tvm-c2',
+      number: '02',
+      title: 'Ordinary Annuities (END), Annuities Due (BGN) & Deferred Streams',
+      subtitle: 'Equal repeating payments—understanding the exact 1-period shift that links END and BGN.',
+      intuition: [
+        'Instead of paying a lump sum once, imagine paying or receiving the exact same dollar amount—say $400 rent, a car loan installment, or a pension deposit—every single period for N years. Rather than writing out 10 or 30 separate PV/FV terms, TVM packs the entire series into a single closed-form annuity multiplier.',
+        'The single most important question to ask before touching any formula is WHEN each payment lands inside its period. An Ordinary (or Deferred) Annuity pays at the END of each period (t = 1, 2, ..., N)—just like home mortgages, car loans, and corporate bond coupons. An Annuity Due pays at the BEGINNING of each period (t = 0, 1, ..., N-1)—just like apartment rent, car leases, and insurance premiums.',
+        'Picture two identical 5-year leases paying $400/year at 10%: Lease 1 (Ordinary) pays at t = 1..5; Lease 2 (Due) pays one period earlier at t = 0..4. Because every single dollar in Lease 2 arrives 1 period sooner, each cash flow loses 1 fewer period of discounting (for PV) and earns 1 extra period of compounding (for FV). That means an Annuity Due is ALWAYS worth exactly (1 + I) times the matching Ordinary Annuity!',
+      ],
+      formulaLatex: 'PVA_{\\text{Ord}} = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] \\qquad FVA_{\\text{Ord}} = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right] \\qquad \\text{Due} = \\text{Ord} \\times (1 + I)',
+      formulaNote: 'Always start from the ordinary (END) annuity formula, then multiply by (1 + I) if payments begin today (BGN)',
+      symbolLegend: [
+        { symbol: 'PMT', meaning: 'Constant cash flow paid or received each period' },
+        { symbol: 'PVA_Ord', meaning: 'Present Value 1 period BEFORE the first payment (at t = 0 if 1st payment is t = 1)' },
+        { symbol: 'FVA_Ord', meaning: 'Future Value ON the exact date of the final payment (at t = N)' },
+        { symbol: '(1 + I)', meaning: 'Exact 1-period shift converting END mode into BGN mode for both PV and FV' },
+      ],
+      deepExplanation: [
+        'Keep the two geometric anchor rules burned into memory: (1) The Ordinary Annuity PV formula ALWAYS lands ONE period BEFORE the first cash flow. So if an annuity pays $1,000 at t = 4, 5, 6, 7, 8 (five payments), plugging N = 5 gives its lump-sum value at t = 3! Then discount that t = 3 lump sum back 3 more years to t = 0 by dividing by (1+I)^3.',
+        '(2) Conversely, the Ordinary Annuity FV formula ALWAYS lands ON the exact date of the FINAL payment. If you deposit $500 at t = 1, 2, 3 and then leave the money untouched during Year 4, N = 3 gives the balance at t = 3, which must then be compounded 1 extra year × (1+I) to t = 4.',
+        'For exam safety on a physical BA II Plus, many top students leave the calculator in END mode permanently, solve Ordinary PV or FV first, and multiply by (1 + I) explicitly on paper for Annuities Due—so you never accidentally leave BGN switched on for the next problem!',
+      ],
+      walkthrough: {
+        title: 'Comparing Ordinary Annuity vs. Annuity Due (PV and FV)',
+        sourceRef: 'Brigham & Ehrhardt 16e · Prob 4-6 & 4-12a',
+        scenario: 'Compute (a) the FV of a 5-year, 7% ordinary annuity paying $300/year, and (b) its FV if it is an annuity due. Also find (c) the FV of a 10-year, 10% annuity due paying $400/year.',
+        steps: [
+          {
+            label: 'Step 1: 5-Year Ordinary FV at t = 5',
+            detail: 'Multiply $300 by the 5-yr 7% FVA factor [(1.07^5 - 1) / 0.07] = 5.750739.',
+            formulaLatex: 'FVA_5 = \\$300\\left[\\frac{1.07^5 - 1}{0.07}\\right] = \\$300(5.750739) = \\$1,725.22',
+          },
+          {
+            label: 'Step 2: Shift to Annuity Due (5 Years, 7%)',
+            detail: 'Every payment compounds 1 extra year, so multiply ordinary FV by 1.07.',
+            formulaLatex: 'FVA_{5,\\text{Due}} = \\$1,725.22 \\times 1.07 = \\$1,845.99',
+          },
+          {
+            label: 'Step 3: 10-Year $400 Annuity Due at 10%',
+            detail: 'Ordinary FVA = 400 × [(1.10^10 - 1)/0.10] = 400(15.937425) = $6,374.97. Multiply by 1.10.',
+            formulaLatex: 'FVA_{10,\\text{Due}} = \\$6,374.97 \\times 1.10 = \\$7,012.46',
+          },
+        ],
+        finalAnswer: '(a) $1,725.22 · (b) $1,845.99 · (c) $7,012.46',
+        calculatorKeystrokes: 'END: N=5, I/Y=7, PV=0, PMT=-300 → CPT FV = 1,725.22 × 1.07 = 1,845.99',
+      },
+      commonMistake: {
+        trap: 'Misaligning deferred annuities (counting total timeline years instead of payment count N)',
+        whyWrong: 'Suppose a deferred scholarship pays $10,000/yr starting at t = 3 through t = 6. Students often set N = 6 or discount from t = 3 back 3 years instead of discounting from t = 2 back 2 years.',
+        howToAvoid: 'Draw the timeline! Count payments (4 payments → N = 4). The ordinary PV lands 1 period BEFORE the first payment (3 - 1 = t = 2), so multiply PV_2 by (1+I)^(-2).',
+      },
+      practice: {
+        mcq: {
+          id: 'tvm_c2_mcq',
+          question: 'Which statement accurately describes the relationship between an Ordinary Annuity and an identical Annuity Due at any positive interest rate I > 0?',
+          options: [
+            'The Annuity Due has a higher FV, but a lower PV than the Ordinary Annuity',
+            'Both the PV and the FV of an Annuity Due equal exactly (1 + I) times those of an Ordinary Annuity',
+            'Annuity Due payments start at t = 1 and end at t = N + 1',
+            'When I = 0%, the Annuity Due is worth (1 + N) times more than the Ordinary Annuity',
+          ],
+          correctIndex: 1,
+          explanation: 'Shifting every cash flow 1 period earlier removes one discount factor (making PV larger by 1+I) AND adds one compounding period (making FV larger by 1+I). At I = 0%, both simply equal N × PMT.',
+        },
+        numerical: {
+          id: 'tvm_c2_num',
+          title: 'Problem 4-13 · Ordinary vs. Annuity Due Present Value',
+          sourceRef: '16e Problem 4-13',
+          difficulty: 'Core',
+          marks: 6,
+          prompt: 'Calculate the present value of a 10-year annuity paying $400 per year when the discount rate is 10%, assuming (a) an ordinary annuity (payments at Years 1–10) and (b) an annuity due (payments at Years 0–9).',
+          parts: [
+            { id: 'ord', label: 'a. Present value of ordinary annuity ($)', unit: '$', expected: 2457.83, tolerance: 0.1, decimals: 2 },
+            { id: 'due', label: 'b. Present value of annuity due ($)', unit: '$', expected: 2703.61, tolerance: 0.1, decimals: 2 },
+          ],
+          hints: [
+            'Ordinary PV factor at 10% for 10 years: [1 - (1.10)^(-10)] / 0.10 = 6.144567.',
+            'Annuity Due PV = Ordinary PV × (1.10).',
+          ],
+          calculatorKeystrokes: 'END: N=10, I/Y=10, PMT=-400, FV=0 → CPT PV = 2,457.83; × 1.10 = 2,703.61',
+          solutionSteps: [
+            {
+              label: 'a. Ordinary Annuity Present Value',
+              detail: 'Apply the END-mode PV factor for N = 10, I = 10%.',
+              formulaLatex: 'PVA_{\\text{Ord}} = \\$400\\left[\\frac{1 - 1.10^{-10}}{0.10}\\right] = \\$400(6.144567) = \\$2,457.83',
+            },
+            {
+              label: 'b. Annuity Due Present Value',
+              detail: 'Each payment arrives 1 year sooner, so multiply ordinary PV by (1 + 0.10).',
+              formulaLatex: 'PVA_{\\text{Due}} = \\$2,457.83 \\times 1.10 = \\$2,703.61',
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'tvm-c3',
+      number: '03',
+      title: 'Perpetuities & Uneven Cash Flow Streams',
+      subtitle: 'Handling infinite equal streams (PMT / I) and pricing irregular multi-year cash flows.',
+      intuition: [
+        'What is the present value of a promise to pay you $100 every year FOREVER—never stopping? At first an infinite sum sounds infinite, yet money far in the future is discounted so heavily ($100 in Year 100 at 7% is worth just $0.12 today!) that the infinite series converges to an astonishingly simple fraction: PMT / I.',
+        'Why does PV = PMT / I make intuitive sense? Suppose you want a bank account that yields $100 every year forever without ever touching your original principal. At a 7% interest rate, you simply solve: 0.07 × Principal = $100 → Principal = $100 / 0.07 = $1,428.57! Because you only withdraw the interest each year, the principal stays $1,428.57 forever.',
+        'By contrast, corporate projects and nonconstant dividends produce UNEVEN cash flows (e.g., $100, $400, $400, $400, $300). No single annuity factor covers irregular cash flows in one shot—you either discount each CF_t/(1+I)^t individually (or use your calculator’s CF worksheet), or group the middle equal stretch ($400 in Years 2–4) carefully.',
+      ],
+      formulaLatex: 'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad PV_{\\text{Uneven}} = \\sum_{t=1}^N \\frac{CF_t}{(1+I)^t} \\qquad FV_{\\text{Uneven}} = PV_{\\text{Uneven}}(1+I)^N',
+      formulaNote: 'Notice a Perpetuity has NO finite Future Value (N → ∞), whereas Uneven Streams sum individual discounted cash flows',
+      symbolLegend: [
+        { symbol: 'PV_Perp', meaning: 'Value 1 period BEFORE the first infinite payment (PMT_1 / I)' },
+        { symbol: 'CF_t', meaning: 'Specific cash flow occurring at end of period t' },
+        { symbol: 't = 1..N', meaning: 'Exact timing exponent matching each cash flow’s position on the timeline' },
+      ],
+      deepExplanation: [
+        'Notice how sensitive perpetuities are to interest rates! Because there is no principal maturity date to anchor the value, doubling the discount rate from 7% to 14% cuts a perpetuity’s value EXACTLY in half ($1,428.57 down to $714.29). This exact formula becomes the foundation of Preferred Stock (V_ps = D_ps / r_ps) in Ch 7 and terminal values when g = 0.',
+        'For uneven cash flows, two smart shortcuts save precious time on a 3-hour exam: (1) To get FV_N of an uneven stream WITHOUT compounding every cash flow separately, use your CF/NPV calculator button (at I/Y, leaving CF0 = 0) to get PV_0 first, then simply press PV = -PV_0, N = N, I/Y = I, PMT = 0, CPT FV!',
+        '(2) When entering uneven cash flows on BA II Plus CF register, NEVER skip a zero year! If Year 1 and Year 2 pay $0 before Year 3 pays $500, you MUST enter C01 = 0, F01 = 2, C02 = 500—or your Year 3 inflow gets pulled back to Year 1.',
+      ],
+      walkthrough: {
+        title: 'Pricing a 6-Year Uneven Cash Flow Stream (Both PV and FV)',
+        sourceRef: 'Brigham & Ehrhardt 16e · Prob 4-7',
+        scenario: 'An investment pays $100 at the end of Years 1, 2, and 3; $200 at Year 4; $300 at Year 5; and $500 at Year 6. At 8% annual interest, find both its Present Value (t = 0) and Future Value (t = 6).',
+        steps: [
+          {
+            label: 'Step 1: Discount Years 1–3 as a 3-year $100 annuity + individual later years',
+            detail: 'PVA(3 yrs, 8%) = 100 × 2.577097 = $257.71; add Year 4 ($200/1.08^4 = $147.01), Year 5 ($300/1.08^5 = $204.17), Year 6 ($500/1.08^6 = $315.08).',
+            formulaLatex: 'PV = 257.71 + 147.01 + 204.17 + 315.08 = \\$923.98',
+          },
+          {
+            label: 'Step 2: Compound PV_0 forward 6 years to obtain FV_6',
+            detail: 'Instead of compounding 6 separate terms, compound the single t = 0 equivalent lump sum $923.98 forward 6 years.',
+            formulaLatex: 'FV_6 = \\$923.98 \\times (1.08)^6 = \\$923.98(1.586874) = \\$1,466.24',
+          },
+        ],
+        finalAnswer: 'PV = $923.98 · FV_6 = $1,466.24',
+        calculatorKeystrokes: 'CF: CF0=0, C01=100(F=3), C02=200, C03=300, C04=500 → NPV(I=8)=923.98 → × 1.08^6 = 1,466.24',
+      },
+      commonMistake: {
+        trap: 'Omitting zero-cash-flow periods in the calculator CF worksheet',
+        whyWrong: 'Every cash flow slot C01, C02, C03 shifts all subsequent inflows one year closer to t = 0 if a zero-cash-flow year is omitted.',
+        howToAvoid: 'Write t = 0, 1, 2, ... explicitly above every cash flow before keying anything into CF or discounting manually.',
+      },
+      practice: {
+        mcq: {
+          id: 'tvm_c3_mcq',
+          question: 'You are offered a perpetual preferred dividend of $100/year forever. If prevailing interest rates double from 7% to 14%, what happens to its Present Value?',
+          options: [
+            'It falls slightly because distant payments lose value',
+            'It cuts exactly in half, from $1,428.57 down to $714.29',
+            'It doubles because the investor earns twice the rate',
+            'It remains $1,428.57 because perpetuity payments never stop',
+          ],
+          correctIndex: 1,
+          explanation: 'Since PV = PMT / I, doubling the denominator I from 0.07 to 0.14 divides PV by 2 ($1,428.57 → $714.29). Perpetuities carry extreme interest-rate duration!',
+        },
+        numerical: {
+          id: 'tvm_c3_num',
+          title: 'Problems 4-27 & 4-14a · Perpetuity Rate Shock & Uneven Stream A',
+          sourceRef: '16e Problems 4-27 & 4-14',
+          difficulty: 'Core',
+          marks: 6,
+          prompt: 'Part A (4-27): What is the PV of a $100 annual perpetuity if rates are 7%? What if rates rise to 14%?\nPart B (4-14a): Cash Stream A pays $100 (Yr 1), $400 (Yr 2), $400 (Yr 3), $400 (Yr 4), and $300 (Yr 5). At an 8% discount rate, what is Stream A’s Present Value?',
+          parts: [
+            { id: 'p7', label: 'A1. Perpetuity PV at 7% ($)', unit: '$', expected: 1428.57, tolerance: 0.25, decimals: 2 },
+            { id: 'p14', label: 'A2. Perpetuity PV at 14% ($)', unit: '$', expected: 714.29, tolerance: 0.25, decimals: 2 },
+            { id: 'streamA', label: 'B. PV of Uneven Stream A at 8% ($)', unit: '$', expected: 1251.25, tolerance: 0.25, decimals: 2 },
+          ],
+          hints: [
+            'Perpetuity PV = 100 / 0.07 and 100 / 0.14.',
+            'Stream A: 100/1.08 + 400/1.08^2 + 400/1.08^3 + 400/1.08^4 + 300/1.08^5.',
+          ],
+          calculatorKeystrokes: 'Stream A: CF0=0, C01=100, C02=400(F=3), C03=300 → NPV(I=8) = 1,251.25',
+          solutionSteps: [
+            {
+              label: 'Part A: Perpetuity Values at 7% and 14%',
+              detail: 'Divide $100 by 0.07 and 0.14 respectively.',
+              formulaLatex: 'PV_{7\\%} = \\frac{100}{0.07} = \\$1,428.57, \\quad PV_{14\\%} = \\frac{100}{0.14} = \\$714.29',
+            },
+            {
+              label: 'Part B: Discount Cash Stream A Term-by-Term',
+              detail: 'Sum PV of each year at 8%: 92.59 + 342.94 + 317.53 + 294.01 + 204.17.',
+              formulaLatex: 'PV_A = \\frac{100}{1.08} + \\frac{400}{1.08^2} + \\frac{400}{1.08^3} + \\frac{400}{1.08^4} + \\frac{300}{1.08^5} = \\$1,251.25',
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'tvm-c4',
+      number: '04',
+      title: 'Nonannual Compounding & Effective Annual Rate (EAR / EFF%)',
+      subtitle: 'Converting quoted APR rates into true periodic rates (I_PER = I_NOM / M) and comparing bank offers fairly.',
+      intuition: [
+        'Banks love quoting a Nominal Annual Rate (also called APR)—such as "12% compounded monthly" or "8% compounded quarterly." But when a bank credits interest every month instead of once at year-end, you earn interest on last month’s interest all year long! That means a quoted 12% monthly credit card or loan actually costs MORE than 12% over a year.',
+        'To compare two different compounding schedules fairly—say 7% compounded annually versus 6.8% compounded daily—you must convert BOTH onto an apples-to-apples annual yardstick called the Effective Annual Rate (EAR, or EFF% on BA II Plus). The EAR tells you the exact equivalent once-a-year return that leaves you with the exact same ending balance.',
+        'Crucial rule of thumb for formulas: NEVER plug a nominal annual rate I_NOM directly into a timeline when cash flows happen more often than once a year. Always convert BOTH the rate into the Periodic Rate I_PER = I_NOM / M AND the time horizon into total compounding periods N_total = N × M.',
+      ],
+      formulaLatex: 'I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M} \\qquad N_{\\text{total}} = N \\times M \\qquad EAR = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^M - 1 \\qquad FV_N = PV(1 + I_{\\text{PER}})^{MN}',
+      formulaNote: 'Matches compounding frequency M (semiannual M=2, quarterly M=4, monthly M=12, daily M=365)',
+      symbolLegend: [
+        { symbol: 'I_NOM', meaning: 'Quoted nominal annual rate (APR) stated in loan/deposit contracts' },
+        { symbol: 'M', meaning: 'Number of compounding periods per year (2, 4, 12, 365)' },
+        { symbol: 'I_PER', meaning: 'Actual rate charged or earned in ONE period (I_NOM / M)' },
+        { symbol: 'EAR', meaning: 'True annual percentage return incorporating intra-year compounding' },
+      ],
+      deepExplanation: [
+        'Always verify whether your cash flow frequency matches the rate’s compounding frequency! When payments are monthly AND compounding is monthly (like mortgages or auto loans in Problem 4-8), use I_PER = I_NOM / 12 and N_total = Years × 12 directly.',
+        'Watch out for the subtle mismatch case (like Problem 4-28): what if an asset pays ANNUAL coupons ($50 once a year), while your comparison bank rate is "8% nominal compounded quarterly"? You CANNOT discount annual cash flows at 8.00% OR at 2.00%! Instead, convert the quarterly bank rate into its annual equivalent EAR = (1.02)^4 - 1 = 8.2432%, and discount the annual cash flows at 8.2432%!',
+        'Only when compounding is strictly annual (M = 1) does I_NOM = I_PER = EAR. For any M > 1, remember the strict inequality: I_PER < I_NOM < EAR.',
+      ],
+      walkthrough: {
+        title: 'Monthly vs. Quarterly vs. Annual Compounding on $500',
+        sourceRef: 'Brigham & Ehrhardt 16e · Prob 4-16',
+        scenario: 'Find how much $500 grows to in 5 years at a 12% nominal rate if compounded (a) annually (M = 1), (b) quarterly (M = 4), and (c) monthly (M = 12), plus the monthly EAR.',
+        steps: [
+          {
+            label: 'Step 1: Annual (M = 1 → N = 5, I_PER = 12%)',
+            detail: 'Single compounding period per year.',
+            formulaLatex: 'FV_5 = \\$500(1.12)^5 = \\$881.17',
+          },
+          {
+            label: 'Step 2: Quarterly (M = 4 → N = 20, I_PER = 3%)',
+            detail: 'Divide 12% by 4 = 3% per quarter; 5 × 4 = 20 quarters.',
+            formulaLatex: 'FV_5 = \\$500(1.03)^{20} = \\$903.06',
+          },
+          {
+            label: 'Step 3: Monthly (M = 12 → N = 60, I_PER = 1%) & Monthly EAR',
+            detail: '1% per month for 60 months pushes FV even higher, matching EAR = 12.6825%.',
+            formulaLatex: 'FV_5 = \\$500(1.01)^{60} = \\$908.35, \\quad EAR = 1.01^{12} - 1 = 12.6825\\%',
+          },
+        ],
+        finalAnswer: 'Annual $881.17 · Quarterly $903.06 · Monthly $908.35 (EAR = 12.68%)',
+        calculatorKeystrokes: 'ICONV: NOM=12, C/Y=12 → CPT EFF = 12.6825%',
+      },
+      commonMistake: {
+        trap: 'Discounting annual cash flows at nominal quarterly/monthly APR instead of EAR',
+        whyWrong: 'Annual cash flows occur once per year (M = 1), so discounting them at nominal 8% ignores the intra-year compounding interest your money could earn in the bank.',
+        howToAvoid: 'Match your interest rate’s time period to your cash flow’s time step: if cash flows are annual, ALWAYS discount at EAR!',
+      },
+      practice: {
+        mcq: {
+          id: 'tvm_c4_mcq',
+          question: 'For a loan quoting a positive 8% nominal rate (APR) with monthly compounding (M = 12), which strict ordering holds?',
+          options: [
+            'EAR < Nominal I_NOM < Periodic I_PER',
+            'Periodic I_PER (0.67%) < Nominal I_NOM (8.00%) < EAR (8.30%)',
+            'Nominal I_NOM (8.00%) = EAR (8.00%) > Periodic I_PER',
+            'Periodic I_PER equals EAR whenever payments occur at month-end',
+          ],
+          correctIndex: 1,
+          explanation: 'Whenever M > 1 and nominal rate > 0, dividing by M yields I_PER < I_NOM, while intra-year interest-on-interest pushes EAR strictly above I_NOM.',
+        },
+        numerical: {
+          id: 'tvm_c4_num',
+          title: 'Problems 4-19 & 4-16d · Bank EAR Comparison & Monthly Growth',
+          sourceRef: '16e Problems 4-19 & 4-16',
+          difficulty: 'Core',
+          marks: 6,
+          prompt: 'Part A (4-19): Universal Bank pays 7% compounded annually, while Regional Bank pays 6% nominal compounded quarterly. Compute Regional Bank’s Effective Annual Rate (EAR).\nPart B (4-16d): Compute the future value of $500 left for 5 years at 12% nominal compounded monthly.',
+          parts: [
+            { id: 'reg_ear', label: 'A. Regional Bank EAR (%)', unit: '%', expected: 6.14, tolerance: 0.03, decimals: 2 },
+            { id: 'fv_mo', label: 'B. Future value of $500 after 5 yrs monthly ($)', unit: '$', expected: 908.35, tolerance: 0.1, decimals: 2 },
+          ],
+          hints: [
+            'Regional Bank: EAR = (1 + 0.06/4)^4 - 1 = (1.015)^4 - 1.',
+            'Monthly compounding for 5 years: N = 60 months, I_PER = 12%/12 = 1%.',
+          ],
+          calculatorKeystrokes: 'A: (1.015)^4 - 1 = 6.136% | B: N=60, I/Y=1, PV=-500, PMT=0 → CPT FV = 908.35',
+          solutionSteps: [
+            {
+              label: 'Part A: Regional Bank EAR',
+              detail: 'Quarterly periodic rate is 6% / 4 = 1.50%.',
+              formulaLatex: 'EAR_{\\text{Regional}} = (1.015)^4 - 1 = 6.136\\% \\approx 6.14\\% < 7.00\\%',
+            },
+            {
+              label: 'Part B: Monthly Future Value',
+              detail: '5 years × 12 = 60 months at 1% monthly.',
+              formulaLatex: 'FV = \\$500(1.01)^{60} = \\$908.35',
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'tvm-c5',
+      number: '05',
+      title: 'Amortized Loans (Interest vs. Principal Split Over Time)',
+      subtitle: 'How fixed-payment mortgages and car loans allocate each installment between interest and principal.',
+      intuition: [
+        'When you borrow $25,000 for a car or house and agree to repay equal installments over N years, the lender sets a single constant PMT so that the present value of all future PMTs equals $25,000. At first glance you might think interest and principal split evenly 50/50 every month—they do NOT!',
+        'In Period 1, you owe the entire $25,000 balance, so interest eats up a large chunk of your payment (10% × $25,000 = $2,500), and only the leftover cash ($6,594.94 - $2,500 = $4,094.94) actually shrinks your debt! Next year, because your balance fell to $20,905.06, interest shrinks to $2,090.51—so MORE of your constant payment goes toward paying off principal.',
+        'That snowball continues every single period until Period N’s final principal payment wipes your Ending Balance cleanly to $0.00. Notice why cutting loan maturity in half (e.g., from a 10-year loan to a 5-year loan) does NOT double the payment: in a 10-year loan you owe interest for 5 extra years, so the 5-year payment is less than double!',
+      ],
+      formulaLatex: '\\text{Interest}_t = \\text{BegBalance}_t \\times I_{\\text{PER}} \\qquad \\text{Principal}_t = PMT - \\text{Interest}_t \\qquad \\text{EndBalance}_t = \\text{BegBalance}_t - \\text{Principal}_t',
+      formulaNote: 'Always deduct Interest FIRST from the fixed PMT; whatever remains pays down Principal',
+      symbolLegend: [
+        { symbol: 'BegBalance_t', meaning: 'Unpaid loan principal at the start of period t (= EndBalance_{t-1})' },
+        { symbol: 'PMT', meaning: 'Constant ordinary annuity payment solving PVA(PMT, I_PER, N) = Loan' },
+        { symbol: 'Interest_t', meaning: 'Interest paid to lender in period t (declines every period)' },
+        { symbol: 'Principal_t', meaning: 'Loan principal retired in period t (rises every period)' },
+      ],
+      deepExplanation: [
+        'For tax problems (like mortgages in Problem 4-29), remember that ONLY the interest portion of each payment is tax-deductible for the borrower and taxable income for the lender—principal repayment is merely returning the lender’s own money.',
+        'Never multiply Year 1 interest by 2 for a semiannual loan! In a semiannual loan, Payment 1 pays interest on 100% of the loan balance, reduces principal slightly, and Payment 2 six months later charges interest on a SMALLER remaining balance. Compute Period 1 and Period 2 rows individually and sum Interest_1 + Interest_2.',
+        'Shortcuts for finding remaining balance at any future year t without building 30 rows: simply find the Present Value of the REMAINING (N - t) payments at rate I_PER! For example, after Year 2 of a 5-year loan, the remaining balance equals PVA of the last 3 payments.',
+      ],
+      walkthrough: {
+        title: 'First 2 Years of a 5-Year $25,000 Amortized Loan at 10%',
+        sourceRef: 'Brigham & Ehrhardt 16e · Prob 4-20a',
+        scenario: 'A $25,000 business loan at 10% interest is paid in 5 equal end-of-year installments. Build Rows 1 and 2 of the amortization schedule.',
+        steps: [
+          {
+            label: 'Step 1: Solve Fixed Annual Payment PMT',
+            detail: 'Divide $25,000 by PVIFA(10%, 5) = 3.790787.',
+            formulaLatex: 'PMT = \\frac{\\$25,000}{3.790787} = \\$6,594.94',
+          },
+          {
+            label: 'Step 2: Year 1 Interest, Principal & Ending Balance',
+            detail: 'Int_1 = 0.10($25,000) = $2,500.00; Prin_1 = $6,594.94 - $2,500 = $4,094.94; Bal_1 = $25,000 - $4,094.94 = $20,905.06.',
+            formulaLatex: '\\text{Int}_1 = \\$2,500.00, \\quad \\text{Bal}_1 = \\$20,905.06',
+          },
+          {
+            label: 'Step 3: Year 2 Interest, Principal & Ending Balance',
+            detail: 'Int_2 = 0.10($20,905.06) = $2,090.51; Prin_2 = $6,594.94 - $2,090.51 = $4,504.43; Bal_2 = $16,400.63.',
+            formulaLatex: '\\text{Int}_2 = \\$2,090.51, \\quad \\text{Bal}_2 = \\$16,400.63',
+          },
+        ],
+        finalAnswer: 'PMT = $6,594.94 · Int_1 = $2,500.00 · Int_2 = $2,090.51 · Bal_2 = $16,400.63',
+        calculatorKeystrokes: 'N=5, I/Y=10, PV=25000, FV=0 → CPT PMT = -6,594.94 → 2nd AMORT',
+      },
+      commonMistake: {
+        trap: 'Doubling Period 1 interest on a semiannual mortgage to get Year 1 total interest',
+        whyWrong: 'After the 6-month June 30 payment reduces principal, the December 31 balance is lower—so second-half interest is strictly smaller than first-half interest.',
+        howToAvoid: 'Always step row-by-row for Period 1 AND Period 2 (or use BA II Plus 2nd AMORT P1=1, P2=2 → INT) to get exact full-year interest.',
+      },
+      practice: {
+        mcq: {
+          id: 'tvm_c5_mcq',
+          question: 'Suppose you double the repayment term of a $50,000, 10% fixed-rate loan from 5 years to 10 years. Why is the 10-year annual payment MORE than half of the 5-year payment?',
+          options: [
+            'Because banks charge higher compounding penalties on 10-year loans',
+            'Because you only repay half as much principal per year while owing total interest over 5 extra years',
+            'Because 10-year loans automatically switch from ordinary annuity to annuity due',
+            'Because amortization charges constant interest dollars every single year',
+          ],
+          correctIndex: 1,
+          explanation: 'In 5 years, PMT = $13,189.87; in 10 years, PMT = $8,137.27 (61.7%, not 50%!) because interest accrues over twice as many years on the declining balance.',
+        },
+        numerical: {
+          id: 'tvm_c5_num',
+          title: 'Problem 4-29 · Semiannual Mortgage Payment & Year 1 Interest',
+          sourceRef: '16e Problem 4-29',
+          difficulty: 'Exam Level',
+          marks: 8,
+          prompt: 'Your aunt took a $10,000 second mortgage on December 31 at 10% nominal annual interest, calling for equal SEMIANNUAL payments every 6 months (June 30 and December 31) amortized over 10 years (20 total payments).\nCompute (a) the semiannual payment ($), and (b) to the nearest cent/dollar, the TOTAL interest paid during Year 1 (June 30 + December 31 combined).',
+          parts: [
+            { id: 'pmt', label: 'a. Semiannual payment ($)', unit: '$', expected: 802.43, tolerance: 0.1, decimals: 2 },
+            { id: 'int_yr1', label: 'b. Total Year 1 interest (Pd 1 + Pd 2) ($)', unit: '$', expected: 984.88, tolerance: 0.5, decimals: 2 },
+          ],
+          hints: [
+            'Semiannual periodic rate I_PER = 10% / 2 = 5.0%; total payments N = 10 × 2 = 20.',
+            'Pd 1 Int = 0.05(10,000) = $500 → Bal_1 = 10,000 - (802.43 - 500) = $9,697.57. Now compute Pd 2 Int = 0.05(9,697.57)!',
+          ],
+          calculatorKeystrokes: 'N=20, I/Y=5, PV=10000, FV=0 → CPT PMT = -802.43 → 2nd AMORT P1=1, P2=2 → INT = 984.88',
+          solutionSteps: [
+            {
+              label: 'a. Solve Semiannual Payment',
+              detail: 'N = 20 half-years, I_PER = 5% per 6 months.',
+              formulaLatex: 'PMT = \\frac{\\$10,000}{(1 - 1.05^{-20})/0.05} = \\frac{\\$10,000}{12.46221} = \\$802.43',
+            },
+            {
+              label: 'b. Sum June 30 and December 31 Interest',
+              detail: 'Int_1 = $500.00; Principal_1 = $802.43 - $500 = $302.43 → Bal_1 = $9,697.57. Int_2 = 0.05 × $9,697.57 = $484.88.',
+              formulaLatex: '\\text{Total Year 1 Interest} = \\$500.00 + \\$484.88 = \\$984.88',
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'tvm-c6',
+      number: '06',
+      title: 'Growing Annuities & Real (Fisher) Discount Rates',
+      subtitle: 'Solving retirement and savings plans where deposits step up by g% each year to keep pace with inflation.',
+      intuition: [
+        'In real life, workers don’t deposit a flat $5,000 every year for 30 years while their salaries rise with inflation—they save an amount that GROWS by g% every year (say 3% per year alongside 3% raises)! Because the payments are NO longer equal, your normal constant-PMT button on a financial calculator cannot solve a growing annuity directly.',
+        'Brigham & Ehrhardt 16e gives an ingenious trick using "real purchasing-power terms": instead of letting both your deposits and your goal sit in inflating nominal dollars, deflate BOTH your target goal AND your interest rate by the payment growth rate g!',
+        'Once converted into real growth-adjusted terms: (1) divide the nominal goal FV_N by (1 + g)^N to get FV_real, (2) convert the nominal return I into the real rate r_real = (1 + I)/(1 + g) - 1, and (3) solve for the constant real PMT using your regular calculator keys! Note carefully: if deposits start TODAY (t = 0) and grow g% each year, set BGN / multiply by (1 + r_real) because deposit #1 is already in real Year-0 dollars.',
+      ],
+      formulaLatex: 'r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1 \\qquad FV_{\\text{real}} = \\frac{FV_{\\text{nom}}}{(1 + g)^N} \\qquad FVA_{\\text{Growing,Ord}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right]',
+      formulaNote: 'Real-rate deflation turns any growing annuity into a standard constant-PMT problem on a financial calculator',
+      symbolLegend: [
+        { symbol: 'g', meaning: 'Annual percentage growth rate of each successive deposit (or inflation rate)' },
+        { symbol: 'r_real', meaning: 'Fisher real rate (1 + I)/(1 + g) - 1 (NEVER simply subtract I - g for exact math!)' },
+        { symbol: 'PMT_1', meaning: 'Initial first deposit (followed by PMT_1(1+g), PMT_1(1+g)^2, etc.)' },
+      ],
+      deepExplanation: [
+        'Two subtle timing checks appear on Growing Annuity problems in 16e: (1) Look closely at whether the first deposit occurs TODAY (annuity due: N deposits at t = 0..N-1, reaching goal at t = N) vs. at Year 1 (ordinary). In Section 4-15 and Problem 4-34, the worker makes 25 deposits starting TODAY at t = 0, meaning each deposit from t = 0 to t = 24 grows by (1 + g)^t and accumulates until t = 25 (which matches BGN mode!).',
+        '(2) Why NOT approximate r_real ≈ I - g (like 8% - 3% = 5%)? On 25-year compounding, approximating 5.00% instead of the exact Fisher formula (1.08 / 1.03) - 1 = 4.8544% throws a $1,000,000 retirement plan off by thousands of dollars!',
+        'Bonus closed-form sanity check: for an Ordinary Growing Annuity starting at t = 1 with initial payment PMT_1, FVA = PMT_1 × [(1+I)^N - (1+g)^N] / (I - g). For an Annuity Due starting at t = 0 with initial deposit D_0, multiply that exact formula by (1 + I) if compounding goes all the way to t = N (let’s double check: D_0 earns (1+I)^N, D_1=D_0(1+g) earns (1+I)^{N-1}, which equals D_0(1+g)[...] — wait: deflating by (1+g)^N puts D_0 at t=0, D_0 at t=1 in real terms, etc., which is an exact N-period Annuity Due in BGN mode at r_real!).',
+      ],
+      walkthrough: {
+        title: 'Reaching $100,000 in 10 Years With 2% Growing Deposits (16e Sec 4-15)',
+        sourceRef: 'Brigham & Ehrhardt 16e · Section 4-15 (p. 182)',
+        scenario: 'You want $100,000 in 10 years, earning I = 6% annually. You make 10 annual deposits starting TODAY (t = 0 through t = 9), increasing each deposit by g = 2% per year. Find Deposit #1.',
+        steps: [
+          {
+            label: 'Step 1: Compute Real Return & Real Future Goal',
+            detail: 'Convert nominal 6% and $100,000 into 2%-deflated real terms.',
+            formulaLatex: 'r_{\\text{real}} = \\frac{1.06}{1.02} - 1 = 3.92157\\%, \\quad FV_{\\text{real}} = \\frac{\\$100,000}{(1.02)^{10}} = \\$82,034.83',
+          },
+          {
+            label: 'Step 2: Solve Annuity Due PMT in Real Terms (BGN)',
+            detail: 'Solve 10-period BGN ordinary PMT to accumulate $82,034.83 at 3.92157%: ordinary FVA factor = 11.96935; BGN factor = 11.96935 × 1.0392157 = 12.43873.',
+            formulaLatex: 'PMT_{\\text{initial}} = \\frac{\\$82,034.83}{12.43873} = \\$6,598.87',
+          },
+        ],
+        finalAnswer: 'Initial Deposit at t = 0 = $6,598.87 (grows 2%/yr to hit $100,000 at t = 10)',
+        calculatorKeystrokes: 'BGN mode: N=10, I/Y=3.921569, PV=0, FV=82034.83 → CPT PMT = -6,598.87',
+      },
+      commonMistake: {
+        trap: 'Subtracting I - g linearly instead of using (1 + I)/(1 + g) - 1',
+        whyWrong: '5% instead of 4.8544% (or 4% instead of 3.9216%) miscalculates the compounding curvature over 10–25 years.',
+        howToAvoid: 'Always compute exact Fisher real rate: (1 + I) / (1 + g) - 1, and remember to switch to BGN if Deposit 1 starts at t = 0.',
+      },
+      practice: {
+        mcq: {
+          id: 'tvm_c6_mcq',
+          question: 'If nominal interest is 10% and annual inflation/growth g is 5%, what is the exact real rate of return (Ch 4 Self-Test)?',
+          options: [
+            '5.0000%',
+            '4.7619%',
+            '5.2381%',
+            '15.5000%',
+          ],
+          correctIndex: 1,
+          explanation: 'Using the exact Fisher equation: r_real = (1 + 0.10) / (1 + 0.05) - 1 = 1.10 / 1.05 - 1 = 0.047619 = 4.7619% (NOT simple subtraction 10% - 5% = 5.00%).',
+        },
+        numerical: {
+          id: 'tvm_c6_num',
+          title: 'Problem 4-34 · 25-Year $1M Retirement Growing Annuity',
+          sourceRef: '16e Problem 4-34',
+          difficulty: 'Challenge',
+          marks: 10,
+          prompt: 'You want $1,000,000 at retirement 25 years from now. You will make 25 annual deposits into an account paying 8% annually, with Deposit #1 made TODAY (t = 0) and each deposit increasing by 3% per year (Deposit #25 occurs at t = 24).\nCompute (a) the exact Fisher real rate (%), and (b) the dollar amount of Deposit #1 today ($).',
+          parts: [
+            { id: 'rreal', label: 'a. Exact real rate (1+I)/(1+g) - 1 (%)', unit: '%', expected: 4.85, tolerance: 0.03, decimals: 2 },
+            { id: 'pmt1', label: 'b. Required first deposit today ($)', unit: '$', expected: 9736.96, tolerance: 5.0, decimals: 2 },
+          ],
+          hints: [
+            'r_real = (1.08 / 1.03) - 1 = 4.854369%.',
+            'Deflate goal by 25 yrs of growth: FV_real = 1,000,000 / (1.03)^25 = $477,605.57. Then use BGN mode for N = 25, I = 4.854369%!',
+          ],
+          calculatorKeystrokes: 'BGN mode: N=25, I/Y=4.854369, PV=0, FV=477605.57 → CPT PMT = -9,736.96',
+          solutionSteps: [
+            {
+              label: 'a. Compute Real Interest Rate & Deflated Goal',
+              detail: 'Fisher real rate = 1.08/1.03 - 1 = 4.8544%; real goal = $1,000,000 / (1.03)^25 = $477,605.57.',
+              formulaLatex: 'r_{\\text{real}} = \\frac{1.08}{1.03} - 1 = 4.8544\\%, \\quad FV_{\\text{real}} = \\$477,605.57',
+            },
+            {
+              label: 'b. Solve BGN Annuity Deposit #1',
+              detail: 'Ordinary 25-yr FVA factor at 4.854369% is 46.7746; BGN factor = 46.7746 × 1.0485437 = 49.0452.',
+              formulaLatex: 'PMT_1 = \\frac{\\$477,605.57}{49.0452} = \\$9,736.96',
+            },
+          ],
+        },
+      },
+    },
+  ],
   comparisonTable: {
     title: 'TVM Cash Flow Types & Exact Mode Mapping',
     headers: ['Stream Type', 'Timing', 'BA II Plus Mode', 'Formula Multiplier'],

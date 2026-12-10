@@ -17,15 +17,16 @@ import type { ModuleId } from '../types';
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
-  onNavigate: (moduleId: ModuleId) => void;
+  onNavigate: (moduleId: ModuleId, sectionId?: string) => void;
 }
 
 interface SearchHit {
   id: string;
-  kind: 'Module' | 'Practice Problem' | 'Exam Trap' | 'Formula Sheet';
+  kind: 'Module' | 'Concept' | 'Practice Problem' | 'Exam Trap' | 'Formula Sheet';
   title: string;
   subtitle: string;
   targetModule: ModuleId;
+  targetSectionId?: string;
   badge: string;
 }
 
@@ -72,6 +73,18 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       badge: m.whiteboardRef ?? m.chapterRef,
     }));
 
+    const conceptHits: SearchHit[] = ALL_LESSON_MODULES.flatMap((mod) =>
+      (mod.conceptSections ?? []).map((sec) => ({
+        id: `sec_${sec.id}`,
+        kind: 'Concept' as const,
+        title: `${sec.number}. ${sec.title}`,
+        subtitle: `${sec.subtitle} — ${sec.practice.numerical.title}`,
+        targetModule: mod.id,
+        targetSectionId: sec.id,
+        badge: `${mod.id.toUpperCase()}`,
+      }))
+    );
+
     const taskHits: SearchHit[] = ALL_LESSON_MODULES.flatMap((mod) =>
       mod.practiceProblems.map((p) => ({
         id: `prob_${p.id}`,
@@ -101,7 +114,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       badge: c.badge,
     }));
 
-    return [...moduleHits, ...taskHits, ...trapHits, ...cheatHits];
+    return [...moduleHits, ...conceptHits, ...taskHits, ...trapHits, ...cheatHits];
   }, []);
 
   const filtered = useMemo(() => {
@@ -156,14 +169,14 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                 key={hit.id}
                 type="button"
                 onClick={() => {
-                  onNavigate(hit.targetModule);
+                  onNavigate(hit.targetModule, hit.targetSectionId);
                   onClose();
                 }}
                 className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-[#18181D] transition-colors cursor-pointer"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="mt-0.5 shrink-0">
-                    {hit.kind === 'Module' && (
+                    {(hit.kind === 'Module' || hit.kind === 'Concept') && (
                       <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     )}
                     {hit.kind === 'Practice Problem' && (

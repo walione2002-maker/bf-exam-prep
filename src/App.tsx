@@ -17,6 +17,7 @@ import { TrapHunterView } from './views/TrapHunterView';
 function AppShell() {
   const [activeModule, setActiveModule] = useState<ModuleId>('command-center');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
@@ -36,9 +37,16 @@ function AppShell() {
     return () => window.removeEventListener('keydown', handler);
   }, []);
 
-  const handleSelectModule = (id: ModuleId) => {
+  const handleSelectModule = (id: ModuleId, sectionId?: string) => {
     setActiveModule(id);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (sectionId) {
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const openCalculator = (preset?: {
@@ -52,25 +60,29 @@ function AppShell() {
   const lessonContent = LESSON_MAP[activeModule];
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-[#09090B] dark:text-[#F4F4F5] flex transition-colors duration-150">
-      <Sidebar
-        activeModule={activeModule}
-        onSelectModule={handleSelectModule}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
-      />
+    <div className="min-h-dvh bg-[#FAFAFA] text-slate-900 dark:bg-[#09090B] dark:text-[#F4F4F5] flex transition-colors duration-150">
+      {!focusMode && (
+        <Sidebar
+          activeModule={activeModule}
+          onSelectModule={handleSelectModule}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+        />
+      )}
 
       <div className="flex-1 min-w-0 flex flex-col">
         <TopBar
           activeModule={activeModule}
+          focusMode={focusMode}
+          onToggleFocusMode={() => setFocusMode((f) => !f)}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
           onOpenCalculator={() => openCalculator()}
         />
 
-        <main className="flex-1 w-full min-w-0 max-w-[1400px] mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <main className="flex-1 w-full min-w-0 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           {activeModule === 'command-center' && (
             <CommandCenterView
               onNavigate={handleSelectModule}

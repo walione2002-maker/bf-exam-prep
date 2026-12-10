@@ -15,6 +15,7 @@ const DEFAULT_STATE: ProgressState = {
   version: 1,
   completedLessons: [],
   passedTasks: {},
+  solvedConceptChecks: [],
   solvedTraps: [],
   passedMocks: {},
   quizCorrectIds: [],
@@ -30,7 +31,8 @@ export const VALID_LESSON_IDS = new Set([
 ]);
 
 export const TOTAL_LESSON_MODULES = VALID_LESSON_IDS.size;
-export const TOTAL_PRACTICE_TASKS = 18; // 3 auto-graded numerical problems per module
+export const TOTAL_PRACTICE_TASKS = 18; // 3 capstone multi-part EOC problems per module
+export const TOTAL_CONCEPT_CHECKS = 64; // 32 conceptual MCQs + 32 numerical drills across all concepts
 export const TOTAL_TRAPS = 15;
 export const TOTAL_MOCK_EXAMS = 4;
 export const TOTAL_QUIZ_QUESTIONS = 40;
@@ -40,6 +42,7 @@ interface ProgressContextValue {
   readinessPercent: number;
   toggleLessonComplete: (id: string) => void;
   recordTaskPass: (taskId: string, scorePct: number) => void;
+  recordConceptCheckPass: (checkId: string) => void;
   recordTrapSolved: (trapId: string) => void;
   recordMockScore: (examId: string, scorePct: number) => void;
   recordQuizCorrect: (questionIds: string[]) => void;
@@ -61,6 +64,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
               ? parsed.completedLessons
               : [],
             passedTasks: parsed.passedTasks ?? {},
+            solvedConceptChecks: Array.isArray(parsed.solvedConceptChecks)
+              ? parsed.solvedConceptChecks
+              : [],
             solvedTraps: Array.isArray(parsed.solvedTraps) ? parsed.solvedTraps : [],
             passedMocks: parsed.passedMocks ?? {},
             quizCorrectIds: Array.isArray(parsed.quizCorrectIds)
@@ -102,6 +108,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       return {
         ...prev,
         passedTasks: { ...prev.passedTasks, [taskId]: best },
+      };
+    });
+  }, []);
+
+  const recordConceptCheckPass = useCallback((checkId: string) => {
+    setProgress((prev) => {
+      const current = prev.solvedConceptChecks ?? [];
+      if (current.includes(checkId)) return prev;
+      return {
+        ...prev,
+        solvedConceptChecks: [...current, checkId],
       };
     });
   }, []);
@@ -148,17 +165,20 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       TOTAL_LESSON_MODULES;
     const taskCount = Object.values(progress.passedTasks).filter((s) => s >= 100).length;
     const taskRatio = Math.min(1, taskCount / TOTAL_PRACTICE_TASKS);
+    const conceptCheckCount = (progress.solvedConceptChecks ?? []).length;
+    const conceptRatio = Math.min(1, conceptCheckCount / TOTAL_CONCEPT_CHECKS);
     const trapRatio = Math.min(1, progress.solvedTraps.length / TOTAL_TRAPS);
     const mockCount = Object.values(progress.passedMocks).filter((s) => s >= 60).length;
     const mockRatio = Math.min(1, mockCount / TOTAL_MOCK_EXAMS);
     const quizRatio = Math.min(1, progress.quizCorrectIds.length / TOTAL_QUIZ_QUESTIONS);
 
     const score =
-      lessonRatio * 0.25 +
-      taskRatio * 0.25 +
-      trapRatio * 0.2 +
+      lessonRatio * 0.2 +
+      conceptRatio * 0.2 +
+      taskRatio * 0.2 +
+      trapRatio * 0.15 +
       mockRatio * 0.15 +
-      quizRatio * 0.15;
+      quizRatio * 0.1;
 
     return Math.round(score * 100);
   }, [progress]);
@@ -170,6 +190,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         readinessPercent,
         toggleLessonComplete,
         recordTaskPass,
+        recordConceptCheckPass,
         recordTrapSolved,
         recordMockScore,
         recordQuizCorrect,

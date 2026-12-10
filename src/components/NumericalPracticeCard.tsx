@@ -80,24 +80,23 @@ export function NumericalPracticeCard({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] overflow-hidden">
+    <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden">
       {/* Header */}
-      <div className="px-4 sm:px-6 py-4 bg-slate-100/70 dark:bg-[#16161B] border-b border-slate-200 dark:border-[#27272A] flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 sm:px-6 py-4 bg-slate-50/70 dark:bg-[#141418] border-b border-slate-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
-              {sourceRef}
-            </span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300">
-              {difficulty} · {marks} Marks
-            </span>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+            <span>{sourceRef}</span>
+            <span>·</span>
+            <span>{difficulty}</span>
+            <span>·</span>
+            <span>{marks} Marks</span>
             {(bestScore ?? 0) >= 100 && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Verified 100%
+              <span className="inline-flex items-center gap-1 font-sans font-semibold text-emerald-600 dark:text-emerald-400 ml-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Mastered
               </span>
             )}
           </div>
-          <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F4F4F5]">
+          <h4 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-zinc-100">
             {title}
           </h4>
         </div>
@@ -105,7 +104,7 @@ export function NumericalPracticeCard({
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] text-xs text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#09090B] border border-slate-200 dark:border-zinc-800 text-xs text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Clear</span>

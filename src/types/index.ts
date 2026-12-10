@@ -107,6 +107,52 @@ export interface PracticeProblemBlock {
   solutionSteps: WorkedStep[];
 }
 
+export interface FormulaDefinition {
+  symbol: string;
+  meaning: string;
+}
+
+export interface ConceptWalkthrough {
+  title: string;
+  sourceRef: string;
+  scenario: string;
+  steps: WorkedStep[];
+  finalAnswer: string;
+  calculatorKeystrokes?: string;
+}
+
+export interface ConceptQuickMcq {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface ConceptPractice {
+  mcq: ConceptQuickMcq;
+  numerical: PracticeProblemBlock;
+}
+
+export interface ConceptSection {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  intuition: string[];
+  deepExplanation: string[];
+  formulaLatex?: string;
+  formulaNote?: string;
+  symbolLegend?: FormulaDefinition[];
+  walkthrough: ConceptWalkthrough;
+  commonMistake: {
+    trap: string;
+    whyWrong: string;
+    howToAvoid: string;
+  };
+  practice: ConceptPractice;
+}
+
 export interface ModuleSectionContent {
   id: ModuleId;
   overview: string;
@@ -115,6 +161,7 @@ export interface ModuleSectionContent {
   keyFormulas: FormulaCard[];
   mentalModelTitle: string;
   mentalModelPoints: MentalModelPoint[];
+  conceptSections?: ConceptSection[];
   comparisonTable?: {
     title: string;
     headers: string[];
@@ -223,6 +270,7 @@ export interface ProgressState {
   version: number;
   completedLessons: string[];
   passedTasks: Record<string, number>;
+  solvedConceptChecks?: string[];
   solvedTraps: string[];
   passedMocks: Record<string, number>;
   quizCorrectIds: string[];
