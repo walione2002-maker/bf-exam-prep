@@ -1,0 +1,229 @@
+export type ModuleTier = 'overview' | 'core' | 'bridge' | 'practice';
+
+export type ModuleId =
+  | 'command-center'
+  | 'tvm'
+  | 'risk-return'
+  | 'stocks-valuation'
+  | 'cost-of-capital'
+  | 'capital-budgeting'
+  | 'fcf-tcja'
+  | 'mock-finals'
+  | 'trap-hunter'
+  | 'concept-quiz'
+  | 'cheat-sheet';
+
+export interface ModuleMeta {
+  id: ModuleId;
+  number: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  tier: ModuleTier;
+  chapterRef: string;
+  whiteboardRef?: string;
+  weightLabel?: string;
+  keywords: string[];
+}
+
+export interface AnalogyBox {
+  title: string;
+  headline: string;
+  paragraphs: string[];
+  takeaway: string;
+}
+
+export interface FormulaCard {
+  label: string;
+  latex: string;
+  note: string;
+}
+
+export interface MentalModelPoint {
+  title: string;
+  detail: string;
+  formulaLatex?: string;
+  notes?: string;
+}
+
+export interface ComparisonRow {
+  feature: string;
+  columns: string[];
+}
+
+export interface ExamTrap {
+  id: string;
+  title: string;
+  summary: string;
+  whyItFails: string;
+  fixSummary: string;
+  fixFormulaLatex?: string;
+}
+
+export interface WorkedStep {
+  label: string;
+  detail: string;
+  formulaLatex?: string;
+  result?: string;
+}
+
+export interface WorkedExampleBlock {
+  id: string;
+  title: string;
+  sourceRef: string;
+  description: string;
+  givenData: string[];
+  steps: WorkedStep[];
+  finalAnswer: string;
+  calculatorKeystrokes?: string;
+}
+
+export type AnswerUnit = '$' | '%' | 'yrs' | 'x' | 'ratio' | 'shares' | '';
+
+export interface NumericalInputPart {
+  id: string;
+  label: string;
+  unit: AnswerUnit;
+  expected: number;
+  tolerance: number;
+  decimals?: number;
+  placeholder?: string;
+}
+
+export interface PracticeProblemBlock {
+  id: string;
+  title: string;
+  sourceRef: string;
+  difficulty: 'Core' | 'Exam Level' | 'Challenge';
+  marks: number;
+  prompt: string;
+  givenTable?: {
+    headers: string[];
+    rows: string[][];
+  };
+  parts: NumericalInputPart[];
+  hints: string[];
+  calculatorKeystrokes?: string;
+  solutionSteps: WorkedStep[];
+}
+
+export interface ModuleSectionContent {
+  id: ModuleId;
+  overview: string;
+  learningGoals: string[];
+  analogy: AnalogyBox;
+  keyFormulas: FormulaCard[];
+  mentalModelTitle: string;
+  mentalModelPoints: MentalModelPoint[];
+  comparisonTable?: {
+    title: string;
+    headers: string[];
+    rows: ComparisonRow[];
+  };
+  secondaryTable?: {
+    title: string;
+    headers: string[];
+    rows: ComparisonRow[];
+  };
+  rubricWarning?: {
+    title: string;
+    message: string;
+  };
+  traps: ExamTrap[];
+  examples: WorkedExampleBlock[];
+  practiceProblems: PracticeProblemBlock[];
+}
+
+export interface MockExamQuestion {
+  id: string;
+  number: number;
+  title: string;
+  topicTag: string;
+  marks: number;
+  prompt: string;
+  givenTable?: {
+    headers: string[];
+    rows: string[][];
+  };
+  parts: NumericalInputPart[];
+  hints: string[];
+  calculatorKeystrokes?: string;
+  solutionSteps: WorkedStep[];
+  rubricCriteria: string[];
+}
+
+export interface MockExamSpec {
+  id: string;
+  number: number;
+  title: string;
+  domain: string;
+  totalMarks: number;
+  durationMinutes: number;
+  difficulty: string;
+  scenario: string;
+  topicsTested: string[];
+  pacingGuide: { window: string; target: string }[];
+  questions: MockExamQuestion[];
+}
+
+export interface TrapDrillItem {
+  id: string;
+  number: number;
+  title: string;
+  topic: string;
+  chapterRef: string;
+  symptom: string;
+  flawedWork: string;
+  flawedAnswer: string;
+  questionPrompt: string;
+  expectedAnswer: number;
+  unit: AnswerUnit;
+  tolerance: number;
+  decimals?: number;
+  fixFormulaLatex: string;
+  fixedSteps: string[];
+  hint: string;
+  explanation: string;
+}
+
+export type QuizTopic =
+  | 'TVM'
+  | 'Risk & Return'
+  | 'Stocks & FCF'
+  | 'Cost of Capital'
+  | 'Capital Budgeting'
+  | 'TCJA & FCF Rules';
+
+export interface QuizQuestion {
+  id: string;
+  topic: QuizTopic;
+  difficulty: 'Core' | 'Exam Trap' | 'Calculation';
+  question: string;
+  formulaLatex?: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface CheatSheetCard {
+  id: string;
+  title: string;
+  badge: string;
+  chapterRef: string;
+  description: string;
+  formulas: { label: string; latex: string; note?: string }[];
+  calcPreset?: {
+    tab: 'tvm' | 'cf' | 'wacc';
+    label: string;
+    payload: Record<string, unknown>;
+  };
+}
+
+export interface ProgressState {
+  version: number;
+  completedLessons: string[];
+  passedTasks: Record<string, number>;
+  solvedTraps: string[];
+  passedMocks: Record<string, number>;
+  quizCorrectIds: string[];
+}

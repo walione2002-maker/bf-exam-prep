@@ -1,0 +1,232 @@
+import { useMemo, useState } from 'react';
+import { Award, Calculator, CheckCircle2, Clock, FileText, ShieldCheck } from 'lucide-react';
+import { ExamTimer } from '../components/ExamTimer';
+import { NumericalPracticeCard } from '../components/NumericalPracticeCard';
+import { MOCK_EXAMS } from '../data/modules/mockExamsData';
+import { useProgress } from '../hooks/useProgress';
+
+interface MockFinalsViewProps {
+  onOpenCalculator: () => void;
+}
+
+export function MockFinalsView({ onOpenCalculator }: MockFinalsViewProps) {
+  const { progress, recordMockScore } = useProgress();
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [questionScores, setQuestionScores] = useState<Record<string, number>>({});
+
+  const exam = MOCK_EXAMS[selectedIdx];
+  const bestScore = progress.passedMocks[exam.id];
+
+  const liveAggregatePct = useMemo(() => {
+    const earned = exam.questions.reduce((acc, q) => {
+      const pct = questionScores[q.id] ?? 0;
+      return acc + (pct / 100) * q.marks;
+    }, 0);
+    return Math.round((earned / exam.totalMarks) * 100);
+  }, [exam, questionScores]);
+
+  const handleQuestionVerify = (qId: string, pct: number) => {
+    const nextScores = { ...questionScores, [qId]: pct };
+    setQuestionScores(nextScores);
+    const earned = exam.questions.reduce((acc, q) => {
+      const qPct = nextScores[q.id] ?? 0;
+      return acc + (qPct / 100) * q.marks;
+    }, 0);
+    const totalPct = Math.round((earned / exam.totalMarks) * 100);
+    if (totalPct > 0) {
+      recordMockScore(exam.id, totalPct);
+    }
+  };
+
+  return (
+    <div className="space-y-5 pb-16">
+      {/* Top Bar: Mock Exam Selector + 3-Hour (180m) Countdown Timer */}
+      <div className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
+          {MOCK_EXAMS.map((m, idx) => {
+            const score = progress.passedMocks[m.id];
+            const active = idx === selectedIdx;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                className={`w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-400 dark:border-emerald-500/50 text-slate-900 dark:text-white'
+                    : 'bg-slate-50 dark:bg-[#0B0B0E] border-slate-200 dark:border-[#27272A] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold">
+                  <span>Paper {m.number}</span>
+                  {m.id === 'mock-1-standard' && (
+                    <span className="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-mono text-[10px]">
+                      3-HR CORE
+                    </span>
+                  )}
+                  {score !== undefined && (
+                    <span className="px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-[10px]">
+                      {score}%
+                    </span>
+                  )}
+                </div>
+                <div className="text-[11px] opacity-80 truncate sm:max-w-[200px]">
+                  {m.title.replace(/^Mock Final \d:\s*/, '')}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
+          <button
+            type="button"
+            onClick={onOpenCalculator}
+            className="min-h-[42px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/35 text-xs font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+          >
+            <Calculator className="w-4 h-4" />
+            <span>Open Financial Calc</span>
+          </button>
+          <ExamTimer initialSeconds={exam.durationMinutes * 60} />
+        </div>
+      </div>
+
+      {/* Desktop Split View */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT COLUMN: Sticky Blueprint, Pacing & Rubric */}
+        <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+          <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                {exam.totalMarks} Marks · {exam.durationMinutes} Mins (3 Hours)
+              </span>
+              <div className="flex items-center gap-2 text-xs font-mono">
+                <span className="text-slate-500 dark:text-zinc-400">
+                  Session: <strong className="text-cyan-700 dark:text-cyan-300">{liveAggregatePct}%</strong>
+                </span>
+                {bestScore !== undefined && (
+                  <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Best: {bestScore}%
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-[#F4F4F5]">
+                {exam.title}
+              </h2>
+              <p className="text-xs font-mono text-cyan-700 dark:text-cyan-300 mt-1">
+                {exam.domain}
+              </p>
+            </div>
+
+            <p className="text-[14.5px] text-slate-600 dark:text-zinc-300 leading-[1.7]">
+              {exam.scenario}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5">
+              {exam.topicsTested.map((t, i) => (
+                <span
+                  key={i}
+                  className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-300"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* 3-Hour Pacing Guide */}
+          <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-[#F4F4F5]">
+              <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <span>3-Hour Time Pacing Guide</span>
+            </div>
+            <div className="space-y-2">
+              {exam.pacingGuide.map((p, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start justify-between gap-2 text-xs p-2.5 rounded-lg bg-slate-50 dark:bg-[#0B0B0E] border border-slate-200 dark:border-zinc-800"
+                >
+                  <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
+                    {p.window}
+                  </span>
+                  <span className="text-slate-600 dark:text-zinc-300 text-right">
+                    {p.target}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Official Marking Rubric */}
+          <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-[#F4F4F5]">
+              <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span>Marking Rubric ({exam.totalMarks} Marks)</span>
+            </div>
+
+            <div className="space-y-2.5">
+              {exam.questions.map((q) => (
+                <div
+                  key={q.id}
+                  className="p-3 rounded-lg bg-slate-50 dark:bg-[#0B0B0E] border border-slate-200 dark:border-zinc-800 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-zinc-100">
+                    <span>
+                      Q{q.number}: {q.topicTag}
+                    </span>
+                    <span className="font-mono text-emerald-700 dark:text-emerald-400">
+                      {q.marks} pts
+                    </span>
+                  </div>
+                  <ul className="space-y-0.5">
+                    {q.rubricCriteria.map((c, ci) => (
+                      <li
+                        key={ci}
+                        className="text-[11px] text-slate-600 dark:text-zinc-400 flex items-start gap-1.5"
+                      >
+                        <ShieldCheck className="w-3 h-3 text-cyan-600 dark:text-cyan-500 shrink-0 mt-0.5" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 flex items-start gap-2">
+              <Award className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <span>
+                Verify each question below as you finish it. Passing ≥60% counts toward Exam Readiness!
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN: Full 5-Question Interactive Workspace */}
+        <div className="lg:col-span-7 space-y-6">
+          {exam.questions.map((q) => (
+            <NumericalPracticeCard
+              key={q.id}
+              id={q.id}
+              title={q.title}
+              sourceRef={q.topicTag}
+              difficulty={`Q${q.number}`}
+              marks={q.marks}
+              prompt={q.prompt}
+              givenTable={q.givenTable}
+              parts={q.parts}
+              hints={q.hints}
+              calculatorKeystrokes={q.calculatorKeystrokes}
+              solutionSteps={q.solutionSteps}
+              bestScore={questionScores[q.id]}
+              onPassScore={handleQuestionVerify}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

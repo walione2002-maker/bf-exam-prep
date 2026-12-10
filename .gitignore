@@ -1,0 +1,20 @@
+# Dependencies & builds
+node_modules/
+dist/
+dist-ssr/
+.vercel/
+*.local
+
+# Binary & textbook/workspace exclusions
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+workspace_extracted/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
