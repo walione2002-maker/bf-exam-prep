@@ -4,11 +4,11 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
   {
     id: 'trap-01',
     number: 1,
-    title: 'Annuity Due vs. Ordinary Annuity (END vs. BGN Mode)',
+    title: 'Annuity Due vs. Ordinary Annuity (Period-Start vs. Period-End)',
     topic: 'Time Value of Money',
     chapterRef: 'Syllabus Ch 5 · 16e Ch 4',
     symptom:
-      'Student left calculator in END mode when valuing a 5-year lease paying $2,000 at the BEGINNING of each year at 9%.',
+      'Student used the ordinary period-end annuity formula directly when valuing a 5-year lease paying $2,000 at the BEGINNING of each year at 9%.',
     flawedWork:
       'PVA = 2,000 × [(1 - 1.09^(-5)) / 0.09] = 2,000 × 3.88965 = $7,779.30',
     flawedAnswer: '$7,779.30',
@@ -20,7 +20,7 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
     fixFormulaLatex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}}(1 + I) = \\$7,779.30 \\times 1.09 = \\$8,479.44',
     fixedSteps: [
       'Payments occur at t = 0, 1, 2, 3, 4 (beginning of each year → Annuity Due).',
-      'Compute ordinary annuity PV = $7,779.30, then multiply by (1 + 0.09) = $8,479.44 (or switch BA II Plus to BGN mode).',
+      'First compute the ordinary (end-of-period) formula PV = $7,779.30, then multiply manually by (1 + 0.09) = $8,479.44.',
     ],
     hint: 'Multiply the ordinary annuity PV by (1 + I) = 1.09.',
     explanation:
@@ -33,8 +33,8 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
     topic: 'Time Value of Money',
     chapterRef: 'Syllabus Ch 5 · 16e Ch 4',
     symptom:
-      'For an $18,000 4-year monthly loan at 9% nominal APR, the student entered N = 4 and I/Y = 9, then divided the annual payment by 12 ($5,556.04 / 12 = $463.00).',
-    flawedWork: 'N = 4, I/Y = 9 → Annual PMT = $5,556.04 → ÷ 12 = $463.00/mo',
+      'For an $18,000 4-year monthly loan at 9% nominal APR, the student plugged N = 4 and I = 9% into the annual PMT formula, then divided the annual payment by 12 ($5,556.04 / 12 = $463.00).',
+    flawedWork: 'N = 4, I = 9% → Annual PMT = $5,556.04 → ÷ 12 = $463.00/mo',
     flawedAnswer: '$463.00',
     questionPrompt: 'Compute the true monthly payment on the $18,000 48-month loan at 9% nominal APR ($):',
     expectedAnswer: 447.93,
@@ -44,10 +44,10 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
     fixFormulaLatex: 'N = 4 \\times 12 = 48, \\; I_{\\text{PER}} = \\frac{9\\%}{12} = 0.75\\% \\implies PMT = \\$447.93',
     fixedSteps: [
       'Convert years to months: N = 4 × 12 = 48 months.',
-      'Convert nominal rate to monthly periodic rate: I_PER = 9% / 12 = 0.75%.',
-      'Solve PMT(N=48, I/Y=0.75, PV=18000, FV=0) = $447.93.',
+      'Convert nominal rate to monthly periodic rate: I_PER = 9% / 12 = 0.0075 (0.75%).',
+      'Solve by formula: PMT = 18,000 / [(1 - 1.0075^(-48)) / 0.0075] = 18,000 / 40.18478 = $447.93.',
     ],
-    hint: 'Never divide an annual payment by 12! Use N = 48 and I/Y = 0.75%.',
+    hint: 'Never divide an annual payment by 12! Plug N = 48 and I_PER = 0.0075 into the PVIFA formula.',
     explanation:
       'Monthly loan amortization reduces principal every single month rather than waiting until year-end, lowering the required monthly payment from $463.00 to $447.93.',
   },
@@ -303,7 +303,7 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
     topic: 'Cost of Capital',
     chapterRef: 'Syllabus Ch 10 · 16e Ch 9',
     symptom:
-      '20-year, 8% semiannual coupon bond ($1,000 par) trades at $850 with T = 21%. Student solved N=40, PMT=40, PV=-850, FV=1000 → I/Y = 4.857%, and forgot to multiply by 2 before multiplying by (1 - 0.21)!',
+      '20-year, 8% semiannual coupon bond ($1,000 par) trades at $850 with T = 21%. Student solved the 40-period equation ($850 = $40×PVIFA(r_semi,40) + $1,000/(1+r_semi)^40) to get half-year YTM = 4.857%, and forgot to multiply by 2 before multiplying by (1 - 0.21)!',
     flawedWork: 'r_d(1-T) = 4.857%(0.79) = 3.84%',
     flawedAnswer: '3.84%',
     questionPrompt: 'Compute the true annual after-tax cost of debt r_d(1 - T) (%) at 21% TCJA tax:',
@@ -313,7 +313,7 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
     decimals: 2,
     fixFormulaLatex: 'r_d = 2 \\times 4.8571\\% = 9.7143\\% \\implies r_d(1-T) = 9.7143\\%(1 - 0.21) = 7.67\\%',
     fixedSteps: [
-      'Calculator solves the 6-month periodic YTM = 4.8571%.',
+      'Semiannual bond pricing solves the 6-month periodic rate = 4.8571%.',
       'Annualize nominal pre-tax cost: r_d = 2 × 4.8571% = 9.7143%.',
       'Apply 21% TCJA tax shield: 9.7143% × 0.79 = 7.674% ≈ 7.67%.',
     ],

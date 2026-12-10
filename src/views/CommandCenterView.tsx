@@ -29,39 +29,39 @@ interface CommandCenterViewProps {
 const THREE_HOUR_STRATEGY = [
   {
     window: '0:00 – 0:10',
-    phase: 'Paper Scan & Calculator Check',
+    phase: 'Paper Scan, Formula Margin Notes & Sign Audit',
     detail:
-      'Confirm calculator is in END mode (unless Annuity Due), check P/Y = 1, mark tax rates (21% TCJA or specified combined), and distinguish D_0 vs. D_1.',
+      'Jot down core TVM factors, CAPM, Gordon, WACC, and NPV equations cleanly, underline tax rates (21% TCJA or specified state+fed), convert subannual rates into periodic I/M & M×N, and flag D_0 vs. D_1.',
   },
   {
     window: '0:10 – 0:50',
-    phase: 'Time Value of Money & Risk / CAPM',
+    phase: 'Time Value of Money & Risk / CAPM Foundation',
     detail:
-      'Draw timelines first. Watch subannual periods (I_NOM/M, N×M), sample SD denominator (T-1), and Market Return vs. Market Risk Premium.',
+      'Draw timelines first. Multiply Ordinary Annuity factors by (1 + I) ONLY for beginning-of-period payments, use (T - 1) for sample SD, and separate Market Return r_M from Market Risk Premium RP_M.',
   },
   {
     window: '0:50 – 1:40',
     phase: 'Stocks & Corporate FCF Valuation',
     detail:
-      'Solve Horizon Value P_T or HV_T cleanly at year T, discount back at r_s or WACC, add Nonoperating Assets, subtract Debt & Preferred, divide by shares.',
+      'Compute Horizon Value P_T or HV_T manually at Year T, discount back by (1 + r)^T, add Nonoperating Assets, subtract Debt & Preferred Stock, and divide by shares outstanding.',
   },
   {
     window: '1:40 – 2:20',
-    phase: 'Cost of Capital (WACC)',
+    phase: 'Cost of Capital (Target Market-Value WACC)',
     detail:
-      'Exclude Accounts Payable and Accruals. Double semiannual YTM before (1 - T). Apply flotation F only to preferred / new external equity.',
+      'Strip Accounts Payable and Accruals from capital weights. Double semiannual YTM (solved via manual linear interpolation) before (1 - T). Apply flotation F only to preferred / new external equity.',
   },
   {
     window: '2:20 – 2:50',
     phase: 'Capital Budgeting (NPV, IRR, MIRR & EAA)',
     detail:
-      'Always pick highest positive NPV on mutually exclusive conflicts; resolve multiple IRRs with NPV/MIRR; equalize unequal lives via Replacement Chain or EAA.',
+      'Compute NPV term-by-term and always pick highest positive NPV on mutually exclusive conflicts; interpolate IRR manually; use MIRR for nonnormal cash flows; use Replacement Chain / EAA for unequal lives.',
   },
   {
     window: '2:50 – 3:00',
-    phase: 'Sanity Check & Units Audit',
+    phase: 'Sanity Check & Algebraic Verification',
     detail:
-      'Verify g_L < r_s, WACC weights sum to 100%, and units match ($ vs $M vs %).',
+      'Confirm g_L < r_s, verify capital weights sum to 100%, check units ($ vs $M vs %), and confirm every manual formula substitution step is written clearly.',
   },
 ];
 
@@ -86,25 +86,26 @@ export function CommandCenterView({
   ).length;
 
   return (
-    <div className="max-w-3xl mx-auto min-w-0 space-y-10 pb-16">
-      {/* Calm Hero Header */}
-      <header className="space-y-6">
-        <div className="space-y-3">
+    <div className="w-full min-w-0 space-y-10 pb-16">
+      {/* Full-Width Split Hero & Live Progress */}
+      <header className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start pb-8 border-b border-slate-200/80 dark:border-zinc-800/80">
+        <div className="xl:col-span-7 space-y-4">
           <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
-            FAST-NUCES Karachi · AF2004 Business Finance · 3-Hour Final
+            FAST-NUCES Karachi · AF2004 Business Finance · 3-Hour Manual Formula Final
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
-            Master Every Concept Step-by-Step
+          <h2 className="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            Master Every Formula &amp; Concept From Scratch
           </h2>
-          <p className="text-[15.5px] sm:text-base text-slate-600 dark:text-zinc-400 leading-[1.75]">
-            Built from your classroom whiteboard syllabus and <em>Brigham &amp; Ehrhardt 16e</em>. Each chapter breaks complex finance ideas down from plain intuition into verified formulas, worked walkthroughs, and immediate practice checks after every single concept.
+          <p className="text-base text-slate-600 dark:text-zinc-300 leading-[1.78]">
+            Compiled directly from your classroom whiteboard syllabus and{' '}
+            <em>Brigham &amp; Ehrhardt 16e</em>. Designed specifically for solving completely manually by algebraic formulas and handwritten steps (zero financial calculator required)—with plain-English intuition, worked derivations, and instant practice questions right after every single concept.
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <button
               type="button"
               onClick={() => onNavigate('tvm')}
-              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
               <span>Start Studying (Ch 1: TVM)</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -112,7 +113,7 @@ export function CommandCenterView({
             <button
               type="button"
               onClick={() => onNavigate('mock-finals')}
-              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-[#111114] hover:bg-slate-100 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-800 dark:text-zinc-200 transition-colors cursor-pointer"
+              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-[#111114] hover:bg-slate-100 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-800 dark:text-zinc-200 transition-colors cursor-pointer"
             >
               <Target className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
               <span>3-Hour Mock Finals</span>
@@ -120,19 +121,19 @@ export function CommandCenterView({
             <button
               type="button"
               onClick={onOpenCalculator}
-              className="min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#111114] hover:bg-slate-100 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
+              className="min-h-[42px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#111114] hover:bg-slate-100 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
             >
               <Calculator className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>Financial Calculator</span>
+              <span>Formula Lab</span>
             </button>
           </div>
         </div>
 
         {/* Clean Progress Summary */}
-        <div className="rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-5 space-y-4">
+        <div className="xl:col-span-5 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-baseline gap-3">
-              <span className="text-2xl font-mono font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="text-3xl font-mono font-bold text-slate-900 dark:text-white tabular-nums">
                 {readinessPercent}%
               </span>
               <span className="text-xs text-slate-500 dark:text-zinc-400">
@@ -148,35 +149,35 @@ export function CommandCenterView({
             </button>
           </div>
 
-          <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
             <div
               className="h-full rounded-full bg-emerald-500 transition-all duration-500"
               style={{ width: `${readinessPercent}%` }}
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
-            <div>
-              <div className="text-slate-400 dark:text-zinc-500">Chapters</div>
-              <div className="font-mono font-semibold text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
-                {completedLessonsCount}/{TOTAL_LESSON_MODULES}
+          <div className="grid grid-cols-2 gap-3 pt-1 text-xs">
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/70 dark:border-zinc-800/80">
+              <div className="text-slate-400 dark:text-zinc-500">Chapters Mastered</div>
+              <div className="font-mono font-semibold text-sm text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
+                {completedLessonsCount} / {TOTAL_LESSON_MODULES}
               </div>
             </div>
-            <div>
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/70 dark:border-zinc-800/80">
               <div className="text-slate-400 dark:text-zinc-500">Concept Checks</div>
-              <div className="font-mono font-semibold text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
-                {conceptChecksDone}/{TOTAL_CONCEPT_CHECKS}
+              <div className="font-mono font-semibold text-sm text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
+                {conceptChecksDone} / {TOTAL_CONCEPT_CHECKS}
               </div>
             </div>
-            <div>
-              <div className="text-slate-400 dark:text-zinc-500">EOC Capstones</div>
-              <div className="font-mono font-semibold text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
-                {passedTasksCount}/{TOTAL_PRACTICE_TASKS}
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/70 dark:border-zinc-800/80">
+              <div className="text-slate-400 dark:text-zinc-500">Capstone Problems</div>
+              <div className="font-mono font-semibold text-sm text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
+                {passedTasksCount} / {TOTAL_PRACTICE_TASKS}
               </div>
             </div>
-            <div>
+            <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/70 dark:border-zinc-800/80">
               <div className="text-slate-400 dark:text-zinc-500">Mocks / Quiz / Traps</div>
-              <div className="font-mono font-semibold text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
+              <div className="font-mono font-semibold text-sm text-slate-900 dark:text-zinc-200 mt-0.5 tabular-nums">
                 {Object.keys(progress.passedMocks).length}/{TOTAL_MOCK_EXAMS} ·{' '}
                 {progress.quizCorrectIds.length}/{TOTAL_QUIZ_QUESTIONS} ·{' '}
                 {progress.solvedTraps.length}/{TOTAL_TRAPS}
@@ -186,18 +187,18 @@ export function CommandCenterView({
         </div>
       </header>
 
-      {/* Core Syllabus Modules */}
-      <section className="space-y-3">
-        <div className="flex items-baseline justify-between">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
-            Final Exam Core Syllabus (5 Chapters)
+      {/* Core Syllabus Modules — Responsive Full-Width Grid */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100">
+            Final Exam Core Syllabus (5 Whiteboard Chapters)
           </h3>
           <span className="text-xs font-mono text-slate-400 dark:text-zinc-500">
-            Guided Explanations + Practice After Every Concept
+            100% Manual Formulas · Practice Right After Every Concept
           </span>
         </div>
 
-        <div className="divide-y divide-slate-200/80 dark:divide-zinc-800/80 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
           {coreModules.map((mod) => {
             const done = progress.completedLessons.includes(mod.id);
             return (
@@ -205,41 +206,31 @@ export function CommandCenterView({
                 key={mod.id}
                 type="button"
                 onClick={() => onNavigate(mod.id)}
-                className="w-full px-5 py-4 hover:bg-slate-50 dark:hover:bg-zinc-900/60 text-left transition-colors cursor-pointer group flex items-center justify-between gap-4"
+                className="p-5 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-emerald-400/60 dark:hover:border-emerald-500/40 text-left transition-colors cursor-pointer group flex flex-col justify-between gap-4"
               >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-mono text-slate-400 dark:text-zinc-500">
-                      0{mod.number}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                      0{mod.number} · {mod.whiteboardRef} ({mod.chapterRef})
                     </span>
-                    <span className="text-[15px] font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                      {mod.title}
-                    </span>
-                    <span className="hidden sm:inline text-[11px] font-mono text-slate-400 dark:text-zinc-500">
-                      {mod.whiteboardRef} · {mod.chapterRef}
-                    </span>
+                    {done ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-600 group-hover:text-emerald-500 shrink-0 transition-colors" />
+                    )}
                   </div>
-                  <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed pl-6">
+                  <div className="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                    {mod.title}
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
                     {mod.subtitle}
                   </p>
                 </div>
-                {done ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                ) : (
-                  <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-600 group-hover:text-slate-900 dark:group-hover:text-zinc-200 shrink-0 transition-colors" />
-                )}
               </button>
             );
           })}
-        </div>
-      </section>
 
-      {/* Foundation Bridge */}
-      <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
-          Foundation Bridge (TCJA Tax, NOWC, Free Cash Flow &amp; Ratios)
-        </h3>
-        <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden">
+          {/* Place Foundation Bridge cleanly beside Core Ch 1-5 on 3-col grids! */}
           {bridgeModules.map((mod) => {
             const done = progress.completedLessons.includes(mod.id);
             return (
@@ -247,144 +238,150 @@ export function CommandCenterView({
                 key={mod.id}
                 type="button"
                 onClick={() => onNavigate(mod.id)}
-                className="w-full px-5 py-4 hover:bg-slate-50 dark:hover:bg-zinc-900/60 text-left transition-colors cursor-pointer group flex items-center justify-between gap-4"
+                className="p-5 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-cyan-400/60 dark:hover:border-cyan-500/40 text-left transition-colors cursor-pointer group flex flex-col justify-between gap-4"
               >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-mono text-slate-400 dark:text-zinc-500">
-                      0{mod.number}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400">
+                      0{mod.number} · Foundation Bridge ({mod.chapterRef})
                     </span>
-                    <span className="text-[15px] font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                      {mod.title}
-                    </span>
-                    <span className="hidden sm:inline text-[11px] font-mono text-slate-400 dark:text-zinc-500">
-                      {mod.chapterRef}
-                    </span>
+                    {done ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-600 group-hover:text-cyan-500 shrink-0 transition-colors" />
+                    )}
                   </div>
-                  <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed pl-6">
+                  <div className="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                    {mod.title}
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
                     {mod.subtitle}
                   </p>
                 </div>
-                {done ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                ) : (
-                  <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-600 group-hover:text-slate-900 dark:group-hover:text-zinc-200 shrink-0 transition-colors" />
-                )}
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Practice Arsenal */}
-      <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
-          Exam Practice &amp; Revision Tools
+      {/* Practice Arsenal — 4-Across Full Width */}
+      <section className="space-y-4">
+        <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100">
+          3-Hour Exam Practice &amp; Formula Reference
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {practiceModules.map((mod) => (
             <button
               key={mod.id}
               type="button"
               onClick={() => onNavigate(mod.id)}
-              className="p-4 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-left transition-colors cursor-pointer group flex items-center justify-between gap-3"
+              className="p-5 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-left transition-colors cursor-pointer group flex flex-col justify-between gap-3"
             >
-              <div className="space-y-1 min-w-0">
-                <div className="text-sm font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono text-amber-600 dark:text-amber-400">
+                    {mod.chapterRef}
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-600 group-hover:text-slate-900 dark:group-hover:text-zinc-200 shrink-0" />
+                </div>
+                <div className="text-base font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                   {mod.title}
                 </div>
-                <p className="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2">
+                <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
                   {mod.subtitle}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-600 group-hover:text-slate-900 dark:group-hover:text-zinc-200 shrink-0" />
             </button>
           ))}
         </div>
       </section>
 
-      {/* Calm Collapsible Reference Accordions */}
-      <section className="space-y-3 pt-2 border-t border-slate-200/80 dark:border-zinc-800/80">
-        <button
-          type="button"
-          onClick={() => setShowMapping((v) => !v)}
-          className="w-full px-5 py-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex items-center justify-between text-left cursor-pointer"
-        >
-          <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
-            Whiteboard Syllabus → Brigham &amp; Ehrhardt 16e Chapter Mapping &amp; Rules
-          </span>
-          {showMapping ? (
-            <ChevronUp className="w-4 h-4 text-slate-400" />
-          ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
-          )}
-        </button>
+      {/* Reference Accordions Side-by-Side on Wide Screens */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-200/80 dark:border-zinc-800/80">
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => setShowMapping((v) => !v)}
+            className="w-full px-5 py-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex items-center justify-between text-left cursor-pointer"
+          >
+            <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+              Whiteboard Syllabus → Brigham &amp; Ehrhardt 16e Mapping
+            </span>
+            {showMapping ? (
+              <ChevronUp className="w-4 h-4 text-slate-400" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-400" />
+            )}
+          </button>
 
-        {showMapping && (
-          <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] space-y-4 text-sm">
-            <p className="text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Your whiteboard lists Brigham &amp; Houston chapter numbers (Ch 5, 8, 9, 10, 11). In Brigham &amp; Ehrhardt 16e, these map 1-to-1 to Chapters 4, 6, 7, 9, and 10.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              {[
-                { wb: 'Whiteboard Ch 5 → 16e Ch 4', t: 'Time Value of Money' },
-                { wb: 'Whiteboard Ch 8 → 16e Ch 6', t: 'Risk & Rates of Return' },
-                { wb: 'Whiteboard Ch 9 → 16e Ch 7', t: 'Stocks & FCF Valuation' },
-                { wb: 'Whiteboard Ch 10 → 16e Ch 9', t: 'Cost of Capital (WACC)' },
-                { wb: 'Whiteboard Ch 11 → 16e Ch 10', t: 'Basics of Capital Budgeting' },
-                { wb: 'Bridge → 16e Ch 2–3 & 11A', t: '21% TCJA, NOWC, FCF & Ratios' },
-              ].map((m) => (
-                <div
-                  key={m.wb}
-                  className="p-3 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/80 dark:border-zinc-800"
-                >
-                  <div className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                    {m.wb}
+          {showMapping && (
+            <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] space-y-4 text-sm">
+              <p className="text-slate-600 dark:text-zinc-400 leading-relaxed">
+                Your whiteboard uses Brigham &amp; Houston chapter numbering (Ch 5, 8, 9, 10, 11). In Brigham &amp; Ehrhardt 16e, these map 1-to-1 to Chapters 4, 6, 7, 9, and 10.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                {[
+                  { wb: 'Whiteboard Ch 5 → 16e Ch 4', t: 'Time Value of Money' },
+                  { wb: 'Whiteboard Ch 8 → 16e Ch 6', t: 'Risk & Rates of Return' },
+                  { wb: 'Whiteboard Ch 9 → 16e Ch 7', t: 'Stocks & FCF Valuation' },
+                  { wb: 'Whiteboard Ch 10 → 16e Ch 9', t: 'Cost of Capital (WACC)' },
+                  { wb: 'Whiteboard Ch 11 → 16e Ch 10', t: 'Basics of Capital Budgeting' },
+                  { wb: 'Bridge → 16e Ch 2–3 & 11A', t: '21% TCJA, NOWC, FCF & Ratios' },
+                ].map((m) => (
+                  <div
+                    key={m.wb}
+                    className="p-3 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/80 dark:border-zinc-800"
+                  >
+                    <div className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                      {m.wb}
+                    </div>
+                    <div className="text-slate-600 dark:text-zinc-300 mt-0.5">{m.t}</div>
                   </div>
-                  <div className="text-slate-600 dark:text-zinc-300 mt-0.5">{m.t}</div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <button
+            type="button"
+            onClick={() => setShowPacing((v) => !v)}
+            className="w-full px-5 py-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex items-center justify-between text-left cursor-pointer"
+          >
+            <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+              3-Hour (180-Minute) Exam Pacing Strategy
+            </span>
+            {showPacing ? (
+              <ChevronUp className="w-4 h-4 text-slate-400" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-400" />
+            )}
+          </button>
+
+          {showPacing && (
+            <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] space-y-2.5">
+              {THREE_HOUR_STRATEGY.map((s) => (
+                <div
+                  key={s.window}
+                  className="py-2.5 border-b last:border-b-0 border-slate-100 dark:border-zinc-800/70 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4"
+                >
+                  <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 sm:w-28 shrink-0">
+                    {s.window}
+                  </span>
+                  <div className="space-y-0.5">
+                    <div className="text-sm font-medium text-slate-900 dark:text-zinc-100">
+                      {s.phase}
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
+                      {s.detail}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={() => setShowPacing((v) => !v)}
-          className="w-full px-5 py-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex items-center justify-between text-left cursor-pointer"
-        >
-          <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
-            3-Hour (180-Minute) Exam Pacing Strategy
-          </span>
-          {showPacing ? (
-            <ChevronUp className="w-4 h-4 text-slate-400" />
-          ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
           )}
-        </button>
-
-        {showPacing && (
-          <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] space-y-2.5">
-            {THREE_HOUR_STRATEGY.map((s) => (
-              <div
-                key={s.window}
-                className="py-2.5 border-b last:border-b-0 border-slate-100 dark:border-zinc-800/70 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4"
-              >
-                <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 sm:w-28 shrink-0">
-                  {s.window}
-                </span>
-                <div className="space-y-0.5">
-                  <div className="text-sm font-medium text-slate-900 dark:text-zinc-100">
-                    {s.phase}
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
-                    {s.detail}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        </div>
       </section>
     </div>
   );

@@ -61,7 +61,7 @@ export function TvmTimelineVisualizer() {
             Interactive TVM Compounding &amp; Loan Amortization Explorer
           </h4>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Watch interest-on-interest accelerate, compare END vs. BGN, and inspect EAR vs. APR.
+            Watch interest-on-interest accelerate, compare Period-End (Ordinary) vs. Period-Start (Due), and inspect EAR vs. APR.
           </p>
         </div>
 
@@ -161,7 +161,7 @@ export function TvmTimelineVisualizer() {
                     : 'bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300'
                 }`}
               >
-                {due ? 'BGN (Due)' : 'END (Ord)'}
+                {due ? 'Start (Due)' : 'End (Ord)'}
               </button>
             ) : (
               <span className="text-amber-600 dark:text-amber-300">Annual</span>

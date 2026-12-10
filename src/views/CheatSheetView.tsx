@@ -1,4 +1,4 @@
-import { Calculator, PlayCircle, Table2 } from 'lucide-react';
+import { BookOpen, PlayCircle, Table2 } from 'lucide-react';
 import { MathBlock } from '../components/MathBlock';
 import {
   CALCULATOR_CHECKLIST_ROWS,
@@ -14,46 +14,46 @@ interface CheatSheetViewProps {
 
 export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
   return (
-    <div className="max-w-4xl mx-auto min-w-0 space-y-6 sm:space-y-8 pb-16">
-      <div className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] p-4 sm:p-7 space-y-2.5">
+    <div className="w-full min-w-0 space-y-8 pb-16">
+      <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 sm:p-7 space-y-2.5">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-mono uppercase tracking-wider">
-          <Calculator className="w-4 h-4" />
-          Rapid Revision · Appendix C Equations &amp; BA II Plus Guide
+          <BookOpen className="w-4 h-4" />
+          Complete Appendix C Equations &amp; Manual Formula Playbook
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F4F4F5]">
-          Last-Night Formula Sheet &amp; Calculator Playbook
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-100">
+          Last-Night Manual Formula Sheet &amp; Solving Tricks
         </h2>
-        <p className="text-[15.5px] text-slate-600 dark:text-zinc-300 max-w-3xl leading-[1.7]">
-          Review every verified equation from Brigham &amp; Ehrhardt 16e Appendix C and BA II Plus keystrokes before walking into your 3-hour exam. Click{' '}
-          <strong className="text-emerald-700 dark:text-emerald-300">Load in Calc</strong>{' '}
-          on any card to test numbers live!
+        <p className="text-base text-slate-600 dark:text-zinc-300 max-w-4xl leading-[1.75]">
+          Review every verified formula from Brigham &amp; Ehrhardt 16e Appendix C plus how to solve rates, periods, bond YTMs, and IRRs by hand without any financial calculator. Click{' '}
+          <strong className="text-emerald-700 dark:text-emerald-300">Open in Formula Lab</strong>{' '}
+          on any card to check your manual substitutions!
         </p>
       </div>
 
-      {/* BA II Plus Calculator Keystroke Table */}
-      <div className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] overflow-hidden">
-        <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-[#16161B] border-b border-slate-200 dark:border-[#27272A] flex items-center gap-2">
-          <Table2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-          <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-[#F4F4F5]">
-            BA II Plus Keystroke &amp; Trap Checklist
+      {/* Manual Formula Solving & Interpolation Guide */}
+      <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden">
+        <div className="px-5 py-3.5 bg-slate-50 dark:bg-[#141418] border-b border-slate-200 dark:border-zinc-800 flex items-center gap-2">
+          <Table2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-zinc-100">
+            How to Solve Every Question Manually Using Formulas (No Financial Calculator)
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-[#27272A] bg-slate-50 dark:bg-[#0D0D10] text-slate-600 dark:text-zinc-400 font-mono text-xs">
+              <tr className="border-b border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-[#0D0D10] text-slate-600 dark:text-zinc-400 font-mono text-xs">
                 <th className="px-4 py-3">Problem Type</th>
-                <th className="px-4 py-3">BA II Plus Keystrokes</th>
+                <th className="px-4 py-3">Exact Manual Formula &amp; Paper Method</th>
                 <th className="px-4 py-3">Critical Trap to Watch</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-[#27272A]">
+            <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
               {CALCULATOR_CHECKLIST_ROWS.map((row, idx) => (
-                <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-[#16161B]/60">
-                  <td className="px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#F4F4F5]">
+                <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-zinc-900/50">
+                  <td className="px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">
                     {row.topic}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                  <td className="px-4 py-3 font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed">
                     {row.keystrokes}
                   </td>
                   <td className="px-4 py-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">
@@ -66,17 +66,17 @@ export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
         </div>
       </div>
 
-      {/* KaTeX Formula Cards */}
-      <div className="space-y-6">
+      {/* KaTeX Formula Cards — 2 Columns Full Screen */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {CHEAT_SHEET_CARDS.map((card) => (
           <div
             key={card.id}
-            className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] overflow-hidden flex flex-col"
+            className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden flex flex-col"
           >
-            <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-[#16161B] border-b border-slate-200 dark:border-[#27272A] flex flex-wrap items-center justify-between gap-2">
+            <div className="px-5 py-4 bg-slate-50 dark:bg-[#141418] border-b border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-[#F4F4F5]">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100">
                     {card.title}
                   </h3>
                   <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
@@ -105,13 +105,13 @@ export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
               )}
             </div>
 
-            <div className="p-4 sm:p-5 space-y-3 bg-slate-50/50 dark:bg-[#09090B]">
+            <div className="p-4 sm:p-5 space-y-3 bg-slate-50/40 dark:bg-[#09090B] flex-1">
               {card.formulas.map((f, fi) => (
                 <div
                   key={fi}
-                  className="p-3 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-[#27272A] space-y-1"
+                  className="p-3 rounded-lg bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 space-y-1"
                 >
-                  <div className="text-[11px] font-mono font-bold text-cyan-700 dark:text-cyan-400">
+                  <div className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
                     {f.label}
                   </div>
                   <div className="overflow-x-auto">

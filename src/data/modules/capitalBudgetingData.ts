@@ -112,7 +112,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'NPV = +$409 · PI = 1.024 → Accept',
-        calculatorKeystrokes: 'CF0=-17100, C01=5100, F01=5 → NPV(I=14) → CPT = $408.71',
+        calculatorKeystrokes: 'NPV = −17,100 + 5,100 × [1 − 1.14^(-5)] / 0.14 = −17,100 + 17,508.71 = $408.71',
       },
       commonMistake: {
         trap: 'Including CF_0 INSIDE the future-cash-flow numerator of PI, OR choosing higher PI over higher NPV on mutually exclusive scale differences',
@@ -147,7 +147,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
             'PVIFA(11%, 7) = [1 - 1.11^(-7)] / 0.11 = 4.712196. Multiply by $9,000 to get PV of inflows = $42,409.77.',
             'PI = PV(inflows) / Cost = $42,409.77 / $40,000 (or 1 + 2,409.77 / 40,000).',
           ],
-          calculatorKeystrokes: 'CF0=-40000, C01=9000, F01=7 → NPV(I=11) = 2,409.77',
+          calculatorKeystrokes: 'NPV = −40,000 + 9,000 × [1 − 1.11^(-7)] / 0.11 = −40,000 + 42,409.77 = $2,409.77',
           solutionSteps: [
             {
               label: 'a. Discount 7-Year $9,000 Annuity at 11%',
@@ -200,7 +200,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'IRRs tie at 18% · Pick Electric Forklift ($3,861 > $3,057 NPV)',
-        calculatorKeystrokes: 'Gas: CF0=-17500, C01=5000, F01=6 → CPT IRR = 18.00%',
+        calculatorKeystrokes: 'Set PVIFA(r, 6) = 17,500/5,000 = 3.50 → test 18%: [1 − 1.18^(-6)]/0.18 = 3.4976 ≈ 3.50 → IRR ≈ 18.00%',
       },
       commonMistake: {
         trap: 'Claiming a higher WACC lowers a project’s IRR, OR picking small high-IRR projects over larger higher-NPV projects',
@@ -232,10 +232,10 @@ export const capitalBudgetingData: ModuleSectionContent = {
             { id: 'npvE', label: 'b. Electric Forklift NPV at 12% ($)', unit: '$', expected: 3861, tolerance: 10, decimals: 0 },
           ],
           hints: [
-            'Part A: N = 7, PV = -40000, PMT = 9000, FV = 0 → CPT I/Y.',
+            'Part A: Set 40,000 = 9,000 × PVIFA(IRR, 7) → PVIFA = 4.4444; test r = 12% (4.5638) & r = 13% (4.4226) and interpolate.',
             'Part B: -22,000 + 6,290 × [1 - 1.12^(-6)] / 0.12.',
           ],
-          calculatorKeystrokes: 'A: N=7, PV=-40000, PMT=9000, FV=0 → CPT I/Y = 12.84%',
+          calculatorKeystrokes: 'PVIFA(IRR,7) = 40,000/9,000 = 4.4444 → 12% (4.5638) & 13% (4.4226) → 12% + (0.1194/0.1412)% = 12.84%',
           solutionSteps: [
             {
               label: 'a. Compute IRR of 7-Year $9,000 Annuity',
@@ -289,7 +289,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'Crossover Rate = 6.2% · Conflict for any WACC < 6.2%',
-        calculatorKeystrokes: 'CF0=0, C01=3000, C02=-500(F=2), C03=-2500 → CPT IRR = 6.18%',
+        calculatorKeystrokes: 'Test NPV_Δ at 6% (−$14.85) & 7% (+$51.63) → interpolate 6% + [14.85/(14.85+51.63)]×1% = 6.22% (~6.2%)',
       },
       commonMistake: {
         trap: 'Thinking NPV and IRR conflict whenever two projects are mutually exclusive (even if WACC > Crossover Rate)',
@@ -325,7 +325,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
             'Notice Project B has NPV_B(10%) = $372.37 (A wins at 10%) and NPV_B(17%) = $173.70 (B wins at 17%)—confirming they cross between 10% and 17%!',
             'Compute ΔCF = CF_A - CF_B = [250, -738, -429, -360, +890, +610, +780, -535] and find its IRR!',
           ],
-          calculatorKeystrokes: 'ΔCF into CF0..CF7 → CPT IRR = 14.76%',
+          calculatorKeystrokes: 'NPV_Δ(10%) = +$106.46 & NPV_Δ(17%) = −$39.94 → narrow/interpolate ΔCF NPV = 0 to Crossover = 14.76%',
           solutionSteps: [
             {
               label: 'a & b. Evaluate NPV_A at 10% vs. 17%',

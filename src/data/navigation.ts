@@ -205,7 +205,7 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Exam Trap Hunter (15 Traps)',
     shortTitle: 'Trap Hunter (15)',
     subtitle:
-      'Diagnose 15 classic Business Finance calculation blunders — D0 vs D1, BGN vs END, AP in WACC, tax shield, T-1 vs n, crossover conflicts',
+      'Diagnose 15 classic Business Finance calculation blunders — D0 vs D1, Beginning vs End timing, AP in WACC, tax shield, T-1 vs n, crossover conflicts',
     tier: 'practice',
     chapterRef: '15 Diagnostics',
     weightLabel: 'TRAPS',
@@ -225,12 +225,12 @@ export const MODULES_META: ModuleMeta[] = [
   {
     id: 'cheat-sheet',
     number: '10',
-    title: 'Formula Sheet & BA II Plus Playbook',
+    title: 'Manual Formula Sheet & Solving Guide',
     shortTitle: 'Formula Sheet',
     subtitle:
-      'Complete KaTeX equation reference from Appendix C plus BA II Plus keystrokes, sign rules & 1-click calculator presets',
+      'Complete KaTeX equation reference from Appendix C plus step-by-step manual algebraic solving tricks & live Formula Lab presets',
     tier: 'practice',
-    chapterRef: 'Appendix C + Calc',
-    keywords: ['formula', 'cheat sheet', 'ba ii plus', 'calculator', 'appendix c', 'equations'],
+    chapterRef: 'Appendix C + Formulas',
+    keywords: ['formula', 'cheat sheet', 'manual', 'interpolation', 'appendix c', 'equations'],
   },
 ];

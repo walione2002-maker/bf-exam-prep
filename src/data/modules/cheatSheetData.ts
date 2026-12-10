@@ -8,34 +8,39 @@ export interface CalculatorGuideRow {
 
 export const CALCULATOR_CHECKLIST_ROWS: CalculatorGuideRow[] = [
   {
-    topic: 'Lump Sum / Annuity (TVM)',
-    keystrokes: 'Set END or BGN → Enter N, I/Y, PV, PMT, FV (outflows negative!) → CPT target',
-    trapToWatch: 'Clear TVM (2nd CLR TVM) and check BGN indicator before EVERY question.',
+    topic: 'Lump Sums (FV, PV, I, N)',
+    keystrokes: 'FV = PV(1+I)^N  |  PV = FV/(1+I)^N  |  I = (FV/PV)^(1/N) - 1  |  N = ln(FV/PV) / ln(1+I)',
+    trapToWatch: 'Do not divide total growth % by N—always solve compound growth using the N-th root or ln().',
   },
   {
-    topic: 'Non-Annual Compounding',
-    keystrokes: 'N = Years × M; I/Y = Nominal / M; OR 2nd ICONV (NOM, C/Y → CPT EFF)',
-    trapToWatch: 'Never mix annual PMT with monthly I/Y! Convert to EAR when payment ≠ compounding freq.',
+    topic: 'Annuities (Ordinary vs. Due)',
+    keystrokes: 'PVIFA = [1 - (1+I)^(-N)] / I  |  FVIFA = [(1+I)^N - 1] / I  |  If start-of-period (Due): multiply by (1+I)',
+    trapToWatch: 'Always confirm whether payments happen at END (t=1..N) or START (t=0..N-1) before solving!',
   },
   {
-    topic: 'Loan Amortization',
-    keystrokes: 'Solve PMT in TVM → 2nd AMORT → P1=1, P2=1 (or 1..12) → BAL, PRN, INT',
-    trapToWatch: 'INT is always BegBalance × I_PER; principal paid = PMT - INT.',
+    topic: 'Non-Annual Compounding & EAR',
+    keystrokes: 'Periodic rate I_per = I_nom / M; Periods = Years × M; EAR = (1 + I_nom/M)^M - 1',
+    trapToWatch: 'Never mix annual payments with subannual nominal rates—match rate period to payment spacing or use EAR!',
   },
   {
-    topic: 'Uneven CF / NPV / IRR / Stock PT',
-    keystrokes: 'CF → 2nd CLR WORK → CF0 → C01..C0n (at T: D_T + P_T!) → NPV (I, CPT) / IRR (CPT)',
-    trapToWatch: 'Do NOT forget CF0 = 0 for pure dividend streams; for Project CF0 put negative outlay!',
+    topic: 'Loan Amortization (By Hand)',
+    keystrokes: '1) PMT = Loan / PVIFA(I_per, N)  2) Int_t = BegBal_t × I_per  3) Prin_t = PMT - Int_t  4) EndBal = BegBal - Prin_t',
+    trapToWatch: 'Interest is deducted FIRST from fixed PMT; remaining dollars shrink principal each period.',
   },
   {
-    topic: 'Bond YTM → After-Tax Debt',
-    keystrokes: 'Semiannual bond: N = Yrs×2, PV = -Price, PMT = Coupon/2, FV = 1000 → CPT I/Y × 2',
-    trapToWatch: 'Multiply semiannual I/Y by 2 for nominal r_d, THEN multiply by (1 - T).',
+    topic: 'Bond YTM (Manual Shortcut + Interp.)',
+    keystrokes: 'Approx YTM = [INT + (M - V_B)/N] / [(M + 2V_B)/3]; test 2 bracketing rates r1, r2 & linearly interpolate; semiannual × 2!',
+    trapToWatch: 'For semiannual coupons: use N_total = 2×Yrs and half-year INT, solve half-year YTM, then DOUBLE (×2) before (1 - T)!',
   },
   {
-    topic: 'Historical SD & Beta (STDEV / Cov)',
-    keystrokes: '2nd DATA → enter X=Market, Y=Stock → 2nd STAT (LIN) → Sx (T-1!), b (slope?)',
-    trapToWatch: 'Use sample SD (Sx, divisor T-1), NEVER population σx (divisor T)!',
+    topic: 'Uneven CFs, NPV & Manual IRR',
+    keystrokes: 'NPV = Sum[ CF_t / (1+r)^t ] term-by-term; solve 2-yr IRR via quadratic formula or test r1, r2 where NPV switches sign and interpolate',
+    trapToWatch: 'Linear interpolation formula: IRR ≈ r1 + [NPV1 / (NPV1 - NPV2)] × (r2 - r1). Never use IRR for mutually exclusive conflicts!',
+  },
+  {
+    topic: 'Sample SD (T - 1) & Historical Beta',
+    keystrokes: 'S = sqrt[ Sum(r_t - r_avg)^2 / (T - 1) ]  |  b_i = Sum[(r_i - avg_i)(r_M - avg_M)] / Sum[(r_M - avg_M)^2]',
+    trapToWatch: 'Divide historical squared deviations by (T - 1), NOT T! State probability SD uses P_i directly (no division by n-1).',
   },
 ];
 
@@ -46,16 +51,16 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     badge: 'Syllabus Ch 5 · 16e Ch 4',
     chapterRef: 'Ch 4',
     description:
-      'Lump sums, ordinary vs. due annuities, perpetuities, EAR vs. APR, and real growing-annuity conversion.',
+      'Lump sums, ordinary vs. start-of-period annuities, perpetuities, EAR vs. APR, loan amortization, and Fisher real conversion.',
     formulas: [
-      { label: 'Single Payment', latex: 'FV_N = PV(1+I)^N \\qquad PV = \\frac{FV_N}{(1+I)^N}' },
-      { label: 'Ordinary Annuity (END)', latex: 'PVA_N = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right], \\quad FVA_N = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right]' },
-      { label: 'Annuity Due (BGN) & Perpetuity', latex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}}(1+I), \\quad FVA_{\\text{Due}} = FVA_{\\text{Ord}}(1+I), \\quad PV_{\\text{Perp}} = \\frac{PMT}{I}' },
-      { label: 'Non-Annual & EAR', latex: 'FV_N = PV\\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^{MN}, \\quad EAR = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^M - 1' },
+      { label: 'Single Payment & Inverse Forms', latex: 'FV_N = PV(1+I)^N \\qquad PV = \\frac{FV_N}{(1+I)^N} \\qquad I = \\left(\\frac{FV_N}{PV}\\right)^{1/N}-1 \\qquad N = \\frac{\\ln(FV_N/PV)}{\\ln(1+I)}' },
+      { label: 'Ordinary Annuity (Period-End)', latex: 'PVA_N = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right], \\quad FVA_N = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right]' },
+      { label: 'Annuity Due (Period-Start) & Perpetuity', latex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}}(1+I), \\quad FVA_{\\text{Due}} = FVA_{\\text{Ord}}(1+I), \\quad PV_{\\text{Perp}} = \\frac{PMT}{I}' },
+      { label: 'Subannual Compounding & EAR', latex: 'FV_N = PV\\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^{MN}, \\quad EAR = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^M - 1, \\quad r_{\\text{real}} = \\frac{1+I}{1+g}-1' },
     ],
     calcPreset: {
       tab: 'tvm',
-      label: 'Load Ch 4 ST-1b in Calc',
+      label: 'Open Ch 4 ST-1b in Formula Lab',
       payload: { n: 12, iy: 8, pv: -1000, pmt: 0, fv: 0, py: 4, bgn: false },
     },
   },
@@ -65,16 +70,16 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     badge: 'Syllabus Ch 8 · 16e Ch 6',
     chapterRef: 'Ch 6',
     description:
-      'Discrete state distributions, sample standard deviation (T-1), beta, portfolio beta, and SML required return.',
+      'Discrete state distributions, historical sample SD (T-1), manual covariance/beta, portfolio beta, and CAPM required return.',
     formulas: [
-      { label: 'Discrete Mean & SD', latex: '\\hat{r} = \\sum P_i r_i, \\quad \\sigma = \\sqrt{\\sum P_i(r_i - \\hat{r})^2}, \\quad CV = \\frac{\\sigma}{\\hat{r}}' },
-      { label: 'Historical Mean & Sample SD', latex: '\\bar{r} = \\frac{1}{T}\\sum r_t, \\quad S = \\sqrt{\\frac{\\sum (r_t - \\bar{r})^2}{T-1}}' },
-      { label: 'Beta & Portfolio Beta', latex: 'b_i = \\frac{\\text{Cov}(r_i,r_M)}{\\sigma_M^2} = \\frac{\\sigma_i}{\\sigma_M}\\rho_{i,M}, \\quad b_p = \\sum w_i b_i' },
-      { label: 'CAPM / SML', latex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i' },
+      { label: 'Discrete Mean, SD & CV', latex: '\\hat{r} = \\sum P_i r_i, \\quad \\sigma = \\sqrt{\\sum P_i(r_i - \\hat{r})^2}, \\quad CV = \\frac{\\sigma}{\\hat{r}}' },
+      { label: 'Historical Mean & Sample SD (T-1)', latex: '\\bar{r} = \\frac{1}{T}\\sum r_t, \\quad S = \\sqrt{\\frac{\\sum (r_t - \\bar{r})^2}{T-1}}' },
+      { label: 'Covariance Slope Beta & Portfolio Beta', latex: 'b_i = \\frac{\\sum(r_{i,t}-\\bar{r}_i)(r_{M,t}-\\bar{r}_M)}{\\sum(r_{M,t}-\\bar{r}_M)^2} = \\frac{\\sigma_i}{\\sigma_M}\\rho_{i,M}, \\quad b_p = \\sum w_i b_i' },
+      { label: 'CAPM / Security Market Line', latex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i' },
     ],
     calcPreset: {
       tab: 'wacc',
-      label: 'Load CAPM in Calc',
+      label: 'Open CAPM in Formula Lab',
       payload: { rf: 6, rpm: 5, beta: 1.3 },
     },
   },
@@ -86,10 +91,10 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     description:
       'Gordon constant growth, multistage horizon price P_T, dividend/capital gains yields, preferred stock, and FCF entity valuation.',
     formulas: [
-      { label: 'Gordon Model & Return', latex: '\\hat{P}_0 = \\frac{D_1}{r_s - g_L} = \\frac{D_0(1+g_L)}{r_s - g_L}, \\quad \\hat{r}_s = \\frac{D_1}{P_0} + g_L' },
+      { label: 'Gordon Model & Total Return', latex: '\\hat{P}_0 = \\frac{D_1}{r_s - g_L} = \\frac{D_0(1+g_L)}{r_s - g_L}, \\quad \\hat{r}_s = \\frac{D_1}{P_0} + g_L' },
       { label: 'Multistage & Preferred', latex: '\\hat{P}_T = \\frac{D_T(1+g_L)}{r_s - g_L}, \\quad V_{ps} = \\frac{D_{ps}}{r_{ps}}' },
-      { label: 'Corporate Operations & Horizon', latex: 'V_{op} = \\sum_{t=1}^T \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_T}{(1+\\text{WACC})^T}, \\quad HV_T = \\frac{FCF_T(1+g_L)}{\\text{WACC}-g_L}' },
-      { label: 'Equity Bridge', latex: '\\hat{P}_0 = \\frac{V_{op} + \\text{NonOp Assets} - \\text{Debt} - \\text{Preferred}}{\\text{Common Shares}}' },
+      { label: 'Corporate Operations & Horizon Value', latex: 'V_{op} = \\sum_{t=1}^T \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_T}{(1+\\text{WACC})^T}, \\quad HV_T = \\frac{FCF_T(1+g_L)}{\\text{WACC}-g_L}' },
+      { label: 'Entity-to-Share Equity Bridge', latex: '\\hat{P}_0 = \\frac{V_{op} + \\text{NonOp Assets} - \\text{Debt} - \\text{Preferred}}{\\text{Common Shares}}' },
     ],
   },
   {
@@ -100,13 +105,13 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     description:
       'Target market-value weights (exclude AP & accruals!), after-tax debt, preferred with flotation, and 3 equity methods.',
     formulas: [
-      { label: 'Target WACC', latex: '\\text{WACC} = w_d r_d(1-T) + w_{std} r_{std}(1-T) + w_{ps} r_{ps} + w_s r_s' },
+      { label: 'Target WACC & Manual Bond YTM', latex: '\\text{WACC} = w_d r_d(1-T) + w_{std} r_{std}(1-T) + w_{ps} r_{ps} + w_s r_s, \\quad r_{d,\\text{approx}} = \\frac{INT + (M-V_B)/N}{(M+2V_B)/3}' },
       { label: 'Preferred & New Equity Flotation', latex: 'r_{ps} = \\frac{D_{ps}}{P_{ps}(1-F)}, \\quad r_e = \\frac{D_1}{P_0(1-F)} + g_L' },
       { label: 'Retention Growth & Own-Bond+RP', latex: 'g = (1 - \\text{Payout})(ROE), \\quad r_s = r_d + RP_{\\text{judgmental}}' },
     ],
     calcPreset: {
       tab: 'wacc',
-      label: 'Load MicroDrive WACC',
+      label: 'Open MicroDrive WACC in Lab',
       payload: { rf: 5.6, rpm: 6, beta: 1.2, wd: 24, rd: 9.67, tax: 25, wps: 2, rps: 7.15, ws: 74 },
     },
   },
@@ -116,15 +121,15 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     badge: 'Syllabus Ch 11 · 16e Ch 10',
     chapterRef: 'Ch 10',
     description:
-      'NPV, IRR, MIRR, Profitability Index, Payback, Discounted Payback, Crossover Rate, and EAA.',
+      'NPV, manual IRR interpolation, MIRR, Profitability Index, Payback, Discounted Payback, Crossover Rate, and EAA.',
     formulas: [
       { label: 'NPV & Profitability Index', latex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1+r)^t}, \\quad \\text{PI} = \\frac{\\sum_{t=1}^N CF_t/(1+r)^t}{|CF_0|}' },
-      { label: 'MIRR & Crossover Rate', latex: '\\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+r)^{N-t}}{\\sum |COF_t|/(1+r)^t}\\right)^{1/N} - 1, \\quad r_{\\text{cross}} = \\text{IRR}(CF_A - CF_B)' },
+      { label: 'Manual IRR Interpolation & MIRR', latex: '\\text{IRR} \\approx r_1 + \\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}(r_2 - r_1), \\quad \\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+r)^{N-t}}{\\sum |COF_t|/(1+r)^t}\\right)^{1/N} - 1' },
       { label: 'Equivalent Annual Annuity', latex: '\\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]}' },
     ],
     calcPreset: {
       tab: 'cf',
-      label: 'Load GPC Project L in Calc',
+      label: 'Open GPC Project L in Lab',
       payload: { wacc: 10, cfs: [-10000, 1600, 2364, 2469, 8400] },
     },
   },

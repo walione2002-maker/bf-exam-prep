@@ -295,7 +295,7 @@ export const stocksValuationData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'r_s = 13% · P_0 = $25.03',
-        calculatorKeystrokes: 'CF: CF0=0, C01=1.50, C02=30.2679 → NPV(I=13) = 25.03',
+        calculatorKeystrokes: 'P_0 = 1.50/1.13 + (1.875 + 28.3929)/1.13^2 = $25.03',
       },
       commonMistake: {
         trap: 'Discounting P_T back by (1 + r_s)^{T+1} because you used D_{T+1} to compute it',
@@ -331,7 +331,7 @@ export const stocksValuationData: ModuleSectionContent = {
             'r_s = 7.5% + 1.2(4.0%) = 12.3%.',
             'D_1 = 2.00(1.2) = $2.40; D_2 = 2.40(1.2) = $2.88; D_3 = 2.88(1.07) = $3.0816.',
           ],
-          calculatorKeystrokes: 'CF0=0, C01=2.40, C02=(2.88 + 58.1434) = 61.0234 → NPV(I=12.3) = 50.53',
+          calculatorKeystrokes: 'P_0 = 2.40/1.123 + (2.88 + 58.1434)/1.123^2 = $50.53',
           solutionSteps: [
             {
               label: 'a. Required Return & Explicit Dividends',
@@ -355,7 +355,7 @@ export const stocksValuationData: ModuleSectionContent = {
       intuition: [
         'Preferred stock is the financial "hybrid" sitting right between corporate bonds and common equity: like bonds, it pays a fixed stated dividend (usually expressed as a percentage of par value—for example, 7% on $50 par = $3.50/year) and ranks ahead of common stockholders if the company shuts down; like common stock, it usually has no maturity date, and skipping a dividend does not force immediate bankruptcy.',
         'Because a perpetual preferred stock pays the exact same fixed dividend D_ps every single period forever (growth g = 0%), its price is identical to a TVM perpetuity: V_ps = D_ps / r_ps! Turning that around, if you observe a preferred share trading in the market at V_ps, its required yield is simply D_ps / V_ps.',
-        'Occasionally, a problem mentions preferred stock with a finite stated maturity (say 50 years, returning its $100 par at Year 50) or paying quarterly dividends. For finite maturity, treat it identically to a bond on your calculator (N, I/Y, PMT, FV = Par); for quarterly dividends, remember to compute EAR = (1 + I_NOM/4)^4 - 1 when comparing against annual bonds!',
+        'Occasionally, a problem mentions preferred stock with a finite stated maturity (say 50 years, returning its $100 par at Year 50) or paying quarterly dividends. For finite maturity, sum the annuity PV plus par PV manually: V_ps = D_ps · [1 − (1 + r_ps)^(-N)] / r_ps + Par / (1 + r_ps)^N; for quarterly dividends, remember to compute EAR = (1 + I_NOM/4)^4 − 1 when comparing against annual bonds!',
       ],
       formulaLatex: 'V_{ps} = \\frac{D_{ps}}{r_{ps}} \\qquad \\hat{r}_{ps} = \\frac{D_{ps}}{V_{ps}} \\qquad D_{ps} = \\text{Stated Dividend \\%} \\times \\text{Par Value}',
       formulaNote: 'Most textbook preferred stocks are perpetual (g = 0), unless a maturity year N is explicitly given',
@@ -364,9 +364,9 @@ export const stocksValuationData: ModuleSectionContent = {
         { symbol: 'V_ps', meaning: 'Intrinsic value / market price of preferred stock' },
         { symbol: 'r_ps', meaning: 'Required/expected yield on preferred stock' },
       ],
-      deepExplanation: [
+        deepExplanation: [
         'Notice the interest-rate math quirk from Chapter 7: even though preferred stock is slightly riskier to individual investors than the same company’s bonds, preferred stock yields observed in the market are sometimes LOWER than bond yields! Why? Look back at Ch 2 TCJA rules: corporations owning another company’s preferred stock exclude 50% of those dividends from taxes (paying 10.5% effective tax instead of 21% on bond interest)—driving corporate demand up and preferred yields down!',
-        'Watch par value wording carefully: just like bond coupon rates apply to $1,000 par, stated preferred dividend rates ALWAYS apply to PAR VALUE (e.g., 7% of $50 par = $3.50 dividend), NEVER to the fluctuating current market price!',
+        'Also if preferred stock occasionally states a finite maturity (say 50 years returning $100 par at Year 50), value it by manual bond pricing formula: PV = D_ps × PVIFA(r_ps, N) + Par / (1 + r_ps)^N! Watch par value wording carefully: stated dividend percentages ALWAYS apply to PAR VALUE (e.g., 7% of $50 par = $3.50 dividend), NEVER to market price!',
       ],
       walkthrough: {
         title: 'Valuing Finite-Maturity Preferred & Checking Quarterly Preferred EAR',
@@ -385,7 +385,7 @@ export const stocksValuationData: ModuleSectionContent = {
           },
         ],
         finalAnswer: '50-yr V_ps = $131.52 · Quarterly Preferred EAR = 8.24%',
-        calculatorKeystrokes: 'Finite: N=50, I/Y=6, PMT=8, FV=100 → CPT PV = -131.52',
+        calculatorKeystrokes: 'V_ps = 8 × [(1 - 1.06^-50)/0.06] + 100 / 1.06^50 = $131.52',
       },
       commonMistake: {
         trap: 'Multiplying the stated dividend % by CURRENT MARKET PRICE instead of PAR VALUE',
@@ -573,7 +573,7 @@ export const stocksValuationData: ModuleSectionContent = {
       whyItFails:
         'D_{T+1}/(r_s - g_L) produces the stock price AT YEAR T (not Year T+1). So P_T sits at t = T alongside D_T!',
       fixSummary:
-        'In the cash flow register: CF_T = D_T + P_T, both discounted by (1 + r_s)^T.',
+        'In Year T’s total cash flow numerator: CF_T = D_T + P_T, both discounted together by (1 + r_s)^T.',
       fixFormulaLatex: 'CF_T = D_T + \\hat{P}_T \\quad \\text{discounted by } (1 + r_s)^T',
     },
     {

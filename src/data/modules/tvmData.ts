@@ -6,8 +6,8 @@ export const tvmData: ModuleSectionContent = {
     'Time Value of Money (Syllabus Ch 5 · Brigham & Ehrhardt 16e Ch 4) is the mathematical backbone of every valuation, WACC, and capital budgeting problem on your 3-hour final. Master timelines, compounding vs. discounting, ordinary vs. due annuities, perpetuities, uneven cash flows, EAR vs. nominal APR, and loan amortization.',
   learningGoals: [
     'Construct exact cash flow timelines and convert annual rates/years into periodic rates (I_PER = I_NOM / M) and periods (N × M).',
-    'Compute Future Value and Present Value for lump sums, ordinary annuities (END), annuities due (BGN), perpetuities, and uneven cash flow streams.',
-    'Compare borrowing/investment offers fairly using Effective Annual Rate (EAR / EFF%) across semiannual, quarterly, monthly, and daily compounding.',
+    'Compute Future Value and Present Value for lump sums, ordinary annuities (period-end), annuities due (period-start), perpetuities, and uneven cash flow streams.',
+    'Compare borrowing/investment offers fairly using Effective Annual Rate (EAR) across semiannual, quarterly, monthly, and daily compounding.',
     'Build multi-year Loan Amortization Schedules separating interest expense from principal reduction, and handle growing annuities via real discount rates.',
   ],
   analogy: {
@@ -29,12 +29,12 @@ export const tvmData: ModuleSectionContent = {
     {
       label: 'Ordinary Annuity PV & FV',
       latex: 'PVA_N = PMT\\left[\\frac{1}{I} - \\frac{1}{I(1+I)^N}\\right] \\qquad FVA_N = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right]',
-      note: 'Payments at END of each period (default END mode)',
+      note: 'Payments at END of each period (t = 1..N)',
     },
     {
       label: 'Annuity Due Conversion',
       latex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}}(1 + I) \\qquad FVA_{\\text{Due}} = FVA_{\\text{Ord}}(1 + I)',
-      note: 'Payments at BEGINNING of each period (BGN mode)',
+      note: 'Payments at BEGINNING of each period (t = 0..N−1)',
     },
     {
       label: 'Perpetuity & Effective Annual Rate',
@@ -51,7 +51,7 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: 't=0 \\longrightarrow t=1 \\longrightarrow t=2 \\longrightarrow \\cdots \\longrightarrow t=N',
     },
     {
-      title: 'Step 2 — Ordinary Annuity (END) vs. Annuity Due (BGN)',
+      title: 'Step 2 — Ordinary Annuity (Period-End) vs. Annuity Due (Period-Start)',
       detail:
         'An ordinary annuity pays at the END of each period (t = 1..N). An annuity due pays at the BEGINNING of each period (t = 0..N-1), so every cash flow compounds one extra period and discounts one fewer period—making both PV and FV exactly (1 + I) times larger.',
       formulaLatex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}}(1+I), \\quad FVA_{\\text{Due}} = FVA_{\\text{Ord}}(1+I)',
@@ -116,12 +116,12 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: '(a) $895.42 · (b) 7.18% per year',
-        calculatorKeystrokes: 'N=10, PV=-4, PMT=0, FV=8 → CPT I/Y = 7.18%',
+        calculatorKeystrokes: 'I = (FV/PV)^(1/N) − 1 = (8/4)^(1/10) − 1 = 2^0.10 − 1 = 7.18%',
       },
       commonMistake: {
-        trap: 'Entering PV and FV with the SAME sign on a financial calculator',
-        whyWrong: 'Your BA II Plus computes cash-flow equations PV + FV/(1+I)^N = 0. If both PV and FV are entered positive, no positive return can make them cancel out, causing Error 5.',
-        howToAvoid: 'Always make an outflow negative (-PV when investing today) and the future inflow positive (+FV when withdrawing later).',
+        trap: 'Dividing total % growth by N instead of taking the N-th root in I = (FV/PV)^(1/N) − 1',
+        whyWrong: 'Simple division treats growth as linear (100% / 10 = 10%/yr), ignoring that each year’s return compounds on top of prior years’ gains.',
+        howToAvoid: 'Always use exact compounding: I = (FV / PV)^(1/N) − 1, or for periods N = ln(FV / PV) / ln(1 + I). Check doubling time quickly with Rule of 72 / I%!',
       },
       practice: {
         mcq: {
@@ -151,7 +151,7 @@ export const tvmData: ModuleSectionContent = {
             'Part A: Solve (1,000,000 / 250,000)^(1/18) - 1 = 4^(1/18) - 1.',
             'Part B: N = ln(2) / ln(1.065). Check Rule of 72: 72 / 6.5 ≈ 11.1 years!',
           ],
-          calculatorKeystrokes: 'A: N=18, PV=-250000, PMT=0, FV=1000000 → CPT I/Y | B: I/Y=6.5, PV=-1, PMT=0, FV=2 → CPT N',
+          calculatorKeystrokes: 'A: I = (1,000,000/250,000)^(1/18) − 1 = 8.01% | B: N = ln(2) / ln(1.065) = 11.01 yrs',
           solutionSteps: [
             {
               label: 'Part A: Solve Compound Return I',
@@ -170,25 +170,25 @@ export const tvmData: ModuleSectionContent = {
     {
       id: 'tvm-c2',
       number: '02',
-      title: 'Ordinary Annuities (END), Annuities Due (BGN) & Deferred Streams',
-      subtitle: 'Equal repeating payments—understanding the exact 1-period shift that links END and BGN.',
+      title: 'Ordinary Annuities, Annuities Due & Deferred Streams',
+      subtitle: 'Equal repeating payments—understanding the exact (1 + I) 1-period shift between Period-End and Period-Start.',
       intuition: [
         'Instead of paying a lump sum once, imagine paying or receiving the exact same dollar amount—say $400 rent, a car loan installment, or a pension deposit—every single period for N years. Rather than writing out 10 or 30 separate PV/FV terms, TVM packs the entire series into a single closed-form annuity multiplier.',
         'The single most important question to ask before touching any formula is WHEN each payment lands inside its period. An Ordinary (or Deferred) Annuity pays at the END of each period (t = 1, 2, ..., N)—just like home mortgages, car loans, and corporate bond coupons. An Annuity Due pays at the BEGINNING of each period (t = 0, 1, ..., N-1)—just like apartment rent, car leases, and insurance premiums.',
         'Picture two identical 5-year leases paying $400/year at 10%: Lease 1 (Ordinary) pays at t = 1..5; Lease 2 (Due) pays one period earlier at t = 0..4. Because every single dollar in Lease 2 arrives 1 period sooner, each cash flow loses 1 fewer period of discounting (for PV) and earns 1 extra period of compounding (for FV). That means an Annuity Due is ALWAYS worth exactly (1 + I) times the matching Ordinary Annuity!',
       ],
       formulaLatex: 'PVA_{\\text{Ord}} = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] \\qquad FVA_{\\text{Ord}} = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right] \\qquad \\text{Due} = \\text{Ord} \\times (1 + I)',
-      formulaNote: 'Always start from the ordinary (END) annuity formula, then multiply by (1 + I) if payments begin today (BGN)',
+      formulaNote: 'Always compute the Ordinary Annuity factor first, then multiply by (1 + I) whenever payments begin today (t = 0)',
       symbolLegend: [
         { symbol: 'PMT', meaning: 'Constant cash flow paid or received each period' },
         { symbol: 'PVA_Ord', meaning: 'Present Value 1 period BEFORE the first payment (at t = 0 if 1st payment is t = 1)' },
         { symbol: 'FVA_Ord', meaning: 'Future Value ON the exact date of the final payment (at t = N)' },
-        { symbol: '(1 + I)', meaning: 'Exact 1-period shift converting END mode into BGN mode for both PV and FV' },
+        { symbol: '(1 + I)', meaning: 'Exact 1-period shift converting Ordinary (Period-End) into Annuity Due (Period-Start)' },
       ],
       deepExplanation: [
         'Keep the two geometric anchor rules burned into memory: (1) The Ordinary Annuity PV formula ALWAYS lands ONE period BEFORE the first cash flow. So if an annuity pays $1,000 at t = 4, 5, 6, 7, 8 (five payments), plugging N = 5 gives its lump-sum value at t = 3! Then discount that t = 3 lump sum back 3 more years to t = 0 by dividing by (1+I)^3.',
         '(2) Conversely, the Ordinary Annuity FV formula ALWAYS lands ON the exact date of the FINAL payment. If you deposit $500 at t = 1, 2, 3 and then leave the money untouched during Year 4, N = 3 gives the balance at t = 3, which must then be compounded 1 extra year × (1+I) to t = 4.',
-        'For exam safety on a physical BA II Plus, many top students leave the calculator in END mode permanently, solve Ordinary PV or FV first, and multiply by (1 + I) explicitly on paper for Annuities Due—so you never accidentally leave BGN switched on for the next problem!',
+        'On a handwritten exam, you don’t need a separate Annuity Due formula to memorize: simply evaluate the Ordinary Annuity formula at t = 1..N first, then multiply the entire result by (1 + I) whenever payments start today at t = 0!',
       ],
       walkthrough: {
         title: 'Comparing Ordinary Annuity vs. Annuity Due (PV and FV)',
@@ -212,7 +212,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: '(a) $1,725.22 · (b) $1,845.99 · (c) $7,012.46',
-        calculatorKeystrokes: 'END: N=5, I/Y=7, PV=0, PMT=-300 → CPT FV = 1,725.22 × 1.07 = 1,845.99',
+        calculatorKeystrokes: 'FVA_Ord = 300 × [(1.07^5 − 1)/0.07] = $1,725.22 → FVA_Due = 1,725.22 × 1.07 = $1,845.99',
       },
       commonMistake: {
         trap: 'Misaligning deferred annuities (counting total timeline years instead of payment count N)',
@@ -247,11 +247,11 @@ export const tvmData: ModuleSectionContent = {
             'Ordinary PV factor at 10% for 10 years: [1 - (1.10)^(-10)] / 0.10 = 6.144567.',
             'Annuity Due PV = Ordinary PV × (1.10).',
           ],
-          calculatorKeystrokes: 'END: N=10, I/Y=10, PMT=-400, FV=0 → CPT PV = 2,457.83; × 1.10 = 2,703.61',
+          calculatorKeystrokes: 'PVA_Ord = 400 × [(1 − 1.10^-10)/0.10] = $2,457.83 → PVA_Due = 2,457.83 × 1.10 = $2,703.61',
           solutionSteps: [
             {
               label: 'a. Ordinary Annuity Present Value',
-              detail: 'Apply the END-mode PV factor for N = 10, I = 10%.',
+              detail: 'Apply the Ordinary (Period-End) PV factor for N = 10, I = 10%.',
               formulaLatex: 'PVA_{\\text{Ord}} = \\$400\\left[\\frac{1 - 1.10^{-10}}{0.10}\\right] = \\$400(6.144567) = \\$2,457.83',
             },
             {
@@ -271,7 +271,7 @@ export const tvmData: ModuleSectionContent = {
       intuition: [
         'What is the present value of a promise to pay you $100 every year FOREVER—never stopping? At first an infinite sum sounds infinite, yet money far in the future is discounted so heavily ($100 in Year 100 at 7% is worth just $0.12 today!) that the infinite series converges to an astonishingly simple fraction: PMT / I.',
         'Why does PV = PMT / I make intuitive sense? Suppose you want a bank account that yields $100 every year forever without ever touching your original principal. At a 7% interest rate, you simply solve: 0.07 × Principal = $100 → Principal = $100 / 0.07 = $1,428.57! Because you only withdraw the interest each year, the principal stays $1,428.57 forever.',
-        'By contrast, corporate projects and nonconstant dividends produce UNEVEN cash flows (e.g., $100, $400, $400, $400, $300). No single annuity factor covers irregular cash flows in one shot—you either discount each CF_t/(1+I)^t individually (or use your calculator’s CF worksheet), or group the middle equal stretch ($400 in Years 2–4) carefully.',
+        'By contrast, corporate projects and nonconstant dividends produce UNEVEN cash flows (e.g., $100, $400, $400, $400, $300). No single annuity factor covers irregular cash flows in one shot—you either discount each CF_t/(1+I)^t individually term by term, or discount any repeating middle stretch ($400 in Years 2–4) as a deferred annuity shifted back to t = 0.',
       ],
       formulaLatex: 'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad PV_{\\text{Uneven}} = \\sum_{t=1}^N \\frac{CF_t}{(1+I)^t} \\qquad FV_{\\text{Uneven}} = PV_{\\text{Uneven}}(1+I)^N',
       formulaNote: 'Notice a Perpetuity has NO finite Future Value (N → ∞), whereas Uneven Streams sum individual discounted cash flows',
@@ -282,8 +282,8 @@ export const tvmData: ModuleSectionContent = {
       ],
       deepExplanation: [
         'Notice how sensitive perpetuities are to interest rates! Because there is no principal maturity date to anchor the value, doubling the discount rate from 7% to 14% cuts a perpetuity’s value EXACTLY in half ($1,428.57 down to $714.29). This exact formula becomes the foundation of Preferred Stock (V_ps = D_ps / r_ps) in Ch 7 and terminal values when g = 0.',
-        'For uneven cash flows, two smart shortcuts save precious time on a 3-hour exam: (1) To get FV_N of an uneven stream WITHOUT compounding every cash flow separately, use your CF/NPV calculator button (at I/Y, leaving CF0 = 0) to get PV_0 first, then simply press PV = -PV_0, N = N, I/Y = I, PMT = 0, CPT FV!',
-        '(2) When entering uneven cash flows on BA II Plus CF register, NEVER skip a zero year! If Year 1 and Year 2 pay $0 before Year 3 pays $500, you MUST enter C01 = 0, F01 = 2, C02 = 500—or your Year 3 inflow gets pulled back to Year 1.',
+        'For uneven cash flows, two smart algebraic shortcuts save precious time on a 3-hour exam: (1) To get FV_N of an uneven stream cleanly, compute PV_0 first by summing CF_t/(1+I)^t, then compound that single lump sum forward in one step: FV_N = PV_0 × (1 + I)^N!',
+        '(2) Never shift exponents when a year pays $0! If Year 1 and Year 2 pay $0 before Year 3 pays $500, keep t = 3 in the denominator of $500 / (1 + I)^3—never accidentally discount Year 3 cash by (1 + I)^1!',
       ],
       walkthrough: {
         title: 'Pricing a 6-Year Uneven Cash Flow Stream (Both PV and FV)',
@@ -302,12 +302,12 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'PV = $923.98 · FV_6 = $1,466.24',
-        calculatorKeystrokes: 'CF: CF0=0, C01=100(F=3), C02=200, C03=300, C04=500 → NPV(I=8)=923.98 → × 1.08^6 = 1,466.24',
+        calculatorKeystrokes: 'PV = 100×[(1−1.08^-3)/0.08] + 200/1.08^4 + 300/1.08^5 + 500/1.08^6 = $923.98 → × 1.08^6 = $1,466.24',
       },
       commonMistake: {
-        trap: 'Omitting zero-cash-flow periods in the calculator CF worksheet',
-        whyWrong: 'Every cash flow slot C01, C02, C03 shifts all subsequent inflows one year closer to t = 0 if a zero-cash-flow year is omitted.',
-        howToAvoid: 'Write t = 0, 1, 2, ... explicitly above every cash flow before keying anything into CF or discounting manually.',
+        trap: 'Shifting discount exponents (1+I)^t when a middle year pays $0 cash flow',
+        whyWrong: 'Skipping a $0 year shrinks the exponent t on every later cash flow, over-valuing distant receipts.',
+        howToAvoid: 'Write t = 0, 1, 2, ... explicitly above every cash flow on your paper timeline before discounting CF_t / (1+I)^t.',
       },
       practice: {
         mcq: {
@@ -338,7 +338,7 @@ export const tvmData: ModuleSectionContent = {
             'Perpetuity PV = 100 / 0.07 and 100 / 0.14.',
             'Stream A: 100/1.08 + 400/1.08^2 + 400/1.08^3 + 400/1.08^4 + 300/1.08^5.',
           ],
-          calculatorKeystrokes: 'Stream A: CF0=0, C01=100, C02=400(F=3), C03=300 → NPV(I=8) = 1,251.25',
+          calculatorKeystrokes: 'PV_A = 100/1.08 + 400×PVIFA(8%,3)/1.08 + 300/1.08^5 = 92.59 + 954.48 + 204.17 = $1,251.25',
           solutionSteps: [
             {
               label: 'Part A: Perpetuity Values at 7% and 14%',
@@ -357,11 +357,11 @@ export const tvmData: ModuleSectionContent = {
     {
       id: 'tvm-c4',
       number: '04',
-      title: 'Nonannual Compounding & Effective Annual Rate (EAR / EFF%)',
+      title: 'Nonannual Compounding & Effective Annual Rate (EAR)',
       subtitle: 'Converting quoted APR rates into true periodic rates (I_PER = I_NOM / M) and comparing bank offers fairly.',
       intuition: [
         'Banks love quoting a Nominal Annual Rate (also called APR)—such as "12% compounded monthly" or "8% compounded quarterly." But when a bank credits interest every month instead of once at year-end, you earn interest on last month’s interest all year long! That means a quoted 12% monthly credit card or loan actually costs MORE than 12% over a year.',
-        'To compare two different compounding schedules fairly—say 7% compounded annually versus 6.8% compounded daily—you must convert BOTH onto an apples-to-apples annual yardstick called the Effective Annual Rate (EAR, or EFF% on BA II Plus). The EAR tells you the exact equivalent once-a-year return that leaves you with the exact same ending balance.',
+        'To compare two different compounding schedules fairly—say 7% compounded annually versus 6.8% compounded daily—you must convert BOTH onto an apples-to-apples annual yardstick called the Effective Annual Rate (EAR). The EAR tells you the exact equivalent once-a-year return that leaves you with the exact same ending balance.',
         'Crucial rule of thumb for formulas: NEVER plug a nominal annual rate I_NOM directly into a timeline when cash flows happen more often than once a year. Always convert BOTH the rate into the Periodic Rate I_PER = I_NOM / M AND the time horizon into total compounding periods N_total = N × M.',
       ],
       formulaLatex: 'I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M} \\qquad N_{\\text{total}} = N \\times M \\qquad EAR = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^M - 1 \\qquad FV_N = PV(1 + I_{\\text{PER}})^{MN}',
@@ -399,7 +399,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'Annual $881.17 · Quarterly $903.06 · Monthly $908.35 (EAR = 12.68%)',
-        calculatorKeystrokes: 'ICONV: NOM=12, C/Y=12 → CPT EFF = 12.6825%',
+        calculatorKeystrokes: 'EAR = (1 + 0.12/12)^12 − 1 = 1.01^12 − 1 = 12.6825%',
       },
       commonMistake: {
         trap: 'Discounting annual cash flows at nominal quarterly/monthly APR instead of EAR',
@@ -434,7 +434,7 @@ export const tvmData: ModuleSectionContent = {
             'Regional Bank: EAR = (1 + 0.06/4)^4 - 1 = (1.015)^4 - 1.',
             'Monthly compounding for 5 years: N = 60 months, I_PER = 12%/12 = 1%.',
           ],
-          calculatorKeystrokes: 'A: (1.015)^4 - 1 = 6.136% | B: N=60, I/Y=1, PV=-500, PMT=0 → CPT FV = 908.35',
+          calculatorKeystrokes: 'A: EAR = (1 + 0.06/4)^4 − 1 = 1.015^4 − 1 = 6.136% | B: FV = 500 × (1 + 0.12/12)^(5×12) = 500 × 1.01^60 = $908.35',
           solutionSteps: [
             {
               label: 'Part A: Regional Bank EAR',
@@ -495,12 +495,12 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'PMT = $6,594.94 · Int_1 = $2,500.00 · Int_2 = $2,090.51 · Bal_2 = $16,400.63',
-        calculatorKeystrokes: 'N=5, I/Y=10, PV=25000, FV=0 → CPT PMT = -6,594.94 → 2nd AMORT',
+        calculatorKeystrokes: 'PMT = 25,000 / [(1 − 1.10^-5)/0.10] = $6,594.94 → Int_1 = $2,500 → Int_2 = 0.10 × 20,905.06 = $2,090.51',
       },
       commonMistake: {
         trap: 'Doubling Period 1 interest on a semiannual mortgage to get Year 1 total interest',
         whyWrong: 'After the 6-month June 30 payment reduces principal, the December 31 balance is lower—so second-half interest is strictly smaller than first-half interest.',
-        howToAvoid: 'Always step row-by-row for Period 1 AND Period 2 (or use BA II Plus 2nd AMORT P1=1, P2=2 → INT) to get exact full-year interest.',
+        howToAvoid: 'Always step row-by-row (Int = BegBal × I_PER, Prin = PMT − Int, EndBal = BegBal − Prin) for Period 1 AND Period 2 to get exact full-year interest.',
       },
       practice: {
         mcq: {
@@ -530,7 +530,7 @@ export const tvmData: ModuleSectionContent = {
             'Semiannual periodic rate I_PER = 10% / 2 = 5.0%; total payments N = 10 × 2 = 20.',
             'Pd 1 Int = 0.05(10,000) = $500 → Bal_1 = 10,000 - (802.43 - 500) = $9,697.57. Now compute Pd 2 Int = 0.05(9,697.57)!',
           ],
-          calculatorKeystrokes: 'N=20, I/Y=5, PV=10000, FV=0 → CPT PMT = -802.43 → 2nd AMORT P1=1, P2=2 → INT = 984.88',
+          calculatorKeystrokes: 'PMT = 10,000 / [(1 − 1.05^-20)/0.05] = $802.43 → Int_1 = $500, Bal_1 = $9,697.57 → Int_2 = $484.88 → Sum = $984.88',
           solutionSteps: [
             {
               label: 'a. Solve Semiannual Payment',
@@ -552,21 +552,21 @@ export const tvmData: ModuleSectionContent = {
       title: 'Growing Annuities & Real (Fisher) Discount Rates',
       subtitle: 'Solving retirement and savings plans where deposits step up by g% each year to keep pace with inflation.',
       intuition: [
-        'In real life, workers don’t deposit a flat $5,000 every year for 30 years while their salaries rise with inflation—they save an amount that GROWS by g% every year (say 3% per year alongside 3% raises)! Because the payments are NO longer equal, your normal constant-PMT button on a financial calculator cannot solve a growing annuity directly.',
+        'In real life, workers don’t deposit a flat $5,000 every year for 30 years while their salaries rise with inflation—they save an amount that GROWS by g% every year (say 3% per year alongside 3% raises)! Because the payments are NO longer equal, the standard constant-PMT annuity formula cannot solve a growing annuity without adjusting for g.',
         'Brigham & Ehrhardt 16e gives an ingenious trick using "real purchasing-power terms": instead of letting both your deposits and your goal sit in inflating nominal dollars, deflate BOTH your target goal AND your interest rate by the payment growth rate g!',
-        'Once converted into real growth-adjusted terms: (1) divide the nominal goal FV_N by (1 + g)^N to get FV_real, (2) convert the nominal return I into the real rate r_real = (1 + I)/(1 + g) - 1, and (3) solve for the constant real PMT using your regular calculator keys! Note carefully: if deposits start TODAY (t = 0) and grow g% each year, set BGN / multiply by (1 + r_real) because deposit #1 is already in real Year-0 dollars.',
+        'Once converted into real growth-adjusted terms: (1) divide the nominal goal FV_N by (1 + g)^N to get FV_real, (2) convert the nominal return I into the real rate r_real = (1 + I)/(1 + g) - 1, and (3) solve the regular constant-PMT annuity formula using r_real and FV_real! Note carefully: if deposits start TODAY (t = 0) and grow g% each year, multiply the ordinary annuity factor by (1 + r_real) because Deposit #1 is already in Year-0 dollars.',
       ],
       formulaLatex: 'r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1 \\qquad FV_{\\text{real}} = \\frac{FV_{\\text{nom}}}{(1 + g)^N} \\qquad FVA_{\\text{Growing,Ord}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right]',
-      formulaNote: 'Real-rate deflation turns any growing annuity into a standard constant-PMT problem on a financial calculator',
+      formulaNote: 'Real-rate deflation turns any growing annuity into a standard constant-PMT annuity formula problem',
       symbolLegend: [
         { symbol: 'g', meaning: 'Annual percentage growth rate of each successive deposit (or inflation rate)' },
         { symbol: 'r_real', meaning: 'Fisher real rate (1 + I)/(1 + g) - 1 (NEVER simply subtract I - g for exact math!)' },
         { symbol: 'PMT_1', meaning: 'Initial first deposit (followed by PMT_1(1+g), PMT_1(1+g)^2, etc.)' },
       ],
       deepExplanation: [
-        'Two subtle timing checks appear on Growing Annuity problems in 16e: (1) Look closely at whether the first deposit occurs TODAY (annuity due: N deposits at t = 0..N-1, reaching goal at t = N) vs. at Year 1 (ordinary). In Section 4-15 and Problem 4-34, the worker makes 25 deposits starting TODAY at t = 0, meaning each deposit from t = 0 to t = 24 grows by (1 + g)^t and accumulates until t = 25 (which matches BGN mode!).',
+        'Two subtle timing checks appear on Growing Annuity problems in 16e: (1) Look closely at whether the first deposit occurs TODAY (annuity due: N deposits at t = 0..N-1, reaching goal at t = N) vs. at Year 1 (ordinary). In Section 4-15 and Problem 4-34, the worker makes 25 deposits starting TODAY at t = 0, meaning each deposit from t = 0 to t = 24 grows by (1 + g)^t and accumulates until t = 25 (matching Period-Start Annuity Due compounding × (1 + r_real)!).',
         '(2) Why NOT approximate r_real ≈ I - g (like 8% - 3% = 5%)? On 25-year compounding, approximating 5.00% instead of the exact Fisher formula (1.08 / 1.03) - 1 = 4.8544% throws a $1,000,000 retirement plan off by thousands of dollars!',
-        'Bonus closed-form sanity check: for an Ordinary Growing Annuity starting at t = 1 with initial payment PMT_1, FVA = PMT_1 × [(1+I)^N - (1+g)^N] / (I - g). For an Annuity Due starting at t = 0 with initial deposit D_0, multiply that exact formula by (1 + I) if compounding goes all the way to t = N (let’s double check: D_0 earns (1+I)^N, D_1=D_0(1+g) earns (1+I)^{N-1}, which equals D_0(1+g)[...] — wait: deflating by (1+g)^N puts D_0 at t=0, D_0 at t=1 in real terms, etc., which is an exact N-period Annuity Due in BGN mode at r_real!).',
+        'Bonus closed-form sanity check: for an Ordinary Growing Annuity starting at t = 1 with initial payment PMT_1, FVA = PMT_1 × [(1+I)^N - (1+g)^N] / (I - g). Deflating by (1+g)^N converts nominal growing payments into flat constant real deposits—giving an exact N-period Period-Start Annuity Due at r_real!',
       ],
       walkthrough: {
         title: 'Reaching $100,000 in 10 Years With 2% Growing Deposits (16e Sec 4-15)',
@@ -579,18 +579,18 @@ export const tvmData: ModuleSectionContent = {
             formulaLatex: 'r_{\\text{real}} = \\frac{1.06}{1.02} - 1 = 3.92157\\%, \\quad FV_{\\text{real}} = \\frac{\\$100,000}{(1.02)^{10}} = \\$82,034.83',
           },
           {
-            label: 'Step 2: Solve Annuity Due PMT in Real Terms (BGN)',
-            detail: 'Solve 10-period BGN ordinary PMT to accumulate $82,034.83 at 3.92157%: ordinary FVA factor = 11.96935; BGN factor = 11.96935 × 1.0392157 = 12.43873.',
+            label: 'Step 2: Solve Period-Start Annuity Due PMT in Real Terms',
+            detail: 'Compute 10-yr Ordinary FVA factor at 3.92157%: [(1.0392157^10 − 1)/0.0392157] = 11.96935; multiply by (1 + 0.0392157) for Period-Start Due factor = 12.43873.',
             formulaLatex: 'PMT_{\\text{initial}} = \\frac{\\$82,034.83}{12.43873} = \\$6,598.87',
           },
         ],
         finalAnswer: 'Initial Deposit at t = 0 = $6,598.87 (grows 2%/yr to hit $100,000 at t = 10)',
-        calculatorKeystrokes: 'BGN mode: N=10, I/Y=3.921569, PV=0, FV=82034.83 → CPT PMT = -6,598.87',
+        calculatorKeystrokes: 'r_real = 1.06/1.02 − 1 = 3.9216%, FV_real = 100,000/1.02^10 = 82,034.83 → PMT_1 = 82,034.83 / (11.96935×1.039216) = $6,598.87',
       },
       commonMistake: {
         trap: 'Subtracting I - g linearly instead of using (1 + I)/(1 + g) - 1',
         whyWrong: '5% instead of 4.8544% (or 4% instead of 3.9216%) miscalculates the compounding curvature over 10–25 years.',
-        howToAvoid: 'Always compute exact Fisher real rate: (1 + I) / (1 + g) - 1, and remember to switch to BGN if Deposit 1 starts at t = 0.',
+        howToAvoid: 'Always compute exact Fisher real rate: (1 + I) / (1 + g) − 1, and multiply the FVA factor by (1 + r_real) if Deposit 1 starts at t = 0.',
       },
       practice: {
         mcq: {
@@ -618,9 +618,9 @@ export const tvmData: ModuleSectionContent = {
           ],
           hints: [
             'r_real = (1.08 / 1.03) - 1 = 4.854369%.',
-            'Deflate goal by 25 yrs of growth: FV_real = 1,000,000 / (1.03)^25 = $477,605.57. Then use BGN mode for N = 25, I = 4.854369%!',
+            'Deflate goal by 25 yrs of growth: FV_real = 1,000,000 / (1.03)^25 = $477,605.57. Divide by Ordinary FVA(4.854369%, 25) × 1.04854369!',
           ],
-          calculatorKeystrokes: 'BGN mode: N=25, I/Y=4.854369, PV=0, FV=477605.57 → CPT PMT = -9,736.96',
+          calculatorKeystrokes: 'FV_real = 477,605.57; FVA_Ord = [(1.0485437^25 − 1)/0.0485437] = 46.7746 → ÷ (46.7746×1.0485437) = $9,736.96',
           solutionSteps: [
             {
               label: 'a. Compute Real Interest Rate & Deflated Goal',
@@ -628,8 +628,8 @@ export const tvmData: ModuleSectionContent = {
               formulaLatex: 'r_{\\text{real}} = \\frac{1.08}{1.03} - 1 = 4.8544\\%, \\quad FV_{\\text{real}} = \\$477,605.57',
             },
             {
-              label: 'b. Solve BGN Annuity Deposit #1',
-              detail: 'Ordinary 25-yr FVA factor at 4.854369% is 46.7746; BGN factor = 46.7746 × 1.0485437 = 49.0452.',
+              label: 'b. Solve Period-Start Annuity Deposit #1',
+              detail: 'Ordinary 25-yr FVA factor at 4.854369% is 46.7746; Period-Start Due factor = 46.7746 × 1.0485437 = 49.0452.',
               formulaLatex: 'PMT_1 = \\frac{\\$477,605.57}{49.0452} = \\$9,736.96',
             },
           ],
@@ -638,20 +638,20 @@ export const tvmData: ModuleSectionContent = {
     },
   ],
   comparisonTable: {
-    title: 'TVM Cash Flow Types & Exact Mode Mapping',
-    headers: ['Stream Type', 'Timing', 'BA II Plus Mode', 'Formula Multiplier'],
+    title: 'TVM Cash Flow Types & Exact Formula Mapping',
+    headers: ['Stream Type', 'Timing', 'Manual Solve Strategy', 'Formula Multiplier'],
     rows: [
       {
         feature: 'Lump Sum',
-        columns: ['Single cash flow at t = N', 'N/A (PMT = 0)', '(1 + I)^N or (1 + I)^(-N)'],
+        columns: ['Single cash flow at t = N', 'Direct power (PMT = 0)', '(1 + I)^N or (1 + I)^(-N)'],
       },
       {
         feature: 'Ordinary Annuity',
-        columns: ['Equal PMT at t = 1, 2, ..., N', 'END (Default)', '[(1 - (1+I)^(-N)) / I]'],
+        columns: ['Equal PMT at t = 1, 2, ..., N', 'Standard Ordinary Factor', '[(1 - (1+I)^(-N)) / I]'],
       },
       {
         feature: 'Annuity Due',
-        columns: ['Equal PMT at t = 0, 1, ..., N-1', 'BGN (2nd BGN -> SET)', 'Ordinary × (1 + I)'],
+        columns: ['Equal PMT at t = 0, 1, ..., N-1', 'Ordinary × (1 + I)', '[(1 - (1+I)^(-N)) / I] × (1 + I)'],
       },
       {
         feature: 'Perpetuity',
@@ -659,31 +659,31 @@ export const tvmData: ModuleSectionContent = {
       },
       {
         feature: 'Uneven Stream',
-        columns: ['Different CF_t each period', 'CF register + NPV', 'Sum of CF_t / (1 + I)^t'],
+        columns: ['Different CF_t each period', 'Sum term-by-term (or group blocks)', 'Sum of CF_t / (1 + I)^t'],
       },
     ],
   },
   traps: [
     {
       id: 'tvm-trap-bgn',
-      title: 'Trap #1: Leaving Your Calculator in BGN Mode (or Forgetting BGN)',
+      title: 'Trap #1: Forgetting the (1 + I) Multiplier on Annuity Due (or Miscounting Timing)',
       summary:
-        'Students switch their BA II Plus to BGN for an annuity due and forget to switch back to END for the next ordinary annuity or bond question.',
+        'Students apply the Ordinary Annuity formula when cash flows actually begin TODAY at t = 0 (like rent, leases, or retirement deposits starting today).',
       whyItFails:
-        'Every subsequent PMT problem becomes inflated by (1 + I_PER), silently throwing off PV, FV, PMT, and bond YTM answers by several percent.',
+        'Every payment shifts 1 period too late on your timeline, leaving both PV and FV understated by a full factor of (1 + I).',
       fixSummary:
-        'Verify whether "BGN" appears on screen before EVERY calculation, or always solve in END mode and multiply PV/FV by (1 + I_PER) manually for an annuity due.',
+        'Check t = 0 first: if the first payment lands TODAY (t = 0..N−1), compute the Ordinary Annuity factor and multiply the final PV or FV by (1 + I)!',
       fixFormulaLatex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}} \\times (1 + I_{\\text{PER}})',
     },
     {
       id: 'tvm-trap-nom-vs-per',
       title: 'Trap #2: Using Nominal I_NOM Instead of Periodic I_PER on Sub-Annual Loans',
       summary:
-        'Entering N = 5 and I/Y = 12 for a 5-year monthly car loan instead of N = 60 and I/Y = 1%.',
+        'Plugging N = 5 years and I = 12% nominal APR into a 5-year monthly car loan instead of N = 60 and I_PER = 1%.',
       whyItFails:
         'You discount 5 annual periods at 12% instead of 60 monthly periods at 1%, wildly mispricing the monthly payment and EAR.',
       fixSummary:
-        'Multiply years by M (60 months) AND divide nominal annual rate by M (12% / 12 = 1% per month), OR set P/Y = 12 in BA II Plus.',
+        'Always match period lengths first: multiply years by M (N_total = 5 × 12 = 60 months) AND divide nominal APR by M (I_PER = 12% / 12 = 1% per month).',
       fixFormulaLatex: 'N_{\\text{total}} = N \\times M, \\qquad I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M}',
     },
     {
@@ -731,7 +731,7 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
       finalAnswer: '(a) $1,259.71 · (b) $1,268.24 · (c) $1,126.53 · (d) $279.56',
-      calculatorKeystrokes: 'Part (b): N=12, I/Y=2, PV=-1000, PMT=0 → CPT FV = 1,268.24',
+      calculatorKeystrokes: 'Part (b): I_PER = 8%/4 = 2%, N = 3×4 = 12 → FV = 1,000 × (1.02)^12 = $1,268.24',
     },
     {
       id: 'tvm-ex-2',
@@ -753,7 +753,7 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
       finalAnswer: 'EAR = 8.24% · Bank B Nominal Rate = 7.95%',
-      calculatorKeystrokes: 'ICONV: NOM=8, C/Y=4 → CPT EFF=8.2432; set C/Y=12 → CPT NOM=7.947',
+      calculatorKeystrokes: 'EAR_A = (1 + 0.08/4)^4 − 1 = 8.2432% → I_NOM,B = 12 × [(1.082432)^(1/12) − 1] = 7.947%',
     },
     {
       id: 'tvm-ex-3',
@@ -780,7 +780,7 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
       finalAnswer: 'PMT = $6,594.94 · Year 1 Int = $2,500.00 · Year 2 Int = $2,090.51',
-      calculatorKeystrokes: 'N=5, I/Y=10, PV=25000, FV=0 → CPT PMT=-6594.94 → 2nd AMORT',
+      calculatorKeystrokes: 'PMT = 25,000 / [(1−1.10^-5)/0.10] = $6,594.94 → Int_1 = $2,500 → Bal_1 = $20,905.06 → Int_2 = $2,090.51',
     },
   ],
   practiceProblems: [
@@ -791,16 +791,16 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 8,
       prompt:
-        'You want to buy a car, and a local bank will lend you $20,000. The loan would be fully amortized over 5 years (60 months), and the nominal interest rate would be 12%, with interest paid monthly. Compute the monthly loan payment (positive magnitude) and the loan’s effective annual rate (EAR / EFF%).',
+        'You want to buy a car, and a local bank will lend you $20,000. The loan would be fully amortized over 5 years (60 months), and the nominal interest rate would be 12%, with interest paid monthly. Compute the monthly loan payment (positive magnitude) and the loan’s effective annual rate (EAR).',
       parts: [
         { id: 'pmt', label: 'a. Monthly loan payment ($)', unit: '$', expected: 444.89, tolerance: 0.1, decimals: 2 },
-        { id: 'ear', label: 'b. Effective annual rate (EFF%)', unit: '%', expected: 12.68, tolerance: 0.05, decimals: 2 },
+        { id: 'ear', label: 'b. Effective annual rate (EAR %)', unit: '%', expected: 12.68, tolerance: 0.05, decimals: 2 },
       ],
       hints: [
         'Monthly periodic rate I_PER = 12% / 12 = 1.0% per month, and N = 60 months.',
         'EAR = (1 + 0.12/12)^12 - 1 = (1.01)^12 - 1.',
       ],
-      calculatorKeystrokes: 'N=60, I/Y=1, PV=20000, FV=0 → CPT PMT = -444.89',
+      calculatorKeystrokes: 'I_PER = 12%/12 = 1%, N = 60 → PMT = 20,000 / [(1 − 1.01^-60)/0.01] = $444.89',
       solutionSteps: [
         {
           label: 'a. Monthly Payment',
@@ -832,7 +832,7 @@ export const tvmData: ModuleSectionContent = {
         'In part (a), money deposited at Year 1 grows for 3 years (4 - 1 = 3) to reach Year 4.',
         'In part (f), the $400 at Year 1 compounds for 6 semiannual periods at 4% per 6 months ($506.13), leaving $493.87 to be funded by 6 annuity deposits.',
       ],
-      calculatorKeystrokes: 'Part (f): 400*(1.04)^6 = 506.13; N=6, I/Y=4, PV=0, FV=493.87 → CPT PMT=-74.46',
+      calculatorKeystrokes: 'Part (f): 400×(1.04)^6 = $506.13 → gap $493.87 → PMT = 493.87 / [(1.04^6 − 1)/0.04] = $74.46',
       solutionSteps: [
         {
           label: 'a. Lump Sum at Year 1',
@@ -873,7 +873,7 @@ export const tvmData: ModuleSectionContent = {
         'Because the security pays annually, you MUST discount its cash flows at the bank’s EAR = (1.02)^4 - 1 = 8.243216%, NOT 8.0%!',
         'Perpetuity PV = PMT / I.',
       ],
-      calculatorKeystrokes: 'N=4, I/Y=8.243216, PMT=50, FV=1000 → CPT PV = -893.26',
+      calculatorKeystrokes: 'EAR = 1.02^4 − 1 = 8.243216% → PV = 50×[(1−1.082432^-4)/0.082432] + 1000/1.082432^4 = $893.26',
       solutionSteps: [
         {
           label: 'Part A: Convert Quarterly Bank Rate to EAR, Then Price Security',

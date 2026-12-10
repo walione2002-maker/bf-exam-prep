@@ -82,7 +82,7 @@ function AppShell() {
           onOpenCalculator={() => openCalculator()}
         />
 
-        <main className="flex-1 w-full min-w-0 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <main className="flex-1 w-full max-w-none min-w-0 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           {activeModule === 'command-center' && (
             <CommandCenterView
               onNavigate={handleSelectModule}

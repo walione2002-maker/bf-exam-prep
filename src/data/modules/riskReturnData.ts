@@ -91,7 +91,7 @@ export const riskReturnData: ModuleSectionContent = {
       deepExplanation: [
         'Three steps guarantee clean calculation in an exam: First, verify that your column of probabilities P_i sums to exactly 1.00. Second, compute the weighted average r_hat = Sum(P_i × r_i). Keep at least 2 decimal places in r_hat so rounding error doesn’t contaminate the squared deviations.',
         'Third, subtract r_hat from EVERY scenario’s return r_i, square that difference BEFORE multiplying by P_i (a huge mistake is doing P_i × r_i squared!), sum all probability-weighted squares to get Variance σ², and take the square root for σ.',
-        'Unit shortcut: you can keep percentages as whole numbers (e.g., 16 instead of 0.16) throughout expected return and SD calculations—variance comes out in (%²), and taking √ brings σ straight back in %! (Only keep returns consistent when entering decimals in calculators.)',
+        'Unit shortcut: you can keep percentages as whole numbers (e.g., 16 instead of 0.16) throughout expected return and SD calculations—variance comes out in (%²), and taking √ brings σ straight back in %! Just keep units consistent—never mix whole percentages like 16 with decimals like 0.08 in the same sum.',
       ],
       walkthrough: {
         title: '5-State Discrete Distribution for Expected Return, SD & CV',
@@ -193,7 +193,7 @@ export const riskReturnData: ModuleSectionContent = {
       ],
       deepExplanation: [
         'Always verify how an asset’s single-year return was calculated from prices and dividends (used in Spreadsheet 6-15 and exams): Total Return r_t = (Ending Price P_t - Beginning Price P_{t-1} + Dividend_t) / P_{t-1}. Both capital gain AND cash dividend belong in the numerator.',
-        'Notice the practical trap with T - 1: with 5 years of returns, dividing by 4 instead of 5 yields a 11.8% higher standard deviation (e.g., 30.27% vs. 27.07%). Brigham & Ehrhardt 16e ALWAYS uses sample standard deviation S with (T - 1). On your scientific/statistical calculator, use "s_x" (sample SD), NEVER "σ_x" (population SD)!',
+        'Notice the practical trap with T − 1: with 5 years of returns, dividing by 4 instead of 5 yields an 11.8% higher standard deviation (e.g., 30.27% vs. 27.07%). Brigham & Ehrhardt 16e ALWAYS uses sample standard deviation S dividing by (T − 1) rather than population T!',
       ],
       walkthrough: {
         title: '5-Year Historical Mean & Sample SD (T - 1)',

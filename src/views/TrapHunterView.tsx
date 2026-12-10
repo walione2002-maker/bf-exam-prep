@@ -41,19 +41,19 @@ export function TrapHunterView() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto min-w-0 space-y-6 sm:space-y-8 pb-16">
+    <div className="w-full min-w-0 space-y-6 sm:space-y-8 pb-16">
       {/* Header & Filter */}
-      <div className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] p-4 sm:p-7 flex flex-wrap items-center justify-between gap-4 sm:gap-5">
-        <div className="space-y-2 max-w-2xl">
+      <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 sm:gap-5">
+        <div className="space-y-2 max-w-3xl">
           <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 text-xs font-mono uppercase tracking-wider">
             <AlertTriangle className="w-4 h-4" />
-            15 Classic Finance Traps · Diagnose &amp; Fix Live
+            15 Classic Finance Traps · Diagnose &amp; Fix Using Manual Formulas
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F4F4F5]">
             Exam Trap Hunter Lab
           </h2>
-          <p className="text-[15px] text-slate-600 dark:text-zinc-300 leading-[1.7]">
-            Every card below shows a genuine AF2004 student blunder that quietly costs 10–25% on exam day. Spot the broken step, compute the corrected value, and verify!
+          <p className="text-[15.5px] text-slate-600 dark:text-zinc-300 leading-[1.7]">
+            Every card below shows a genuine AF2004 student blunder that quietly costs 10–25% on exam day. Spot the broken formula step, compute the corrected value manually, and verify!
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function TrapHunterView() {
       </div>
 
       {/* Trap Cards */}
-      <div className="space-y-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {visibleTraps.length === 0 ? (
           <div className="p-10 rounded-xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] text-center text-[15px] text-slate-500 dark:text-zinc-400">
             No traps match the current filter!

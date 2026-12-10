@@ -97,7 +97,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Under what condition is the nominal quoted interest rate I_NOM equal to the Effective Annual Rate (EAR) and Periodic Rate (I_PER)?',
     options: [
       'Only when compounding occurs annually (M = 1).',
-      'Whenever payments occur at the beginning of each period (BGN mode).',
+      'Whenever payments occur at the beginning of each period (Annuity Due).',
       'Whenever cash flows are uneven.',
       'Never; EAR is always strictly greater than I_NOM.',
     ],

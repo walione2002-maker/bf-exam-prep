@@ -170,7 +170,7 @@ export const costOfCapitalData: ModuleSectionContent = {
       intuition: [
         'Suppose your company issued 11% coupon bonds ten years ago, yet today similar bonds sell at a Yield to Maturity (YTM) of 8.4%. Which rate belongs in WACC? 8.4%! Why? Because WACC measures the cost of raising a NEW dollar of capital today for new projects—not what you paid historically in 2016.',
         'Even better: unlike dividends, interest paid to bondholders is tax-deductible under the tax code. Suppose your marginal tax rate is 21% under TCJA (or 25% federal-plus-state in many 16e problems). Every $1.00 of interest paid trims taxable income by $1.00, cutting your tax check by $0.21 (or $0.25)—so Uncle Sam effectively subsidizes the interest, dropping true after-tax debt cost to r_d(1 - T)!',
-        'For semiannual bonds (the majority of U.S. corporate bonds), your financial calculator returns the 6-month periodic rate I/Y when N = 2 × Years and PMT = Coupon / 2. Always multiply that periodic rate by 2 to get nominal annual r_d BEFORE multiplying by (1 - T)!',
+        'For semiannual bonds (the majority of U.S. corporate bonds), solving the semiannual bond price formula with N = 2 × Years and C = Coupon / 2 gives the 6-month periodic rate r_semi (via Approx YTM = [C + (Par − P₀)/N] / [(Par + P₀)/2], refined by 2-rate linear interpolation). Always multiply that periodic rate by 2 to get nominal annual r_d BEFORE multiplying by (1 - T)!',
       ],
       formulaLatex: 'r_{d,\\text{After-Tax}} = r_d(1 - T) \\qquad r_d = 2 \\times r_{\\text{semiannual}} \\qquad P_{\\text{net}} = M_{\\text{issue}}(1 - F)',
       formulaNote: 'Note under 2017 TCJA: federal tax = flat 21% (16e Ch 9 problems state either 21% federal or 25% federal+state); apply flotation to bond proceeds if F exceeds de minimis',
@@ -180,7 +180,7 @@ export const costOfCapitalData: ModuleSectionContent = {
         { symbol: 'F', meaning: 'Underwriting flotation percentage deducted from issue proceeds if material' },
       ],
       deepExplanation: [
-        'Keep the two ways debt flotation enters clean: most corporate debt is placed privately with negligible flotation costs, so you ignore F. When a problem explicitly charges significant bond flotation costs F (e.g., 2% or 10% in Problem 9-14), reduce the issuer’s net proceeds at t = 0 to PV_net = -Price(1 - F), solve for the pre-tax effective YTM r_d* using constant-yield (TVM I/Y), and THEN multiply by (1 - T)!',
+        'Keep the two ways debt flotation enters clean: most corporate debt is placed privately with negligible flotation costs, so you ignore F. When a problem explicitly charges significant bond flotation costs F (e.g., 2% or 10% in Problem 9-14), reduce the issuer’s net proceeds at t = 0 to PV_net = Price(1 - F), solve the bond YTM formula for the pre-tax effective rate r_d* (via Approximate YTM + linear interpolation), and THEN multiply by (1 - T)!',
         'Notice what happens under the 2017 TCJA rate cut from 35% to 21% (or 25% combined): lowering the corporate tax rate reduces the tax shield (1 - T rises from 0.65 to 0.79), which slightly raises after-tax debt cost r_d(1 - T) for identical pre-tax yields.',
       ],
       walkthrough: {
@@ -190,17 +190,17 @@ export const costOfCapitalData: ModuleSectionContent = {
         steps: [
           {
             label: 'Step 1: With 2% Flotation (Net Issue Proceeds = $980)',
-            detail: 'Solve TVM rate with N = 20, PV = -$980, PMT = +$90, FV = +$1,000 → pre-tax r_d = 9.2229%, then multiply by (1 - 0.25).',
+            detail: 'Solve 980 = 90×[1−(1+r_d)^(-20)]/r_d + 1000/(1+r_d)^20: Approx r_d ≈ [90+(1000−980)/20]/[(1000+980)/2] = 9.19%, interpolating 9.0%–9.5% gives exact pre-tax r_d = 9.2229%, then multiply by (1 - 0.25).',
             formulaLatex: 'r_{d,\\text{AT}}(2\\%) = 9.2229\\% \\times 0.75 = 6.92\\%\\; (6.91\\%\\text{ linear approx})',
           },
           {
             label: 'Step 2: With 10% Flotation (Net Issue Proceeds = $900)',
-            detail: 'Solve N = 20, PV = -$900, PMT = +$90, FV = +$1,000 → pre-tax r_d = 10.181%, then multiply by 0.75.',
+            detail: 'Solve 900 = 90×[1−(1+r_d*)^(-20)]/r_d* + 1000/(1+r_d*)^20: Approx YTM = 10.00%; testing 10% ($914.86) and 10.5% ($876.54) interpolates to pre-tax r_d* ≈ 10.18%, then multiply by 0.75.',
             formulaLatex: 'r_{d,\\text{AT}}(10\\%) = 10.181\\% \\times 0.75 = 7.64\\%',
           },
         ],
         finalAnswer: '2% flotation → 6.92% after-tax · 10% flotation → 7.64% after-tax',
-        calculatorKeystrokes: 'N=20, PV=-900, PMT=90, FV=1000 → CPT I/Y = 10.181% × 0.75 = 7.64%',
+        calculatorKeystrokes: 'Approx r_d* = [90+(1000−900)/20]/950 = 10.00% → test 10% ($914.86) & 10.5% ($876.54) → pre-tax r_d* = 10.181% × 0.75 = 7.64%',
       },
       commonMistake: {
         trap: 'Using the old coupon rate printed on the bond instead of current Yield to Maturity (YTM)',
@@ -233,9 +233,9 @@ export const costOfCapitalData: ModuleSectionContent = {
           ],
           hints: [
             'Part A: Ignore the 11% historical coupon! Compute 8.4% × (1 - 0.25).',
-            'Part B: N = 20, PV = -900, PMT = 90, FV = 1000 → CPT I/Y, then multiply by (1 - 0.25).',
+            'Part B: Set net proceeds 900 = 90×PVIFA(r_d*, 20) + 1000/(1+r_d*)^20 → solve via Approx YTM (10.00%) + interpolation for r_d* = 10.18%, then multiply by (1 - 0.25).',
           ],
-          calculatorKeystrokes: 'N=20, PV=-900, PMT=90, FV=1000 → CPT I/Y = 10.181 × 0.75 = 7.64%',
+          calculatorKeystrokes: 'Approx r_d* = (90+5)/950 = 10.00% → interpolate r_d* = 10.181% × 0.75 = 7.64%',
           solutionSteps: [
             {
               label: 'Part A: After-Tax Marginal YTM',
@@ -244,7 +244,7 @@ export const costOfCapitalData: ModuleSectionContent = {
             },
             {
               label: 'Part B: Solve Pre-Tax YTM on Net Proceeds ($900), Then Tax Shield',
-              detail: 'CPT I/Y = 10.1813%, multiplied by (1 - 0.25) = 7.636%.',
+              detail: 'Testing 10% ($914.86) and 10.5% ($876.54) interpolates pre-tax r_d* ≈ 10.1813%, multiplied by (1 - 0.25) = 7.636%.',
               formulaLatex: 'r_{d,\\text{AT}} = 10.181\\%(0.75) = 7.64\\%',
             },
           ],
@@ -644,10 +644,10 @@ export const costOfCapitalData: ModuleSectionContent = {
         { id: 're', label: 'B. Cost of new external equity r_e (%)', unit: '%', expected: 16.1, tolerance: 0.05, decimals: 2 },
       ],
       hints: [
-        'For the 30-yr semiannual bond: N = 60, PMT = $30, FV = $1,000, PV = -$515.16 → solve semiannual I/Y = 6%, then multiply by 2!',
+        'For the 30-yr semiannual bond (N = 60, C = $30, Par = $1,000, P₀ = $515.16): test r_semi = 6% in 30×[1−1.06^(-60)]/0.06 + 1000/1.06^60 = $515.16 exact, then multiply 6% × 2 = 12.00%!',
         'External equity cost: r_e = D_1 / [P_0(1 - F)] + g = 3.00 / [30(0.90)] + 0.05.',
       ],
-      calculatorKeystrokes: 'Bond: N=60, PV=-515.16, PMT=30, FV=1000 → CPT I/Y = 6.00 × 2 = 12.00%',
+      calculatorKeystrokes: 'Bond check at r_semi = 6%: 30×[1−1.06^(-60)]/0.06 + 1000/1.06^60 = $515.16 → r_d = 6.00% × 2 = 12.00%',
       solutionSteps: [
         {
           label: 'Part A: Semiannual Bond YTM & Tax Shield',
@@ -715,10 +715,10 @@ export const costOfCapitalData: ModuleSectionContent = {
         { id: 'wacc21', label: 'd. WACC at 21% TCJA tax rate (%)', unit: '%', expected: 11.64, tolerance: 0.08, decimals: 2 },
       ],
       hints: [
-        'Bond price: N = 20, I/Y = 10%, PMT = $60, FV = $1,000 → PV = $659.46 → total L-T debt market value = $19.7837M.',
+        'Bond price formula: V_B = 60×[1 − 1.10^(-20)]/0.10 + 1000/1.10^20 = $659.46 → total L-T debt market value = $19.7837M.',
         'Investor-supplied capital = $10M (Notes Payable) + $19.7837M (L-T Debt) + $60M (Equity) = $89.7837M (AP/Accruals excluded!).',
       ],
-      calculatorKeystrokes: 'N=20, I/Y=10, PMT=60, FV=1000 → CPT PV = -659.46',
+      calculatorKeystrokes: 'V_B = 60 × [1 − 1.10^(-20)] / 0.10 + 1000 / 1.10^20 = 510.81 + 148.64 = $659.46',
       solutionSteps: [
         {
           label: 'a. Market Value of Long-Term Bonds',

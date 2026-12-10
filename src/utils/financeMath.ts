@@ -45,7 +45,7 @@ export function pvAnnuity(pmt: number, rate: number, periods: number, due = fals
 }
 
 /**
- * General BA II Plus TVM Solver:
+ * General Algebraic TVM Equation Solver:
  * Standard cash-flow sign convention:
  * PV + PMT * ((1 - (1+r)^-N)/r) * (1 + r*due) + FV * (1+r)^-N = 0
  */

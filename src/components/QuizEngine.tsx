@@ -89,7 +89,7 @@ export function QuizEngine({ questions }: QuizEngineProps) {
       </div>
 
       {/* Questions List */}
-      <div className="space-y-5">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         {visibleQuestions.map((q, idx) => {
           const picked = answers[q.id];
           const isAnswered = picked !== undefined;

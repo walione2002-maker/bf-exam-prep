@@ -286,7 +286,7 @@ export function NumericalPracticeCard({
               {calculatorKeystrokes && (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
                   <Calculator className="w-3 h-3" />
-                  {calculatorKeystrokes}
+                  Manual Formula Setup: {calculatorKeystrokes}
                 </span>
               )}
             </div>

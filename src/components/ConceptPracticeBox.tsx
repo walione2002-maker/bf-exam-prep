@@ -385,7 +385,7 @@ export function ConceptPracticeBox({
                 {numerical.calculatorKeystrokes && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
                     <Calculator className="w-3 h-3" />
-                    {numerical.calculatorKeystrokes}
+                    Manual Setup: {numerical.calculatorKeystrokes}
                   </span>
                 )}
               </div>

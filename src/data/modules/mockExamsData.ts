@@ -39,14 +39,14 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           { id: 'pmt', label: 'a. Monthly mortgage payment ($)', unit: '$', expected: 1217.12, tolerance: 0.2, decimals: 2 },
           { id: 'int1', label: 'b. Month 1 interest portion ($)', unit: '$', expected: 900.0, tolerance: 0.1, decimals: 2 },
           { id: 'ear', label: 'c. Mortgage Effective Annual Rate (%)', unit: '%', expected: 9.38, tolerance: 0.03, decimals: 2 },
-          { id: 'retOrd', label: 'd. Annual EOY retirement deposit (END) ($)', unit: '$', expected: 10926.1, tolerance: 1.0, decimals: 2 },
-          { id: 'retBgn', label: 'e. Annual BOY retirement deposit (BGN) ($)', unit: '$', expected: 10116.76, tolerance: 1.0, decimals: 2 },
+          { id: 'retOrd', label: 'd. Annual EOY retirement deposit (End-of-Yr) ($)', unit: '$', expected: 10926.1, tolerance: 1.0, decimals: 2 },
+          { id: 'retBgn', label: 'e. Annual BOY retirement deposit (Start-of-Yr) ($)', unit: '$', expected: 10116.76, tolerance: 1.0, decimals: 2 },
         ],
         hints: [
-          'Monthly rate = 9%/12 = 0.75% per month for N = 180 months. Month 1 interest = $120,000 × 0.0075.',
-          'Annuity Due PMT = Ordinary PMT / (1 + 0.08).',
+          'Monthly rate = 9%/12 = 0.75% (0.0075) per month for N = 180 months. Month 1 interest = $120,000 × 0.0075.',
+          'Start-of-year (Annuity Due) PMT = Ordinary PMT / (1 + 0.08).',
         ],
-        calculatorKeystrokes: 'N=180, I/Y=0.75, PV=120000, FV=0 → CPT PMT=-1217.12',
+        calculatorKeystrokes: 'PMT = 120000 / [(1 - 1.0075^-180) / 0.0075] = $1,217.12',
         solutionSteps: [
           {
             label: 'a–c. Mortgage Payment, Month 1 Interest & EAR',
@@ -55,14 +55,14 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           },
           {
             label: 'd–e. Retirement Ordinary vs. Annuity Due Deposits',
-            detail: 'Divide $500,000 by FVA(8%, 20) = 45.761964 for END; divide END PMT by 1.08 for BGN.',
-            formulaLatex: 'PMT_{\\text{END}} = \\$10,926.10, \\quad PMT_{\\text{BGN}} = \\frac{\\$10,926.10}{1.08} = \\$10,116.76',
+            detail: 'Divide $500,000 by FVA(8%, 20) = 45.761964 for end-of-year; divide by 1.08 for start-of-year.',
+            formulaLatex: 'PMT_{\\text{Ord}} = \\$10,926.10, \\quad PMT_{\\text{Due}} = \\frac{\\$10,926.10}{1.08} = \\$10,116.76',
           },
         ],
         rubricCriteria: [
           'Convert 15 yrs → 180 mos & 9% → 0.75% (6 pts)',
           'Amortization Month 1 interest + EAR (6 pts)',
-          'END vs BGN retirement deposits (8 pts)',
+          'Period-End vs. Period-Start retirement deposits (8 pts)',
         ],
       },
       {
@@ -154,10 +154,10 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           { id: 'wacc', label: 'e. Atlas Manufacturing WACC (%)', unit: '%', expected: 9.94, tolerance: 0.08, decimals: 2 },
         ],
         hints: [
-          'Semiannual bond: N = 30, PV = -913.50, PMT = 35, FV = 1000 → I/Y = 4.00% → r_d = 8.00%.',
+          'Semiannual bond equation: $913.50 = $35×PVIFA(r_semi, 30) + $1,000/(1+r_semi)^30. Check r_semi = 4.00% → r_d = 8.00%.',
           'Preferred: $4.00 / [$46.00(1 - 0.04)] with NO tax deduction!',
         ],
-        calculatorKeystrokes: 'Bond: N=30, PV=-913.50, PMT=35, FV=1000 → CPT I/Y = 4.00 × 2 = 8.00%',
+        calculatorKeystrokes: 'Approx YTM_semi = [35 + (1000-913.5)/30] / [(1000+2×913.5)/3] = 4.01% → verify 4.00% exactly → r_d = 8.00%',
         solutionSteps: [
           {
             label: 'a–b. Bond YTM & 21% Tax Shield',
@@ -425,13 +425,13 @@ export const MOCK_EXAMS: MockExamSpec[] = [
         ],
         hints: [
           'N = 36, I_PER = 18%/12 = 1.50% per month.',
-          'Remaining balance after 12 months = PV of remaining 24 payments at 1.50%!',
+          'Remaining balance after 12 months = PMT × PVIFA(1.5%, 24 remaining months)!',
         ],
-        calculatorKeystrokes: 'N=36, I/Y=1.5, PV=50000, FV=0 → CPT PMT=-1807.62 → 2nd AMORT P1=1 P2=12',
+        calculatorKeystrokes: 'PMT = 50000 / [(1 - 1.015^-36)/0.015] = $1,807.62 → Bal_12 = 1807.62×PVIFA(1.5%,24)',
         solutionSteps: [
           {
             label: 'a–d. Monthly Payment, Remaining Balance & Year-1 Interest',
-            detail: 'PMT = $1,807.62. Balance after 12 mos = PV(N=24, I=1.5%, PMT=1807.62) = $36,207.36. Principal repaid = $50,000 - $36,207.36 = $13,792.64. Total paid = 12 × 1807.62 = $21,691.44 → Interest = $21,691.44 - $13,792.64 = $7,898.79.',
+            detail: 'PMT = $1,807.62. Balance after 12 mos = $1,807.62 × [(1 - 1.015^(-24))/0.015] = $36,207.36. Principal repaid = $50,000 - $36,207.36 = $13,792.64. Total paid = 12 × 1807.62 = $21,691.44 → Interest = $21,691.44 - $13,792.64 = $7,898.79.',
             formulaLatex: 'EAR = (1.015)^{12} - 1 = 19.56\\%, \\quad \\text{Int}_{\\text{Yr1}} = \\$7,898.79',
           },
         ],
@@ -590,13 +590,13 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           { id: 'fv10', label: 'b. Year-10 account balance ($)', unit: '$', expected: 1432.02, tolerance: 0.5, decimals: 2 },
         ],
         hints: [
-          'For 4-34: Use real rate r_real = (1.08/1.03) - 1 = 4.854369%, real FV = $1,000,000 / 1.03^25 = $477,605.57, and BGN mode N = 25!',
-          'For 4-31a: 5 BGN deposits at 6% reach FVA_due(5) at t = 2.5 yrs (5th half-year) = $597.53, then compound for 15 more half-years at 6%!',
+          'For 4-34: Use real rate r_real = (1.08/1.03) - 1 = 4.854369%, real FV = $1,000,000 / 1.03^25 = $477,605.57, and multiply the 25-yr FVIFA factor by (1 + r_real) for start-of-year deposits!',
+          'For 4-31a: 5 start-of-period deposits at 6% reach FVA_due(5) at t = 2.5 yrs (5th half-year) = $597.53, then compound for 15 more half-years at 6%!',
         ],
         solutionSteps: [
           {
             label: 'a. Growing Annuity First Deposit (4-34)',
-            detail: 'Convert nominal FV and rate to real terms: r_real = 4.854369%, real FV = $477,605.57. BGN PMT = $9,736.96.',
+            detail: 'Convert nominal FV and rate to real terms: r_real = 4.854369%, real FV = $477,605.57. Due factor = FVIFA(4.854369%, 25) × 1.0485437 = 49.0452 → PMT_1 = $9,736.96.',
             formulaLatex: 'PMT_1 = \\$9,736.96',
           },
           {
@@ -605,7 +605,7 @@ export const MOCK_EXAMS: MockExamSpec[] = [
             formulaLatex: 'FV_{20} = \\$597.5319 \\times (1.06)^{15} = \\$1,432.02',
           },
         ],
-        rubricCriteria: ['Real discount rate & BGN growing deposit (12 pts)', 'Semiannual timeline compounding (8 pts)'],
+        rubricCriteria: ['Real discount rate & Period-Start growing deposit (12 pts)', 'Semiannual timeline compounding (8 pts)'],
       },
       {
         id: 'm4-q2',
