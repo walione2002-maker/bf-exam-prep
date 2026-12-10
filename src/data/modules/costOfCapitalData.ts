@@ -195,12 +195,12 @@ export const costOfCapitalData: ModuleSectionContent = {
           },
           {
             label: 'Step 2: With 10% Flotation (Net Issue Proceeds = $900)',
-            detail: 'Solve 900 = 90×[1−(1+r_d*)^(-20)]/r_d* + 1000/(1+r_d*)^20: Approx YTM = 10.00%; testing 10% ($914.86) and 10.5% ($876.54) interpolates to pre-tax r_d* ≈ 10.18%, then multiply by 0.75.',
+            detail: 'Solve 900 = 90×[1−(1+r_d*)^(-20)]/r_d* + 1000/(1+r_d*)^20: Approx YTM = 10.00%; testing 10% ($914.86) and 10.5% ($876.54) interpolates 10% + [(914.86−900)/(914.86−876.54)]×0.5% = 10.19% (exact 10.181%), then multiply by 0.75.',
             formulaLatex: 'r_{d,\\text{AT}}(10\\%) = 10.181\\% \\times 0.75 = 7.64\\%',
           },
         ],
         finalAnswer: '2% flotation → 6.92% after-tax · 10% flotation → 7.64% after-tax',
-        calculatorKeystrokes: 'Approx r_d* = [90+(1000−900)/20]/950 = 10.00% → test 10% ($914.86) & 10.5% ($876.54) → pre-tax r_d* = 10.181% × 0.75 = 7.64%',
+        manualFormula: 'Approx r_d* = [90+(1000−900)/20]/950 = 10.00% → test 10% ($914.86) & 10.5% ($876.54) → pre-tax r_d* = 10.181% × 0.75 = 7.64%',
       },
       commonMistake: {
         trap: 'Using the old coupon rate printed on the bond instead of current Yield to Maturity (YTM)',
@@ -235,7 +235,7 @@ export const costOfCapitalData: ModuleSectionContent = {
             'Part A: Ignore the 11% historical coupon! Compute 8.4% × (1 - 0.25).',
             'Part B: Set net proceeds 900 = 90×PVIFA(r_d*, 20) + 1000/(1+r_d*)^20 → solve via Approx YTM (10.00%) + interpolation for r_d* = 10.18%, then multiply by (1 - 0.25).',
           ],
-          calculatorKeystrokes: 'Approx r_d* = (90+5)/950 = 10.00% → interpolate r_d* = 10.181% × 0.75 = 7.64%',
+          manualFormula: 'Approx r_d* = (90+5)/950 = 10.00% → interpolate r_d* = 10.181% × 0.75 = 7.64%',
           solutionSteps: [
             {
               label: 'Part A: After-Tax Marginal YTM',
@@ -647,11 +647,11 @@ export const costOfCapitalData: ModuleSectionContent = {
         'For the 30-yr semiannual bond (N = 60, C = $30, Par = $1,000, P₀ = $515.16): test r_semi = 6% in 30×[1−1.06^(-60)]/0.06 + 1000/1.06^60 = $515.16 exact, then multiply 6% × 2 = 12.00%!',
         'External equity cost: r_e = D_1 / [P_0(1 - F)] + g = 3.00 / [30(0.90)] + 0.05.',
       ],
-      calculatorKeystrokes: 'Bond check at r_semi = 6%: 30×[1−1.06^(-60)]/0.06 + 1000/1.06^60 = $515.16 → r_d = 6.00% × 2 = 12.00%',
+      manualFormula: 'Bond check at r_semi = 6%: 30×[1−1.06^(-60)]/0.06 + 1000/1.06^60 = $515.16 → r_d = 6.00% × 2 = 12.00%',
       solutionSteps: [
         {
           label: 'Part A: Semiannual Bond YTM & Tax Shield',
-          detail: 'N = 60 half-years, PMT = $30, PV = -$515.16, FV = $1,000 yields 6.00% per 6 months → nominal r_d = 12.00%.',
+          detail: 'Bond pricing equation with N = 60 half-years, C/2 = $30, M = $1,000, V_B = $515.16: Approx r_semi = [30 + (1000 − 515.16)/60]/[(1000 + 2×515.16)/3] = 5.63%; testing r_semi = 6.00% yields 30×[1−1.06^(-60)]/0.06 + 1000/1.06^60 = $515.16 exact → nominal r_d = 12.00%.',
           formulaLatex: 'r_d = 2 \\times 6.00\\% = 12.00\\%, \\quad r_d(1-T) = 12.00\\%(1 - 0.25) = 9.00\\%',
         },
         {
@@ -718,7 +718,7 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Bond price formula: V_B = 60×[1 − 1.10^(-20)]/0.10 + 1000/1.10^20 = $659.46 → total L-T debt market value = $19.7837M.',
         'Investor-supplied capital = $10M (Notes Payable) + $19.7837M (L-T Debt) + $60M (Equity) = $89.7837M (AP/Accruals excluded!).',
       ],
-      calculatorKeystrokes: 'V_B = 60 × [1 − 1.10^(-20)] / 0.10 + 1000 / 1.10^20 = 510.81 + 148.64 = $659.46',
+      manualFormula: 'V_B = 60 × [1 − 1.10^(-20)] / 0.10 + 1000 / 1.10^20 = 510.81 + 148.64 = $659.46',
       solutionSteps: [
         {
           label: 'a. Market Value of Long-Term Bonds',

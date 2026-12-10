@@ -1,5 +1,5 @@
 import {
-  Calculator,
+  BookOpenCheck,
   Maximize2,
   Menu,
   Minimize2,
@@ -17,7 +17,7 @@ interface TopBarProps {
   onToggleFocusMode: () => void;
   onOpenMobileMenu: () => void;
   onOpenSearch: () => void;
-  onOpenCalculator: () => void;
+  onOpenFormulaLab: () => void;
 }
 
 export function TopBar({
@@ -26,7 +26,7 @@ export function TopBar({
   onToggleFocusMode,
   onOpenMobileMenu,
   onOpenSearch,
-  onOpenCalculator,
+  onOpenFormulaLab,
 }: TopBarProps) {
   const { theme, toggleTheme } = useTheme();
   const current = MODULES_META.find((m) => m.id === activeModule);
@@ -81,12 +81,12 @@ export function TopBar({
 
         <button
           type="button"
-          onClick={onOpenCalculator}
+          onClick={onOpenFormulaLab}
           className="h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg bg-white dark:bg-zinc-900/80 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-200 transition-colors cursor-pointer"
-          title="Open Manual Formula Verifier & Step Solver"
+          title="Open Complete 5-Chapter Formula Sheet (Formula Lab)"
           aria-label="Open Formula Lab"
         >
-          <Calculator className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <BookOpenCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span className="hidden sm:inline">Formula Lab</span>
         </button>
 

@@ -295,7 +295,7 @@ export const stocksValuationData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'r_s = 13% · P_0 = $25.03',
-        calculatorKeystrokes: 'P_0 = 1.50/1.13 + (1.875 + 28.3929)/1.13^2 = $25.03',
+        manualFormula: 'P_0 = 1.50/1.13 + (1.875 + 28.3929)/1.13^2 = $25.03',
       },
       commonMistake: {
         trap: 'Discounting P_T back by (1 + r_s)^{T+1} because you used D_{T+1} to compute it',
@@ -331,7 +331,7 @@ export const stocksValuationData: ModuleSectionContent = {
             'r_s = 7.5% + 1.2(4.0%) = 12.3%.',
             'D_1 = 2.00(1.2) = $2.40; D_2 = 2.40(1.2) = $2.88; D_3 = 2.88(1.07) = $3.0816.',
           ],
-          calculatorKeystrokes: 'P_0 = 2.40/1.123 + (2.88 + 58.1434)/1.123^2 = $50.53',
+          manualFormula: 'P_0 = 2.40/1.123 + (2.88 + 58.1434)/1.123^2 = $50.53',
           solutionSteps: [
             {
               label: 'a. Required Return & Explicit Dividends',
@@ -385,7 +385,7 @@ export const stocksValuationData: ModuleSectionContent = {
           },
         ],
         finalAnswer: '50-yr V_ps = $131.52 · Quarterly Preferred EAR = 8.24%',
-        calculatorKeystrokes: 'V_ps = 8 × [(1 - 1.06^-50)/0.06] + 100 / 1.06^50 = $131.52',
+        manualFormula: 'V_ps = 8 × [(1 - 1.06^-50)/0.06] + 100 / 1.06^50 = $131.52',
       },
       commonMistake: {
         trap: 'Multiplying the stated dividend % by CURRENT MARKET PRICE instead of PAR VALUE',

@@ -116,7 +116,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: '(a) $895.42 · (b) 7.18% per year',
-        calculatorKeystrokes: 'I = (FV/PV)^(1/N) − 1 = (8/4)^(1/10) − 1 = 2^0.10 − 1 = 7.18%',
+        manualFormula: 'I = (FV/PV)^(1/N) − 1 = (8/4)^(1/10) − 1 = 2^0.10 − 1 = 7.18%',
       },
       commonMistake: {
         trap: 'Dividing total % growth by N instead of taking the N-th root in I = (FV/PV)^(1/N) − 1',
@@ -151,7 +151,7 @@ export const tvmData: ModuleSectionContent = {
             'Part A: Solve (1,000,000 / 250,000)^(1/18) - 1 = 4^(1/18) - 1.',
             'Part B: N = ln(2) / ln(1.065). Check Rule of 72: 72 / 6.5 ≈ 11.1 years!',
           ],
-          calculatorKeystrokes: 'A: I = (1,000,000/250,000)^(1/18) − 1 = 8.01% | B: N = ln(2) / ln(1.065) = 11.01 yrs',
+          manualFormula: 'A: I = (1,000,000/250,000)^(1/18) − 1 = 8.01% | B: N = ln(2) / ln(1.065) = 11.01 yrs',
           solutionSteps: [
             {
               label: 'Part A: Solve Compound Return I',
@@ -212,7 +212,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: '(a) $1,725.22 · (b) $1,845.99 · (c) $7,012.46',
-        calculatorKeystrokes: 'FVA_Ord = 300 × [(1.07^5 − 1)/0.07] = $1,725.22 → FVA_Due = 1,725.22 × 1.07 = $1,845.99',
+        manualFormula: 'FVA_Ord = 300 × [(1.07^5 − 1)/0.07] = $1,725.22 → FVA_Due = 1,725.22 × 1.07 = $1,845.99',
       },
       commonMistake: {
         trap: 'Misaligning deferred annuities (counting total timeline years instead of payment count N)',
@@ -247,7 +247,7 @@ export const tvmData: ModuleSectionContent = {
             'Ordinary PV factor at 10% for 10 years: [1 - (1.10)^(-10)] / 0.10 = 6.144567.',
             'Annuity Due PV = Ordinary PV × (1.10).',
           ],
-          calculatorKeystrokes: 'PVA_Ord = 400 × [(1 − 1.10^-10)/0.10] = $2,457.83 → PVA_Due = 2,457.83 × 1.10 = $2,703.61',
+          manualFormula: 'PVA_Ord = 400 × [(1 − 1.10^-10)/0.10] = $2,457.83 → PVA_Due = 2,457.83 × 1.10 = $2,703.61',
           solutionSteps: [
             {
               label: 'a. Ordinary Annuity Present Value',
@@ -302,7 +302,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'PV = $923.98 · FV_6 = $1,466.24',
-        calculatorKeystrokes: 'PV = 100×[(1−1.08^-3)/0.08] + 200/1.08^4 + 300/1.08^5 + 500/1.08^6 = $923.98 → × 1.08^6 = $1,466.24',
+        manualFormula: 'PV = 100×[(1−1.08^-3)/0.08] + 200/1.08^4 + 300/1.08^5 + 500/1.08^6 = $923.98 → × 1.08^6 = $1,466.24',
       },
       commonMistake: {
         trap: 'Shifting discount exponents (1+I)^t when a middle year pays $0 cash flow',
@@ -338,7 +338,7 @@ export const tvmData: ModuleSectionContent = {
             'Perpetuity PV = 100 / 0.07 and 100 / 0.14.',
             'Stream A: 100/1.08 + 400/1.08^2 + 400/1.08^3 + 400/1.08^4 + 300/1.08^5.',
           ],
-          calculatorKeystrokes: 'PV_A = 100/1.08 + 400×PVIFA(8%,3)/1.08 + 300/1.08^5 = 92.59 + 954.48 + 204.17 = $1,251.25',
+          manualFormula: 'PV_A = 100/1.08 + 400×PVIFA(8%,3)/1.08 + 300/1.08^5 = 92.59 + 954.48 + 204.17 = $1,251.25',
           solutionSteps: [
             {
               label: 'Part A: Perpetuity Values at 7% and 14%',
@@ -399,7 +399,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'Annual $881.17 · Quarterly $903.06 · Monthly $908.35 (EAR = 12.68%)',
-        calculatorKeystrokes: 'EAR = (1 + 0.12/12)^12 − 1 = 1.01^12 − 1 = 12.6825%',
+        manualFormula: 'EAR = (1 + 0.12/12)^12 − 1 = 1.01^12 − 1 = 12.6825%',
       },
       commonMistake: {
         trap: 'Discounting annual cash flows at nominal quarterly/monthly APR instead of EAR',
@@ -434,7 +434,7 @@ export const tvmData: ModuleSectionContent = {
             'Regional Bank: EAR = (1 + 0.06/4)^4 - 1 = (1.015)^4 - 1.',
             'Monthly compounding for 5 years: N = 60 months, I_PER = 12%/12 = 1%.',
           ],
-          calculatorKeystrokes: 'A: EAR = (1 + 0.06/4)^4 − 1 = 1.015^4 − 1 = 6.136% | B: FV = 500 × (1 + 0.12/12)^(5×12) = 500 × 1.01^60 = $908.35',
+          manualFormula: 'A: EAR = (1 + 0.06/4)^4 − 1 = 1.015^4 − 1 = 6.136% | B: FV = 500 × (1 + 0.12/12)^(5×12) = 500 × 1.01^60 = $908.35',
           solutionSteps: [
             {
               label: 'Part A: Regional Bank EAR',
@@ -495,7 +495,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'PMT = $6,594.94 · Int_1 = $2,500.00 · Int_2 = $2,090.51 · Bal_2 = $16,400.63',
-        calculatorKeystrokes: 'PMT = 25,000 / [(1 − 1.10^-5)/0.10] = $6,594.94 → Int_1 = $2,500 → Int_2 = 0.10 × 20,905.06 = $2,090.51',
+        manualFormula: 'PMT = 25,000 / [(1 − 1.10^-5)/0.10] = $6,594.94 → Int_1 = $2,500 → Int_2 = 0.10 × 20,905.06 = $2,090.51',
       },
       commonMistake: {
         trap: 'Doubling Period 1 interest on a semiannual mortgage to get Year 1 total interest',
@@ -530,7 +530,7 @@ export const tvmData: ModuleSectionContent = {
             'Semiannual periodic rate I_PER = 10% / 2 = 5.0%; total payments N = 10 × 2 = 20.',
             'Pd 1 Int = 0.05(10,000) = $500 → Bal_1 = 10,000 - (802.43 - 500) = $9,697.57. Now compute Pd 2 Int = 0.05(9,697.57)!',
           ],
-          calculatorKeystrokes: 'PMT = 10,000 / [(1 − 1.05^-20)/0.05] = $802.43 → Int_1 = $500, Bal_1 = $9,697.57 → Int_2 = $484.88 → Sum = $984.88',
+          manualFormula: 'PMT = 10,000 / [(1 − 1.05^-20)/0.05] = $802.43 → Int_1 = $500, Bal_1 = $9,697.57 → Int_2 = $484.88 → Sum = $984.88',
           solutionSteps: [
             {
               label: 'a. Solve Semiannual Payment',
@@ -585,7 +585,7 @@ export const tvmData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'Initial Deposit at t = 0 = $6,598.87 (grows 2%/yr to hit $100,000 at t = 10)',
-        calculatorKeystrokes: 'r_real = 1.06/1.02 − 1 = 3.9216%, FV_real = 100,000/1.02^10 = 82,034.83 → PMT_1 = 82,034.83 / (11.96935×1.039216) = $6,598.87',
+        manualFormula: 'r_real = 1.06/1.02 − 1 = 3.9216%, FV_real = 100,000/1.02^10 = 82,034.83 → PMT_1 = 82,034.83 / (11.96935×1.039216) = $6,598.87',
       },
       commonMistake: {
         trap: 'Subtracting I - g linearly instead of using (1 + I)/(1 + g) - 1',
@@ -620,7 +620,7 @@ export const tvmData: ModuleSectionContent = {
             'r_real = (1.08 / 1.03) - 1 = 4.854369%.',
             'Deflate goal by 25 yrs of growth: FV_real = 1,000,000 / (1.03)^25 = $477,605.57. Divide by Ordinary FVA(4.854369%, 25) × 1.04854369!',
           ],
-          calculatorKeystrokes: 'FV_real = 477,605.57; FVA_Ord = [(1.0485437^25 − 1)/0.0485437] = 46.7746 → ÷ (46.7746×1.0485437) = $9,736.96',
+          manualFormula: 'FV_real = 477,605.57; FVA_Ord = [(1.0485437^25 − 1)/0.0485437] = 46.7746 → ÷ (46.7746×1.0485437) = $9,736.96',
           solutionSteps: [
             {
               label: 'a. Compute Real Interest Rate & Deflated Goal',
@@ -731,7 +731,7 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
       finalAnswer: '(a) $1,259.71 · (b) $1,268.24 · (c) $1,126.53 · (d) $279.56',
-      calculatorKeystrokes: 'Part (b): I_PER = 8%/4 = 2%, N = 3×4 = 12 → FV = 1,000 × (1.02)^12 = $1,268.24',
+      manualFormula: 'Part (b): I_PER = 8%/4 = 2%, N = 3×4 = 12 → FV = 1,000 × (1.02)^12 = $1,268.24',
     },
     {
       id: 'tvm-ex-2',
@@ -753,7 +753,7 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
       finalAnswer: 'EAR = 8.24% · Bank B Nominal Rate = 7.95%',
-      calculatorKeystrokes: 'EAR_A = (1 + 0.08/4)^4 − 1 = 8.2432% → I_NOM,B = 12 × [(1.082432)^(1/12) − 1] = 7.947%',
+      manualFormula: 'EAR_A = (1 + 0.08/4)^4 − 1 = 8.2432% → I_NOM,B = 12 × [(1.082432)^(1/12) − 1] = 7.947%',
     },
     {
       id: 'tvm-ex-3',
@@ -780,7 +780,7 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
       finalAnswer: 'PMT = $6,594.94 · Year 1 Int = $2,500.00 · Year 2 Int = $2,090.51',
-      calculatorKeystrokes: 'PMT = 25,000 / [(1−1.10^-5)/0.10] = $6,594.94 → Int_1 = $2,500 → Bal_1 = $20,905.06 → Int_2 = $2,090.51',
+      manualFormula: 'PMT = 25,000 / [(1−1.10^-5)/0.10] = $6,594.94 → Int_1 = $2,500 → Bal_1 = $20,905.06 → Int_2 = $2,090.51',
     },
   ],
   practiceProblems: [
@@ -800,7 +800,7 @@ export const tvmData: ModuleSectionContent = {
         'Monthly periodic rate I_PER = 12% / 12 = 1.0% per month, and N = 60 months.',
         'EAR = (1 + 0.12/12)^12 - 1 = (1.01)^12 - 1.',
       ],
-      calculatorKeystrokes: 'I_PER = 12%/12 = 1%, N = 60 → PMT = 20,000 / [(1 − 1.01^-60)/0.01] = $444.89',
+      manualFormula: 'I_PER = 12%/12 = 1%, N = 60 → PMT = 20,000 / [(1 − 1.01^-60)/0.01] = $444.89',
       solutionSteps: [
         {
           label: 'a. Monthly Payment',
@@ -832,7 +832,7 @@ export const tvmData: ModuleSectionContent = {
         'In part (a), money deposited at Year 1 grows for 3 years (4 - 1 = 3) to reach Year 4.',
         'In part (f), the $400 at Year 1 compounds for 6 semiannual periods at 4% per 6 months ($506.13), leaving $493.87 to be funded by 6 annuity deposits.',
       ],
-      calculatorKeystrokes: 'Part (f): 400×(1.04)^6 = $506.13 → gap $493.87 → PMT = 493.87 / [(1.04^6 − 1)/0.04] = $74.46',
+      manualFormula: 'Part (f): 400×(1.04)^6 = $506.13 → gap $493.87 → PMT = 493.87 / [(1.04^6 − 1)/0.04] = $74.46',
       solutionSteps: [
         {
           label: 'a. Lump Sum at Year 1',
@@ -841,7 +841,7 @@ export const tvmData: ModuleSectionContent = {
         },
         {
           label: 'b. 4-Year Ordinary Annuity Payment',
-          detail: 'Solve PMT with FV = $1,000, N = 4, I = 8%.',
+          detail: 'Rearrange FVA = PMT × [(1 + I)^N − 1] / I to solve PMT = FV / FVIFA(8%, 4).',
           formulaLatex: 'PMT = \\frac{\\$1,000}{(1.08^4 - 1)/0.08} = \\frac{\\$1,000}{4.506112} = \\$221.92',
         },
         {
@@ -873,7 +873,7 @@ export const tvmData: ModuleSectionContent = {
         'Because the security pays annually, you MUST discount its cash flows at the bank’s EAR = (1.02)^4 - 1 = 8.243216%, NOT 8.0%!',
         'Perpetuity PV = PMT / I.',
       ],
-      calculatorKeystrokes: 'EAR = 1.02^4 − 1 = 8.243216% → PV = 50×[(1−1.082432^-4)/0.082432] + 1000/1.082432^4 = $893.26',
+      manualFormula: 'EAR = 1.02^4 − 1 = 8.243216% → PV = 50×[(1−1.082432^-4)/0.082432] + 1000/1.082432^4 = $893.26',
       solutionSteps: [
         {
           label: 'Part A: Convert Quarterly Bank Rate to EAR, Then Price Security',

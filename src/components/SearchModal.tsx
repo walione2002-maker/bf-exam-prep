@@ -3,7 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
-  Calculator,
+  BookOpenCheck,
   FileSpreadsheet,
   Search,
   X,
@@ -186,7 +186,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                       <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                     )}
                     {hit.kind === 'Formula Sheet' && (
-                      <Calculator className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                      <BookOpenCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                     )}
                   </div>
                   <div className="min-w-0">

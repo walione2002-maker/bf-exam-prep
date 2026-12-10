@@ -42,7 +42,7 @@ export const MODULES_META: ModuleMeta[] = [
       'annuity due',
       'perpetuity',
       'ear',
-      'eff%',
+      'effective annual rate',
       'apr',
       'semiannual',
       'quarterly',
@@ -228,7 +228,7 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Manual Formula Sheet & Solving Guide',
     shortTitle: 'Formula Sheet',
     subtitle:
-      'Complete KaTeX equation reference from Appendix C plus step-by-step manual algebraic solving tricks & live Formula Lab presets',
+      'Complete KaTeX equation reference from Appendix C plus step-by-step manual algebraic solving tricks & 5-chapter Formula Lab sheet',
     tier: 'practice',
     chapterRef: 'Appendix C + Formulas',
     keywords: ['formula', 'cheat sheet', 'manual', 'interpolation', 'appendix c', 'equations'],

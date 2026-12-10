@@ -75,7 +75,7 @@ export interface WorkedExampleBlock {
   givenData: string[];
   steps: WorkedStep[];
   finalAnswer: string;
-  calculatorKeystrokes?: string;
+  manualFormula?: string;
 }
 
 export type AnswerUnit = '$' | '%' | 'yrs' | 'x' | 'ratio' | 'shares' | '';
@@ -103,7 +103,7 @@ export interface PracticeProblemBlock {
   };
   parts: NumericalInputPart[];
   hints: string[];
-  calculatorKeystrokes?: string;
+  manualFormula?: string;
   solutionSteps: WorkedStep[];
 }
 
@@ -118,7 +118,7 @@ export interface ConceptWalkthrough {
   scenario: string;
   steps: WorkedStep[];
   finalAnswer: string;
-  calculatorKeystrokes?: string;
+  manualFormula?: string;
 }
 
 export interface ConceptQuickMcq {
@@ -194,7 +194,7 @@ export interface MockExamQuestion {
   };
   parts: NumericalInputPart[];
   hints: string[];
-  calculatorKeystrokes?: string;
+  manualFormula?: string;
   solutionSteps: WorkedStep[];
   rubricCriteria: string[];
 }
@@ -259,10 +259,9 @@ export interface CheatSheetCard {
   chapterRef: string;
   description: string;
   formulas: { label: string; latex: string; note?: string }[];
-  calcPreset?: {
-    tab: 'tvm' | 'cf' | 'wacc';
+  formulaLabPage?: {
+    chapterPage: 1 | 2 | 3 | 4 | 5;
     label: string;
-    payload: Record<string, unknown>;
   };
 }
 

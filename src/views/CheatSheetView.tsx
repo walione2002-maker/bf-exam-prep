@@ -1,18 +1,16 @@
-import { BookOpen, PlayCircle, Table2 } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Table2 } from 'lucide-react';
 import { MathBlock } from '../components/MathBlock';
+import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import {
-  CALCULATOR_CHECKLIST_ROWS,
   CHEAT_SHEET_CARDS,
+  MANUAL_SOLVING_ROWS,
 } from '../data/modules/cheatSheetData';
 
 interface CheatSheetViewProps {
-  onOpenPresetInCalc: (preset: {
-    tab: 'tvm' | 'cf' | 'wacc';
-    payload: Record<string, unknown>;
-  }) => void;
+  onOpenChapterInLab: (page: FormulaLabPageNumber) => void;
 }
 
-export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
+export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
   return (
     <div className="w-full min-w-0 space-y-8 pb-16">
       <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 sm:p-7 space-y-2.5">
@@ -26,7 +24,7 @@ export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
         <p className="text-base text-slate-600 dark:text-zinc-300 max-w-4xl leading-[1.75]">
           Review every verified formula from Brigham &amp; Ehrhardt 16e Appendix C plus how to solve rates, periods, bond YTMs, and IRRs by hand without any financial calculator. Click{' '}
           <strong className="text-emerald-700 dark:text-emerald-300">Open in Formula Lab</strong>{' '}
-          on any card to check your manual substitutions!
+          on any chapter card to open its full Formula Lab chapter page!
         </p>
       </div>
 
@@ -48,13 +46,13 @@ export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
-              {CALCULATOR_CHECKLIST_ROWS.map((row, idx) => (
+              {MANUAL_SOLVING_ROWS.map((row, idx) => (
                 <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-zinc-900/50">
                   <td className="px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">
                     {row.topic}
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed">
-                    {row.keystrokes}
+                    {row.manualMethod}
                   </td>
                   <td className="px-4 py-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">
                     {row.trapToWatch}
@@ -88,19 +86,14 @@ export function CheatSheetView({ onOpenPresetInCalc }: CheatSheetViewProps) {
                 </p>
               </div>
 
-              {card.calcPreset && (
+              {card.formulaLabPage && (
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenPresetInCalc({
-                      tab: card.calcPreset!.tab,
-                      payload: card.calcPreset!.payload,
-                    })
-                  }
+                  onClick={() => onOpenChapterInLab(card.formulaLabPage!.chapterPage)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 border border-emerald-200 dark:border-emerald-500/35 text-xs font-semibold text-emerald-700 dark:text-emerald-200 cursor-pointer"
                 >
-                  <PlayCircle className="w-3.5 h-3.5" />
-                  <span>{card.calcPreset.label}</span>
+                  <BookOpenCheck className="w-3.5 h-3.5" />
+                  <span>{card.formulaLabPage.label}</span>
                 </button>
               )}
             </div>

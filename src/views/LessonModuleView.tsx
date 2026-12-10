@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   BookOpen,
-  Calculator,
+  BookOpenCheck,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -9,6 +9,7 @@ import {
   Lightbulb,
   Table2,
 } from 'lucide-react';
+import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import { ConceptPracticeBox } from '../components/ConceptPracticeBox';
 import { MathBlock } from '../components/MathBlock';
 import { NumericalPracticeCard } from '../components/NumericalPracticeCard';
@@ -23,12 +24,20 @@ import type { ModuleSectionContent } from '../types';
 
 interface LessonModuleViewProps {
   content: ModuleSectionContent;
-  onOpenCalculator: () => void;
+  onOpenFormulaLab: (page?: FormulaLabPageNumber) => void;
 }
+
+const MODULE_PAGE_MAP: Partial<Record<string, FormulaLabPageNumber>> = {
+  tvm: 1,
+  'risk-return': 2,
+  'stocks-valuation': 3,
+  'cost-of-capital': 4,
+  'capital-budgeting': 5,
+};
 
 export function LessonModuleView({
   content,
-  onOpenCalculator,
+  onOpenFormulaLab,
 }: LessonModuleViewProps) {
   const { progress, toggleLessonComplete, recordTaskPass } = useProgress();
   const [showSimulator, setShowSimulator] = useState(false);
@@ -276,9 +285,9 @@ export function LessonModuleView({
                 <span className="font-semibold text-emerald-700 dark:text-emerald-400">
                   Final Answer: {concept.walkthrough.finalAnswer}
                 </span>
-                {concept.walkthrough.calculatorKeystrokes && (
+                {concept.walkthrough.manualFormula && (
                   <span className="text-slate-500 dark:text-zinc-400">
-                    Manual Shortcut: {concept.walkthrough.calculatorKeystrokes}
+                    Manual Formula: {concept.walkthrough.manualFormula}
                   </span>
                 )}
               </div>
@@ -313,10 +322,10 @@ export function LessonModuleView({
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={onOpenCalculator}
+                  onClick={() => onOpenFormulaLab(MODULE_PAGE_MAP[content.id])}
                   className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                 >
-                  <Calculator className="w-3.5 h-3.5" /> Open Formula Lab
+                  <BookOpenCheck className="w-3.5 h-3.5" /> Open Formula Lab
                 </button>
                 <button
                   type="button"

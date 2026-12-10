@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Award, Calculator, CheckCircle2, Clock, FileText, ShieldCheck } from 'lucide-react';
+import { Award, BookOpenCheck, CheckCircle2, Clock, FileText, ShieldCheck } from 'lucide-react';
 import { ExamTimer } from '../components/ExamTimer';
 import { NumericalPracticeCard } from '../components/NumericalPracticeCard';
 import { MOCK_EXAMS } from '../data/modules/mockExamsData';
 import { useProgress } from '../hooks/useProgress';
 
 interface MockFinalsViewProps {
-  onOpenCalculator: () => void;
+  onOpenFormulaLab: () => void;
 }
 
-export function MockFinalsView({ onOpenCalculator }: MockFinalsViewProps) {
+export function MockFinalsView({ onOpenFormulaLab }: MockFinalsViewProps) {
   const { progress, recordMockScore } = useProgress();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [questionScores, setQuestionScores] = useState<Record<string, number>>({});
@@ -81,10 +81,10 @@ export function MockFinalsView({ onOpenCalculator }: MockFinalsViewProps) {
         <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end">
           <button
             type="button"
-            onClick={onOpenCalculator}
+            onClick={onOpenFormulaLab}
             className="min-h-[42px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/35 text-xs font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
           >
-            <Calculator className="w-4 h-4" />
+            <BookOpenCheck className="w-4 h-4" />
             <span>Open Formula Lab</span>
           </button>
           <ExamTimer initialSeconds={exam.durationMinutes * 60} />
@@ -219,7 +219,7 @@ export function MockFinalsView({ onOpenCalculator }: MockFinalsViewProps) {
               givenTable={q.givenTable}
               parts={q.parts}
               hints={q.hints}
-              calculatorKeystrokes={q.calculatorKeystrokes}
+              manualFormula={q.manualFormula}
               solutionSteps={q.solutionSteps}
               bestScore={questionScores[q.id]}
               onPassScore={handleQuestionVerify}

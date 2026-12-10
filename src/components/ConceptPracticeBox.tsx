@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  Calculator,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  FileText,
   HelpCircle,
   Lightbulb,
   RotateCcw,
@@ -382,10 +382,10 @@ export function ConceptPracticeBox({
                 <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Worked Solution
                 </span>
-                {numerical.calculatorKeystrokes && (
+                {numerical.manualFormula && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
-                    <Calculator className="w-3 h-3" />
-                    Manual Setup: {numerical.calculatorKeystrokes}
+                    <FileText className="w-3 h-3" />
+                    Manual Formula: {numerical.manualFormula}
                   </span>
                 )}
               </div>

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  Calculator,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  FileText,
   HelpCircle,
   Lightbulb,
   RotateCcw,
@@ -25,7 +25,7 @@ interface NumericalPracticeCardProps {
   };
   parts: NumericalInputPart[];
   hints: string[];
-  calculatorKeystrokes?: string;
+  manualFormula?: string;
   solutionSteps: WorkedStep[];
   bestScore?: number;
   onPassScore?: (id: string, scorePct: number) => void;
@@ -47,7 +47,7 @@ export function NumericalPracticeCard({
   givenTable,
   parts,
   hints,
-  calculatorKeystrokes,
+  manualFormula,
   solutionSteps,
   bestScore,
   onPassScore,
@@ -283,10 +283,10 @@ export function NumericalPracticeCard({
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
                 Complete Step-by-Step Solution
               </span>
-              {calculatorKeystrokes && (
+              {manualFormula && (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300">
-                  <Calculator className="w-3 h-3" />
-                  Manual Formula Setup: {calculatorKeystrokes}
+                  <FileText className="w-3 h-3" />
+                  Manual Formula: {manualFormula}
                 </span>
               )}
             </div>

@@ -112,7 +112,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'NPV = +$409 · PI = 1.024 → Accept',
-        calculatorKeystrokes: 'NPV = −17,100 + 5,100 × [1 − 1.14^(-5)] / 0.14 = −17,100 + 17,508.71 = $408.71',
+        manualFormula: 'NPV = −17,100 + 5,100 × [1 − 1.14^(-5)] / 0.14 = −17,100 + 17,508.71 = $408.71',
       },
       commonMistake: {
         trap: 'Including CF_0 INSIDE the future-cash-flow numerator of PI, OR choosing higher PI over higher NPV on mutually exclusive scale differences',
@@ -147,7 +147,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
             'PVIFA(11%, 7) = [1 - 1.11^(-7)] / 0.11 = 4.712196. Multiply by $9,000 to get PV of inflows = $42,409.77.',
             'PI = PV(inflows) / Cost = $42,409.77 / $40,000 (or 1 + 2,409.77 / 40,000).',
           ],
-          calculatorKeystrokes: 'NPV = −40,000 + 9,000 × [1 − 1.11^(-7)] / 0.11 = −40,000 + 42,409.77 = $2,409.77',
+          manualFormula: 'NPV = −40,000 + 9,000 × [1 − 1.11^(-7)] / 0.11 = −40,000 + 42,409.77 = $2,409.77',
           solutionSteps: [
             {
               label: 'a. Discount 7-Year $9,000 Annuity at 11%',
@@ -200,7 +200,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'IRRs tie at 18% · Pick Electric Forklift ($3,861 > $3,057 NPV)',
-        calculatorKeystrokes: 'Set PVIFA(r, 6) = 17,500/5,000 = 3.50 → test 18%: [1 − 1.18^(-6)]/0.18 = 3.4976 ≈ 3.50 → IRR ≈ 18.00%',
+        manualFormula: 'Set PVIFA(r, 6) = 17,500/5,000 = 3.50 → test 18%: [1 − 1.18^(-6)]/0.18 = 3.4976 ≈ 3.50 → IRR ≈ 18.00%',
       },
       commonMistake: {
         trap: 'Claiming a higher WACC lowers a project’s IRR, OR picking small high-IRR projects over larger higher-NPV projects',
@@ -235,7 +235,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
             'Part A: Set 40,000 = 9,000 × PVIFA(IRR, 7) → PVIFA = 4.4444; test r = 12% (4.5638) & r = 13% (4.4226) and interpolate.',
             'Part B: -22,000 + 6,290 × [1 - 1.12^(-6)] / 0.12.',
           ],
-          calculatorKeystrokes: 'PVIFA(IRR,7) = 40,000/9,000 = 4.4444 → 12% (4.5638) & 13% (4.4226) → 12% + (0.1194/0.1412)% = 12.84%',
+          manualFormula: 'PVIFA(IRR,7) = 40,000/9,000 = 4.4444 → 12% (4.5638) & 13% (4.4226) → 12% + (0.1194/0.1412)% = 12.84%',
           solutionSteps: [
             {
               label: 'a. Compute IRR of 7-Year $9,000 Annuity',
@@ -289,7 +289,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
           },
         ],
         finalAnswer: 'Crossover Rate = 6.2% · Conflict for any WACC < 6.2%',
-        calculatorKeystrokes: 'Test NPV_Δ at 6% (−$14.85) & 7% (+$51.63) → interpolate 6% + [14.85/(14.85+51.63)]×1% = 6.22% (~6.2%)',
+        manualFormula: 'Test NPV_Δ at 6% (−$14.85) & 7% (+$51.63) → interpolate 6% + [14.85/(14.85+51.63)]×1% = 6.22% (~6.2%)',
       },
       commonMistake: {
         trap: 'Thinking NPV and IRR conflict whenever two projects are mutually exclusive (even if WACC > Crossover Rate)',
@@ -325,7 +325,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
             'Notice Project B has NPV_B(10%) = $372.37 (A wins at 10%) and NPV_B(17%) = $173.70 (B wins at 17%)—confirming they cross between 10% and 17%!',
             'Compute ΔCF = CF_A - CF_B = [250, -738, -429, -360, +890, +610, +780, -535] and find its IRR!',
           ],
-          calculatorKeystrokes: 'NPV_Δ(10%) = +$106.46 & NPV_Δ(17%) = −$39.94 → narrow/interpolate ΔCF NPV = 0 to Crossover = 14.76%',
+          manualFormula: 'NPV_Δ(14%) = +$14.86 & NPV_Δ(15%) = −$4.60 → interpolate 14% + [14.86/(14.86+4.60)]×1% = 14.76%',
           solutionSteps: [
             {
               label: 'a & b. Evaluate NPV_A at 10% vs. 17%',
@@ -333,9 +333,9 @@ export const capitalBudgetingData: ModuleSectionContent = {
               formulaLatex: '\\text{NPV}_A(10\\%) = \\$478.83, \\qquad \\text{NPV}_A(17\\%) = \\$133.76',
             },
             {
-              label: 'c. Incremental Cash-Flow IRR (Crossover Rate)',
-              detail: 'IRR(CF_A - CF_B) = 14.76%. Choose A below 14.76%, B between 14.76% and 25.8%.',
-              formulaLatex: '\\text{Crossover Rate} = \\text{IRR}(CF_A - CF_B) = 14.76\\%',
+              label: 'c. Incremental Cash-Flow IRR (Manual Interpolation)',
+              detail: 'ΔCF = CF_A − CF_B = [250, -738, -429, -360, +890, +610, +780, -535]. Test 14% (+$14.86) and 15% (-$4.60) → 14% + [14.86 / (14.86 + 4.60)] × 1% = 14.76%.',
+              formulaLatex: '\\text{Crossover} \\approx 14\\% + \\frac{14.86}{14.86 + 4.60}(1\\%) = 14.76\\%',
             },
           ],
         },
@@ -750,9 +750,9 @@ export const capitalBudgetingData: ModuleSectionContent = {
           formulaLatex: 'NPV_X = \\$966.01, \\quad PI_X = \\frac{10,966.01}{10,000} = 1.097',
         },
         {
-          label: 'IRR, MIRR & Crossover Rate',
-          detail: 'TV_X = 6500(1.12)^3 + 3000(1.12)^2 + 3000(1.12) + 1000 = $17,255.23 → MIRR = (17,255.23/10,000)^(1/4) - 1 = 14.61%.',
-          formulaLatex: 'IRR_X = 18.0\\%, \\quad MIRR_X = 14.61\\%, \\quad \\text{Crossover} = 6.2\\%',
+          label: 'IRR, MIRR & Crossover Rate (Manual Interpolation)',
+          detail: 'IRR_X: test 18% (NPV = +$4.71) & 19% (-$140.40) → 18% + [4.71/(4.71+140.40)]×1% = 18.03% (~18.0%). TV_X = 6500(1.12)^3 + 3000(1.12)^2 + 3000(1.12) + 1000 = $17,255.23 → MIRR = (17,255.23/10,000)^(1/4) - 1 = 14.61%. Crossover ΔCF = [0, 3000, -500, -500, -2500]: test 6% (-$14.85) & 7% (+$51.63) → 6% + [14.85/(14.85+51.63)]×1% = 6.22%.',
+          formulaLatex: 'IRR_X \\approx 18.0\\%, \\quad MIRR_X = 14.61\\%, \\quad \\text{Crossover} = 6.2\\%',
         },
       ],
     },
@@ -783,9 +783,9 @@ export const capitalBudgetingData: ModuleSectionContent = {
           formulaLatex: 'NPV_A = \\$12.74\\text{M}, \\quad NPV_B = \\$11.55\\text{M}',
         },
         {
-          label: 'Crossover Rate & MIRR_A',
-          detail: 'IRR(A - B) = IRR([0, -15, 0, +7, +14]) = 13.53%. TV_A = 5(1.1)^3 + 10(1.1)^2 + 15(1.1) + 20 = $55.255M.',
-          formulaLatex: 'MIRR_A = \\left(\\frac{55.255}{25}\\right)^{1/4} - 1 = 21.93\\%',
+          label: 'Crossover Rate (Manual Interpolation) & MIRR_A',
+          detail: 'ΔCF = CF_A - CF_B = [0, -15, 0, +7, +14]: test 13% (NPV_Δ = +$0.163M) & 14% (NPV_Δ = -$0.144M) → 13% + [0.163/(0.163+0.144)]×1% = 13.53%. TV_A = 5(1.1)^3 + 10(1.1)^2 + 15(1.1) + 20 = $55.255M.',
+          formulaLatex: 'r_{\\text{cross}} = 13\\% + \\frac{0.163}{0.163 + 0.144}(1\\%) = 13.53\\%, \\quad MIRR_A = \\left(\\frac{55.255}{25}\\right)^{1/4} - 1 = 21.93\\%',
         },
       ],
     },

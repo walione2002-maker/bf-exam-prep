@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRight,
-  Calculator,
+  BookOpenCheck,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -23,7 +23,7 @@ import type { ModuleId } from '../types';
 
 interface CommandCenterViewProps {
   onNavigate: (id: ModuleId) => void;
-  onOpenCalculator: () => void;
+  onOpenFormulaLab: () => void;
 }
 
 const THREE_HOUR_STRATEGY = [
@@ -67,7 +67,7 @@ const THREE_HOUR_STRATEGY = [
 
 export function CommandCenterView({
   onNavigate,
-  onOpenCalculator,
+  onOpenFormulaLab,
 }: CommandCenterViewProps) {
   const { progress, readinessPercent, resetProgress } = useProgress();
   const [showMapping, setShowMapping] = useState(false);
@@ -120,10 +120,10 @@ export function CommandCenterView({
             </button>
             <button
               type="button"
-              onClick={onOpenCalculator}
+              onClick={onOpenFormulaLab}
               className="min-h-[42px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#111114] hover:bg-slate-100 dark:hover:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
             >
-              <Calculator className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <BookOpenCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>Formula Lab</span>
             </button>
           </div>

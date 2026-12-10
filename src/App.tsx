@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FinancialCalcDrawer } from './components/FinancialCalcDrawer';
+import { FormulaLabDrawer } from './components/FormulaLabDrawer';
+import type { FormulaLabPageNumber } from './data/formulaLabData';
 import { SearchModal } from './components/SearchModal';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
@@ -20,11 +21,8 @@ function AppShell() {
   const [focusMode, setFocusMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [calcOpen, setCalcOpen] = useState(false);
-  const [calcPreset, setCalcPreset] = useState<{
-    tab: 'tvm' | 'cf' | 'wacc';
-    payload?: Record<string, unknown>;
-  } | null>(null);
+  const [formulaLabOpen, setFormulaLabOpen] = useState(false);
+  const [formulaLabPage, setFormulaLabPage] = useState<FormulaLabPageNumber>(1);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -49,12 +47,17 @@ function AppShell() {
     }
   };
 
-  const openCalculator = (preset?: {
-    tab: 'tvm' | 'cf' | 'wacc';
-    payload?: Record<string, unknown>;
-  }) => {
-    setCalcPreset(preset ?? null);
-    setCalcOpen(true);
+  const MODULE_TO_LAB_PAGE: Partial<Record<ModuleId, FormulaLabPageNumber>> = {
+    tvm: 1,
+    'risk-return': 2,
+    'stocks-valuation': 3,
+    'cost-of-capital': 4,
+    'capital-budgeting': 5,
+  };
+
+  const openFormulaLab = (page?: FormulaLabPageNumber) => {
+    setFormulaLabPage(page ?? MODULE_TO_LAB_PAGE[activeModule] ?? 1);
+    setFormulaLabOpen(true);
   };
 
   const lessonContent = LESSON_MAP[activeModule];
@@ -79,29 +82,29 @@ function AppShell() {
           onToggleFocusMode={() => setFocusMode((f) => !f)}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
-          onOpenCalculator={() => openCalculator()}
+          onOpenFormulaLab={() => openFormulaLab()}
         />
 
         <main className="flex-1 w-full max-w-none min-w-0 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
           {activeModule === 'command-center' && (
             <CommandCenterView
               onNavigate={handleSelectModule}
-              onOpenCalculator={() => openCalculator()}
+              onOpenFormulaLab={() => openFormulaLab()}
             />
           )}
           {lessonContent && (
             <LessonModuleView
               content={lessonContent}
-              onOpenCalculator={() => openCalculator()}
+              onOpenFormulaLab={(page) => openFormulaLab(page)}
             />
           )}
           {activeModule === 'mock-finals' && (
-            <MockFinalsView onOpenCalculator={() => openCalculator()} />
+            <MockFinalsView onOpenFormulaLab={() => openFormulaLab()} />
           )}
           {activeModule === 'trap-hunter' && <TrapHunterView />}
           {activeModule === 'concept-quiz' && <ConceptQuizView />}
           {activeModule === 'cheat-sheet' && (
-            <CheatSheetView onOpenPresetInCalc={(preset) => openCalculator(preset)} />
+            <CheatSheetView onOpenChapterInLab={(page) => openFormulaLab(page)} />
           )}
         </main>
       </div>
@@ -112,11 +115,14 @@ function AppShell() {
         onNavigate={handleSelectModule}
       />
 
-      <FinancialCalcDrawer
-        open={calcOpen}
-        onClose={() => setCalcOpen(false)}
-        preset={calcPreset}
-      />
+      {formulaLabOpen && (
+        <FormulaLabDrawer
+          key={formulaLabPage}
+          open={formulaLabOpen}
+          onClose={() => setFormulaLabOpen(false)}
+          initialPage={formulaLabPage}
+        />
+      )}
     </div>
   );
 }

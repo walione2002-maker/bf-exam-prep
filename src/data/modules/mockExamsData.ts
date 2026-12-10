@@ -46,7 +46,7 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           'Monthly rate = 9%/12 = 0.75% (0.0075) per month for N = 180 months. Month 1 interest = $120,000 × 0.0075.',
           'Start-of-year (Annuity Due) PMT = Ordinary PMT / (1 + 0.08).',
         ],
-        calculatorKeystrokes: 'PMT = 120000 / [(1 - 1.0075^-180) / 0.0075] = $1,217.12',
+        manualFormula: 'PMT = 120000 / [(1 - 1.0075^-180) / 0.0075] = $1,217.12',
         solutionSteps: [
           {
             label: 'a–c. Mortgage Payment, Month 1 Interest & EAR',
@@ -157,7 +157,7 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           'Semiannual bond equation: $913.50 = $35×PVIFA(r_semi, 30) + $1,000/(1+r_semi)^30. Check r_semi = 4.00% → r_d = 8.00%.',
           'Preferred: $4.00 / [$46.00(1 - 0.04)] with NO tax deduction!',
         ],
-        calculatorKeystrokes: 'Approx YTM_semi = [35 + (1000-913.5)/30] / [(1000+2×913.5)/3] = 4.01% → verify 4.00% exactly → r_d = 8.00%',
+        manualFormula: 'Approx YTM_semi = [35 + (1000-913.5)/30] / [(1000+2×913.5)/3] = 4.01% → verify 4.00% exactly → r_d = 8.00%',
         solutionSteps: [
           {
             label: 'a–b. Bond YTM & 21% Tax Shield',
@@ -195,18 +195,24 @@ export const MOCK_EXAMS: MockExamSpec[] = [
         ],
         hints: [
           'Notice at WACC = 10% (< Crossover 12.58%), NPV ranks Beta ($5,643.74) > Alpha ($4,119.60) while IRR ranks Alpha (14.79%) > Beta (13.92%)!',
-          'Crossover rate = IRR(CF_Beta - CF_Alpha) = IRR([0, -18500, -9500, +3500, +34500]).',
+          'Crossover rate: compute ΔCF = CF_Beta - CF_Alpha = [0, -18500, -9500, +3500, +34500], test 12% (+$325.41) & 13% (-$226.40) and linearly interpolate!',
         ],
+        manualFormula: 'IRR_A: 14% (+$642.00) & 15% (−$164.88) → 14.80% | Cross: 12% (+$325.41) & 13% (−$226.40) → 12.59%',
         solutionSteps: [
           {
-            label: 'a–d. NPVs & IRRs (The Ranking Conflict)',
-            detail: 'NPV_Alpha = $4,119.60 (IRR 14.79%) vs NPV_Beta = $5,643.74 (IRR 13.92%). Always choose Beta for higher NPV!',
+            label: 'a–b. Term-by-Term NPVs at 10% WACC',
+            detail: 'NPV_Alpha = -50000 + 26500/1.1 + 21500/1.1^2 + 9500/1.1^3 + 7500/1.1^4 = $4,119.60. NPV_Beta = -50000 + 8000/1.1 + 12000/1.1^2 + 13000/1.1^3 + 42000/1.1^4 = $5,643.74. Choose Beta!',
             formulaLatex: 'NPV_B = \\$5,643.74 > NPV_A = \\$4,119.60',
           },
           {
-            label: 'e–g. MIRR_Beta, Crossover Rate & Payback_Alpha',
-            detail: 'TV_Beta = 8000(1.1)^3 + 12000(1.1)^2 + 13000(1.1) + 42000 = $81,468.00. Alpha recovers $48,000 in 2 yrs → 2 + 2000/9500 = 2.21 yrs.',
-            formulaLatex: 'MIRR_B = \\left(\\frac{81,468}{50,000}\\right)^{1/4}-1 = 12.98\\%, \\quad r_{\\text{cross}} = 12.58\\%',
+            label: 'c–d. Manual IRR via Trial Rates & Linear Interpolation',
+            detail: 'Alpha: NPV(14%) = +$642.00, NPV(15%) = -$164.88 → 14% + [642/(642+164.88)]×1% = 14.80% (exact 14.79%). Beta: NPV(13%) = +$1,246.44, NPV(14%) = -$106.84 → 13% + [1246.44/(1246.44+106.84)]×1% = 13.92%.',
+            formulaLatex: 'IRR_A \\approx 14.79\\%, \\qquad IRR_B \\approx 13.92\\%',
+          },
+          {
+            label: 'e–g. MIRR_Beta, Manual Crossover Rate & Payback_Alpha',
+            detail: 'TV_Beta = 8000(1.1)^3 + 12000(1.1)^2 + 13000(1.1) + 42000 = $81,468.00 → MIRR_B = (81,468/50,000)^(1/4) - 1 = 12.98%. Crossover ΔCF = [0,-18500,-9500,3500,34500]: NPV_Δ(12%) = +$325.41, NPV_Δ(13%) = -$226.40 → 12% + [325.41/(325.41+226.40)]×1% = 12.59% (exact 12.58%). Payback_Alpha = 2 + 2000/9500 = 2.21 yrs.',
+            formulaLatex: 'MIRR_B = 12.98\\%, \\quad r_{\\text{cross}} = 12.58\\%',
           },
         ],
         rubricCriteria: [
@@ -427,7 +433,7 @@ export const MOCK_EXAMS: MockExamSpec[] = [
           'N = 36, I_PER = 18%/12 = 1.50% per month.',
           'Remaining balance after 12 months = PMT × PVIFA(1.5%, 24 remaining months)!',
         ],
-        calculatorKeystrokes: 'PMT = 50000 / [(1 - 1.015^-36)/0.015] = $1,807.62 → Bal_12 = 1807.62×PVIFA(1.5%,24)',
+        manualFormula: 'PMT = 50000 / [(1 - 1.015^-36)/0.015] = $1,807.62 → Bal_12 = 1807.62×PVIFA(1.5%,24)',
         solutionSteps: [
           {
             label: 'a–d. Monthly Payment, Remaining Balance & Year-1 Interest',
@@ -538,13 +544,20 @@ export const MOCK_EXAMS: MockExamSpec[] = [
         ],
         hints: [
           'TV = 40000(1.15)^3 + 45000(1.15)^2 + 35000(1.15) + 25000 = $185,596.25.',
+          'For IRR manually: test r = 18% (NPV = +$413.41) and r = 19% (NPV = -$1,372.87), then linearly interpolate!',
           'PI = (100,000 + NPV) / 100,000.',
         ],
+        manualFormula: 'IRR: 18% (+$413.41) & 19% (−$1,372.87) → 18% + [413.41/(413.41+1372.87)]×1% = 18.23%',
         solutionSteps: [
           {
-            label: 'a–e. All 5 Capital Budgeting Metrics',
-            detail: 'NPV = $6,115.97 > 0 → Accept! IRR = 18.23%, MIRR = (185,596.25/100,000)^(1/4)-1 = 16.72%, PI = 1.061, Payback = 2 + 15/35 = 2.43 yrs.',
-            formulaLatex: 'NPV = \\$6,115.97, \\quad IRR = 18.23\\%, \\quad MIRR = 16.72\\%',
+            label: 'a, c, d & e. NPV, MIRR, PI & Payback',
+            detail: 'NPV = -100000 + 40000/1.15 + 45000/1.15^2 + 35000/1.15^3 + 25000/1.15^4 = $6,115.97 > 0 → Accept! MIRR = (185,596.25/100,000)^(1/4)-1 = 16.72%, PI = 106,115.97/100,000 = 1.061, Payback = 2 + 15,000/35,000 = 2.43 yrs.',
+            formulaLatex: 'NPV = \\$6,115.97, \\quad MIRR = 16.72\\%, \\quad PI = 1.061',
+          },
+          {
+            label: 'b. Manual IRR via Linear Interpolation',
+            detail: 'Test r_1 = 18% → NPV_1 = +$413.41; test r_2 = 19% → NPV_2 = -$1,372.87.',
+            formulaLatex: 'IRR \\approx 18\\% + \\frac{413.41}{413.41 + 1,372.87}(1\\%) = 18.23\\%',
           },
         ],
         rubricCriteria: ['NPV & PI (8 pts)', 'IRR & MIRR (8 pts)', 'Payback (4 pts)'],
@@ -666,21 +679,22 @@ export const MOCK_EXAMS: MockExamSpec[] = [
         topicTag: 'Syllabus Ch 10 (16e 9-14 & 9-12)',
         marks: 20,
         prompt:
-          'Part A (9-14): A firm issues 20-year, 9% annual-coupon bonds ($1,000 par) at $1,000 issue price with 10% flotation costs (exceeds 0.25%×20 = 5% de minimis limit, so apply the constant-yield method: pre-tax YTM on $900 net proceeds × (1 - T)). Tax rate T = 25%.\nPart B (9-12): Spencer Supply sells for $60, expects EPS_0 = $5.40, D_1 = $3.60, and investors require r_s = 9%. Assuming retained earnings earn r_s, find expected g_L (%) and next year’s EPS_1 ($).',
+          'Part A (9-14): A firm issues 20-year, 9% annual-coupon bonds ($1,000 par) at $1,000 issue price with 10% flotation costs (exceeds 0.25%×20 = 5% de minimis limit, so apply the constant-yield method: solve pre-tax YTM on $900 net proceeds manually via Approx YTM + linear interpolation, then multiply by (1 - T)). Tax rate T = 25%.\nPart B (9-12): Spencer Supply sells for $60, expects EPS_0 = $5.40, D_1 = $3.60, and investors require r_s = 9%. Assuming retained earnings earn r_s, find expected g_L (%) and next year’s EPS_1 ($).',
         parts: [
           { id: 'rdat', label: 'A. After-tax bond cost with 10% flotation (%)', unit: '%', expected: 7.64, tolerance: 0.06, decimals: 2 },
           { id: 'gl', label: 'B1. Implied constant growth g_L (%)', unit: '%', expected: 3.0, tolerance: 0.05, decimals: 2 },
           { id: 'eps1', label: 'B2. Next year’s expected EPS_1 ($)', unit: '$', expected: 5.562, tolerance: 0.02, decimals: 3 },
         ],
         hints: [
-          'For 9-14: Solve PV = -900, PMT = 90, FV = 1000, N = 20 → pre-tax YTM = 10.187%, then × (1 - 0.25) = 7.64%.',
+          'For 9-14: Set $900 = $90×PVIFA(r_d*, 20) + $1,000/(1+r_d*)^20 → Approx YTM = [90 + (1000-900)/20]/[(1000+900)/2] = 10.00%; test 10% ($914.86) & 10.5% ($876.54), interpolate r_d* = 10.19%, then × (1 - 0.25) = 7.64%.',
           'For 9-12: g_L = r_s - D_1/P_0 = 9% - 3.60/60 = 3%; EPS_1 = 5.40(1.03).',
         ],
+        manualFormula: 'Approx r_d* = 10.00% → 10% ($914.86) & 10.5% ($876.54) → 10.19% × (1−0.25) = 7.64%',
         solutionSteps: [
           {
-            label: 'Part A: Constant Yield Debt Flotation Method (9-14)',
-            detail: 'Net bond proceeds = $1,000(1 - 0.10) = $900. Pre-tax YTM(N=20, PV=-900, PMT=90, FV=1000) = 10.1867%.',
-            formulaLatex: 'r_d(1-T) = 10.1867\\%(1 - 0.25) = 7.64\\%',
+            label: 'Part A: Manual Bond YTM With 10% Flotation (9-14)',
+            detail: 'Net proceeds = $1,000(1 - 0.10) = $900. Approx YTM = [90 + (1000-900)/20]/950 = 10.00%. Test r = 10% ($914.86) and r = 10.5% ($876.54) → 10% + [(914.86-900)/(914.86-876.54)]×0.5% = 10.19% (exact 10.187%).',
+            formulaLatex: 'r_d(1-T) = 10.187\\%(1 - 0.25) = 7.64\\%',
           },
           {
             label: 'Part B: Growth Rate & EPS Projection (9-12)',
@@ -709,13 +723,14 @@ export const MOCK_EXAMS: MockExamSpec[] = [
         ],
         hints: [
           'At 10% WACC, choose Project A ($478.83 > $372.37) EVEN THOUGH Project B has higher IRR (25.8% vs 20.7%) and higher MIRR (17.35% vs 14.91%)—because A has a larger scale of outflows ($1,263.76 PV of costs vs $650)!',
-          'At 17% WACC (> Crossover 14.76%), Project B wins ($173.70 > $133.76).',
+          'Crossover rate: ΔCF = CF_A - CF_B = [250, -738, -429, -360, 890, 610, 780, -535]; test r = 14% (+$14.86) & r = 15% (-$4.60) and linearly interpolate!',
         ],
+        manualFormula: 'Crossover ΔCF: 14% (+$14.86) & 15% (−$4.60) → 14% + [14.86/(14.86+4.60)]×1% = 14.76%',
         solutionSteps: [
           {
-            label: 'a–d. NPV Ranking Reversal at 10% vs 17%',
-            detail: 'At 10%: NPV_A ($478.83) > NPV_B ($372.37). At 17%: NPV_B ($173.70) > NPV_A ($133.76). Crossover rate = 14.76%.',
-            formulaLatex: 'r_{\\text{cross}} = \\text{IRR}(CF_A - CF_B) = 14.76\\%',
+            label: 'a–d & g. NPV Ranking Reversal & Manual Crossover Interpolation',
+            detail: 'At 10%: NPV_A ($478.83) > NPV_B ($372.37). At 17%: NPV_B ($173.70) > NPV_A ($133.76). For ΔCF = CF_A - CF_B: NPV_Δ(14%) = +$14.86, NPV_Δ(15%) = -$4.60 → 14% + [14.86/(14.86+4.60)]×1% = 14.76%.',
+            formulaLatex: 'r_{\\text{cross}} = 14\\% + \\frac{14.86}{14.86 + 4.60}(1\\%) = 14.76\\%',
           },
           {
             label: 'e–f. MIRR_A and MIRR_B (Scale Warning!)',
