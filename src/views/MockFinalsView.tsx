@@ -95,7 +95,7 @@ export function MockFinalsView({ onOpenFormulaLab }: MockFinalsViewProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT COLUMN: Sticky Blueprint, Pacing & Rubric */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
-          <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 space-y-4">
+          <div className="rounded-xl border border-amber-200/80 dark:border-amber-500/25 border-t-4 border-t-amber-500 bg-white dark:bg-[#111520] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">
                 {exam.totalMarks} Marks · {exam.durationMinutes} Mins (3 Hours)

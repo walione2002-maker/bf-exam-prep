@@ -5,8 +5,8 @@ import { QUIZ_QUESTIONS } from '../data/modules/quizData';
 export function ConceptQuizView() {
   return (
     <div className="w-full min-w-0 space-y-8 pb-16">
-      <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-6 sm:p-7 space-y-2.5">
-        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-mono uppercase tracking-wider">
+      <div className="rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 border-t-4 border-t-indigo-500 bg-white dark:bg-[#111520] p-6 sm:p-7 space-y-2.5">
+        <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-400 text-xs font-mono font-semibold uppercase tracking-wider">
           <HelpCircle className="w-4 h-4" />
           {QUIZ_QUESTIONS.length} Conceptual &amp; Formula Questions
         </div>

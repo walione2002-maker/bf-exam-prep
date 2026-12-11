@@ -11,7 +11,7 @@
   html {
     font-family: var(--font-sans);
     font-size: 16px;
-    background-color: #F8FAFC;
+    background-color: #F4F7FB;
     color: #0F172A;
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
@@ -25,7 +25,7 @@
   }
 
   html.dark {
-    background-color: #09090B;
+    background-color: #0B0D14;
     color: #F4F4F5;
     color-scheme: dark;
   }
@@ -90,7 +90,7 @@ html.dark .katex {
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #09090B;
+  background: #0B0D14;
 }
 
 ::-webkit-scrollbar-thumb {

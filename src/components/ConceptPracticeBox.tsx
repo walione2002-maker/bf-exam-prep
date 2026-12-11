@@ -76,11 +76,11 @@ export function ConceptPracticeBox({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-[#0D0D10] overflow-hidden">
+    <div className="rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 border-t-4 border-t-indigo-500 bg-slate-50/75 dark:bg-[#0D101A] overflow-hidden">
       {/* Header Bar with Clean Switcher */}
-      <div className="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex flex-wrap items-center justify-between gap-2">
+      <div className="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-zinc-800/80 bg-white dark:bg-[#111520] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0" />
           <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200 truncate">
             Practice After Concept: {conceptTitle}
           </span>
@@ -90,9 +90,9 @@ export function ConceptPracticeBox({
           <button
             type="button"
             onClick={() => setActiveTab('mcq')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'mcq'
-                ? 'bg-white dark:bg-[#18181D] text-slate-900 dark:text-white shadow-2xs'
+                ? 'bg-indigo-600 text-white shadow-2xs'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
             }`}
           >
@@ -105,9 +105,9 @@ export function ConceptPracticeBox({
           <button
             type="button"
             onClick={() => setActiveTab('numerical')}
-            className={`px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'numerical'
-                ? 'bg-white dark:bg-[#18181D] text-slate-900 dark:text-white shadow-2xs'
+                ? 'bg-emerald-600 text-white shadow-2xs'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
             }`}
           >

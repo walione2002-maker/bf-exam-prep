@@ -10,7 +10,16 @@ import {
   FORMULA_LAB_CHAPTERS,
   type FormulaLabPageNumber,
 } from '../data/formulaLabData';
+import { getModuleAccent } from '../data/themeAccents';
 import { MathBlock } from './MathBlock';
+
+const LAB_PAGE_MODULE_IDS = [
+  'tvm',
+  'risk-return',
+  'stocks-valuation',
+  'cost-of-capital',
+  'capital-budgeting',
+] as const;
 
 interface FormulaLabDrawerProps {
   open: boolean;
@@ -43,6 +52,9 @@ export function FormulaLabDrawer({
   const currentChapter =
     FORMULA_LAB_CHAPTERS.find((c) => c.pageNumber === activePage) ??
     FORMULA_LAB_CHAPTERS[0];
+  const currentAccent = getModuleAccent(
+    LAB_PAGE_MODULE_IDS[currentChapter.pageNumber - 1] ?? 'tvm'
+  );
 
   const filteredGroups = useMemo(() => {
     const q = filterText.trim().toLowerCase();
@@ -103,6 +115,9 @@ export function FormulaLabDrawer({
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             {FORMULA_LAB_CHAPTERS.map((chap) => {
               const isActive = chap.pageNumber === activePage;
+              const tabAccent = getModuleAccent(
+                LAB_PAGE_MODULE_IDS[chap.pageNumber - 1] ?? 'tvm'
+              );
               return (
                 <button
                   key={chap.pageNumber}
@@ -113,7 +128,7 @@ export function FormulaLabDrawer({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border ${
                     isActive
-                      ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/45'
+                      ? `${tabAccent.badgeBg} ${tabAccent.badgeText}`
                       : 'bg-slate-50 dark:bg-[#09090B] text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-[#27272A] hover:text-slate-900 dark:hover:text-zinc-100'
                   }`}
                 >
@@ -139,12 +154,13 @@ export function FormulaLabDrawer({
         {/* Active Chapter Formula Page Body */}
         <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-6">
           {/* Page Title Banner */}
-          <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-[#27272A] space-y-1.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111520] border border-slate-200 dark:border-[#27272A] space-y-1.5 relative overflow-hidden">
+            <div className={`absolute inset-x-0 top-0 h-1 ${currentAccent.cardTopStripe}`} />
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <span className={`text-[11px] font-mono font-semibold uppercase tracking-wider ${currentAccent.badgeText}`}>
                 Page {currentChapter.pageNumber} of 5 · {currentChapter.chapterBadge}
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400">
+              <span className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${currentAccent.badgeBg} ${currentAccent.badgeText}`}>
                 {currentChapter.groups.reduce((acc, g) => acc + g.items.length, 0)} Formulas
               </span>
             </div>

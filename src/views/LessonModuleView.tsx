@@ -19,6 +19,7 @@ import { StockValuationVisualizer } from '../components/visualizers/StockValuati
 import { TvmTimelineVisualizer } from '../components/visualizers/TvmTimelineVisualizer';
 import { WaccCapitalVisualizer } from '../components/visualizers/WaccCapitalVisualizer';
 import { MODULES_META } from '../data/navigation';
+import { getModuleAccent } from '../data/themeAccents';
 import { useProgress } from '../hooks/useProgress';
 import type { ModuleSectionContent } from '../types';
 
@@ -45,6 +46,7 @@ export function LessonModuleView({
   const [showCapstones, setShowCapstones] = useState(true);
 
   const meta = MODULES_META.find((m) => m.id === content.id);
+  const accent = getModuleAccent(content.id);
   const isCompleted = progress.completedLessons.includes(content.id);
   const concepts = content.conceptSections ?? [];
   const hasSimulator =
@@ -67,12 +69,12 @@ export function LessonModuleView({
       <header className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-10 pb-8 border-b border-slate-200/80 dark:border-zinc-800/80">
         <div className="xl:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+            <span className={`inline-flex items-center px-2.5 py-1 rounded-md border text-xs font-mono font-semibold ${accent.badgeBg} ${accent.badgeText}`}>
               Brigham &amp; Houston 15e ·{' '}
               {meta?.whiteboardRef && meta.whiteboardRef !== meta.chapterRef
                 ? `${meta.whiteboardRef} · ${meta.chapterRef}`
                 : meta?.chapterRef}
-            </div>
+            </span>
             <button
               type="button"
               onClick={() => toggleLessonComplete(content.id)}
@@ -117,9 +119,9 @@ export function LessonModuleView({
                       key={c.id}
                       type="button"
                       onClick={() => scrollToSection(c.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-emerald-500/50 text-xs font-medium text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer"
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 ${accent.cardBorderHover} text-xs font-medium text-slate-700 dark:text-zinc-300 transition-all cursor-pointer`}
                     >
-                      <span className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                      <span className={`font-mono text-[11px] font-bold ${accent.badgeText}`}>
                         {c.number}
                       </span>
                       <span>{c.title}</span>
@@ -133,17 +135,18 @@ export function LessonModuleView({
         </div>
 
         {/* Right Side Hero Anchor: Big-Picture Analogy */}
-        <div className="xl:col-span-5 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-5 sm:p-6 space-y-3">
-          <div className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        <div className="xl:col-span-5 rounded-xl bg-amber-50/55 dark:bg-amber-950/15 border border-amber-200/80 dark:border-amber-500/25 border-t-4 border-t-amber-500 p-5 sm:p-6 space-y-3">
+          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+            <Lightbulb className="w-3.5 h-3.5" />
             Core Intuition · {content.analogy.title}
           </div>
-          <p className="text-sm font-medium text-slate-900 dark:text-zinc-200 leading-relaxed">
+          <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100 leading-relaxed">
             {content.analogy.headline}
           </p>
-          <p className="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-400 leading-[1.75]">
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-zinc-300 leading-[1.75]">
             {content.analogy.paragraphs.join(' ')}
           </p>
-          <div className="pt-2 border-t border-slate-100 dark:border-zinc-800 text-sm font-medium text-slate-800 dark:text-zinc-200">
+          <div className="pt-2.5 border-t border-amber-200/70 dark:border-amber-500/20 text-sm font-semibold text-amber-900 dark:text-amber-200">
             Exam Rule: {content.analogy.takeaway}
           </div>
         </div>
@@ -159,9 +162,9 @@ export function LessonModuleView({
           {/* LEFT 7 COLUMNS: Explanation From Scratch + Formula Legend + Rules + Mistake Warning */}
           <div className="xl:col-span-7 space-y-6 min-w-0">
             <div className="space-y-1.5">
-              <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[11px] font-mono font-semibold ${accent.badgeBg} ${accent.badgeText}`}>
                 Concept {concept.number}
-              </div>
+              </span>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
                 {concept.title}
               </h3>
@@ -171,8 +174,8 @@ export function LessonModuleView({
             </div>
 
             {/* Intuition Paragraphs */}
-            <div className="space-y-3.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+            <div className="space-y-3.5 pl-3.5 border-l-2 border-sky-400/70 dark:border-sky-500/50">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                 1. Why It Works (Intuition From Scratch)
               </h4>
               {concept.intuition.map((para, i) => (
@@ -187,9 +190,9 @@ export function LessonModuleView({
 
             {/* Formula Box + Plain-English Variable Definitions */}
             {concept.formulaLatex && (
-              <div className="rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 space-y-3">
+              <div className="rounded-xl bg-white dark:bg-[#111520] border border-indigo-200/80 dark:border-indigo-500/25 border-t-2 border-t-indigo-500 p-4 sm:p-5 space-y-3">
                 {concept.formulaNote && (
-                  <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+                  <div className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
                     {concept.formulaNote}
                   </div>
                 )}
@@ -200,7 +203,7 @@ export function LessonModuleView({
                   <div className="pt-3 border-t border-slate-100 dark:border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm">
                     {concept.symbolLegend.map((item, idx) => (
                       <div key={idx} className="flex items-baseline gap-2">
-                        <code className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
+                        <code className="font-mono font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
                           {item.symbol}
                         </code>
                         <span className="text-slate-600 dark:text-zinc-400">
@@ -214,8 +217,8 @@ export function LessonModuleView({
             )}
 
             {/* Step-by-Step Manual Rules */}
-            <div className="space-y-3.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+            <div className="space-y-3.5 pl-3.5 border-l-2 border-violet-400/70 dark:border-violet-500/50">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-400">
                 2. How to Solve Manually on Exam Paper (Step-by-Step)
               </h4>
               {concept.deepExplanation.map((para, i) => (
@@ -229,13 +232,13 @@ export function LessonModuleView({
             </div>
 
             {/* Common Mistake Callout */}
-            <div className="pl-4 border-l-2 border-amber-500/70 space-y-1 py-0.5 text-sm sm:text-[15px]">
-              <div className="font-semibold text-slate-800 dark:text-zinc-200">
+            <div className="rounded-r-xl border border-rose-200/80 dark:border-rose-500/25 border-l-4 border-l-rose-500 bg-rose-50/55 dark:bg-rose-950/20 px-4 py-3.5 space-y-1 text-sm sm:text-[15px]">
+              <div className="font-semibold text-rose-900 dark:text-rose-200">
                 Watch out: {concept.commonMistake.trap}
               </div>
-              <p className="text-slate-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">
                 {concept.commonMistake.whyWrong}{' '}
-                <span className="text-slate-800 dark:text-zinc-200 font-medium">
+                <span className="text-emerald-800 dark:text-emerald-300 font-semibold">
                   Fix: {concept.commonMistake.howToAvoid}
                 </span>
               </p>
@@ -244,15 +247,15 @@ export function LessonModuleView({
 
           {/* RIGHT 5 COLUMNS: Worked Textbook Example + Immediate Concept Practice */}
           <div className="xl:col-span-5 xl:sticky xl:top-20 space-y-5 min-w-0">
-            <div className="rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 space-y-4">
+            <div className="rounded-xl bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 border-t-4 border-t-sky-500 p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <BookOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <h4 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-zinc-100">
                     Worked Example: {concept.walkthrough.title}
                   </h4>
                 </div>
-                <span className="text-[11px] font-mono text-slate-400 dark:text-zinc-500">
+                <span className="text-[11px] font-mono text-sky-700 dark:text-sky-400">
                   {concept.walkthrough.sourceRef}
                 </span>
               </div>
@@ -265,9 +268,9 @@ export function LessonModuleView({
                 {concept.walkthrough.steps.map((st, si) => (
                   <div
                     key={si}
-                    className="p-3 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/70 dark:border-zinc-800/80 space-y-1"
+                    className="p-3 rounded-lg bg-slate-50/90 dark:bg-[#0B0E17] border border-slate-200/80 dark:border-zinc-800 space-y-1"
                   >
-                    <div className="text-xs font-mono font-semibold text-slate-800 dark:text-zinc-200">
+                    <div className="text-xs font-mono font-semibold text-sky-700 dark:text-sky-300">
                       {st.label}
                     </div>
                     <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">

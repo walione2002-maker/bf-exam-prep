@@ -43,7 +43,7 @@ export function TrapHunterView() {
   return (
     <div className="w-full min-w-0 space-y-6 sm:space-y-8 pb-16">
       {/* Header & Filter */}
-      <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 sm:gap-5">
+      <div className="rounded-xl border border-rose-200/80 dark:border-rose-500/25 border-t-4 border-t-rose-500 bg-white dark:bg-[#111520] p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 sm:gap-5">
         <div className="space-y-2 max-w-3xl">
           <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 text-xs font-mono uppercase tracking-wider">
             <AlertTriangle className="w-4 h-4" />

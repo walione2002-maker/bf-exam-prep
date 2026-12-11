@@ -63,7 +63,7 @@ function AppShell() {
   const lessonContent = LESSON_MAP[activeModule];
 
   return (
-    <div className="min-h-dvh bg-[#FAFAFA] text-slate-900 dark:bg-[#09090B] dark:text-[#F4F4F5] flex transition-colors duration-150">
+    <div className="min-h-dvh bg-[#F4F7FB] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.07),_rgba(56,189,248,0.05)_45%,_transparent_78%)] text-slate-900 dark:bg-[#0B0D14] dark:bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.09),_rgba(99,102,241,0.06)_48%,_transparent_78%)] dark:text-[#F4F4F5] flex transition-colors duration-150">
       {!focusMode && (
         <Sidebar
           activeModule={activeModule}
