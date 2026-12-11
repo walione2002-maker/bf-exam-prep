@@ -830,5 +830,167 @@ export const tvmData: ModuleSectionContent = {
         },
       ],
     },
+    {
+      id: 'tvm_p4',
+      title: 'Retirement Accumulation, Drawdown & NFL Contract Comparison',
+      sourceRef: 'Brigham & Houston 15e, Ch. 5 · Problems 5-19 & 5-20',
+      difficulty: 'Exam Level',
+      marks: 18,
+      prompt:
+        'Part A (5-19): Starting at age 26, you deposit $8,000 per year (end of year) into an account earning 10% annually. Find your balance at age 65 (39 deposits) and at age 70 (44 deposits), plus the equal end-of-year annual withdrawal you could take over 20 years starting at 65, or over 15 years starting at 70.\n\nPart B (5-20): At a 7% discount rate, an NFL star compares three guaranteed 4-year end-of-year contracts: Contract 1 pays $3.0M/yr in Yrs 1–4; Contract 2 pays $2.0M, $3.0M, $4.5M, $5.5M in Yrs 1–4; Contract 3 pays $7.0M in Yr 1 and $1.0M/yr in Yrs 2–4. Compute the Present Value of the highest-PV option (Contract 2).',
+      parts: [
+        { id: 'tvm_p4_a', label: '5-19: Balance at age 65 (39 yrs)', unit: '$', expected: 3211582.22, tolerance: 250, decimals: 2 },
+        { id: 'tvm_p4_b', label: '5-19: Balance at age 70 (44 yrs)', unit: '$', expected: 5221126.09, tolerance: 350, decimals: 2 },
+        { id: 'tvm_p4_c', label: '5-19: 20-yr annual withdrawal (retire 65)', unit: '$', expected: 377231.24, tolerance: 100, decimals: 2 },
+        { id: 'tvm_p4_d', label: '5-19: 15-yr annual withdrawal (retire 70)', unit: '$', expected: 686441.17, tolerance: 150, decimals: 2 },
+        { id: 'tvm_p4_e', label: '5-20: Contract 2 Present Value @ 7%', unit: '$', expected: 12358739.18, tolerance: 500, decimals: 2 },
+      ],
+      hints: [
+        '5-19: FV_65 = 8,000 × [(1.10^39 - 1) / 0.10]. Then PMT = PV ÷ [(1 - (1 + r)^-N) / r].',
+        '5-20: Discount Contract 2 uneven CFs individually: 2M/1.07 + 3M/1.07^2 + 4.5M/1.07^3 + 5.5M/1.07^4.',
+      ],
+      manualFormula: 'FVA = PMT × [(1+r)^N − 1]/r; PV = Σ CF_t / (1+r)^t',
+      solutionSteps: [
+        {
+          label: 'Part A (5-19): Nest Egg Accumulation & Drawdown',
+          detail: 'FV_39 = 8,000 × 401.44778 = $3,211,582.22; FV_44 = 8,000 × 652.64076 = $5,221,126.09. Withdrawals: 3,211,582.22 / PVIFA(10%, 20) = $377,231.24; 5,221,126.09 / PVIFA(10%, 15) = $686,441.17.',
+          formulaLatex: 'FV_{39} = \\$3,211,582.22, \\quad PMT_{20} = \\$377,231.24',
+        },
+        {
+          label: 'Part B (5-20): NFL Contract PV @ 7%',
+          detail: 'Contract 2 = 2,000,000/1.07 + 3,000,000/1.07^2 + 4,500,000/1.07^3 + 5,500,000/1.07^4 = $12,358,739.18 (beats Contract 1 = $10,161,633.77).',
+          formulaLatex: 'PV_{\\text{C2}} = \\$12,358,739.18',
+        },
+      ],
+    },
+    {
+      id: 'tvm_p5',
+      title: 'Nonannual Annuity Compounding & Auto Loan Maximum Price',
+      sourceRef: 'Brigham & Houston 15e, Ch. 5 · Problems 5-25 & 5-26',
+      difficulty: 'Core',
+      marks: 14,
+      prompt:
+        'Part A (5-25): Find the 5-year future value at 12% nominal APR of: (1) $400 deposited every 6 months (semiannually), and (2) $200 deposited every quarter.\n\nPart B (5-26): You can afford $350/month and put $4,000 cash down on a car. With a 12% nominal APR monthly auto loan (1.0%/month), what is the maximum car price you can afford with (1) a 48-month loan, and (2) a 60-month loan?',
+      parts: [
+        { id: 'tvm_p5_a', label: '5-25: FV of $400 semiannual (5 yrs)', unit: '$', expected: 5272.32, tolerance: 2, decimals: 2 },
+        { id: 'tvm_p5_b', label: '5-25: FV of $200 quarterly (5 yrs)', unit: '$', expected: 5374.07, tolerance: 2, decimals: 2 },
+        { id: 'tvm_p5_c', label: '5-26: Max car price (48-mo loan + $4k down)', unit: '$', expected: 17290.89, tolerance: 5, decimals: 2 },
+        { id: 'tvm_p5_d', label: '5-26: Max car price (60-mo loan + $4k down)', unit: '$', expected: 19734.26, tolerance: 5, decimals: 2 },
+      ],
+      hints: [
+        '5-25: Match i_PER = r_NOM/m and N_total = m × T: 6% for 10 periods vs. 3% for 20 periods.',
+        '5-26: Add your $4,000 down payment to PV(350, 1%/mo, 48 or 60 months).',
+      ],
+      manualFormula: 'Max Price = Down + PMT × [1 − (1 + r/12)^(−N)] / (r/12)',
+      solutionSteps: [
+        {
+          label: 'Part A (5-25): Semiannual vs. Quarterly FV',
+          detail: 'Semi: 400 × [(1.06^10 - 1)/0.06] = $5,272.32. Qtr: 200 × [(1.03^20 - 1)/0.03] = $5,374.07.',
+          formulaLatex: 'FV_{\\text{semi}} = \\$5,272.32, \\quad FV_{\\text{qtr}} = \\$5,374.07',
+        },
+        {
+          label: 'Part B (5-26): Maximum Car Price',
+          detail: '48 mo: 4,000 + 350 × 37.97396 = $17,290.89. 60 mo: 4,000 + 350 × 44.95504 = $19,734.26.',
+          formulaLatex: 'P_{48} = \\$17,290.89, \\quad P_{60} = \\$19,734.26',
+        },
+      ],
+    },
+    {
+      id: 'tvm_p6',
+      title: 'Lottery Payout Comparison, Daily EAR & Fractional-Year Compounding',
+      sourceRef: 'Brigham & Houston 15e, Ch. 5 · Problems 5-21, 5-27 & 5-29',
+      difficulty: 'Exam Level',
+      marks: 16,
+      prompt:
+        'Part A (5-21): A lottery winner chooses among: $62M lump sum today, 10 end-of-year payments of $9.5M (ordinary annuity), or 30 end-of-year payments of $5.6M (ordinary annuity). At a 7% discount rate, find the PV of the 10-year and 30-year annuity options.\n\nPart B (5-27): Bank B pays 1.75% APR compounded daily (365-day year). Compute Bank B’s Effective Annual Rate (EFF%).\n\nPart C (5-29): A bank loans money at 9% nominal APR compounded daily on a 360-day year. What is the effective 90-day borrowing rate?',
+      parts: [
+        { id: 'tvm_p6_a', label: '5-21: PV of $9.5M × 10 yrs (Ordinary @ 7%)', unit: '$', expected: 66724024.64, tolerance: 500, decimals: 2 },
+        { id: 'tvm_p6_b', label: '5-21: PV of $5.6M × 30 yrs (Ordinary @ 7%)', unit: '$', expected: 69490630.63, tolerance: 500, decimals: 2 },
+        { id: 'tvm_p6_c', label: '5-27: Bank B Effective Annual Rate (EFF%)', unit: '%', expected: 1.7654, tolerance: 0.01, decimals: 4 },
+        { id: 'tvm_p6_d', label: '5-29: 90-day effective interest rate', unit: '%', expected: 2.28, tolerance: 0.02, decimals: 2 },
+      ],
+      hints: [
+        '5-21: Both options are end-of-year Ordinary Annuities: PMT × [(1 − (1.07)^−N) / 0.07].',
+        '5-29: Daily periodic rate = 0.09 / 360 = 0.00025; compound for 90 days: (1.00025)^90 − 1.',
+      ],
+      manualFormula: 'PVA = PMT × [1 − (1+r)^(−N)]/r; r_90d = (1 + 0.09/360)^90 − 1',
+      solutionSteps: [
+        {
+          label: 'Part A (5-21): Ordinary Annuity Lottery Options',
+          detail: '10-yr: 9.5M × PVIFA(7%,10) = $66,724,024.64. 30-yr: 5.6M × PVIFA(7%,30) = $69,490,630.63 (best!).',
+          formulaLatex: 'PV_{30} = \\$69,490,630.63 > PV_{10} > \\$62\\text{M}',
+        },
+        {
+          label: 'Parts B & C (5-27 & 5-29): Daily EFF% and 90-Day Rate',
+          detail: '5-27: (1 + 0.0175/365)^365 − 1 = 1.7654%. 5-29: (1 + 0.09/360)^90 − 1 = 2.2752% ≈ 2.28%.',
+          formulaLatex: '\\text{EFF}_{B} = 1.7654\\%, \\quad r_{90\\text{d}} = 2.28\\%',
+        },
+      ],
+    },
+    {
+      id: 'tvm_p7',
+      title: 'Twin Millionaires (Solve for Age) & 6-Year Fund Target',
+      sourceRef: 'Brigham & Houston 15e, Ch. 5 · Problems 5-30 & 5-32',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (5-30): At age 25, twins Allison and Leslie each start with $10,000 and add $5,000/yr at the end of every year. Allison earns 8%; Leslie earns 13%. Find the exact age when each reaches $1,000,000, and how much Allison must deposit each year (starting with the same $10,000 at 25) to reach $1,000,000 at the same age as Leslie.\n\nPart B (5-32): You need $10,000 exactly 6 years from today. You will deposit $1,500 at the end of Years 1 through 5 in an account paying 5%. How much must you deposit at Year 6 to hit $10,000?',
+      parts: [
+        { id: 'tvm_p7_a', label: '5-30: Allison age at $1,000,000', unit: 'yrs', expected: 59.89, tolerance: 0.05, decimals: 2 },
+        { id: 'tvm_p7_b', label: '5-30: Leslie age at $1,000,000', unit: 'yrs', expected: 50.08, tolerance: 0.05, decimals: 2 },
+        { id: 'tvm_p7_c', label: '5-30: Allison annual PMT to tie Leslie', unit: '$', expected: 12649.64, tolerance: 15, decimals: 2 },
+        { id: 'tvm_p7_d', label: '5-32: Required Year-6 final deposit', unit: '$', expected: 1297.13, tolerance: 2, decimals: 2 },
+      ],
+      hints: [
+        '5-30: Use the TVM logarithm formula: (1+r)^N = [FV×r + PMT] / [PV×r + PMT], then N = ln(...)/ln(1+r). Add 25 to N.',
+        '5-32: Compound the 5 deposits of $1,500 one extra year to t=6: FV_5 × 1.05, then subtract from $10,000.',
+      ],
+      manualFormula: 'N = ln((FV·r + PMT)/(PV·r + PMT)) / ln(1+r); Deposit_6 = 10,000 − FV_5(1.05)',
+      solutionSteps: [
+        {
+          label: 'Part A (5-30): Log-Solve for Years & Required PMT',
+          detail: 'Allison: (1.08)^N = (1M×0.08 + 5,000)/(10k×0.08 + 5,000) = 85,000/5,800 → N = 34.89 → age 59.89. Leslie: N = 25.08 → age 50.08. To match at N = 25.08, Allison FV of $10k = 10k(1.08)^25.08 = $68,895 → remaining $931,105 ÷ FVIFA(8%, 25.08) = $12,649.64.',
+          formulaLatex: '\\text{Age}_A = 59.89, \\quad \\text{Age}_L = 50.08, \\quad \\text{PMT}_A = \\$12,649.64',
+        },
+        {
+          label: 'Part B (5-32): Six-Year Target Final Deposit',
+          detail: 'FV at Yr 5 = 1,500 × FVIFA(5%, 5) = $8,288.45. Grown 1 more year to Yr 6: 8,288.45 × 1.05 = $8,702.87. Deposit_6 = 10,000 − 8,702.87 = $1,297.13.',
+          formulaLatex: '\\text{Deposit}_6 = \\$10,000 - \\$8,702.87 = \\$1,297.13',
+        },
+      ],
+    },
+    {
+      id: 'tvm_p8',
+      title: 'Seller-Financing Balloon Mortgage & Credit Card Payoff',
+      sourceRef: 'Brigham & Houston 15e, Ch. 5 · Problems 5-35 & 5-37',
+      difficulty: 'Exam Level',
+      marks: 15,
+      prompt:
+        'Part A (5-35): You finance $126,000 at 5% annual interest (end-of-year annual payments). Find the annual payment under (a) a 3-year amortization, and (b) a 30-year amortization. If written as a 30-year loan with a 3-year balloon, find the total Year-3 balloon payment (Year-3 regular payment + ending remaining balance).\n\nPart B (5-37): You buy an iPhone for $372.71 on a credit card charging 18% nominal APR (1.5%/month). Compute exact months to pay off at $10/month vs. $35/month.',
+      parts: [
+        { id: 'tvm_p8_a', label: '5-35a: 3-year amortized annual PMT', unit: '$', expected: 46268.28, tolerance: 10, decimals: 2 },
+        { id: 'tvm_p8_b', label: '5-35b: 30-year amortized annual PMT', unit: '$', expected: 8196.48, tolerance: 5, decimals: 2 },
+        { id: 'tvm_p8_c', label: '5-35c: Total Year-3 payment (PMT + remaining balance)', unit: '$', expected: 128217.83, tolerance: 25, decimals: 2 },
+        { id: 'tvm_p8_d', label: '5-37a: Months to pay off at $10/mo', unit: 'mos', expected: 55.00, tolerance: 0.2, decimals: 2 },
+        { id: 'tvm_p8_e', label: '5-37b: Months to pay off at $35/mo', unit: 'mos', expected: 11.69, tolerance: 0.2, decimals: 2 },
+      ],
+      hints: [
+        '5-35c: After 3 payments on the 30-year schedule, ending balance is $120,021.34; add $8,196.48 Year-3 payment = $128,217.83.',
+        '5-37: Monthly rate r = 0.18 / 12 = 1.5%. N = −ln(1 − PV·r / PMT) / ln(1 + r).',
+      ],
+      manualFormula: 'Bal_3 = PMT_30 × PVIFA(5%, 27); N = −ln(1 − PV·r/PMT) / ln(1+r)',
+      solutionSteps: [
+        {
+          label: 'Part A (5-35): 3-Yr vs. 30-Yr Balloon Mortgage',
+          detail: 'PMT_3 = 126,000 / PVIFA(5%,3) = $46,268.28. PMT_30 = 126,000 / PVIFA(5%,30) = $8,196.48. Balance after Year 3 = 8,196.48 × PVIFA(5%, 27) = $120,021.34, so total due at t=3 is 120,021.34 + 8,196.48 = $128,217.83.',
+          formulaLatex: '\\text{Total Year 3 Balloon} = \\$120,021.34 + \\$8,196.48 = \\$128,217.83',
+        },
+        {
+          label: 'Part B (5-37): Months to Pay Off Credit Card @ 1.5%/mo',
+          detail: 'At $10: −ln(1 − 372.71×0.015/10)/ln(1.015) = 54.999 ≈ 55 months. At $35: −ln(1 − 5.59065/35)/ln(1.015) = 11.69 ≈ 12 months.',
+          formulaLatex: 'N_{10} = 55.00\\text{ mos}, \\quad N_{35} = 11.69\\text{ mos}',
+        },
+      ],
+    },
   ],
 };

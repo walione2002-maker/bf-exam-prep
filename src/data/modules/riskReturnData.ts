@@ -720,5 +720,162 @@ export const riskReturnData: ModuleSectionContent = {
         },
       ],
     },
+    {
+      id: 'rr_p4',
+      title: 'Five-State Probability Distribution: Expected Return & Std Dev',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problem 8-1',
+      difficulty: 'Core',
+      marks: 10,
+      prompt:
+        'A stock has the following five-state probability distribution of returns: (p=0.1, r=−30%), (p=0.1, r=−14%), (p=0.3, r=11%), (p=0.3, r=20%), and (p=0.2, r=45%). Calculate its expected rate of return and standard deviation.',
+      parts: [
+        { id: 'rr_p4_a', label: 'Expected return E[r]', unit: '%', expected: 13.90, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p4_b', label: 'Standard deviation σ', unit: '%', expected: 21.86, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Check probabilities sum to 1.0: 0.1 + 0.1 + 0.3 + 0.3 + 0.2 = 1.0.',
+        'Compute variance = Σ p_i (r_i − 13.90)^2, then take the square root.',
+      ],
+      manualFormula: 'E[r] = Σ p_i r_i; σ = √[ Σ p_i (r_i − E[r])^2 ]',
+      solutionSteps: [
+        {
+          label: 'Step 1: Expected Return',
+          detail: 'E[r] = 0.1(−30) + 0.1(−14) + 0.3(11) + 0.3(20) + 0.2(45) = −3.0 − 1.4 + 3.3 + 6.0 + 9.0 = 13.90%.',
+          formulaLatex: 'E[r] = 13.90\\%',
+        },
+        {
+          label: 'Step 2: Variance & Standard Deviation',
+          detail: 'σ² = 0.1(−43.9)^2 + 0.1(−27.9)^2 + 0.3(−2.9)^2 + 0.3(6.1)^2 + 0.2(31.1)^2 = 477.69 → σ = 21.86%.',
+          formulaLatex: '\\sigma = \\sqrt{477.69} = 21.86\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p5',
+      title: 'Two-Stock Portfolio Beta & Core CAPM Equations',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problems 8-2, 8-3 & 8-4',
+      difficulty: 'Core',
+      marks: 12,
+      prompt:
+        'Part A (8-2): You invest $20,000 in a low-risk stock (beta = 0.6) and $75,000 in a high-risk stock (beta = 2.5). What is your portfolio beta?\n\nPart B (8-3): If r_RF = 5.5%, r_M = 12%, and Stock i has beta = 2.0, what is its CAPM required return?\n\nPart C (8-4): Suppose r_RF = 3.5% and the market risk premium (r_M − r_RF) = 4.0%. Find (1) the expected return on the market and (2) the required return on a stock with beta = 0.8.',
+      parts: [
+        { id: 'rr_p5_a', label: '8-2: Portfolio beta b_p', unit: '', expected: 2.10, tolerance: 0.02, decimals: 2 },
+        { id: 'rr_p5_b', label: '8-3: Stock required return (b=2.0)', unit: '%', expected: 18.50, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p5_c', label: '8-4: Market expected return r_M', unit: '%', expected: 7.50, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p5_d', label: '8-4: Stock required return (b=0.8)', unit: '%', expected: 6.70, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '8-2: Total investment = $95,000. Weight each beta by dollars ÷ 95,000.',
+        '8-4: Remember r_M = r_RF + RP_M = 3.5% + 4.0% = 7.5%.',
+      ],
+      manualFormula: 'b_p = Σ w_i b_i; r_i = r_RF + (r_M − r_RF)·b_i',
+      solutionSteps: [
+        {
+          label: 'Parts A & B (8-2 & 8-3)',
+          detail: 'b_p = (20,000×0.6 + 75,000×2.5) / 95,000 = 199,500 / 95,000 = 2.10. CAPM (8-3): 5.5% + (12% − 5.5%)×2.0 = 18.50%.',
+          formulaLatex: 'b_p = 2.10, \\quad r_{8\\text{-}3} = 18.50\\%',
+        },
+        {
+          label: 'Part C (8-4): SML Return',
+          detail: 'r_M = 3.5% + 4.0% = 7.50%. For b=0.8: 3.5% + 4.0%(0.8) = 6.70%.',
+          formulaLatex: 'r_M = 7.50\\%, \\quad r_{0.8} = 6.70\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p6',
+      title: 'CAPM Beta Back-Solve & Inflation-Shift SML Spread',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problems 8-5 & 8-15',
+      difficulty: 'Exam Level',
+      marks: 14,
+      prompt:
+        'Part A (8-5): A stock currently has a required return of 9.0%, while r_RF = 4.5% and the market risk premium RP_M = 3.0%. Solve for the stock’s beta, then compute its new required return if investors demand RP_M = 5.0% (beta & r_RF unchanged).\n\nPart B (8-15): Stock HRI has b = 1.6 and Stock LRI has b = 0.8. After expected inflation falls by 1.5 percentage points, the new r_RF = 4.5% and new r_M = 10.5%. Find the spread (r_HRI − r_LRI) between their required returns.',
+      parts: [
+        { id: 'rr_p6_a', label: '8-5: Original stock beta b', unit: '', expected: 1.50, tolerance: 0.02, decimals: 2 },
+        { id: 'rr_p6_b', label: '8-5: New required return at RP_M = 5%', unit: '%', expected: 12.00, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p6_c', label: '8-15: Return spread (r_HRI − r_LRI)', unit: '%', expected: 4.80, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '8-5: b = (9.0% − 4.5%) / 3.0% = 1.50.',
+        '8-15: r_M − r_RF = 10.5% − 4.5% = 6.0%. Spread = (b_HRI − b_LRI) × RP_M.',
+      ],
+      manualFormula: 'b_i = (r_i − r_RF) / RP_M; Δr = (b_1 − b_2) × RP_M',
+      solutionSteps: [
+        {
+          label: 'Part A (8-5): Solving for Beta & Shifted SML Slope',
+          detail: 'b = (9.0 − 4.5)/3.0 = 1.50. When RP_M rises to 5.0%, r_new = 4.5% + 1.50(5.0%) = 12.00%.',
+          formulaLatex: 'b = 1.50, \\quad r_{\\text{new}} = 12.00\\%',
+        },
+        {
+          label: 'Part B (8-15): HRI vs. LRI Spread',
+          detail: 'r_HRI = 4.5 + 1.6(6.0) = 14.10%; r_LRI = 4.5 + 0.8(6.0) = 9.30%. Spread = 14.10% − 9.30% = 4.80%.',
+          formulaLatex: 'r_{\\text{HRI}} - r_{\\text{LRI}} = (1.6 - 0.8)(6.0\\%) = 4.80\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p7',
+      title: 'Portfolio Expansion Re-Weighting & Risk Aversion Expected Values',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problems 8-16 & 8-18',
+      difficulty: 'Exam Level',
+      marks: 14,
+      prompt:
+        'Part A (8-16): A $5.0M mutual fund has a beta of 1.15 and a CAPM required return of 11.475%, while r_RF = 4.0%. You receive $500,000 in new money and invest it in a stock with b = 0.85. What is the new portfolio’s CAPM required return?\n\nPart B (8-18): Lottery choice: $0.5M sure thing vs. coin flip for $1M or $0. Next, if you hold $0.5M, a stock has a 50/50 chance of being worth $1,150,000 or $0 after 1 year. Compute (1) coin-flip EV ($M) and (2) expected percentage return on that $0.5M risky stock.',
+      parts: [
+        { id: 'rr_p7_a', label: '8-16: New $5.5M portfolio required return', unit: '%', expected: 11.30, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p7_b', label: '8-18a: Coin-flip expected value ($M)', unit: '$M', expected: 0.50, tolerance: 0.02, decimals: 2 },
+        { id: 'rr_p7_c', label: '8-18d: Expected return on the 50/50 stock', unit: '%', expected: 15.00, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '8-16: First extract RP_M = (11.475% − 4.0%) / 1.15 = 6.50%, then compute new b_p = (5.0×1.15 + 0.5×0.85)/5.5.',
+        '8-18d: Expected payoff = 0.5($1,150,000) + 0.5($0) = $575,000 on a $500,000 investment.',
+      ],
+      manualFormula: 'b_p,new = (5.0·b_old + 0.5·b_add)/5.5; E[r] = (E[Payoff] − Cost) / Cost',
+      solutionSteps: [
+        {
+          label: 'Part A (8-16): Re-Weighted Mutual Fund Return',
+          detail: 'RP_M = (11.475 − 4.0)/1.15 = 6.50%. New b_p = (5.0×1.15 + 0.5×0.85)/5.5 = 6.175/5.5 = 1.12273. r_p = 4.0% + 1.12273(6.50%) = 11.30%.',
+          formulaLatex: 'r_p = 4.0\\% + 1.12273(6.50\\%) = 11.30\\%',
+        },
+        {
+          label: 'Part B (8-18): Lottery EV & Stock Return',
+          detail: 'Coin EV = 0.5($1M) + 0.5($0) = $0.50M. Stock expected ending value = 0.5($1,150k) = $575k → profit = $75k / $500k = 15.00%.',
+          formulaLatex: 'E[V_{\\text{stock}}] = \\$575\\text{k} \\implies E[r] = 15.00\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p8',
+      title: 'Coefficient of Variation vs. Diversified CAPM Portfolio',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problem 8-19',
+      difficulty: 'Challenge',
+      marks: 15,
+      prompt:
+        'Stock X has E[r] = 10%, b = 0.9, and σ = 35%. Stock Y has E[r] = 12.5%, b = 1.2, and σ = 25%. Assume r_RF = 6.0% and RP_M = 5.0%. Find (a) CV_X and CV_Y, (c) CAPM required return for X and Y (to pick which undervalued stock a diversified investor prefers), and (e) the CAPM required return of a portfolio holding $7,500 in Stock X and $2,500 in Stock Y.',
+      parts: [
+        { id: 'rr_p8_a', label: 'CV of Stock X (σ / E[r])', unit: '', expected: 3.50, tolerance: 0.02, decimals: 2 },
+        { id: 'rr_p8_b', label: 'CV of Stock Y (σ / E[r])', unit: '', expected: 2.00, tolerance: 0.02, decimals: 2 },
+        { id: 'rr_p8_c', label: 'Required return of Stock X', unit: '%', expected: 10.50, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p8_d', label: 'Required return of Stock Y', unit: '%', expected: 12.00, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p8_e', label: 'Required return of $7,500 X / $2,500 Y portfolio', unit: '%', expected: 10.88, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Note: Stock Y has E[r]=12.5% > r_req=12.0% (+0.5% alpha), whereas X has 10.0% < 10.5%!',
+        'Portfolio weights: w_X = 0.75, w_Y = 0.25 → r_p = 0.75(10.50%) + 0.25(12.00%) or 6% + b_p(5%).',
+      ],
+      manualFormula: 'CV = σ / E[r]; r_p = 0.75 r_X + 0.25 r_Y',
+      solutionSteps: [
+        {
+          label: 'a & c. Stand-Alone CV vs. CAPM Required Return',
+          detail: 'CV_X = 35/10 = 3.50; CV_Y = 25/12.5 = 2.00. CAPM: r_X = 6 + 0.9(5) = 10.50% (overvalued); r_Y = 6 + 1.2(5) = 12.00% (undervalued, preferred!).',
+          formulaLatex: 'r_X = 10.50\\%, \\quad r_Y = 12.00\\%',
+        },
+        {
+          label: 'e. Portfolio Beta & Required Return ($7,500 X / $2,500 Y)',
+          detail: 'b_p = 0.75(0.9) + 0.25(1.2) = 0.975. r_p = 6% + 0.975(5%) = 10.875% ≈ 10.88%.',
+          formulaLatex: 'r_p = 0.75(10.50\\%) + 0.25(12.00\\%) = 10.875\\% \\approx 10.88\\%',
+        },
+      ],
+    },
   ],
 };

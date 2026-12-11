@@ -107,7 +107,7 @@ export function CommandCenterView({
             <strong className="text-slate-900 dark:text-zinc-100">
               Brigham &amp; Houston 15e
             </strong>{' '}
-            (<em>Fundamentals of Financial Management</em>, 15th Edition), matching your classroom whiteboard final syllabus chapter-for-chapter (Ch 5, 8, 9, 10 &amp; 11). Built specifically for solving 100% manually by algebraic formulas and handwritten steps (zero financial calculator)—with intuition, worked derivations, and instant practice after every concept.
+            (<em>Fundamentals of Financial Management</em>, 15th Edition), matching your classroom whiteboard final syllabus chapter-for-chapter (Ch 5, 8, 9, 10 &amp; 11). Pure formulas and book practice problems with instant Check Answer—no long theory walls and zero financial calculator.
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -204,7 +204,7 @@ export function CommandCenterView({
             Final Exam Core Syllabus (5 Whiteboard Chapters)
           </h3>
           <span className="text-xs font-mono text-slate-400 dark:text-zinc-500">
-            100% Manual Formulas · Practice Right After Every Concept
+            15e Formulas + Direct Book EOC Practice · Instant Check Answer
           </span>
         </div>
 

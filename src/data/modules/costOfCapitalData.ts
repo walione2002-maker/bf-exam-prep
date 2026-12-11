@@ -722,5 +722,163 @@ export const costOfCapitalData: ModuleSectionContent = {
         },
       ],
     },
+    {
+      id: 'coc_p4',
+      title: 'Standard WACC Calculation & Debt Weight Back-Solve',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problems 10-8 & 10-11',
+      difficulty: 'Core',
+      marks: 14,
+      prompt:
+        'Part A (10-8): Palencia Paints uses 35% debt and 65% common equity. Debt costs r_d = 8%, T = 40%, P_0 = $22.00, D_0 = $2.25, and g = 5%. Find Palencia’s cost of common equity r_s and WACC.\n\nPart B (10-11): Hook Industries has WACC = 13.95%, r_d = 11%, T = 35%, D_0 = $2.00, P_0 = $24.75, and g = 7%, using only debt and internal equity. What percentage of Hook’s capital structure is debt (w_d)?',
+      parts: [
+        { id: 'coc_p4_a', label: '10-8: Cost of retained earnings r_s', unit: '%', expected: 15.74, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p4_b', label: '10-8: Palencia WACC', unit: '%', expected: 11.91, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p4_c', label: '10-11: Target debt weight w_d', unit: '%', expected: 19.97, tolerance: 0.2, decimals: 2 },
+      ],
+      hints: [
+        '10-8: D_1 = 2.25(1.05) = $2.3625 → r_s = 2.3625/22 + 0.05 = 15.7386%.',
+        '10-11: First find r_s = 2.00(1.07)/24.75 + 0.07 = 15.6465% and r_d(1−T) = 7.15%. Then set 13.95% = w_d(7.15%) + (1 − w_d)(15.6465%).',
+      ],
+      manualFormula: 'WACC = w_d r_d(1−T) + (1−w_d) r_s; w_d = (r_s − WACC) / (r_s − r_d(1−T))',
+      solutionSteps: [
+        {
+          label: 'Part A (10-8): Palencia Cost of Equity & WACC',
+          detail: 'r_s = 2.25(1.05)/22 + 5% = 15.74%. WACC = 0.35 × 8%(1 − 0.40) + 0.65 × 15.7386% = 1.68% + 10.23% = 11.91%.',
+          formulaLatex: 'r_s = 15.74\\%, \\quad \\text{WACC} = 11.91\\%',
+        },
+        {
+          label: 'Part B (10-11): Solving for Target Debt Weight w_d',
+          detail: 'AT r_d = 11%(0.65) = 7.15%; r_s = 2.14/24.75 + 7% = 15.6465%. w_d = (15.6465 − 13.95)/(15.6465 − 7.15) = 19.97% (≈ 20%).',
+          formulaLatex: 'w_d = \\frac{15.6465\\% - 13.95\\%}{15.6465\\% - 7.15\\%} = 19.97\\%',
+        },
+      ],
+    },
+    {
+      id: 'coc_p5',
+      title: 'Flotation-Adjusted External Equity & WACC -> Growth Bridge',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problems 10-13 & 10-15',
+      difficulty: 'Exam Level',
+      marks: 16,
+      prompt:
+        'Part A (10-13): Banyan Co.’s expected dividend yield (D_1/P_0) is 5%, growth g = 6%, and issuing new common stock incurs a 5% flotation cost (F = 5%). Compute Banyan’s cost of new external equity r_e.\n\nPart B (10-15): Kahn Inc. targets 60% equity and 40% debt. WACC = 13%, r_d = 10%, T = 40%, D_1 = $3.00, P_0 = $35.00. Total assets = $10B financed identically to its target mix, and Net Income = $1.1B. Find Kahn’s (1) cost of equity r_s, (2) growth rate g, and (3) retention/payout ratio (compute Dividend Payout Ratio %).',
+      parts: [
+        { id: 'coc_p5_a', label: '10-13: Cost of new common stock r_e', unit: '%', expected: 11.26, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p5_b', label: '10-15: Cost of equity r_s from WACC', unit: '%', expected: 17.67, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p5_c', label: '10-15: Constant growth rate g', unit: '%', expected: 9.10, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p5_d', label: '10-15: Implied dividend payout ratio', unit: '%', expected: 50.39, tolerance: 0.25, decimals: 2 },
+      ],
+      hints: [
+        '10-13: Divide the dividend yield D_1/P_0 by (1 − F), then add g: 5%/(1−0.05) + 6%.',
+        '10-15: After finding r_s = 17.67% and g = 17.6667% − 3/35 = 9.095%, use ROE = NI / Equity ($1.1B / $6B = 18.333%) and g = ROE × (1 − Payout).',
+      ],
+      manualFormula: 'r_e = (D_1/P_0)/(1−F) + g; g = ROE × (1 − Payout)',
+      solutionSteps: [
+        {
+          label: 'Part A (10-13): External Equity With Flotation Cost',
+          detail: 'r_e = 5% / (1 − 0.05) + 6% = 5.263% + 6% = 11.26%.',
+          formulaLatex: 'r_e = \\frac{5\\%}{0.95} + 6\\% = 11.26\\%',
+        },
+        {
+          label: 'Part B (10-15): Reverse-Solving WACC → g → Payout',
+          detail: '0.13 = 0.40(10%×0.6) + 0.60 r_s → r_s = 10.6%/0.60 = 17.6667%. g = 17.6667% − 3/35 = 9.0952% ≈ 9.10%. ROE = 1.1B/(0.6×10B) = 18.333%. Retention = g/ROE = 9.0952/18.333 = 49.61% → Payout = 50.39%.',
+          formulaLatex: 'r_s = 17.67\\%, \\quad g = 9.10\\%, \\quad \\text{Payout} = 50.39\\%',
+        },
+      ],
+    },
+    {
+      id: 'coc_p6',
+      title: 'Implied Growth/EPS & Full Three-Component WACC',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problems 10-17 & 10-18',
+      difficulty: 'Exam Level',
+      marks: 15,
+      prompt:
+        'Part A (10-17): Sidman Co. stock trades at P_0 = $60.00, last EPS_0 = $5.40, expected D_1 = $3.60, and r_s = 9.0%. Compute constant growth rate g and expected EPS_1.\n\nPart B (10-18): Adamson Corp. uses 75% common equity, 15% preferred stock, and 10% debt. Before-tax r_d = 10%, T = 30%, preferred pays $5 on a $50 price (zero flotation), common P_0 = $38.00, D_1 = $4.25, and g = 5%. Find r_s and overall WACC.',
+      parts: [
+        { id: 'coc_p6_a', label: '10-17: Expected growth rate g', unit: '%', expected: 3.00, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p6_b', label: '10-17: Expected next-year EPS_1', unit: '$', expected: 5.56, tolerance: 0.02, decimals: 2 },
+        { id: 'coc_p6_c', label: '10-18: Cost of common equity r_s', unit: '%', expected: 16.18, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p6_d', label: '10-18: Adamson WACC', unit: '%', expected: 14.19, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '10-17: g = r_s − D_1/P_0 = 9.0% − 3.60/60 = 3.0%, then EPS_1 = 5.40 × 1.03.',
+        '10-18: Weight components: 0.10×7% (debt) + 0.15×10% (preferred) + 0.75×16.1842% (common).',
+      ],
+      manualFormula: 'g = r_s − D_1/P_0; WACC = w_d r_d(1−T) + w_p r_p + w_c r_s',
+      solutionSteps: [
+        {
+          label: 'Part A (10-17): Sidman Growth & EPS_1',
+          detail: 'g = 9.0% − 3.60/60 = 3.00%. EPS_1 = 5.40 × (1.03) = $5.56.',
+          formulaLatex: 'g = 3.00\\%, \\quad EPS_1 = \\$5.56',
+        },
+        {
+          label: 'Part B (10-18): 3-Component WACC',
+          detail: 'AT r_d = 10%(0.70) = 7.00%; r_p = 5/50 = 10.00%; r_s = 4.25/38 + 5% = 16.1842%. WACC = 0.10(7) + 0.15(10) + 0.75(16.1842) = 14.19%.',
+          formulaLatex: '\\text{WACC} = 0.70\\% + 1.50\\% + 12.14\\% = 14.19\\%',
+        },
+      ],
+    },
+    {
+      id: 'coc_p7',
+      title: 'Risk-Adjusted Hurdle Rates & Capital-Constrained Budgeting',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problem 10-19',
+      difficulty: 'Challenge',
+      marks: 14,
+      prompt:
+        'Ziege Systems has an average-risk WACC = 10% (+2% for High-risk = 12%, −2% for Low-risk = 8%). Independent projects: A ($4M, 14.0%, High), B ($5M, 11.5%, High), C ($3M, 9.5%, Low), D ($2M, 9.0%, Avg), E ($6M, 12.5%, High), F ($5M, 12.5%, Avg), G ($6M, 7.0%, Low), H ($3M, 11.5%, Low). Compute total accepted capital budget under (a) unconstrained funding, and (b) a $13M capital spending limit ranking highest return-spread above hurdle rate.',
+      parts: [
+        { id: 'coc_p7_a', label: 'a. Total unconstrained capital budget ($M)', unit: '$M', expected: 21.00, tolerance: 0.1, decimals: 2 },
+        { id: 'coc_p7_b', label: 'b. Capital budget under $13M limit ($M)', unit: '$M', expected: 12.00, tolerance: 0.1, decimals: 2 },
+        { id: 'coc_p7_c', label: 'Spread over hurdle rate on best project (H)', unit: '%', expected: 3.50, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Compare each IRR against its risk-adjusted WACC: High=12% (accept A, E), Avg=10% (accept F), Low=8% (accept C, H).',
+        'Under $13M cap, rank positive excess returns: H (+3.5%, $3M), F (+2.5%, $5M), A (+2.0%, $4M) = $12M; remaining $1M cannot fund C ($3M).',
+      ],
+      manualFormula: 'Accept if IRR > WACC_adj (12% High, 10% Avg, 8% Low)',
+      solutionSteps: [
+        {
+          label: 'a. Unconstrained Risk-Adjusted Acceptance',
+          detail: 'Accept A ($4M, 14%>12%), C ($3M, 9.5%>8%), E ($6M, 12.5%>12%), F ($5M, 12.5%>10%), and H ($3M, 11.5%>8%) = $21.00M.',
+          formulaLatex: '\\text{Budget}_{\\text{unconstrained}} = 4 + 3 + 6 + 5 + 3 = \\$21\\text{M}',
+        },
+        {
+          label: 'b. $13M Cap Ranking',
+          detail: 'Top spreads: H (+3.5%, $3M), F (+2.5%, $5M), A (+2.0%, $4M) → $3 + $5 + $4 = $12M total (leaving $1M short of C).',
+          formulaLatex: '\\text{Budget}_{\\$13\\text{M cap}} = \\$12\\text{M} \\;\\;(\\text{Projects H, F, A})',
+        },
+      ],
+    },
+    {
+      id: 'coc_p8',
+      title: '10-Year Historical EPS CAGR to Full WACC Estimation',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problem 10-20',
+      difficulty: 'Challenge',
+      marks: 15,
+      prompt:
+        'Foust Company’s EPS grew from $3.90 (9 years ago) to $7.80 today across 9 compounding periods. Its constant dividend payout is 55%, stock price P_0 = $65.00, target capital structure is 40% debt and 60% common equity, debt yield is r_d = 9.0%, and T = 40%. Estimate EPS growth rate g, D_1, r_s, and Foust’s WACC.',
+      parts: [
+        { id: 'coc_p8_a', label: '9-period historical EPS CAGR (g)', unit: '%', expected: 8.01, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p8_b', label: 'Next expected dividend D_1', unit: '$', expected: 4.29, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p8_c', label: 'Cost of equity r_s (D_1/P_0 + g)', unit: '%', expected: 14.61, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p8_d', label: 'Foust Company WACC', unit: '%', expected: 10.92, tolerance: 0.08, decimals: 2 },
+      ],
+      hints: [
+        'EPS doubled over 9 years: g = (7.80 / 3.90)^(1/9) − 1 = 2^(1/9) − 1 ≈ 8.01%.',
+        'Use App. B textbook convention: D_0 = 0.55×7.80 = $4.29 or D_1 = $4.29 (wait: textbook uses D_1 = 0.55×7.80 = $4.29 OR D_1 = 4.29×1.0801? Notice App. B gives r_s = 14.6% and WACC = 10.92%, which comes from D_1 = $4.29 → 4.29/65 + 8.006% = 14.606%!).',
+      ],
+      manualFormula: 'g = (EPS_9 / EPS_0)^(1/9) − 1; WACC = 0.40 r_d(1−T) + 0.60 r_s',
+      solutionSteps: [
+        {
+          label: 'Step 1: Historical CAGR & Cost of Equity',
+          detail: 'g = (7.80/3.90)^(1/9) − 1 = 8.01%. Using 55% of $7.80 gives D_1 = $4.29 (exact App. B basis), so r_s = 4.29/65 + 8.006% = 14.61%.',
+          formulaLatex: 'g = 8.01\\%, \\quad r_s = \\frac{4.29}{65} + 8.01\\% = 14.61\\%',
+        },
+        {
+          label: 'Step 2: Foust WACC',
+          detail: 'AT debt = 9%(1 − 0.40) = 5.40%. WACC = 0.40(5.40%) + 0.60(14.606%) = 2.16% + 8.76% = 10.92%.',
+          formulaLatex: '\\text{WACC} = 0.40(5.40\\%) + 0.60(14.61\\%) = 10.92\\%',
+        },
+      ],
+    },
   ],
 };

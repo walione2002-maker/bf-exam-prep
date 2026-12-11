@@ -733,5 +733,161 @@ export const stocksValuationData: ModuleSectionContent = {
         },
       ],
     },
+    {
+      id: 'stk_p4',
+      title: 'Multi-Stage Dividend Projection & Future Stock Price',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problems 9-1 & 9-11',
+      difficulty: 'Core',
+      marks: 12,
+      prompt:
+        'Part A (9-1): Weston Corp. just paid D_0 = $1.00. Dividends grow 12%/yr for Years 1–3, then 5%/yr thereafter. Compute expected D_3 and D_5.\n\nPart B (9-11): A stock has D_1 = $2.75, constant growth g = 5%, and required return r_s = 15%. What is P_0 today and expected price P_4 in 4 years?',
+      parts: [
+        { id: 'stk_p4_a', label: '9-1: Expected dividend D_3', unit: '$', expected: 1.40, tolerance: 0.02, decimals: 2 },
+        { id: 'stk_p4_b', label: '9-1: Expected dividend D_5', unit: '$', expected: 1.55, tolerance: 0.02, decimals: 2 },
+        { id: 'stk_p4_c', label: '9-11: Current price P_0', unit: '$', expected: 27.50, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p4_d', label: '9-11: Expected price P_4', unit: '$', expected: 33.43, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '9-1: D_3 = 1.00(1.12)^3 = $1.4049, then grow 2 more years at 5% for D_5.',
+        '9-11: For a constant-growth stock, price grows at g every year: P_4 = P_0 × (1 + g)^4.',
+      ],
+      manualFormula: 'D_t = D_{t-1}(1 + g_t); P_4 = P_0(1 + g)^4',
+      solutionSteps: [
+        {
+          label: 'Part A (9-1): Two-Stage Dividend Rollout',
+          detail: 'D_1=$1.12, D_2=$1.2544, D_3=$1.4049 (≈ $1.40). Then D_4 = 1.4049(1.05)=$1.4752, D_5 = 1.4752(1.05) = $1.5489 (≈ $1.55).',
+          formulaLatex: 'D_3 = \\$1.4049, \\quad D_5 = \\$1.5489',
+        },
+        {
+          label: 'Part B (9-11): Constant Growth Price Trajectory',
+          detail: 'P_0 = 2.75 / (0.15 − 0.05) = $27.50. Then P_4 = 27.50 × (1.05)^4 = $33.43.',
+          formulaLatex: 'P_0 = \\$27.50, \\quad P_4 = \\$27.50(1.05)^4 = \\$33.43',
+        },
+      ],
+    },
+    {
+      id: 'stk_p5',
+      title: 'Preferred Stock Required Yield Across Market Prices',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problems 9-6 & 9-7',
+      difficulty: 'Core',
+      marks: 10,
+      prompt:
+        'Part A (9-6): Farley Inc.’s perpetual preferred stock trades at $30 and pays $2.75 annual dividend. Find its required return.\n\nPart B (9-7): What is the nominal rate of return on a $100-par perpetual preferred stock with a 10% stated dividend ($10/yr) if its market price is (1) $61, (2) $90, or (3) $138?',
+      parts: [
+        { id: 'stk_p5_a', label: '9-6: Farley preferred return', unit: '%', expected: 9.17, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p5_b', label: '9-7: Return if price = $61', unit: '%', expected: 16.39, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p5_c', label: '9-7: Return if price = $90', unit: '%', expected: 11.11, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p5_d', label: '9-7: Return if price = $138', unit: '%', expected: 7.25, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Preferred stock has zero growth, so r_p = D_p / V_p.',
+        '9-7: Always take stated dividend % × par value ($100) = $10/share before dividing by market price.',
+      ],
+      manualFormula: 'r_p = D_p / V_p',
+      solutionSteps: [
+        {
+          label: '9-6 & 9-7: Preferred Yields',
+          detail: '9-6: 2.75/30 = 9.17%. 9-7: D_p = $10 → $10/$61 = 16.39%, $10/$90 = 11.11%, $10/$138 = 7.25%.',
+          formulaLatex: 'r_p = \\frac{D_p}{V_p}',
+        },
+      ],
+    },
+    {
+      id: 'stk_p6',
+      title: 'Preferred Sensitivity & Constant-Growth Sensitivity Table',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problems 9-8 & 9-12(a)',
+      difficulty: 'Core',
+      marks: 12,
+      prompt:
+        'Part A (9-8): Earley Corp. perpetual preferred stock ($100 par, 8% annual dividend) yields 7% today, then rates rise pushing its yield to 9%. Find its value at 7% and 9%.\n\nPart B (9-12a): Mather Co. just paid D_0 = $1.25 with r_s = 8%. Compute P_0 if constant growth rate g equals: (1) −2%, (2) 0%, (3) 3%, and (4) 5%.',
+      parts: [
+        { id: 'stk_p6_a', label: '9-8a: Preferred value @ 7%', unit: '$', expected: 114.29, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p6_b', label: '9-8b: Preferred value @ 9%', unit: '$', expected: 88.89, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p6_c', label: '9-12a: Common P_0 at g = −2%', unit: '$', expected: 12.25, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p6_d', label: '9-12a: Common P_0 at g = 0%', unit: '$', expected: 15.63, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p6_e', label: '9-12a: Common P_0 at g = 3%', unit: '$', expected: 25.75, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p6_f', label: '9-12a: Common P_0 at g = 5%', unit: '$', expected: 43.75, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '9-12a: First adjust D_1 = D_0(1+g) BEFORE dividing by (r_s − g)! Watch negative g: 1.25(0.98)/(0.08 − (−0.02)) = 1.225/0.10.',
+      ],
+      manualFormula: 'V_p = D_p / r_p; P_0 = D_0(1+g) / (r_s − g)',
+      solutionSteps: [
+        {
+          label: 'Part A (9-8): Interest-Rate Inverse Effect',
+          detail: 'D_p = $8. At 7%: 8/0.07 = $114.29. At 9%: 8/0.09 = $88.89.',
+          formulaLatex: 'V_p(7\\%) = \\$114.29 \\rightarrow V_p(9\\%) = \\$88.89',
+        },
+        {
+          label: 'Part B (9-12a): Gordon Sensitivity Across g',
+          detail: 'g=−2%: 1.225/0.10=$12.25; g=0%: 1.25/0.08=$15.63; g=3%: 1.2875/0.05=$25.75; g=5%: 1.3125/0.03=$43.75.',
+          formulaLatex: 'P_0 = \\frac{1.25(1+g)}{0.08 - g}',
+        },
+      ],
+    },
+    {
+      id: 'stk_p7',
+      title: '3-Year Holding Period PV Split & Implied Required Return',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problems 9-17 & 9-3',
+      difficulty: 'Exam Level',
+      marks: 14,
+      prompt:
+        'Part A (9-17): Bahnsen Inc. has D_0 = $2.00, constant growth g = 5%, r_s = 12%, and horizon price P_3 = $34.73. Compute (1) PV of Years 1–3 dividends, (2) PV of P_3, and (3) intrinsic stock price P_0.\n\nPart B (9-3): Holtzman’s stock sells for P_0 = $38.00, just paid D_0 = $2.00, and grows at constant g = 5%. Find expected next year’s price P_1 and implied required return r_s.',
+      parts: [
+        { id: 'stk_p7_a', label: '9-17: PV of D_1..D_3 @ 12%', unit: '$', expected: 5.28, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p7_b', label: '9-17: PV of P_3 ($34.73 @ 12%)', unit: '$', expected: 24.72, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p7_c', label: '9-17: Intrinsic price P_0', unit: '$', expected: 30.00, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p7_d', label: '9-3: Expected Year-1 price P_1', unit: '$', expected: 39.90, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p7_e', label: '9-3: Implied required return r_s', unit: '%', expected: 10.53, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '9-17: D_1=$2.10, D_2=$2.205, D_3=$2.31525. Notice PV(D_1..D_3) + PV(P_3) equals D_1/(0.12−0.05)!',
+        '9-3: r_s = D_1/P_0 + g = (2.00 × 1.05)/38 + 0.05.',
+      ],
+      manualFormula: 'P_0 = Σ D_t/(1+r_s)^t + P_3/(1+r_s)^3; r_s = D_1/P_0 + g',
+      solutionSteps: [
+        {
+          label: 'Part A (9-17): 3-Year Dividend + Horizon Split',
+          detail: 'PV(Divs) = 2.10/1.12 + 2.205/1.12^2 + 2.31525/1.12^3 = 1.875 + 1.758 + 1.648 = $5.28. PV(P_3) = 34.73/1.12^3 = $24.72. Sum = $30.00.',
+          formulaLatex: 'P_0 = \\$5.28 + \\$24.72 = \\$30.00',
+        },
+        {
+          label: 'Part B (9-3): Holtzman P_1 & r_s',
+          detail: 'P_1 = 38.00(1.05) = $39.90. r_s = 2.10/38 + 0.05 = 5.526% + 5% = 10.53%.',
+          formulaLatex: 'r_s = \\frac{\\$2.10}{\\$38.00} + 5\\% = 10.53\\%',
+        },
+      ],
+    },
+    {
+      id: 'stk_p8',
+      title: '10-Year Corporate Valuation Model (FCF Bridge)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problem 9-22(d)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Taussig Technologies (TTC) projects 10 years of Free Cash Flows ($M): Year 1 = $5.5, Yr 2 = $12.1, Yr 3 = $23.8, Yr 4 = $44.1, Yr 5 = $69.0, Yr 6 = $88.8, Yr 7 = $107.5, Yr 8 = $128.9, Yr 9 = $147.1, Yr 10 = $161.3. After Year 10, FCF grows at a constant g = 6% forever. WACC = 9%, Debt = $1,200M, zero preferred stock, zero non-operating assets, and 20M common shares. Calculate HV_10, Total Value of Operations, and intrinsic share price P_0.',
+      parts: [
+        { id: 'stk_p8_a', label: 'Horizon Value at Year 10 (HV_10, $M)', unit: '$M', expected: 5699.27, tolerance: 3, decimals: 2 },
+        { id: 'stk_p8_b', label: 'Value of Operations V_op ($M)', unit: '$M', expected: 2829.44, tolerance: 3, decimals: 2 },
+        { id: 'stk_p8_c', label: 'Estimated intrinsic stock price P_0', unit: '$', expected: 81.47, tolerance: 0.25, decimals: 2 },
+      ],
+      hints: [
+        'HV_10 = FCF_10(1 + g) / (WACC − g) = 161.3(1.06) / (0.09 − 0.06) = 170.978 / 0.03.',
+        'V_op = PV(FCF_1..FCF_10 @ 9%) [$422.00M] + HV_10 / (1.09)^10 [$2,407.43M]. Then subtract $1,200M debt and divide by 20M shares.',
+      ],
+      manualFormula: 'HV_10 = FCF_10(1.06)/(0.09−0.06); P_0 = (V_op − Debt) / Shares',
+      solutionSteps: [
+        {
+          label: 'Step 1: Horizon Value & PV of Operating CFs',
+          detail: 'HV_10 = 161.3(1.06)/0.03 = $5,699.27M. PV(FCF_1..10 @ 9%) = $422.00M and PV(HV_10) = 5,699.27/1.09^10 = $2,407.43M → V_op = $2,829.44M.',
+          formulaLatex: 'HV_{10} = \\$5,699.27\\text{M}, \\quad V_{\\text{op}} = \\$2,829.44\\text{M}',
+        },
+        {
+          label: 'Step 2: Equity Bridge to Per-Share Price',
+          detail: 'Equity = 2,829.44 − 1,200 = $1,629.44M ÷ 20M shares = $81.47/share.',
+          formulaLatex: 'P_0 = \\frac{\\$2,829.44\\text{M} - \\$1,200\\text{M}}{20\\text{M}} = \\$81.47',
+        },
+      ],
+    },
   ],
 };

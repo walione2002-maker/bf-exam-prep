@@ -29,7 +29,7 @@ export function ConceptPracticeBox({
   practice,
 }: ConceptPracticeBoxProps) {
   const { progress, recordConceptCheckPass } = useProgress();
-  const [activeTab, setActiveTab] = useState<'mcq' | 'numerical'>('mcq');
+  const [activeTab, setActiveTab] = useState<'mcq' | 'numerical'>('numerical');
 
   // MCQ state
   const [selectedOption, setSelectedOption] = useState<number | null>(null);

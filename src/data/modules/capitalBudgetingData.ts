@@ -806,5 +806,170 @@ export const capitalBudgetingData: ModuleSectionContent = {
         },
       ],
     },
+    {
+      id: 'cb_p4',
+      title: 'Mutually Exclusive Scale vs. IRR Conflicts (M/N & S/L)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problems 11-7 & 11-11',
+      difficulty: 'Core',
+      marks: 14,
+      prompt:
+        'Part A (11-7): WACC = 14%. Truck M costs $30,000 and returns $10,000/yr for 5 years. Mutually exclusive Truck N costs $90,000 and returns $28,000/yr for 5 years. Calculate NPV and IRR for both.\n\nPart B (11-11): WACC = 12%. Project S costs $17,000 and pays $5,000/yr for 5 years; mutually exclusive Project L costs $30,000 and pays $8,750/yr for 5 years. Find both NPVs.',
+      parts: [
+        { id: 'cb_p4_a', label: '11-7: Truck M NPV @ 14%', unit: '$', expected: 4330.81, tolerance: 5, decimals: 2 },
+        { id: 'cb_p4_b', label: '11-7: Truck N NPV @ 14%', unit: '$', expected: 6126.27, tolerance: 5, decimals: 2 },
+        { id: 'cb_p4_c', label: '11-7: Truck M IRR', unit: '%', expected: 19.86, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p4_d', label: '11-7: Truck N IRR', unit: '%', expected: 16.80, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p4_e', label: '11-11: Project S NPV @ 12%', unit: '$', expected: 1023.88, tolerance: 5, decimals: 2 },
+        { id: 'cb_p4_f', label: '11-11: Project L NPV @ 12%', unit: '$', expected: 1541.79, tolerance: 5, decimals: 2 },
+      ],
+      hints: [
+        'Both 11-7 and 11-11 are constant annuities: PV = PMT × [(1 − (1+r)^−5)/r], so IRR solves PVIFA(r, 5) = Cost / PMT!',
+        'Notice higher NPV always wins mutually exclusive choices (N beats M; L beats S) despite lower IRR!',
+      ],
+      manualFormula: 'NPV = PMT × PVIFA(WACC, 5) − Cost',
+      solutionSteps: [
+        {
+          label: 'Part A (11-7): Truck M vs. Larger Truck N',
+          detail: 'PVIFA(14%, 5) = 3.43308. NPV_M = 10k(3.43308) − 30k = $4,330.81 (IRR = 19.86%). NPV_N = 28k(3.43308) − 90k = $6,126.27 (IRR = 16.80%). Choose N!',
+          formulaLatex: '\\text{NPV}_N = \\$6,126.27 > \\text{NPV}_M = \\$4,330.81',
+        },
+        {
+          label: 'Part B (11-11): Project S vs. Larger Project L',
+          detail: 'PVIFA(12%, 5) = 3.60478. NPV_S = 5k(3.60478) − 17k = $1,023.88; NPV_L = 8.75k(3.60478) − 30k = $1,541.79. Choose L!',
+          formulaLatex: '\\text{NPV}_L = \\$1,541.79 > \\text{NPV}_S = \\$1,023.88',
+        },
+      ],
+    },
+    {
+      id: 'cb_p5',
+      title: 'Environmental Mitigation Decision & Timing Conflict',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problems 11-8 & 11-10',
+      difficulty: 'Exam Level',
+      marks: 15,
+      prompt:
+        'Part A (11-8): WACC = 12%. A mine costs $60M and yields $20M/yr for 5 years without environmental mitigation, OR costs $70M and yields $21M/yr for 5 years with mitigation. Find NPV ($M) and IRR (%) for both options.\n\nPart B (11-10): WACC = 10%. Mutually exclusive Project 1 has CFs [−200, 75, 75, 75, 190, 190]; Project 2 has CFs [−650, 250, 250, 125, 125, 125]. Calculate NPV of Project 1 and Project 2.',
+      parts: [
+        { id: 'cb_p5_a', label: '11-8: No-mitigation NPV ($M)', unit: '$M', expected: 12.10, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p5_b', label: '11-8: No-mitigation IRR', unit: '%', expected: 19.86, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p5_c', label: '11-8: With-mitigation NPV ($M)', unit: '$M', expected: 5.70, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p5_d', label: '11-8: With-mitigation IRR', unit: '%', expected: 15.24, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p5_e', label: '11-10: Project 1 NPV @ 10%', unit: '$', expected: 234.26, tolerance: 0.5, decimals: 2 },
+        { id: 'cb_p5_f', label: '11-10: Project 2 NPV @ 10%', unit: '$', expected: 40.79, tolerance: 0.5, decimals: 2 },
+      ],
+      hints: [
+        '11-8: PVIFA(12%, 5) = 3.60478. Both options create positive shareholder value (NPV > 0), though mitigation lowers NPV by $6.40M.',
+        '11-10: Discount each t=1..5 cash flow by 1.10^t and subtract initial cost.',
+      ],
+      manualFormula: 'NPV = Σ CF_t / (1 + WACC)^t − CF_0',
+      solutionSteps: [
+        {
+          label: 'Part A (11-8): Mining Mitigation Tradeoff',
+          detail: 'No mitig: 20(3.60478) − 60 = $12.10M (IRR 19.86%). With mitig: 21(3.60478) − 70 = $5.70M (IRR 15.24%). Both remain positive-NPV.',
+          formulaLatex: '\\text{NPV}_{\\text{no}} = \\$12.10\\text{M}, \\quad \\text{NPV}_{\\text{mitig}} = \\$5.70\\text{M}',
+        },
+        {
+          label: 'Part B (11-10): Back-Loaded Project 1 vs. Front-Loaded Project 2',
+          detail: 'NPV_1 = −200 + 75/1.1 + 75/1.21 + 75/1.331 + 190/1.4641 + 190/1.61051 = $234.26 > NPV_2 = $40.79. Choose Project 1.',
+          formulaLatex: '\\text{NPV}_1 = \\$234.26 > \\text{NPV}_2 = \\$40.79',
+        },
+      ],
+    },
+    {
+      id: 'cb_p6',
+      title: 'Least-Cost Outflow Evaluation & Step-CF NPV Back-Solve',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problems 11-14 & 11-20',
+      difficulty: 'Challenge',
+      marks: 15,
+      prompt:
+        'Part A (11-14): Two mutually exclusive cost-only water systems last 5 years: HCC costs $600,000 upfront + $50,000/yr operating cost; LCC costs $100,000 upfront + $175,000/yr operating cost. Compute the positive PV of Total Cost for HCC at 7% and LCC at 7%, then LCC at 15% (notice the optimal choice flips at 15%!).\n\nPart B (11-20): A 20-year project pays $5,000/yr in Years 1–10 and $9,000/yr in Years 11–20. Its IRR is 8.52% and WACC is 8.0%. Find the project’s NPV at 8.0%.',
+      parts: [
+        { id: 'cb_p6_a', label: '11-14a: HCC PV of total cost @ 7%', unit: '$', expected: 805009.87, tolerance: 25, decimals: 2 },
+        { id: 'cb_p6_b', label: '11-14a: LCC PV of total cost @ 7%', unit: '$', expected: 817534.55, tolerance: 25, decimals: 2 },
+        { id: 'cb_p6_c', label: '11-14c: LCC PV of total cost @ 15%', unit: '$', expected: 686627.14, tolerance: 25, decimals: 2 },
+        { id: 'cb_p6_d', label: '11-20: Project NPV @ 8% WACC', unit: '$', expected: 2698.89, tolerance: 15, decimals: 2 },
+      ],
+      hints: [
+        '11-14: Lower PV of cost wins! At 7%, HCC ($805k < $817.5k) wins; at 15%, LCC ($686.6k < $767.6k) wins.',
+        '11-20: Since IRR = 8.52%, PV of all inflows @ 8.52% = Initial Cost CF_0 = 5k×PVIFA(8.52%,10) + 9k×PVIFA(8.52%,10)/1.0852^10 = $58,417.50. Then compute PV @ 8.0% minus $58,417.50!',
+      ],
+      manualFormula: 'Cost_0 = PV(Inflows @ IRR); NPV = PV(Inflows @ WACC) − Cost_0',
+      solutionSteps: [
+        {
+          label: 'Part A (11-14): Least-Cost Switching Rate',
+          detail: '@7%: HCC = 600k + 50k(4.10020) = $805,009.87 < LCC = 100k + 175k(4.10020) = $817,534.55. @15%: LCC = 100k + 175k(3.35216) = $686,627.14 (now beats HCC = $767,607.75!).',
+          formulaLatex: '\\text{PV}_{\\text{HCC},7\\%} = \\$805,009.87, \\quad \\text{PV}_{\\text{LCC},15\\%} = \\$686,627.14',
+        },
+        {
+          label: 'Part B (11-20): Recovering Initial Cost From IRR',
+          detail: 'Cost = PV(Inflows @ 8.52%) = $32,761.08 + $25,656.42 = $58,417.50. At WACC = 8.0%, PV(Inflows) = $33,550.41 + $27,565.98 = $61,116.39 → NPV = 61,116.39 − 58,417.50 = $2,698.89.',
+          formulaLatex: '\\text{NPV}_{8\\%} = \\$61,116.39 - \\$58,417.50 = \\$2,698.89',
+        },
+      ],
+    },
+    {
+      id: 'cb_p7',
+      title: 'Full Five-Metric Evaluation + Crossover Rate (11-23)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problem 11-23',
+      difficulty: 'Exam Level',
+      marks: 18,
+      prompt:
+        'WACC = 10%. Project A has cash flows ($M): [−30, 5, 10, 15, 20]. Project B has cash flows ($M): [−30, 20, 10, 8, 6]. Compute for Project A: NPV, IRR, MIRR, regular Payback, Discounted Payback; plus Project B NPV and the Crossover Rate between A and B.',
+      parts: [
+        { id: 'cb_p7_a', label: 'Project A NPV @ 10% ($M)', unit: '$M', expected: 7.74, tolerance: 0.03, decimals: 2 },
+        { id: 'cb_p7_b', label: 'Project A IRR', unit: '%', expected: 19.19, tolerance: 0.08, decimals: 2 },
+        { id: 'cb_p7_c', label: 'Project A MIRR', unit: '%', expected: 16.50, tolerance: 0.08, decimals: 2 },
+        { id: 'cb_p7_d', label: 'Project A Regular Payback', unit: 'yrs', expected: 3.00, tolerance: 0.03, decimals: 2 },
+        { id: 'cb_p7_e', label: 'Project A Discounted Payback', unit: 'yrs', expected: 3.43, tolerance: 0.04, decimals: 2 },
+        { id: 'cb_p7_f', label: 'Project B NPV @ 10% ($M)', unit: '$M', expected: 6.55, tolerance: 0.03, decimals: 2 },
+        { id: 'cb_p7_g', label: 'Crossover Rate IRR(A − B)', unit: '%', expected: 13.53, tolerance: 0.08, decimals: 2 },
+      ],
+      hints: [
+        'MIRR_A: Terminal Value @ 10% = 5(1.1)^3 + 10(1.1)^2 + 15(1.1) + 20 = $55.255M → (55.255/30)^(1/4) − 1.',
+        'Crossover Rate = IRR of ΔCF = A − B = [0, −15, 0, +7, +14]. Note 15 = 7/(1+r)^2 + 14/(1+r)^3!',
+      ],
+      manualFormula: 'MIRR = (TV / Cost)^(1/4) − 1; Crossover solves NPV_A = NPV_B',
+      solutionSteps: [
+        {
+          label: 'Metrics for Project A (and NPV_B)',
+          detail: 'PV_A PVs = [4.545, 8.264, 11.270, 13.660] → NPV_A = $7.74M; NPV_B = $6.55M. Cum undiscounted A = −30, −25, −15, 0 → PB_A = 3.00 yrs; Cum DCF A reaches 0 at 3 + 5.921/13.660 = 3.43 yrs. MIRR_A = (55.255/30)^0.25 − 1 = 16.50%.',
+          formulaLatex: '\\text{NPV}_A = \\$7.74\\text{M}, \\quad \\text{IRR}_A = 19.19\\%, \\quad \\text{MIRR}_A = 16.50\\%',
+        },
+        {
+          label: 'Crossover Rate',
+          detail: 'ΔCF(A−B) = [0, −15, 0, 7, 14] → r = 13.53%. Below 13.53% (like 10%), choose A; above 13.53%, choose B.',
+          formulaLatex: 'r_{\\text{cross}} = 13.53\\%',
+        },
+      ],
+    },
+    {
+      id: 'cb_p8',
+      title: 'Unequal Lives With Rising Replacement Cost (Lesseig 12-16)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problem 12-16',
+      difficulty: 'Challenge',
+      marks: 15,
+      prompt:
+        'Lesseig Corp. needs a machine for 8 years (WACC = 9%). Machine A has a 4-year life, costs $8.9M today, and generates $4.5M/yr after taxes for Years 1–4. If replaced at Year 4, a new Machine A will cost $9.8M and generate $4.7M/yr after taxes for Years 5–8. Machine B has an 8-year life, costs $13.9M today, and generates $4.3M/yr for Years 1–8. Calculate Replacement-Chain NPV_A ($M) and NPV_B ($M). (Important: EAA cannot be used directly for A when replacement cost/CFs change!)',
+      parts: [
+        { id: 'cb_p8_a', label: 'Machine A 8-year Replacement Chain NPV ($M)', unit: '$M', expected: 9.52, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p8_b', label: 'Machine B 8-year NPV ($M)', unit: '$M', expected: 9.90, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Write the exact 8-year timeline for Machine A: t=0: −8.9; t=1..3: +4.5; t=4: +4.5 − 9.8 = −5.3; t=5..8: +4.7.',
+        'For Machine B: −13.9 + 4.3 × PVIFA(9%, 8) where PVIFA(9%, 8) = 5.53482.',
+      ],
+      manualFormula: 'Write full Year 0..8 timeline when replacement CFs change; NPV = Σ CF_t / 1.09^t',
+      solutionSteps: [
+        {
+          label: 'Machine A Changing Replacement Chain',
+          detail: 'Cycle 1 NPV(A) = −8.9 + 4.5×PVIFA(9%,4) = $5.6787M. Cycle 2 NPV at t=4 = −9.8 + 4.7×PVIFA(9%,4) = $5.4267M, discounted by 1.09^4 = $3.8444M. Total NPV_A = 5.6787 + 3.8444 = $9.52M.',
+          formulaLatex: '\\text{NPV}_A = \\$5.68\\text{M} + \\frac{\\$5.43\\text{M}}{1.09^4} = \\$9.52\\text{M}',
+        },
+        {
+          label: 'Machine B Direct 8-Year NPV',
+          detail: 'NPV_B = −13.9 + 4.3(5.53482) = $9.90M > $9.52M. Choose Machine B!',
+          formulaLatex: '\\text{NPV}_B = \\$9.90\\text{M} > \\text{NPV}_A = \\$9.52\\text{M}',
+        },
+      ],
+    },
   ],
 };

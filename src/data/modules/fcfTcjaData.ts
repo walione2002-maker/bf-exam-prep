@@ -680,5 +680,168 @@ export const fcfTcjaData: ModuleSectionContent = {
         },
       ],
     },
+    {
+      id: 'tcja_p4',
+      title: 'Income Statement Missing Links, MVA & Retained Earnings Bridge',
+      sourceRef: 'Brigham & Houston 15e, Ch. 3 · Problems 3-2, 3-3, 3-5, 3-6 & 3-10',
+      difficulty: 'Core',
+      marks: 15,
+      prompt:
+        '3-2: Byron Books has NI = $13M, EBIT = $20.8M, and T = 35%. Find Interest expense ($M).\n3-3: Patterson Corp. has EBITDA = $7.5M, NI = $2.1M, Interest = $2.0M, and T = 30%. Find Depreciation & Amortization ($M).\n3-5: Harper Co. has Common Equity = $900M, stock price = $80/sh, and MVA = $50M. Find common shares outstanding (millions).\n3-6: Masterson has $34M combined paid-in capital + retained earnings and 2M shares trading at $28. Find Market Value Added ($).\n3-10: Electronics World grew Retained Earnings from $95.5M (2017) to $144.7M (2018) while paying $22.4M dividends. Find 2018 Net Income ($M).',
+      parts: [
+        { id: 'tcja_p4_a', label: '3-2: Byron interest expense ($M)', unit: '$M', expected: 0.80, tolerance: 0.02, decimals: 2 },
+        { id: 'tcja_p4_b', label: '3-3: Patterson D&A expense ($M)', unit: '$M', expected: 2.50, tolerance: 0.02, decimals: 2 },
+        { id: 'tcja_p4_c', label: '3-5: Harper common shares (M)', unit: 'M sh', expected: 11.88, tolerance: 0.03, decimals: 2 },
+        { id: 'tcja_p4_d', label: '3-6: Masterson MVA ($)', unit: '$', expected: 22000000, tolerance: 1000, decimals: 0 },
+        { id: 'tcja_p4_e', label: '3-10: Electronics World 2018 Net Income ($M)', unit: '$M', expected: 71.60, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        '3-2 & 3-3: Always divide Net Income by (1 − T) first to recover EBT!',
+        '3-10: End RE = Beg RE + Net Income − Dividends.',
+      ],
+      manualFormula: 'EBT = NI / (1−T); MVA = Shares×Price − Book Equity; ΔRE = NI − Div',
+      solutionSteps: [
+        {
+          label: '3-2 & 3-3: Top-Down / Bottom-Up Income Statement Solve',
+          detail: '3-2: EBT = 13/0.65 = $20.0M → Int = 20.8 − 20.0 = $0.80M. 3-3: EBT = 2.1/0.70 = $3.0M → EBIT = 3.0 + 2.0 = $5.0M → D&A = 7.5 − 5.0 = $2.50M.',
+          formulaLatex: '\\text{Int}_{3\\text{-}2} = \\$0.80\\text{M}, \\quad \\text{D\\&A}_{3\\text{-}3} = \\$2.50\\text{M}',
+        },
+        {
+          label: '3-5, 3-6 & 3-10: Equity Bridge & Retained Earnings',
+          detail: '3-5: MV Equity = 900 + 50 = $950M ÷ $80 = 11.875M sh. 3-6: (2M×28) − 34M = $22,000,000. 3-10: NI = (144.7 − 95.5) + 22.4 = $71.60M.',
+          formulaLatex: '\\text{Shares} = 11.875\\text{M}, \\quad \\text{MVA} = \\$22\\text{M}, \\quad \\text{NI} = \\$71.60\\text{M}',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p5',
+      title: 'Target Net Income Sales Solve & Retained Earnings Statement',
+      sourceRef: 'Brigham & Houston 15e, Ch. 3 · Problems 3-15 & 3-16',
+      difficulty: 'Exam Level',
+      marks: 14,
+      prompt:
+        'Part A (3-15): Edmonds Industries forecasts operating costs (excl. D&A) at 55% of sales, D&A = $1.2M, Interest = $500k, and T = 40%. If both D&A and Interest increase by 6%, what level of Sales ($) produces Net Income = $2,100,000?\n\nPart B (3-16): Davidson Corp. reported 2018 Net Income = $372M, Common Dividends = $146M, Ending 2018 Retained Earnings = $1,600M, and Cash & equivalents = $15M on its balance sheet. What was Beginning 2017 Retained Earnings ($M), and how much total cash did Davidson hold at year-end ($M)?',
+      parts: [
+        { id: 'tcja_p5_a', label: '3-15: Required Sales ($) for $2.1M NI', unit: '$', expected: 11782222, tolerance: 500, decimals: 0 },
+        { id: 'tcja_p5_b', label: '3-16a: Beginning 2017 Retained Earnings ($M)', unit: '$M', expected: 1374, tolerance: 1, decimals: 0 },
+        { id: 'tcja_p5_c', label: '3-16c: Cash available on hand ($M)', unit: '$M', expected: 15, tolerance: 0.1, decimals: 0 },
+      ],
+      hints: [
+        '3-15: New D&A = $1.2M(1.06)=$1,272,000; New Int = $500k(1.06)=$530,000. Required EBT = 2,100,000/0.60 = $3,500,000. Then 0.45×Sales − 1,272,000 − 530,000 = 3,500,000.',
+        '3-16: Cash available for dividends comes from Cash & Equivalents ($15M), NOT Retained Earnings ($1,600M)!',
+      ],
+      manualFormula: '0.45·Sales = EBT_target + D&A_new + Int_new; Beg RE = End RE − NI + Div',
+      solutionSteps: [
+        {
+          label: 'Part A (3-15): Target Sales Calculation',
+          detail: 'EBT = 2,100,000/0.60 = $3,500,000. Add D&A ($1,272,000) and Int ($530,000) → EBITDA = $5,302,000 = 0.45 × Sales → Sales = $11,782,222.',
+          formulaLatex: '\\text{Sales} = \\frac{\\$3,500,000 + \\$1,272,000 + \\$530,000}{0.45} = \\$11,782,222',
+        },
+        {
+          label: 'Part B (3-16): Davidson Retained Earnings & Cash Trap',
+          detail: 'Beg RE = 1,600 − (372 − 146) = $1,374M. Actual cash on hand = $15M (Retained Earnings is a historical accounting balance, not cash!).',
+          formulaLatex: 'RE_{2017} = \\$1,600 - \\$226 = \\$1,374\\text{M}',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p6',
+      title: 'Ratio Cross-Links: P/E From M/B, DuPont ROE & ROIC',
+      sourceRef: 'Brigham & Houston 15e, Ch. 4 · Problems 4-5, 4-6 & 4-7',
+      difficulty: 'Core',
+      marks: 14,
+      prompt:
+        '4-5: A stock has EPS = $2.40, BVPS = $21.84, and Market/Book ratio = 2.73x. Find its P/E ratio.\n4-6: A firm has Net Profit Margin = 3.0%, Equity Multiplier = 1.9, Sales = $150M, and Total Assets = $60M. Use DuPont to calculate ROE.\n4-7: Baker Co. has NI = $24,000, Interest = $5,000, T = 40%, Notes Payable = $27,000, Long-Term Debt = $75,000, and Common Equity = $250,000 (no excess cash). Compute Baker’s ROE and ROIC.',
+      parts: [
+        { id: 'tcja_p6_a', label: '4-5: Price/Earnings (P/E) ratio', unit: 'x', expected: 24.84, tolerance: 0.05, decimals: 2 },
+        { id: 'tcja_p6_b', label: '4-6: DuPont ROE (%)', unit: '%', expected: 14.25, tolerance: 0.05, decimals: 2 },
+        { id: 'tcja_p6_c', label: '4-7: Baker ROE (%)', unit: '%', expected: 9.60, tolerance: 0.05, decimals: 2 },
+        { id: 'tcja_p6_d', label: '4-7: Baker ROIC (%)', unit: '%', expected: 7.67, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '4-5: Stock Price P_0 = (M/B) × BVPS = 2.73 × $21.84 = $59.6232 → divide by EPS = $2.40.',
+        '4-7: EBIT = NI/(1−T) + Int = 24,000/0.60 + 5,000 = $45,000 → NOPAT = 45,000(0.60) = $27,000. Invested Capital = 27k + 75k + 250k = $352,000.',
+      ],
+      manualFormula: 'ROE = PM × (Sales/Assets) × EM; ROIC = EBIT(1−T) / (Debt + Equity)',
+      solutionSteps: [
+        {
+          label: '4-5 & 4-6: Market Multiples & DuPont Identity',
+          detail: '4-5: P_0 = 2.73(21.84) = $59.6232 → P/E = 59.6232/2.40 = 24.84x. 4-6: TATO = 150/60 = 2.5 → ROE = 3.0% × 2.5 × 1.9 = 14.25%.',
+          formulaLatex: '\\text{P/E} = 24.84\\times, \\quad \\text{ROE} = 14.25\\%',
+        },
+        {
+          label: '4-7: ROE vs. Unlevered ROIC',
+          detail: 'ROE = 24k/250k = 9.60%. EBIT = 40k + 5k = $45k → NOPAT = $27k ÷ ($27k+$75k+$250k = $352k) = 7.67%.',
+          formulaLatex: '\\text{ROIC} = \\frac{\\$27,000}{\\$352,000} = 7.67\\%',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p7',
+      title: 'DuPont BEP/ROIC Bridge, EV/EBITDA & Inventory Optimization',
+      sourceRef: 'Brigham & Houston 15e, Ch. 4 · Problems 4-9, 4-10 & 4-15',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        '4-9: Broward has NI = $615k, ROA = 10%, Interest = $202,950, Accounts Payable = $950k, T = 30%, and remaining capital funded 40% Debt / 60% Equity. Find Broward’s BEP, ROE, and ROIC.\n4-10: Book Equity = $6.5B, P/E = 9, 180M shares, M/B = 2.0, Debt = $7B, Cash = $250M, EBITDA = $2.0B. Find Stock Price P_0 and EV/EBITDA.\n4-15: Lloyd Inc. has Sales = $200k, NI = $15k, Cash = $10k, AR = $50k, Inv = $150k (CA = $210k), CL = $50k, Common Equity = $200k. Inventory is cut until Current Ratio hits 2.5x, and freed cash repurchases equity at book value. Find the increase in ROE (% pts) and the new Quick Ratio.',
+      parts: [
+        { id: 'tcja_p7_a', label: '4-9: Broward BEP (%)', unit: '%', expected: 17.59, tolerance: 0.08, decimals: 2 },
+        { id: 'tcja_p7_b', label: '4-9: Broward ROE (%)', unit: '%', expected: 19.71, tolerance: 0.08, decimals: 2 },
+        { id: 'tcja_p7_c', label: '4-10: Stock price P_0', unit: '$', expected: 72.22, tolerance: 0.1, decimals: 2 },
+        { id: 'tcja_p7_d', label: '4-10: EV / EBITDA multiple', unit: 'x', expected: 9.88, tolerance: 0.03, decimals: 2 },
+        { id: 'tcja_p7_e', label: '4-15: Change in ROE (percentage pts)', unit: '% pts', expected: 5.54, tolerance: 0.08, decimals: 2 },
+        { id: 'tcja_p7_f', label: '4-15: Lloyd new Quick Ratio', unit: 'x', expected: 1.20, tolerance: 0.02, decimals: 2 },
+      ],
+      hints: [
+        '4-9: Assets = 615k/0.10 = $6.15M; Invested Capital = 6.15M − 0.95M AP = $5.20M; Equity = 0.60×5.20M = $3.12M.',
+        '4-10: Market Cap = M/B × Book Eq = 2 × $6.5B = $13B. EV = $13B + $7B − $0.25B = $19.75B.',
+        '4-15: Target CA = 2.5 × $50k = $125k → cut Inv by $85k → New Equity = 200k − 85k = $115k → New ROE = 15k/115k = 13.04% vs Old 7.50%.',
+      ],
+      manualFormula: 'EV = MV_Eq + Debt − Cash; New Equity = Old Equity − ΔInv',
+      solutionSteps: [
+        {
+          label: '4-9 & 4-10: Capital Ratios & Enterprise Value',
+          detail: '4-9: EBIT = 615k/0.7 + 202.95k = $1,081.52k → BEP = 1,081.52/6,150 = 17.59%; ROE = 615k/3,120k = 19.71%. 4-10: P_0 = $13B/180M = $72.22; EV/EBITDA = $19.75B/$2B = 9.875x ≈ 9.88x.',
+          formulaLatex: '\\text{BEP} = 17.59\\%, \\quad P_0 = \\$72.22, \\quad \\text{EV/EBITDA} = 9.88\\times',
+        },
+        {
+          label: '4-15: Lloyd Inventory Cut & Stock Buyback',
+          detail: 'Old ROE = 15/200 = 7.50%. Target CA = 2.5(50) = $125k (Inv drops $85k to $65k). New Eq = 200−85 = $115k → New ROE = 15/115 = 13.04% (+5.54% pts). Quick = (10+50)/50 = 1.20x.',
+          formulaLatex: '\\Delta \\text{ROE} = 13.04\\% - 7.50\\% = +5.54\\%\\text{ pts}, \\quad \\text{Quick} = 1.20\\times',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p8',
+      title: 'Project Initial Investment Outlay (Ch. 12) & Working Capital (Ch. 3)',
+      sourceRef: 'Brigham & Houston 15e, Problems 12-1 & 3-1',
+      difficulty: 'Core',
+      marks: 14,
+      prompt:
+        'Part A (12-1): Tannen Industries buys equipment for $18.0M, invests an extra $2.0M in NOWC, expensed $20k in R&D last year, and will occupy an owned building that could otherwise be sold for $1.0M after taxes & commissions (T = 40%). What is the project’s total incremental Year-0 cash outlay ($M)?\n\nPart B (3-1): Dallas & Associates has Total Assets = $2.5M, Net Fixed Assets = $2.0M, zero excess cash, Notes Payable = $150k, Long-Term Debt = $750k, Common Equity = $1.5M, and no preferred stock. Find Total Debt, Accounts Payable + Accruals, and Net Operating Working Capital (NOWC).',
+      parts: [
+        { id: 'tcja_p8_a', label: '12-1: Total initial project outlay ($M)', unit: '$M', expected: 21.00, tolerance: 0.05, decimals: 2 },
+        { id: 'tcja_p8_b', label: '3-1: Dallas Total Debt ($)', unit: '$', expected: 900000, tolerance: 500, decimals: 0 },
+        { id: 'tcja_p8_c', label: '3-1: Accounts Payable + Accruals ($)', unit: '$', expected: 100000, tolerance: 500, decimals: 0 },
+        { id: 'tcja_p8_d', label: '3-1: Net Operating Working Capital ($)', unit: '$', expected: 400000, tolerance: 500, decimals: 0 },
+      ],
+      hints: [
+        '12-1: Sunk R&D ($20k) is EXCLUDED, but the $1.0M after-tax building opportunity cost MUST be included: $18M + $2M + $1M.',
+        '3-1: Current Assets = $2.5M − $2.0M = $500k. Total Debt = Notes Payable + LT Debt. Remaining liabilities (AP + Accruals) = $2.5M − $900k − $1.5M.',
+      ],
+      manualFormula: 'CF_0 = Equip + ΔNOWC + OppCost (ignore sunk costs); NOWC = OpCA − (AP + Accruals)',
+      solutionSteps: [
+        {
+          label: 'Part A (12-1): Relevant Initial Outlay Rules',
+          detail: 'Equip ($18M) + ΔNOWC ($2M) + After-tax building opportunity cost ($1M) = $21.00M. Last year’s $20k R&D is a sunk cost and ignored.',
+          formulaLatex: '\\text{Outlay}_0 = \\$18\\text{M} + \\$2\\text{M} + \\$1\\text{M} = \\$21.00\\text{M}',
+        },
+        {
+          label: 'Part B (3-1): Balance Sheet Debt & NOWC',
+          detail: 'Total Debt = 150k + 750k = $900,000. AP + Accruals = 2.5M − 0.9M − 1.5M = $100,000. NOWC = OpCA ($500k) − OpCL ($100k) = $400,000.',
+          formulaLatex: '\\text{NOWC} = \\$500\\text{k} - \\$100\\text{k} = \\$400,000',
+        },
+      ],
+    },
   ],
 };

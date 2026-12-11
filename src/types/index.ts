@@ -78,7 +78,18 @@ export interface WorkedExampleBlock {
   manualFormula?: string;
 }
 
-export type AnswerUnit = '$' | '%' | 'yrs' | 'x' | 'ratio' | 'shares' | '';
+export type AnswerUnit =
+  | '$'
+  | '$M'
+  | '%'
+  | '% pts'
+  | 'yrs'
+  | 'mos'
+  | 'x'
+  | 'ratio'
+  | 'shares'
+  | 'M sh'
+  | '';
 
 export interface NumericalInputPart {
   id: string;

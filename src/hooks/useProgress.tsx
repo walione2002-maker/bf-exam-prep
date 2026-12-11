@@ -31,7 +31,7 @@ export const VALID_LESSON_IDS = new Set([
 ]);
 
 export const TOTAL_LESSON_MODULES = VALID_LESSON_IDS.size;
-export const TOTAL_PRACTICE_TASKS = 18; // 3 capstone multi-part EOC problems per module
+export const TOTAL_PRACTICE_TASKS = 48; // 8 multi-part textbook EOC problems per module
 export const TOTAL_CONCEPT_CHECKS = 64; // 32 conceptual MCQs + 32 numerical drills across all concepts
 export const TOTAL_TRAPS = 15;
 export const TOTAL_MOCK_EXAMS = 4;
