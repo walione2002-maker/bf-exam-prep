@@ -13,17 +13,17 @@ import {
 import { crossoverRate, irr, mirr, npv } from '../../utils/financeMath';
 
 const PRESETS = {
-  gpc: {
-    name: '16e GPC Projects S & L',
+  table11: {
+    name: '15e Ch 11 Projects S & L',
     labelA: 'Project S (Short)',
     labelB: 'Project L (Long)',
-    cfA: [-10000, 5300, 4300, 1874, 1500],
-    cfB: [-10000, 1600, 2364, 2469, 8400],
+    cfA: [-1000, 500, 400, 300, 100],
+    cfB: [-1000, 100, 300, 400, 675],
     defaultWacc: 10,
-    maxRate: 22,
+    maxRate: 20,
   },
-  hittle: {
-    name: 'Ch 10 ST-1 Hittle X & Y',
+  st2: {
+    name: 'Ch 11 ST-2 Projects X & Y',
     labelA: 'Project X (Early)',
     labelB: 'Project Y (Steady)',
     cfA: [-10000, 6500, 3000, 3000, 1000],
@@ -31,19 +31,19 @@ const PRESETS = {
     defaultWacc: 5,
     maxRate: 22,
   },
-  cummings: {
-    name: 'Problem 10-13 Cummings A & B',
+  p1117: {
+    name: 'Problem 11-17 Projects A & B',
     labelA: 'Project A (Large/Delayed)',
     labelB: 'Project B (Annuity)',
-    cfA: [-400, -528, -219, -150, 1100, 820, 990, -325],
-    cfB: [-650, 210, 210, 210, 210, 210, 210, 210],
-    defaultWacc: 10,
+    cfA: [-300, -387, -193, -100, 600, 600, 850, -180],
+    cfB: [-405, 134, 134, 134, 134, 134, 134, 0],
+    defaultWacc: 11,
     maxRate: 28,
   },
 };
 
 export function CapitalBudgetingVisualizer() {
-  const [presetKey, setPresetKey] = useState<keyof typeof PRESETS>('gpc');
+  const [presetKey, setPresetKey] = useState<keyof typeof PRESETS>('table11');
   const preset = PRESETS[presetKey];
   const [waccPct, setWaccPct] = useState(preset.defaultWacc);
 

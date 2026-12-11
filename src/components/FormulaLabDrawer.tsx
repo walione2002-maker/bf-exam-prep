@@ -83,7 +83,7 @@ export function FormulaLabDrawer({
                 Formula Lab · Complete 5-Chapter Formula Sheet
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
-                5 Strategic Chapter Pages · 100% Manual Paper Equations (Zero Financial Calculator)
+                Taken from Brigham &amp; Houston 15e · 5 Strategic Chapter Pages · 100% Manual Paper Equations (Zero Financial Calculator)
               </p>
             </div>
           </div>

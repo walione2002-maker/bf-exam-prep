@@ -12,24 +12,24 @@ import {
 import { calcWacc } from '../../utils/financeMath';
 
 export function WaccCapitalVisualizer() {
-  const [wd, setWd] = useState(30);
-  const [wps, setWps] = useState(10);
-  const [rd, setRd] = useState(9.0);
-  const [rps, setRps] = useState(9.5);
-  const [rs, setRs] = useState(13.0);
-  const [taxRate, setTaxRate] = useState(21);
+  const [wp, setWp] = useState(2);
+  const [wd, setWd] = useState(45);
+  const [rd, setRd] = useState(10.0);
+  const [rp, setRp] = useState(10.3);
+  const [rs, setRs] = useState(13.5);
+  const [taxRate, setTaxRate] = useState(40);
 
-  const ws = Math.max(0, 100 - wd - wps);
-  const safeWd = wd + wps > 100 ? 100 - wps : wd;
+  const wc = Math.max(0, 100 - wd - wp);
+  const safeWd = wd + wp > 100 ? 100 - wp : wd;
 
   const afterTaxDebt = rd * (1 - taxRate / 100);
   const waccVal = calcWacc({
     wd: safeWd / 100,
     rd: rd / 100,
     taxRate: taxRate / 100,
-    wps: wps / 100,
-    rps: rps / 100,
-    ws: ws / 100,
+    wps: wp / 100,
+    rps: rp / 100,
+    ws: wc / 100,
     rs: rs / 100,
   });
 
@@ -38,17 +38,17 @@ export function WaccCapitalVisualizer() {
       {
         name: 'Pre-Tax WACC',
         Debt: Number(((safeWd / 100) * rd).toFixed(2)),
-        Preferred: Number(((wps / 100) * rps).toFixed(2)),
-        CommonEquity: Number(((ws / 100) * rs).toFixed(2)),
+        Preferred: Number(((wp / 100) * rp).toFixed(2)),
+        CommonEquity: Number(((wc / 100) * rs).toFixed(2)),
       },
       {
         name: `After-Tax (${taxRate}% Tax)`,
         Debt: Number(((safeWd / 100) * afterTaxDebt).toFixed(2)),
-        Preferred: Number(((wps / 100) * rps).toFixed(2)),
-        CommonEquity: Number(((ws / 100) * rs).toFixed(2)),
+        Preferred: Number(((wp / 100) * rp).toFixed(2)),
+        CommonEquity: Number(((wc / 100) * rs).toFixed(2)),
       },
     ],
-    [safeWd, wps, ws, rd, afterTaxDebt, rps, rs, taxRate]
+    [safeWd, wp, wc, rd, afterTaxDebt, rp, rs, taxRate]
   );
 
   const taxShieldBps = ((safeWd / 100) * rd * (taxRate / 100)).toFixed(2);
@@ -58,18 +58,18 @@ export function WaccCapitalVisualizer() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-[#F4F4F5]">
-            Interactive WACC Capital Structure &amp; 21% TCJA Tax-Shield Visualizer
+            Interactive WACC Capital Structure &amp; Debt Tax-Shield Visualizer (15e Ch 10 Allied Default)
           </h4>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Notice that corporate taxes shield ONLY Debt—Accounts Payable &amp; Accruals carry 0% weight.
+            Notice that corporate taxes shield ONLY Debt (r_d(1 − T))—Accounts Payable &amp; Accruals carry 0% weight.
           </p>
         </div>
 
         <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#09090B] p-1 rounded-lg border border-slate-200 dark:border-[#27272A]">
           {[
             { label: '0% No Tax', val: 0 },
-            { label: '21% TCJA', val: 21 },
-            { label: '25% Fed+State', val: 25 },
+            { label: '35% Federal', val: 35 },
+            { label: '40% Fed+State', val: 40 },
           ].map((t) => (
             <button
               key={t.val}
@@ -89,10 +89,10 @@ export function WaccCapitalVisualizer() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
         {[
-          { l: 'Debt Weight w_d', v: `${safeWd}%`, min: 0, max: 75, step: 5, val: safeWd, set: setWd },
-          { l: 'Pref Weight w_ps', v: `${wps}%`, min: 0, max: 25, step: 5, val: wps, set: setWps },
+          { l: 'Debt Weight w_d', v: `${safeWd}%`, min: 0, max: 75, step: 1, val: safeWd, set: setWd },
+          { l: 'Pref Weight w_p', v: `${wp}%`, min: 0, max: 25, step: 1, val: wp, set: setWp },
           { l: 'Pre-Tax r_d', v: `${rd.toFixed(1)}%`, min: 4, max: 16, step: 0.5, val: rd, set: setRd },
-          { l: 'Preferred r_ps', v: `${rps.toFixed(1)}%`, min: 5, max: 15, step: 0.5, val: rps, set: setRps },
+          { l: 'Preferred r_p', v: `${rp.toFixed(1)}%`, min: 5, max: 15, step: 0.1, val: rp, set: setRp },
           { l: 'Common r_s', v: `${rs.toFixed(1)}%`, min: 8, max: 20, step: 0.5, val: rs, set: setRs },
         ].map((c) => (
           <div
@@ -118,8 +118,8 @@ export function WaccCapitalVisualizer() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono tabular-nums">
         <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A]">
-          <div className="text-slate-500 dark:text-zinc-400">Equity Weight w_s</div>
-          <div className="text-sm font-bold text-slate-900 dark:text-white">{ws}%</div>
+          <div className="text-slate-500 dark:text-zinc-400">Equity Weight w_c</div>
+          <div className="text-sm font-bold text-slate-900 dark:text-white">{wc}%</div>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A]">
           <div className="text-slate-500 dark:text-zinc-400">After-Tax r_d(1-T)</div>

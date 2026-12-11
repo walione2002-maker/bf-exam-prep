@@ -22,7 +22,7 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
           Last-Night Manual Formula Sheet &amp; Solving Tricks
         </h2>
         <p className="text-base text-slate-600 dark:text-zinc-300 max-w-4xl leading-[1.75]">
-          Review every verified formula from Brigham &amp; Ehrhardt 16e Appendix C plus how to solve rates, periods, bond YTMs, and IRRs by hand without any financial calculator. Click{' '}
+          Taken from <strong className="text-slate-900 dark:text-zinc-100">Brigham &amp; Houston 15e</strong> Appendix C: review every verified equation plus how to solve rates, periods, bond YTMs, and IRRs completely by hand without any financial calculator. Click{' '}
           <strong className="text-emerald-700 dark:text-emerald-300">Open in Formula Lab</strong>{' '}
           on any chapter card to open its full Formula Lab chapter page!
         </p>

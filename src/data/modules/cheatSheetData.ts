@@ -15,32 +15,32 @@ export const MANUAL_SOLVING_ROWS: ManualGuideRow[] = [
   {
     topic: 'Annuities (Ordinary vs. Due)',
     manualMethod: 'PVIFA = [1 - (1+I)^(-N)] / I  |  FVIFA = [(1+I)^N - 1] / I  |  If start-of-period (Due): multiply by (1+I)',
-    trapToWatch: 'Always confirm whether payments happen at END (t=1..N) or START (t=0..N-1) before solving!',
+    trapToWatch: 'Always verify whether payments occur at END (t=1..N) or START (t=0..N-1) before solving!',
   },
   {
-    topic: 'Non-Annual Compounding & EAR',
-    manualMethod: 'Periodic rate I_per = I_nom / M; Periods = Years × M; EAR = (1 + I_nom/M)^M - 1',
-    trapToWatch: 'Never mix annual payments with subannual nominal rates—match rate period to payment spacing or use EAR!',
+    topic: 'Nonannual Compounding & EFF%',
+    manualMethod: 'Periodic rate I_PER = I_NOM / M; Periods = N × M; EFF% = (1 + I_NOM/M)^M - 1.0',
+    trapToWatch: 'Never mix annual payments with subannual nominal rates—match rate period to payment spacing or use EFF%!',
   },
   {
     topic: 'Loan Amortization (By Hand)',
-    manualMethod: '1) PMT = Loan / PVIFA(I_per, N)  2) Int_t = BegBal_t × I_per  3) Prin_t = PMT - Int_t  4) EndBal = BegBal - Prin_t',
-    trapToWatch: 'Interest is deducted FIRST from fixed PMT; remaining dollars shrink principal each period.',
+    manualMethod: '1) PMT = Loan / PVIFA(I_PER, N)  2) Int_t = BegBal_t × I_PER  3) Prin_t = PMT - Int_t  4) EndBal = BegBal - Prin_t',
+    trapToWatch: 'Interest is deducted FIRST from fixed PMT; remaining dollars reduce principal each period (Sec. 5-18).',
   },
   {
     topic: 'Bond YTM (Manual Shortcut + Interp.)',
     manualMethod: 'Approx YTM = [INT + (M - V_B)/N] / [(M + 2V_B)/3]; test 2 bracketing rates r1, r2 & linearly interpolate; semiannual × 2!',
-    trapToWatch: 'For semiannual coupons: use N_total = 2×Yrs and half-year INT, solve half-year YTM, then DOUBLE (×2) before (1 - T)!',
+    trapToWatch: 'For semiannual bonds: use 2N periods and INT/2, solve periodic rate, then DOUBLE (×2) before multiplying by (1 - T)!',
   },
   {
     topic: 'Uneven CFs, NPV & Manual IRR',
-    manualMethod: 'NPV = Sum[ CF_t / (1+r)^t ] term-by-term; solve 2-yr IRR via quadratic formula or test r1, r2 where NPV switches sign and interpolate',
-    trapToWatch: 'Linear interpolation formula: IRR ≈ r1 + [NPV1 / (NPV1 - NPV2)] × (r2 - r1). Never use IRR for mutually exclusive conflicts!',
+    manualMethod: 'NPV = Sum[ CF_t / (1+r)^t ] term-by-term; solve 2-yr IRR via quadratic formula or test r1, r2 where NPV flips sign and interpolate',
+    trapToWatch: 'Linear interpolation formula: IRR ≈ r1 + [NPV1 / (NPV1 - NPV2)] × (r2 - r1). Below Crossover Rate, obey NPV!',
   },
   {
-    topic: 'Sample SD (T - 1) & Historical Beta',
-    manualMethod: 'S = sqrt[ Sum(r_t - r_avg)^2 / (T - 1) ]  |  b_i = Sum[(r_i - avg_i)(r_M - avg_M)] / Sum[(r_M - avg_M)^2]',
-    trapToWatch: 'Divide historical squared deviations by (T - 1), NOT T! State probability SD uses P_i directly (no division by n-1).',
+    topic: 'Est. σ (N - 1), Sharpe & Beta',
+    manualMethod: 'Est. σ = sqrt[ Sum(r_t - r_avg)^2 / (N - 1) ]  |  Sharpe = (Return - r_RF)/σ  |  b_i = (σ_i/σ_M)ρ',
+    trapToWatch: 'Divide historical squared deviations by (N - 1), NOT N (Eq. 8.2a)! Discrete state SD multiplies directly by P_i.',
   },
 ];
 
@@ -48,102 +48,103 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
   {
     id: 'cs-tvm',
     title: 'Time Value of Money & Compounding',
-    badge: 'Syllabus Ch 5 · 16e Ch 4',
-    chapterRef: 'Ch 4',
+    badge: 'Syllabus Ch 5 · 15e Ch 5',
+    chapterRef: 'Ch 5',
     description:
-      'Lump sums, ordinary vs. start-of-period annuities, perpetuities, EAR vs. APR, loan amortization, and Fisher real conversion.',
+      'Lump sums, ordinary vs. start-of-period annuities, perpetuities, EFF% (EAR) vs. APR, loan amortization, and growing/inflation streams.',
     formulas: [
       { label: 'Single Payment & Inverse Forms', latex: 'FV_N = PV(1+I)^N \\qquad PV = \\frac{FV_N}{(1+I)^N} \\qquad I = \\left(\\frac{FV_N}{PV}\\right)^{1/N}-1 \\qquad N = \\frac{\\ln(FV_N/PV)}{\\ln(1+I)}' },
       { label: 'Ordinary Annuity (Period-End)', latex: 'PVA_N = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right], \\quad FVA_N = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right]' },
-      { label: 'Annuity Due (Period-Start) & Perpetuity', latex: 'PVA_{\\text{Due}} = PVA_{\\text{Ord}}(1+I), \\quad FVA_{\\text{Due}} = FVA_{\\text{Ord}}(1+I), \\quad PV_{\\text{Perp}} = \\frac{PMT}{I}' },
-      { label: 'Subannual Compounding & EAR', latex: 'FV_N = PV\\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^{MN}, \\quad EAR = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^M - 1, \\quad r_{\\text{real}} = \\frac{1+I}{1+g}-1' },
+      { label: 'Annuity Due & Perpetuity', latex: 'PVA_{\\text{due}} = PVA_{\\text{ord}}(1+I), \\quad FVA_{\\text{due}} = FVA_{\\text{ord}}(1+I), \\quad PV_{\\text{Perp}} = \\frac{PMT}{I}' },
+      { label: 'Nonannual & EFF%', latex: 'FV_N = PV\\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^{MN}, \\quad \\text{EFF\\%} = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^M - 1, \\quad r_{\\text{real}} = \\frac{1+I}{1+g}-1' },
     ],
     formulaLabPage: {
       chapterPage: 1,
-      label: 'Open Ch 1 Page in Formula Lab',
-    },
-  },
-  {
-    id: 'cs-risk-capm',
-    title: 'Risk, Diversification, Beta & CAPM (SML)',
-    badge: 'Syllabus Ch 8 · 16e Ch 6',
-    chapterRef: 'Ch 6',
-    description:
-      'Discrete state distributions, historical sample SD (T-1), manual covariance/beta, portfolio beta, and CAPM required return.',
-    formulas: [
-      { label: 'Discrete Mean, SD & CV', latex: '\\hat{r} = \\sum P_i r_i, \\quad \\sigma = \\sqrt{\\sum P_i(r_i - \\hat{r})^2}, \\quad CV = \\frac{\\sigma}{\\hat{r}}' },
-      { label: 'Historical Mean & Sample SD (T-1)', latex: '\\bar{r} = \\frac{1}{T}\\sum r_t, \\quad S = \\sqrt{\\frac{\\sum (r_t - \\bar{r})^2}{T-1}}' },
-      { label: 'Covariance Slope Beta & Portfolio Beta', latex: 'b_i = \\frac{\\sum(r_{i,t}-\\bar{r}_i)(r_{M,t}-\\bar{r}_M)}{\\sum(r_{M,t}-\\bar{r}_M)^2} = \\frac{\\sigma_i}{\\sigma_M}\\rho_{i,M}, \\quad b_p = \\sum w_i b_i' },
-      { label: 'CAPM / Security Market Line', latex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i' },
-    ],
-    formulaLabPage: {
-      chapterPage: 2,
-      label: 'Open Ch 2 Page in Formula Lab',
-    },
-  },
-  {
-    id: 'cs-stocks-fcf',
-    title: 'Stocks, Preferred Stock & Corporate FCF Valuation',
-    badge: 'Syllabus Ch 9 · 16e Ch 7',
-    chapterRef: 'Ch 7',
-    description:
-      'Gordon constant growth, multistage horizon price P_T, dividend/capital gains yields, preferred stock, and FCF entity valuation.',
-    formulas: [
-      { label: 'Gordon Model & Total Return', latex: '\\hat{P}_0 = \\frac{D_1}{r_s - g_L} = \\frac{D_0(1+g_L)}{r_s - g_L}, \\quad \\hat{r}_s = \\frac{D_1}{P_0} + g_L' },
-      { label: 'Multistage & Preferred', latex: '\\hat{P}_T = \\frac{D_T(1+g_L)}{r_s - g_L}, \\quad V_{ps} = \\frac{D_{ps}}{r_{ps}}' },
-      { label: 'Corporate Operations & Horizon Value', latex: 'V_{op} = \\sum_{t=1}^T \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_T}{(1+\\text{WACC})^T}, \\quad HV_T = \\frac{FCF_T(1+g_L)}{\\text{WACC}-g_L}' },
-      { label: 'Entity-to-Share Equity Bridge', latex: '\\hat{P}_0 = \\frac{V_{op} + \\text{NonOp Assets} - \\text{Debt} - \\text{Preferred}}{\\text{Common Shares}}' },
-    ],
-    formulaLabPage: {
-      chapterPage: 3,
-      label: 'Open Ch 3 Page in Formula Lab',
-    },
-  },
-  {
-    id: 'cs-wacc',
-    title: 'Cost of Capital (WACC) & Flotation Costs',
-    badge: 'Syllabus Ch 10 · 16e Ch 9',
-    chapterRef: 'Ch 9',
-    description:
-      'Target market-value weights (exclude AP & accruals!), after-tax debt, preferred with flotation, and 3 equity methods.',
-    formulas: [
-      { label: 'Target WACC & Manual Bond YTM', latex: '\\text{WACC} = w_d r_d(1-T) + w_{std} r_{std}(1-T) + w_{ps} r_{ps} + w_s r_s, \\quad r_{d,\\text{approx}} = \\frac{INT + (M-V_B)/N}{(M+2V_B)/3}' },
-      { label: 'Preferred & New Equity Flotation', latex: 'r_{ps} = \\frac{D_{ps}}{P_{ps}(1-F)}, \\quad r_e = \\frac{D_1}{P_0(1-F)} + g_L' },
-      { label: 'Retention Growth & Own-Bond+RP', latex: 'g = (1 - \\text{Payout})(ROE), \\quad r_s = r_d + RP_{\\text{judgmental}}' },
-    ],
-    formulaLabPage: {
-      chapterPage: 4,
-      label: 'Open Ch 4 Page in Formula Lab',
-    },
-  },
-  {
-    id: 'cs-capbud',
-    title: 'Capital Budgeting Criteria & Unequal Lives',
-    badge: 'Syllabus Ch 11 · 16e Ch 10',
-    chapterRef: 'Ch 10',
-    description:
-      'NPV, manual IRR interpolation, MIRR, Profitability Index, Payback, Discounted Payback, Crossover Rate, and EAA.',
-    formulas: [
-      { label: 'NPV & Profitability Index', latex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1+r)^t}, \\quad \\text{PI} = \\frac{\\sum_{t=1}^N CF_t/(1+r)^t}{|CF_0|}' },
-      { label: 'Manual IRR Interpolation & MIRR', latex: '\\text{IRR} \\approx r_1 + \\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}(r_2 - r_1), \\quad \\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+r)^{N-t}}{\\sum |COF_t|/(1+r)^t}\\right)^{1/N} - 1' },
-      { label: 'Equivalent Annual Annuity', latex: '\\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]}' },
-    ],
-    formulaLabPage: {
-      chapterPage: 5,
       label: 'Open Ch 5 Page in Formula Lab',
     },
   },
   {
-    id: 'cs-tcja',
-    title: '2017 TCJA Tax, NOWC, FCF & Ratio Rules',
-    badge: '16e Ch 2–3 & 11A',
-    chapterRef: 'Ch 2–3',
+    id: 'cs-risk-capm',
+    title: 'Risk, Sharpe Ratio, Beta & CAPM (SML)',
+    badge: 'Syllabus Ch 8 · 15e Ch 8 (+ Ch 2-7)',
+    chapterRef: 'Ch 8',
     description:
-      'Statutory corporate tax provisions, Net Operating Working Capital, Free Cash Flow, ROIC, and DuPont ROE.',
+      'Discrete state distributions, historical Est. σ (N−1), CV, Sharpe Ratio, Portfolio Beta, CAPM required return, SML shifts, and Fama-French/EMH.',
     formulas: [
-      { label: 'NOWC & Free Cash Flow', latex: '\\text{NOWC} = (\\text{Cash}+\\text{AR}+\\text{Inv}) - (\\text{AP}+\\text{Accruals}), \\quad \\text{FCF} = \\text{EBIT}(1-T) - \\Delta\\text{OpCap}' },
-      { label: 'TCJA Caps & Exclusion', latex: 'T = 21\\% \\text{ flat}, \\; \\text{Int Cap} = 30\\%\\text{ EBIT/EBITDA}, \\; \\text{NOL Cap} = 80\\%, \\; \\text{Div Tax} = 10.5\\%' },
-      { label: 'Inventory Turnover & DuPont', latex: '\\text{Inv TO}_{16e} = \\frac{\\text{COGS}}{\\text{Inv}} \\;(\\text{or }\\frac{\\text{Sales}}{\\text{Inv}}), \\quad ROE = \\frac{NI}{\\text{Sales}} \\times \\frac{\\text{Sales}}{TA} \\times \\frac{TA}{E}' },
+      { label: 'Discrete Mean, SD, CV & Sharpe', latex: '\\hat{r} = \\sum P_i r_i, \\quad \\sigma = \\sqrt{\\sum (r_i - \\hat{r})^2 P_i}, \\quad CV = \\frac{\\sigma}{\\hat{r}}, \\quad \\text{Sharpe} = \\frac{\\text{Return} - r_{RF}}{\\sigma}' },
+      { label: 'Historical Mean & Est. σ (N−1)', latex: '\\bar{r}_{\\text{Avg}} = \\frac{1}{N}\\sum r_t, \\quad \\text{Est. } \\sigma = \\sqrt{\\frac{\\sum (r_t - \\bar{r}_{\\text{Avg}})^2}{N-1}}' },
+      { label: 'Beta, Two-Asset σ_p & Portfolio Beta', latex: 'b_i = \\frac{\\sum(r_{i,t}-\\bar{r}_i)(r_{M,t}-\\bar{r}_M)}{\\sum(r_{M,t}-\\bar{r}_M)^2} = \\left(\\frac{\\sigma_i}{\\sigma_M}\\right)\\rho_{i,M}, \\quad b_p = \\sum w_i b_i' },
+      { label: 'CAPM / Security Market Line', latex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i' },
+    ],
+    formulaLabPage: {
+      chapterPage: 2,
+      label: 'Open Ch 8 Page in Formula Lab',
+    },
+  },
+  {
+    id: 'cs-stocks-fcf',
+    title: 'Stocks, Preferred Stock & Corporate Valuation Model',
+    badge: 'Syllabus Ch 9 · 15e Ch 9',
+    chapterRef: 'Ch 9',
+    description:
+      'Gordon constant growth, dividend + capital gains yield, retention g, nonconstant horizon value P_N, preferred stock, and Allied FCF corporate model.',
+    formulas: [
+      { label: 'Gordon Model & Total Return', latex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{D_0(1+g)}{r_s - g}, \\quad \\hat{r}_s = \\frac{D_1}{P_0} + g, \\quad g = (1 - \\text{Payout})ROE' },
+      { label: 'Nonconstant Horizon & Preferred', latex: '\\hat{P}_N = \\frac{D_N(1+g)}{r_s - g}, \\quad V_p = \\frac{D_p}{r_p}, \\quad \\hat{r}_p = \\frac{D_p}{V_p}' },
+      { label: 'Corporate Operations & Horizon Value', latex: 'V_{\\text{op}} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\quad HV_N = \\frac{FCF_N(1+g_{FCF})}{\\text{WACC}-g_{FCF}}' },
+      { label: 'Company-to-Share Equity Bridge', latex: '\\hat{P}_0 = \\frac{V_{\\text{op}} + \\text{Non-Op Assets} - \\text{Debt} - \\text{Preferred Stock}}{\\text{Shares Outstanding}}' },
+    ],
+    formulaLabPage: {
+      chapterPage: 3,
+      label: 'Open Ch 9 Page in Formula Lab',
+    },
+  },
+  {
+    id: 'cs-wacc',
+    title: 'The Cost of Capital (WACC) & RE Breakpoint',
+    badge: 'Syllabus Ch 10 · 15e Ch 10',
+    chapterRef: 'Ch 10',
+    description:
+      '15e target weights w_d, w_p, w_c (exclude AP & accruals!), after-tax debt r_d(1−T), preferred r_p, 3 methods for r_s, new equity r_e, and BP_RE.',
+    formulas: [
+      { label: 'Target WACC & Manual Bond YTM', latex: '\\text{WACC} = w_d r_d(1-T) + w_p r_p + w_c r_s, \\quad r_{d,\\text{approx}} = \\frac{INT + (M-V_B)/N}{(M+2V_B)/3}' },
+      { label: 'Preferred, New Equity & RE Breakpoint', latex: 'r_p = \\frac{D_p}{P_p(1-F)}, \\quad r_e = \\frac{D_1}{P_0(1-F)} + g, \\quad BP_{RE} = \\frac{\\text{Addition to RE}}{w_c}' },
+      { label: 'Own-Bond+RP & CAPM/DCF Equity', latex: 'r_s = r_{RF} + (RP_M)b_i = \\frac{D_1}{P_0} + g = \\text{Bond Yield} + RP_{3\\%\\text{–}5\\%}' },
+    ],
+    formulaLabPage: {
+      chapterPage: 4,
+      label: 'Open Ch 10 Page in Formula Lab',
+    },
+  },
+  {
+    id: 'cs-capbud',
+    title: 'Capital Budgeting Criteria & Ch 12-7 Unequal Lives',
+    badge: 'Syllabus Ch 11 · 15e Ch 11 (+ 12-7)',
+    chapterRef: 'Ch 11',
+    description:
+      'Five 15e Ch 11 criteria (NPV, IRR with manual interpolation, MIRR, Payback, Discounted Payback), Crossover Rate, plus Ch 12-7 Replacement Chain & EAA.',
+    formulas: [
+      { label: 'NPV & Manual IRR Interpolation', latex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1+r)^t}, \\quad \\text{IRR} \\approx r_1 + \\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}(r_2 - r_1)' },
+      { label: 'MIRR & Payback Equations', latex: '\\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+r)^{N-t}}{\\sum |COF_t|/(1+r)^t}\\right)^{1/N} - 1, \\quad \\text{PB} = k + \\frac{\\text{Unrecovered}}{CF_{k+1}}' },
+      { label: 'Ch 12-7 EAA & Replacement Chain', latex: '\\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]}, \\quad \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k}' },
+    ],
+    formulaLabPage: {
+      chapterPage: 5,
+      label: 'Open Ch 11 Page in Formula Lab',
+    },
+  },
+  {
+    id: 'cs-tax-fcf',
+    title: '2017 Tax Rules, NOWC, FCF, Ratios & MACRS',
+    badge: '15e Ch 3, Ch 4 & App. 12A',
+    chapterRef: 'Ch 3–4 & 12A',
+    description:
+      'Brigham & Houston 15e 2017 progressive corporate tax brackets, 70% dividend exclusion, 2/20 NOL rules, NOWC, FCF, Sales/Inv turnover, DuPont & MACRS.',
+    formulas: [
+      { label: 'NOWC & Free Cash Flow (15e Eq. 3.1/3.3)', latex: '\\text{NOWC} = (\\text{CA}-\\text{Excess Cash})-(\\text{CL}-\\text{NP}), \\quad \\text{FCF} = [\\text{EBIT}(1-T)+\\text{Depr}] - [\\text{CapEx}+\\Delta\\text{NOWC}]' },
+      { label: '15e 2017 Tax & Loss Rules (Sec. 3-9)', latex: '\\text{Fed 15\\%–35\\% (Allied } T=40\\%\\text{)}, \\; \\text{70\\% Div Excl } (12\\%\\text{ @ }40\\%), \\; \\text{NOL: 2-Yr Back / 20-Yr Fwd}' },
+      { label: 'Ch 4 Inventory Turnover, ROIC & DuPont', latex: '\\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inv}}, \\; \\text{ROIC} = \\frac{\\text{EBIT}(1-T)}{\\text{Debt}+\\text{Equity}}, \\; ROE = \\frac{NI}{\\text{Sales}} \\times \\frac{\\text{Sales}}{TA} \\times \\frac{TA}{E}' },
+      { label: 'App. 12A MACRS & Salvage Tax', latex: '\\text{3-Yr: } 33\\%,45\\%,15\\%,7\\% \\;|\\; \\text{5-Yr: } 20\\%,32\\%,19\\%,12\\%,11\\%,6\\% \\;|\\; \\text{Tax}_{\\text{sv}} = T(SV - BV)' },
     ],
   },
 ];

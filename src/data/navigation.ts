@@ -18,7 +18,8 @@ export const MODULES_META: ModuleMeta[] = [
       'progress',
       'fast-nuces',
       'brigham',
-      'ehrhardt',
+      'houston',
+      '15e',
     ],
   },
   // QUADRANT 1: FINAL EXAM CORE (Whiteboard Syllabus — 5 Tested Chapters)
@@ -30,7 +31,7 @@ export const MODULES_META: ModuleMeta[] = [
     subtitle:
       'Timelines, lump sums, perpetuities, ordinary vs due annuities, EAR/APR compounding, uneven cash flows & loan amortization',
     tier: 'core',
-    chapterRef: '16e Ch 4',
+    chapterRef: '15e Ch 5',
     whiteboardRef: 'Syllabus Ch 5',
     weightLabel: 'CORE',
     keywords: [
@@ -57,9 +58,9 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Risk & Rates of Return',
     shortTitle: 'Risk & Return (CAPM)',
     subtitle:
-      'Expected return, discrete σ & sample S (T-1), CV, diversification, Beta = Cov/Var, CAPM, SML shifts, EMH & Fama-French',
+      'Expected return, discrete σ & historical Est. σ (N-1), CV, Sharpe Ratio, diversification, Beta, CAPM, SML shifts, EMH & Fama-French',
     tier: 'core',
-    chapterRef: '16e Ch 6',
+    chapterRef: '15e Ch 8 (+ Ch 2-7)',
     whiteboardRef: 'Syllabus Ch 8',
     weightLabel: 'CORE',
     keywords: [
@@ -68,6 +69,7 @@ export const MODULES_META: ModuleMeta[] = [
       'standard deviation',
       'variance',
       'coefficient of variation',
+      'sharpe ratio',
       'diversification',
       'portfolio',
       'beta',
@@ -85,9 +87,9 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Stocks & Their Valuation',
     shortTitle: 'Stocks & Valuation',
     subtitle:
-      'Constant growth Gordon model, dividend + capital gains yield, multistage horizon price PT, preferred stock & FCF entity valuation',
+      'Constant growth Gordon model, dividend + capital gains yield, multistage horizon price PT, preferred stock, Allied FCF enterprise valuation & EV/EBITDA',
     tier: 'core',
-    chapterRef: '16e Ch 7',
+    chapterRef: '15e Ch 9',
     whiteboardRef: 'Syllabus Ch 9',
     weightLabel: 'CORE',
     keywords: [
@@ -102,7 +104,9 @@ export const MODULES_META: ModuleMeta[] = [
       'fcf',
       'value of operations',
       'vop',
-      'microdrive',
+      'allied food products',
+      'keller',
+      'ev/ebitda',
       'dividend yield',
       'capital gains yield',
     ],
@@ -113,9 +117,9 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Cost of Capital (WACC)',
     shortTitle: 'Cost of Capital',
     subtitle:
-      'Target market-value weights (no AP/accruals), after-tax debt rd(1-T), preferred rps with flotation, CAPM/DCF/Bond-Yield equity & project hurdle',
+      'Target weights (no AP/accruals), after-tax debt rd(1-T), preferred rp, CAPM/DCF/Bond-Yield equity rs, new equity re, RE breakpoint & divisional hurdle',
     tier: 'core',
-    chapterRef: '16e Ch 9',
+    chapterRef: '15e Ch 10',
     whiteboardRef: 'Syllabus Ch 10',
     weightLabel: 'CORE',
     keywords: [
@@ -139,9 +143,9 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'The Basics of Capital Budgeting',
     shortTitle: 'Capital Budgeting',
     subtitle:
-      'NPV, IRR, MIRR terminal value, PI, Payback & Discounted Payback, NPV profiles, crossover rate, multiple IRRs, Replacement Chain & EAA',
+      'NPV, IRR, MIRR terminal value, Payback & Discounted Payback, NPV profiles, crossover rate, multiple IRRs, plus Ch 12-7 Replacement Chain & EAA',
     tier: 'core',
-    chapterRef: '16e Ch 10',
+    chapterRef: '15e Ch 11 (+ 12-7)',
     whiteboardRef: 'Syllabus Ch 11',
     weightLabel: 'CORE',
     keywords: [
@@ -149,7 +153,6 @@ export const MODULES_META: ModuleMeta[] = [
       'npv',
       'irr',
       'mirr',
-      'profitability index',
       'payback',
       'discounted payback',
       'crossover rate',
@@ -157,33 +160,34 @@ export const MODULES_META: ModuleMeta[] = [
       'multiple irr',
       'replacement chain',
       'eaa',
-      'economic life',
     ],
   },
-  // QUADRANT 2: 16e FOUNDATION BRIDGE
+  // QUADRANT 2: 15e FOUNDATION BRIDGE (Ch 3, 4 & App. 12A)
   {
     id: 'fcf-tcja',
     number: '6',
-    title: 'TCJA Tax, NOWC, FCF & Ratio Rules',
-    shortTitle: 'TCJA & FCF Bridge',
+    title: 'Corporate Tax, NOWC, FCF, Ratios & MACRS',
+    shortTitle: 'Tax, FCF & Ratios',
     subtitle:
-      '2017 TCJA 21% flat tax, 30% EBITDA/EBIT interest cap, 80% NOL carryforward, 50% dividend exclusion, 100% bonus depreciation, NOWC & DuPont',
+      'Progressive corporate brackets (Table 3.8, 40% combined rate), 70% dividend exclusion, 2/20 loss carryback/forward, NOWC, FCF, Inv TO = Sales/Inv, DuPont & MACRS',
     tier: 'bridge',
-    chapterRef: '16e Ch 2–3 & 11A',
+    chapterRef: '15e Ch 3–4 & 12A',
     weightLabel: 'BRIDGE',
     keywords: [
-      'tcja',
-      '21%',
-      '30%',
-      '80%',
-      '50%',
-      'bonus depreciation',
+      'corporate tax',
+      '40%',
+      '70% exclusion',
+      'carryback',
+      'carryforward',
+      'macrs',
       'nowc',
       'nopat',
       'fcf',
       'roic',
       'inventory turnover',
+      'sales/inventories',
       'dupont',
+      'allied food products',
     ],
   },
   // QUADRANT 3: EXAM PRACTICE & MASTERY (3-Hour Exam Arsenal)
@@ -193,11 +197,11 @@ export const MODULES_META: ModuleMeta[] = [
     title: '3-Hour Mock Finals (4 Full Papers)',
     shortTitle: '4 Mock Finals (3h)',
     subtitle:
-      'Four full 100-mark, 180-minute (03:00:00) comprehensive Business Finance finals with auto-graded numerical parts & full KaTeX solutions',
+      'Four full 100-mark, 180-minute (03:00:00) comprehensive Business Finance finals from Brigham & Houston 15e with auto-graded manual steps',
     tier: 'practice',
     chapterRef: '4 × 180-Min Papers',
     weightLabel: '3-HOUR',
-    keywords: ['mock final', '3 hours', '180 minutes', '100 marks', 'timer', 'paper', 'microdrive', 'psx'],
+    keywords: ['mock final', '3 hours', '180 minutes', '100 marks', 'timer', 'paper', 'allied', 'psx'],
   },
   {
     id: 'trap-hunter',
@@ -205,7 +209,7 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Exam Trap Hunter (15 Traps)',
     shortTitle: 'Trap Hunter (15)',
     subtitle:
-      'Diagnose 15 classic Business Finance calculation blunders — D0 vs D1, Beginning vs End timing, AP in WACC, tax shield, T-1 vs n, crossover conflicts',
+      'Diagnose 15 classic 15e Business Finance calculation blunders — D0 vs D1, Beginning vs End timing, AP in WACC, tax shield, N-1 vs N, crossover conflicts',
     tier: 'practice',
     chapterRef: '15 Diagnostics',
     weightLabel: 'TRAPS',
@@ -217,10 +221,10 @@ export const MODULES_META: ModuleMeta[] = [
     title: 'Concept & Formula Drill (40 Qs)',
     shortTitle: 'Concept Quiz (40)',
     subtitle:
-      '40 topic-filtered conceptual & rapid calculation MCQs covering all 5 tested chapters and 2017 TCJA textbook rules',
+      '40 topic-filtered conceptual & rapid calculation MCQs covering all 5 Brigham & Houston 15e chapters plus Ch 3–4 Tax, FCF & Ratio rules',
     tier: 'practice',
     chapterRef: '40 MCQs',
-    keywords: ['quiz', 'mcq', 'concept', 'emh', 'sml', 'mirr', 'tcja', 'flotation', 'beta'],
+    keywords: ['quiz', 'mcq', 'concept', 'emh', 'sml', 'mirr', 'sharpe', 'flotation', 'beta', 'macrs'],
   },
   {
     id: 'cheat-sheet',

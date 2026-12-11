@@ -14,7 +14,7 @@ export function ConceptQuizView() {
           Concept &amp; Manual Formula Quiz
         </h2>
         <p className="text-base text-slate-600 dark:text-zinc-300 leading-[1.7] max-w-4xl">
-          Test your conceptual understanding and quick manual formula reasoning across TVM, Risk &amp; CAPM, Stocks &amp; FCF, Cost of Capital (WACC), Capital Budgeting, and 2017 TCJA textbook rules.
+          Taken from Brigham &amp; Houston 15e: test your conceptual understanding and manual formula reasoning across TVM (Ch 5), Risk &amp; CAPM (Ch 8), Stocks &amp; FCF (Ch 9), Cost of Capital / WACC (Ch 10), Capital Budgeting (Ch 11 + Sec 12-7), and Financial Statements, 2017 Taxes, FCF &amp; Ratios (Ch 3–4 &amp; App. 12A).
         </p>
       </div>
 

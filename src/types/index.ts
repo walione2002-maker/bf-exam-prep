@@ -239,7 +239,7 @@ export type QuizTopic =
   | 'Stocks & FCF'
   | 'Cost of Capital'
   | 'Capital Budgeting'
-  | 'TCJA & FCF Rules';
+  | 'Tax, FCF & Ratios';
 
 export interface QuizQuestion {
   id: string;

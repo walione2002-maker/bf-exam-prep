@@ -68,7 +68,8 @@ export function LessonModuleView({
         <div className="xl:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
-              {meta?.whiteboardRef
+              Brigham &amp; Houston 15e ·{' '}
+              {meta?.whiteboardRef && meta.whiteboardRef !== meta.chapterRef
                 ? `${meta.whiteboardRef} · ${meta.chapterRef}`
                 : meta?.chapterRef}
             </div>

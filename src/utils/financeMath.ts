@@ -1,5 +1,5 @@
 /**
- * Verified Brigham & Ehrhardt 16e Financial Math Engine
+ * Verified Brigham & Houston 15e Financial Math Engine
  * All rates are decimals (e.g. 0.10 = 10%) unless explicitly named *Pct.
  */
 
@@ -212,7 +212,7 @@ export function buildAmortizationSchedule(
   return rows;
 }
 
-// ---------- Chapter 6 (Whiteboard Ch 8): Risk & Return ----------
+// ---------- Chapter 8 (15e): Risk & Return ----------
 
 export function discreteReturnStats(
   probs: number[],
@@ -277,7 +277,7 @@ export function capmReturn(rf: number, beta: number, marketRiskPremium: number):
   return rf + beta * marketRiskPremium;
 }
 
-// ---------- Chapter 7 (Whiteboard Ch 9): Stocks & Corporate Valuation ----------
+// ---------- Chapter 9 (15e): Stocks & Corporate Valuation ----------
 
 export function constantGrowthPrice(d1: number, rs: number, g: number): number {
   if (rs <= g) return NaN;
@@ -356,7 +356,7 @@ export function nonconstantFcfValuation(
   };
 }
 
-// ---------- Chapter 9 (Whiteboard Ch 10): Cost of Capital ----------
+// ---------- Chapter 10 (15e): Cost of Capital ----------
 
 export function afterTaxDebtCost(rd: number, taxRate: number): number {
   return rd * (1 - taxRate);
@@ -390,7 +390,7 @@ export function calcWacc(params: {
   );
 }
 
-// ---------- Chapter 10 (Whiteboard Ch 11): Capital Budgeting ----------
+// ---------- Chapter 11 & Sec 12-7 (15e): Capital Budgeting ----------
 
 export function npv(rate: number, cashFlows: number[]): number {
   return cashFlows.reduce((acc, cf, t) => acc + cf / Math.pow(1 + rate, t), 0);

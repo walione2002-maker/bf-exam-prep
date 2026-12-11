@@ -25,8 +25,8 @@ interface SidebarProps {
 
 const TIER_GROUPS: { tier: ModuleTier; label: string }[] = [
   { tier: 'overview', label: 'Start' },
-  { tier: 'core', label: 'Final Syllabus (5 Chapters)' },
-  { tier: 'bridge', label: 'Tax & FCF Foundation' },
+  { tier: 'core', label: '15e Final Syllabus (5 Chs)' },
+  { tier: 'bridge', label: '15e Ch 3–4 & 12-7 Bridge' },
   { tier: 'practice', label: 'Practice & Revision' },
 ];
 
@@ -88,7 +88,7 @@ export function Sidebar({
                 Business Finance
               </div>
               <div className="text-[10px] font-mono text-slate-400 dark:text-zinc-500 truncate">
-                AF2004 · 3-Hr Final
+                AF2004 · 15e Manual Final
               </div>
             </div>
           </div>

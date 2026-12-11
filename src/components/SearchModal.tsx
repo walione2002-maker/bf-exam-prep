@@ -145,7 +145,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search TVM, EAR, CAPM, Gordon, WACC, MIRR, TCJA, Crossover..."
+            placeholder="Search TVM, EAR, Sharpe, CAPM, Gordon, WACC, MIRR, NOWC, MACRS, EAA..."
             className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-slate-900 dark:text-[#F4F4F5] placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none"
           />
           <button

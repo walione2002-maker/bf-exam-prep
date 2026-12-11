@@ -31,7 +31,7 @@ const THREE_HOUR_STRATEGY = [
     window: '0:00 – 0:10',
     phase: 'Paper Scan, Formula Margin Notes & Sign Audit',
     detail:
-      'Jot down core TVM factors, CAPM, Gordon, WACC, and NPV equations cleanly, underline tax rates (21% TCJA or specified state+fed), convert subannual rates into periodic I/M & M×N, and flag D_0 vs. D_1.',
+      'Jot down core TVM factors, CAPM, Gordon, WACC (using w_p r_p & w_c r_s), and NPV equations cleanly, underline corporate tax rates (Allied 40% Fed+State or stated T), convert subannual rates into periodic I/M & M×N, and flag D_0 vs. D_1.',
   },
   {
     window: '0:10 – 0:50',
@@ -61,7 +61,7 @@ const THREE_HOUR_STRATEGY = [
     window: '2:50 – 3:00',
     phase: 'Sanity Check & Algebraic Verification',
     detail:
-      'Confirm g_L < r_s, verify capital weights sum to 100%, check units ($ vs $M vs %), and confirm every manual formula substitution step is written clearly.',
+      'Confirm g < r_s, verify capital weights sum to 100%, check units ($ vs $M vs %), and confirm every manual formula substitution step is written clearly.',
   },
 ];
 
@@ -90,15 +90,23 @@ export function CommandCenterView({
       {/* Full-Width Split Hero & Live Progress */}
       <header className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start pb-8 border-b border-slate-200/80 dark:border-zinc-800/80">
         <div className="xl:col-span-7 space-y-4">
-          <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
-            FAST-NUCES Karachi · AF2004 Business Finance · 3-Hour Manual Formula Final
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/35 text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+              Taken from Brigham &amp; Houston 15e (Fundamentals of Financial Management, 15th Edition)
+            </span>
+            <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">
+              FAST-NUCES Karachi · AF2004 · 3-Hour Manual Formula Final
+            </span>
           </div>
           <h2 className="text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
             Master Every Formula &amp; Concept From Scratch
           </h2>
           <p className="text-base text-slate-600 dark:text-zinc-300 leading-[1.78]">
-            Compiled directly from your classroom whiteboard syllabus and{' '}
-            <em>Brigham &amp; Ehrhardt 16e</em>. Designed specifically for solving completely manually by algebraic formulas and handwritten steps (zero financial calculator required)—with plain-English intuition, worked derivations, and instant practice questions right after every single concept.
+            Taken directly from{' '}
+            <strong className="text-slate-900 dark:text-zinc-100">
+              Brigham &amp; Houston 15e
+            </strong>{' '}
+            (<em>Fundamentals of Financial Management</em>, 15th Edition), matching your classroom whiteboard final syllabus chapter-for-chapter (Ch 5, 8, 9, 10 &amp; 11). Built specifically for solving 100% manually by algebraic formulas and handwritten steps (zero financial calculator)—with intuition, worked derivations, and instant practice after every concept.
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -107,7 +115,7 @@ export function CommandCenterView({
               onClick={() => onNavigate('tvm')}
               className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors cursor-pointer"
             >
-              <span>Start Studying (Ch 1: TVM)</span>
+              <span>Start Studying (15e Ch 5: TVM)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <button
@@ -305,7 +313,7 @@ export function CommandCenterView({
             className="w-full px-5 py-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex items-center justify-between text-left cursor-pointer"
           >
             <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
-              Whiteboard Syllabus → Brigham &amp; Ehrhardt 16e Mapping
+              Whiteboard Syllabus → Brigham &amp; Houston 15e Direct Match
             </span>
             {showMapping ? (
               <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -317,16 +325,16 @@ export function CommandCenterView({
           {showMapping && (
             <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] space-y-4 text-sm">
               <p className="text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Your whiteboard uses Brigham &amp; Houston chapter numbering (Ch 5, 8, 9, 10, 11). In Brigham &amp; Ehrhardt 16e, these map 1-to-1 to Chapters 4, 6, 7, 9, and 10.
+                Your whiteboard final syllabus lists Chapters 5, 8, 9, 10, and 11—which match <strong>Brigham &amp; Houston 15e</strong> (<em>Fundamentals of Financial Management</em>, 15th Edition) chapter-for-chapter 1-to-1, plus supporting bridge foundations from Chapters 3, 4, and 12.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 {[
-                  { wb: 'Whiteboard Ch 5 → 16e Ch 4', t: 'Time Value of Money' },
-                  { wb: 'Whiteboard Ch 8 → 16e Ch 6', t: 'Risk & Rates of Return' },
-                  { wb: 'Whiteboard Ch 9 → 16e Ch 7', t: 'Stocks & FCF Valuation' },
-                  { wb: 'Whiteboard Ch 10 → 16e Ch 9', t: 'Cost of Capital (WACC)' },
-                  { wb: 'Whiteboard Ch 11 → 16e Ch 10', t: 'Basics of Capital Budgeting' },
-                  { wb: 'Bridge → 16e Ch 2–3 & 11A', t: '21% TCJA, NOWC, FCF & Ratios' },
+                  { wb: 'Whiteboard Ch 5 = 15e Ch 5', t: 'Time Value of Money' },
+                  { wb: 'Whiteboard Ch 8 = 15e Ch 8', t: 'Risk & Rates of Return (+ Ch 2-7 EMH)' },
+                  { wb: 'Whiteboard Ch 9 = 15e Ch 9', t: 'Stocks & Their Valuation' },
+                  { wb: 'Whiteboard Ch 10 = 15e Ch 10', t: 'The Cost of Capital (WACC)' },
+                  { wb: 'Whiteboard Ch 11 = 15e Ch 11', t: 'The Basics of Capital Budgeting' },
+                  { wb: 'Bridge = 15e Ch 3, 4 & 12-7/12A', t: '2017 Taxes, NOWC, FCF, Ratios, MACRS & EAA' },
                 ].map((m) => (
                   <div
                     key={m.wb}

@@ -1,581 +1,619 @@
 import type { QuizQuestion } from '../../types';
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
-  // TVM (7 questions)
+  // ---------- TVM (15e Ch 5) ----------
   {
     id: 'q1',
     topic: 'TVM',
     difficulty: 'Core',
     question:
-      'An annuity due has the same payment PMT, interest rate I > 0, and number of periods N as an ordinary annuity. How do their Present Values and Future Values compare?',
+      'If two bank CDs quote identical nominal APR = 8.0%, Bank A compounds quarterly while Bank B compounds monthly (15e Ch 5 ST-3). Which bank gives investors a higher Effective Annual Rate (EFF%)?',
+    formulaLatex: '\\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{Nom}}}{M}\\right)^M - 1',
     options: [
-      'Both PVA_due and FVA_due are (1 + I) times larger than the ordinary annuity.',
-      'PVA_due is larger by (1 + I), while FVA_due is smaller by (1 + I).',
-      'FVA_due is larger by (1 + I), while PVA_due is equal to the ordinary annuity.',
-      'They are identical if N > 10.',
+      'Bank B (monthly compounding: 8.30% vs. Bank A’s 8.24%)',
+      'Bank A (quarterly compounding gives higher EFF% than monthly)',
+      'Both yield the exact same EFF% of 8.00%',
+      'Cannot compare without knowing principal amount',
     ],
     correctIndex: 0,
     explanation:
-      'Every cash flow in an annuity due occurs one period earlier (at t = 0..N-1), so it is discounted 1 fewer period (larger PV) and compounded 1 extra period (larger FV)—both by exactly (1 + I).',
+      'More frequent compounding within the year earns interest on interest sooner: monthly (8.30%) beats quarterly (8.24%) for the same 8.0% nominal APR.',
   },
   {
     id: 'q2',
     topic: 'TVM',
     difficulty: 'Exam Trap',
     question:
-      'Bank A quotes 8.00% nominal compounded quarterly. What nominal rate compounded monthly gives the exact same Effective Annual Rate (EAR)?',
-    formulaLatex: 'EAR_A = \\left(1 + \\frac{0.08}{4}\\right)^4 - 1 = 8.2432\\%',
-    options: ['8.24%', '7.95%', '8.00%', '7.88%'],
-    correctIndex: 1,
+      'You must use manual algebra (NO financial calculator) to value an annuity paying $2,000 AT THE BEGINNING of each year for 5 years at r = 7% (15e Sec. 5-5). How do you adjust the ordinary PV factor?',
+    formulaLatex: 'PVA_{\\text{due}} = PMT \\left[\\frac{1 - (1+r)^{-N}}{r}\\right](1 + r)',
+    options: [
+      'Multiply the ordinary PV factor by (1 + 0.07)',
+      'Divide the ordinary PV factor by (1 + 0.07)',
+      'Subtract 1 from N before computing PVIFA',
+      'Use r = 7% / 12 in the ordinary factor',
+    ],
+    correctIndex: 0,
     explanation:
-      'Solving (1 + I_NOM/12)^12 = 1.082432 yields I_NOM = 12 × (1.082432^(1/12) - 1) = 7.947% ≈ 7.95%. More frequent compounding requires a LOWER nominal rate to match the same EAR.',
+      'Each annuity-due payment occurs 1 period sooner than an ordinary annuity, so its PV and FV are both higher by exact factor (1 + r) = 1.07.',
   },
   {
     id: 'q3',
     topic: 'TVM',
     difficulty: 'Calculation',
     question:
-      'What is the present value of a perpetuity paying $100 per year if the discount rate doubles from 7% to 14%?',
-    options: [
-      'Drops by half from $1,428.57 to $714.29.',
-      'Drops by 7% from $1,428.57 to $1,328.57.',
-      'Doubles from $714.29 to $1,428.57.',
-      'Drops to $1,000.00.',
-    ],
+      'Using 15e Eq. 5.6, what is the Present Value of a perpetual preferred dividend paying $45 every year forever if required return is 9%?',
+    formulaLatex: 'PV = \\frac{PMT}{r}',
+    options: ['$500.00', '$405.00', '$495.00', '$4,050.00'],
     correctIndex: 0,
     explanation:
-      'PV_Perp = PMT / I. At 7%: $100 / 0.07 = $1,428.57. At 14%: $100 / 0.14 = $714.29 (exactly half).',
+      'A perpetuity has PV = PMT / r = $45 / 0.09 = $500.00.',
   },
   {
     id: 'q4',
     topic: 'TVM',
     difficulty: 'Exam Trap',
     question:
-      'A firm’s sales grew from $6M to $12M over 5 years (a 100% total increase). Why is claiming "annual growth = 100% / 5 = 20%" wrong?',
+      'In a 15-year fixed-payment monthly home mortgage amortization schedule (15e Sec. 5-9), how do the monthly interest and principal portions behave over time?',
     options: [
-      'Because compounding applies growth on top of prior growth; the true CAGR is (2)^(1/5) - 1 = 14.87%.',
-      'Because sales growth is always linear, making the true rate 25%.',
-      'Because 5 years means 4 intervals, so the rate is 100% / 4 = 25%.',
-      'Because inflation doubles the growth rate to 40%.',
+      'Interest dollar amount falls each month while principal repayment rises each month',
+      'Interest and principal stay identical 50/50 every month',
+      'Interest dollar amount rises each month as principal shrinks',
+      'Principal repayment is zero until the final maturity month',
     ],
     correctIndex: 0,
     explanation:
-      'Problem 4-21: Dividing total percentage growth by N ignores compounding. Solving 6(1+g)^5 = 12 gives g = 2^(1/5) - 1 = 14.87% < 20%.',
+      'Each month’s payment stays level while unpaid balance shrinks, so Interest = r × Balance drops and Principal = PMT - Interest climbs.',
   },
   {
     id: 'q5',
     topic: 'TVM',
-    difficulty: 'Core',
+    difficulty: 'Calculation',
     question:
-      'In a standard 5-year fixed-payment amortized loan, what happens to the interest portion and principal portion of each annual payment over time?',
-    options: [
-      'Interest expense decreases each year while principal repayment increases each year.',
-      'Both interest and principal stay constant every year.',
-      'Interest expense increases each year while principal repayment decreases.',
-      'Principal is paid first, then all interest in Year 5.',
-    ],
+      'Using manual logarithms (15e Ch 5 Prob. 5-4), roughly how many years does it take to double an investment at 4% compounded annually?',
+    formulaLatex: 'N = \\frac{\\ln(2)}{\\ln(1.04)}',
+    options: ['17.67 years', '25.00 years', '12.50 years', '8.00 years'],
     correctIndex: 0,
     explanation:
-      'Because each payment shrinks the remaining unpaid loan balance, BegBalance × I shrinks each period, leaving a larger fraction of the fixed PMT to pay down principal.',
+      'N = ln(2) / ln(1.04) = 0.69315 / 0.03922 = 17.67 years (note Rule of 72 estimates 72/4 = 18.0 years!).',
   },
   {
     id: 'q6',
     topic: 'TVM',
-    difficulty: 'Calculation',
+    difficulty: 'Exam Trap',
     question:
-      'Your uncle deposits $33,872.11 today at 7% annual interest so you can withdraw $10,000/year for 4 years starting at Year 1. How much remains immediately AFTER the first $10,000 withdrawal at Year 1?',
-    options: ['$26,243.16', '$23,872.11', '$28,643.16', '$30,000.00'],
+      'A college savings plan pays $12,000 per year for 4 years starting AT AGE 18 (Years 18, 19, 20, 21) via annual tuition bills at the start of college. If you compute ordinary PVIFA(r, 4) for those 4 bills, at what exact timeline point does that lump sum sit (15e Prob. 5-40)?',
+    options: [
+      'One period before the first withdrawal: at t = 17 (if discounted from t = 18..21)',
+      'Directly at Today (t = 0)',
+      'At the final withdrawal t = 21',
+      'At t = 18 simultaneously with the first ordinary annuity flow',
+    ],
     correctIndex: 0,
     explanation:
-      'Problem 4-24b: During Year 1 the deposit earns 7% interest: $33,872.11 × 1.07 = $36,243.16. Subtracting the $10,000 withdrawal leaves $26,243.16 (which equals the PV of the remaining 3 withdrawals!).',
+      'An ordinary annuity formula always places PV one period BEFORE its first payment (just as annuity-due PV sits AT the first payment date!).',
   },
   {
     id: 'q7',
     topic: 'TVM',
-    difficulty: 'Exam Trap',
+    difficulty: 'Core',
     question:
-      'Under what condition is the nominal quoted interest rate I_NOM equal to the Effective Annual Rate (EAR) and Periodic Rate (I_PER)?',
+      'When solving a monthly car loan (15e Prob. 5-8: 60 monthly payments, 8% APR compounded monthly), what interest rate MUST be inserted into the annuity formula?',
     options: [
-      'Only when compounding occurs annually (M = 1).',
-      'Whenever payments occur at the beginning of each period (Annuity Due).',
-      'Whenever cash flows are uneven.',
-      'Never; EAR is always strictly greater than I_NOM.',
+      'Periodic monthly rate r_per = 8% / 12 = 0.6667% per month with N = 60',
+      'Effective annual rate EFF% = 8.30% with N = 60',
+      'Nominal 8.00% annual rate with N = 60',
+      'Annual 8% rate with N = 5',
     ],
     correctIndex: 0,
     explanation:
-      'Mini Case (4-i): When M = 1 (annual compounding), I_PER = I_NOM/1 = I_NOM and EAR = (1 + I_NOM)^1 - 1 = I_NOM. Whenever M > 1, EAR > I_NOM > I_PER.',
+      'Compounding frequency M MUST match payment frequency! Monthly payments require monthly periodic rate I_Nom/12 and N = Years × 12.',
   },
 
-  // RISK & RETURN (7 questions)
+  // ---------- RISK & RETURN (15e Ch 8) ----------
   {
     id: 'q8',
     topic: 'Risk & Return',
     difficulty: 'Core',
     question:
-      'According to CAPM, why does an individual stock’s required return depend on Beta rather than its stand-alone standard deviation σ?',
+      '15e Chapter 8 (Prob. 8-6) teaches that when comparing two stand-alone investments with DIFFERENT expected returns (say Martin Products vs. U.S. Water), which metric measures stand-alone risk per unit of expected return?',
+    formulaLatex: '\\text{CV} = \\frac{\\sigma}{\\hat{r}}',
     options: [
-      'Well-diversified investors eliminate unsystematic (company-specific) risk, leaving only systematic market risk measured by Beta.',
-      'Standard deviation is only valid for Treasury bills.',
-      'Beta equals expected return divided by standard deviation.',
-      'Company-specific risk cannot be diversified away.',
+      'Coefficient of Variation (CV = σ / r̂)',
+      'Historical sample Beta (b_i)',
+      'R-squared (R^2)',
+      'Sharpe Ratio without subtracting r_RF',
     ],
     correctIndex: 0,
     explanation:
-      'In a large portfolio (~30–40 stocks), diversifiable risk cancels out. Investors are only rewarded for bearing non-diversifiable market risk (Beta).',
+      'CV = Stand-Alone SD / Expected Return standardizes stand-alone risk per dollar/percent of expected return; Sharpe Ratio compares excess return (r - r_RF) per unit of SD.',
   },
   {
     id: 'q9',
     topic: 'Risk & Return',
     difficulty: 'Exam Trap',
     question:
-      'Expected inflation jumps by +2 percentage points, while investors’ risk aversion (RP_M) stays unchanged. How does the Security Market Line (SML) change?',
+      'You are given 5 years of HISTORICAL realized returns on Stock A [-24.25%, 18.50%, 38.67%, 14.33%, 39.13%] (15e Ch 8 ST-2). What denominator do you divide by to compute 15e Estimated Standard Deviation (Est. σ)?',
+    formulaLatex: '\\text{Est. }\\sigma = \\sqrt{\\frac{\\sum (\\bar{r}_t - \\bar{r}_{\\text{Avg}})^2}{N - 1}}',
     options: [
-      'The entire SML shifts upward in parallel by +2%, increasing r_i equally for all betas.',
-      'The SML rotates upward at b = 0, raising high-beta required returns more than low-beta stocks.',
-      'The SML stays fixed while stock betas double.',
-      'The SML slopes downward.',
+      'N - 1 = 4 (degrees-of-freedom sample correction, Eq. 8.2b)',
+      'N = 5 (number of years)',
+      'State probabilities P_i',
+      'N + 1 = 6',
     ],
     correctIndex: 0,
     explanation:
-      'Higher expected inflation adds +2% to r_RF AND +2% to r_M, leaving the slope RP_M = r_M - r_RF unchanged—a parallel upward shift.',
+      'Historical sample variance in 15e Eq. 8.2b always divides by N - 1 to avoid understating population volatility from historical data.',
   },
   {
     id: 'q10',
     topic: 'Risk & Return',
-    difficulty: 'Exam Trap',
+    difficulty: 'Core',
     question:
-      'If investors become significantly MORE risk-averse (holding inflation and r_RF constant), which stock sees the largest increase in required return?',
+      'If an investor builds an equally weighted portfolio of ~40+ randomly chosen NYSE stocks (15e Sec. 8-3 & Fig. 8.4), what happens to total portfolio σ_p?',
     options: [
-      'A high-beta aggressive stock (b = 1.8) increases much more than a defensive stock (b = 0.5).',
-      'Both stocks increase by the exact same percentage points.',
-      'A zero-beta stock increases the most.',
-      'All stocks experience a decrease in required return.',
+      'Company-specific (diversifiable) risk disappears, leaving ~20% undiversifiable market risk—never 0%',
+      'Portfolio σ_p drops smoothly all the way down to 0%',
+      'Both stand-alone risk and market risk are completely eliminated',
+      'Portfolio beta automatically equals zero',
     ],
     correctIndex: 0,
     explanation:
-      'Increased risk aversion steepens the SML slope RP_M. Since Δr_i = b_i × ΔRP_M, a stock with b = 1.8 increases 3.6× as much as a stock with b = 0.5.',
+      'Because almost all stocks correlate positively (ρ ≈ +0.3 to +0.6) with macro cycles, diversification eliminates ONLY firm-specific risk, flooring σ_p near ~20%.',
   },
   {
     id: 'q11',
     topic: 'Risk & Return',
-    difficulty: 'Calculation',
+    difficulty: 'Exam Trap',
     question:
-      'Given r_RF = 5%, r_M = 12%, and Stock A has beta = 1.4. If r_M increases to 14% while r_RF stays at 5%, what is Stock A’s new required return?',
-    options: ['17.6%', '16.8%', '19.6%', '14.8%'],
+      'Stock A has σ = 35% and b = -0.5; Stock B has σ = 10% and b = +1.0 (15e Q 8-5). Which stock is RISKIER to a well-diversified investor?',
+    options: [
+      'Stock B (b = 1.0), because Beta measures relevant market risk and Stock A’s negative beta actually reduces portfolio volatility',
+      'Stock A (σ = 35%), because standard deviation is higher',
+      'Both carry identical market risk in a 50-stock portfolio',
+      'Neither stock has any relevant risk',
+    ],
     correctIndex: 0,
     explanation:
-      'Problem 6-8c(1): New Market Risk Premium RP_M = 14% - 5% = 9%. New r_A = 5% + 1.4(9%) = 17.6%.',
+      'Diversified investors diversify away Stock A’s stand-alone σ = 35%; Stock A even hedges recessions because its beta is -0.5!',
   },
   {
     id: 'q12',
     topic: 'Risk & Return',
-    difficulty: 'Core',
+    difficulty: 'Calculation',
     question:
-      'When calculating historical standard deviation S from T = 5 annual past returns in Brigham & Ehrhardt 16e (Eq. 6-5 / Excel STDEV), what denominator is used inside the square root?',
-    options: ['T - 1 (4)', 'T (5)', 'T + 1 (6)', 'n_i probabilities'],
+      'A $20M portfolio has Beta = 1.70 (15e Prob. 8-17). You receive an extra $5M (new total $25M) and want the NEW portfolio beta to equal 1.50. What average Beta must the new $5M stocks have?',
+    formulaLatex: 'b_p = \\left(\\frac{20}{25}\\right)(1.70) + \\left(\\frac{5}{25}\\right)b_{\\text{new}} = 1.50',
+    options: ['0.70', '1.30', '1.50', '0.50'],
     correctIndex: 0,
     explanation:
-      'Historical sample standard deviation uses T - 1 degrees of freedom to avoid downward bias.',
+      '0.80(1.70) + 0.20(b_new) = 1.50 → 1.36 + 0.20 b_new = 1.50 → 0.20 b_new = 0.14 → b_new = 0.70!',
   },
   {
     id: 'q13',
     topic: 'Risk & Return',
     difficulty: 'Core',
     question:
-      'Which behavioral finance bias describes investors putting too much weight on recent prices/events when forecasting future returns?',
-    options: ['Anchoring bias', 'Arbitrage pricing', 'Semistrong EMH', 'Coefficient of variation'],
+      'In 15e Chapter 8 Sec. 8-4, what shifts the ENTIRE Security Market Line (SML) upward in a parallel shift, vs. rotating its slope steeper?',
+    options: [
+      'Higher expected inflation raises r_RF (parallel shift up); higher investor risk aversion raises RP_M (steeper slope)',
+      'Higher expected inflation steepens SML slope while lowering r_RF',
+      'Raising stock beta shifts the SML parallel upward',
+      'Higher risk aversion leaves r_RF unchanged and flattens SML slope',
+    ],
     correctIndex: 0,
     explanation:
-      'Anchoring is the human tendency to anchor too closely on recent events; combined with herding (following the crowd) and overconfidence, it fuels market bubbles.',
+      'Inflation lifts the intercept r_RF uniformly across all betas; greater investor risk aversion widens RP_M = (r_M - r_RF), pivoting the line steeper around r_RF.',
   },
   {
     id: 'q14',
     topic: 'Risk & Return',
-    difficulty: 'Exam Trap',
+    difficulty: 'Core',
     question:
-      'If a stock’s beta doubles from 0.75 to 1.50 (with r_RF = 6%, RP_M = 5%), what happens to its required return?',
+      'According to 15e Section 8-5 (Fama-French Three-Factor Model), which two firm factors supplement the market factor (r_M - r_RF)?',
     options: [
-      'It rises from 9.75% to 13.50% (its risk premium doubles, NOT its total return).',
-      'It doubles from 9.75% to 19.50%.',
-      'It stays at 9.75% because r_RF is unchanged.',
-      'It rises by 5.00% to 14.75%.',
+      'Firm Size (SMB: Small-Minus-Big) and Book-to-Market ratio (HML: High-Minus-Low)',
+      'Firm Liquidity (Quick Ratio) and Payout Ratio',
+      'EBITDA Margin and Inventory Turnover',
+      'Tax Rate and MACRS 3-yr Life',
     ],
     correctIndex: 0,
     explanation:
-      'Question 6-5: r_i = 6% + 5%(0.75) = 9.75%. Doubling b to 1.50 doubles the risk premium from 3.75% to 7.50%, giving 6% + 7.50% = 13.50%.',
+      'Fama and French added the Small-Minus-Big (size) premium and High-Minus-Low (value/book-to-market) factor to market excess return.',
   },
 
-  // STOCKS & FCF VALUATION (7 questions)
+  // ---------- STOCKS & FCF VALUATION (15e Ch 9) ----------
   {
     id: 'q15',
     topic: 'Stocks & FCF',
     difficulty: 'Exam Trap',
     question:
-      'In the constant dividend growth formula P_0 = D_1 / (r_s - g_L), if a problem says "The company just paid a dividend of $2.00 yesterday (g = 6%, r_s = 14%)," what belongs in the numerator?',
-    options: ['$2.12 (= D_0 × 1.06)', '$2.00 (= D_0)', '$1.89 (= D_0 / 1.06)', '$2.28 (= D_0 × 1.14)'],
+      'Holtzman Clothiers JUST PAID D_0 = $2.00, expects g = 5% forever, and sells at $38.00 (15e Prob. 9-3). What is its required return r_s?',
+    formulaLatex: 'r_s = \\frac{D_0(1 + g)}{P_0} + g',
+    options: ['10.53%', '10.26%', '5.53%', '15.00%'],
     correctIndex: 0,
     explanation:
-      '"Just paid" means $2.00 is D_0, NOT D_1. You must multiply by (1 + g) to get D_1 = $2.00 × 1.06 = $2.12.',
+      'First compute D_1 = $2.00(1.05) = $2.10. Then r_s = ($2.10 / $38.00) + 0.05 = 5.526% + 5% = 10.53%!',
   },
   {
     id: 'q16',
     topic: 'Stocks & FCF',
-    difficulty: 'Core',
+    difficulty: 'Calculation',
     question:
-      'Two investors agree on D_1, constant g_L, and r_s for a stock, but Investor A plans to hold it for 2 years while Investor B plans to hold it for 10 years. How do their intrinsic valuations P_0 compare?',
-    options: [
-      'Identical; P_0 is independent of holding period because future buyers also price remaining dividends.',
-      'Investor B pays more because they collect 8 extra years of dividends.',
-      'Investor A pays more because discounting over 2 years loses less value.',
-      'Investor B pays less because P_10 is discounted further.',
-    ],
+      'Maxwell Mining’s ore reserves are depleting, causing dividends to decline at -6% per year constantly (15e Prob. 9-10). If D_0 = $3.00 and r_s = 10%, what is P_0?',
+    formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g}',
+    options: ['$17.63', '$75.00', '$18.75', '$70.50'],
     correctIndex: 0,
     explanation:
-      'Question 7-2 & Problem 7-22f: Expected selling price P_T equals the PV at t = T of all dividends from T+1 to ∞, so the PV over any holding period collapses to D_1 / (r_s - g_L).',
+      'D_1 = $3.00(1 - 0.06) = $2.82; denominator = 0.10 - (-0.06) = 0.16 → $2.82 / 0.16 = $17.625 ≈ $17.63!',
   },
   {
     id: 'q17',
     topic: 'Stocks & FCF',
-    difficulty: 'Calculation',
+    difficulty: 'Exam Trap',
     question:
-      'Watkins Inc. has current FCF_0 = $100,000 growing constantly at 7%, WACC = 11%, nonoperating marketable securities = $325,000, Debt = $1,000,000, $0 preferred, and 50,000 shares. What is intrinsic stock price?',
-    options: ['$40.00', '$33.50', '$53.50', '$37.38'],
+      'When pricing a multistage stock whose supernormal growth ends in Year 5 (15e Prob. 9-21 WME), you calculate P_5 = D_5(1 + g) / (r_s - g). By what exponent do you discount P_5 back to today?',
+    options: ['(1 + r_s)^5', '(1 + r_s)^6', '(1 + r_s)^4', '(1 + g)^5'],
     correctIndex: 0,
     explanation:
-      'Ch 7 ST-3: V_op = 100,000(1.07)/(0.11 - 0.07) = $2,675,000. Total entity = $2,675,000 + $325,000 = $3,000,000. Equity = $3,000,000 - $1,000,000 = $2,000,000 → $40.00/share.',
+      'P_5 uses D_6 in its numerator to compute the stock price AT t = 5, so both D_5 and P_5 are discounted 5 years back by (1 + r_s)^5.',
   },
   {
     id: 'q18',
     topic: 'Stocks & FCF',
-    difficulty: 'Exam Trap',
+    difficulty: 'Core',
     question:
-      'Why does the Corporate FCF Valuation Model discount Free Cash Flows at WACC rather than r_s?',
+      'Why does the Corporate (FCF) Valuation Model discount projected Free Cash Flows at WACC rather than r_s, and what must happen after finding V_op (15e Sec. 9-7 & Q 9-8)?',
     options: [
-      'Because FCF is available for distribution to ALL investors (debtholders, preferred, and common stockholders), whose blended required return is WACC.',
-      'Because WACC is always higher than r_s.',
-      'Because WACC ignores corporate taxes.',
-      'Because FCF equals dividends paid to common stockholders.',
+      'FCF goes to ALL investors, so discount at WACC; then add Nonoperating Assets, subtract Debt & Preferred, and divide by shares',
+      'FCF goes only to common shareholders, so discount at r_s and ignore debt',
+      'Divide V_op directly by shares and add Debt',
+      'Subtract Nonoperating Assets from V_op before adding Debt',
     ],
     correctIndex: 0,
     explanation:
-      'Match cash flows to claimholders: FCF goes to all capital providers → discount at WACC to get V_op, then subtract Debt & Preferred to isolate Common Equity.',
+      'V_op measures only operating assets owed to debtholders + preferred + common stockholders. Add nonoperating assets (cash/ST investments) and subtract claims senior to common.',
   },
   {
     id: 'q19',
     topic: 'Stocks & FCF',
-    difficulty: 'Core',
+    difficulty: 'Calculation',
     question:
-      'For a constant-growth stock in equilibrium with r_s = 12% and g_L = 5%, what are its expected dividend yield and expected capital gains yield every year?',
-    options: [
-      'Dividend yield = 7% and Capital gains yield = 5%.',
-      'Dividend yield = 5% and Capital gains yield = 7%.',
-      'Both equal 6%.',
-      'Dividend yield = 12% and Capital gains yield = 0%.',
-    ],
+      'TripleJ Corp. expects EBITDA = $3B in an industry with EV/EBITDA = 10x, holds $6B cash, owes $11B market debt, and has 1B common shares (15e Sec. 9-7). What is its implied stock price?',
+    formulaLatex: '\\text{Equity} = \\text{EV} + \\text{Cash} - \\text{Debt}',
+    options: ['$25.00', '$30.00', '$19.00', '$41.00'],
     correctIndex: 0,
     explanation:
-      'In constant growth, expected price grows at g_L (so Capital Gains Yield = g_L = 5%), leaving Dividend Yield = r_s - g_L = 12% - 5% = 7%.',
+      'EV = 10 × $3B = $30B. Common Equity = $30B EV + $6B Cash - $11B Debt = $25B → $25B / 1B = $25.00!',
   },
   {
     id: 'q20',
     topic: 'Stocks & FCF',
     difficulty: 'Calculation',
     question:
-      'A preferred stock has $50 par value, pays a stated annual dividend of 7% of par, and trades at $40. What is its required rate of return r_ps?',
-    options: ['8.75%', '7.00%', '11.67%', '5.00%'],
+      'Avondale’s perpetual preferred stock pays $1.00 QUARTERLY and trades at $45.00 (15e Prob. 9-9). Compare its nominal vs. effective annual returns:',
+    formulaLatex: 'r_{\\text{Nom}} = \\frac{4 \\times \\$1}{\\$45}, \\qquad \\text{EFF\\%} = \\left(1 + \\frac{1}{45}\\right)^4 - 1',
+    options: [
+      'Nominal = 8.89%, EFF% = 9.19%',
+      'Nominal = 9.19%, EFF% = 8.89%',
+      'Both equal 8.89%',
+      'Nominal = 2.22%, EFF% = 8.89%',
+    ],
     correctIndex: 0,
     explanation:
-      'Problem 7-17b: D_ps = 0.07 × $50 = $3.50. r_ps = $3.50 / $40 = 8.75%.',
+      'Nominal annual return = $4/$45 = 8.89%, while quarterly reinvestment compounds to (1 + 1/45)^4 - 1 = 9.19%.',
   },
   {
     id: 'q21',
     topic: 'Stocks & FCF',
     difficulty: 'Core',
     question:
-      'What happens to a company’s Value of Operations (V_op) if its sales growth rate increases, YET its Return on Invested Capital (ROIC) is LESS than its WACC?',
+      'Two investors agree completely on D_1, g, and r_s for GE stock, yet Investor A plans to hold for 2 years while Investor B holds for 10 years (15e Q 9-4). How do their prices compare today?',
     options: [
-      'Value of operations DECREASES because each new dollar of invested capital destroys value (ROIC < WACC).',
-      'Value of operations always increases whenever growth increases.',
-      'Value of operations stays exactly constant.',
-      'WACC automatically drops below ROIC.',
+      'Both calculate the exact same price P_0 today (independent of holding horizon)',
+      'Investor B pays more for collecting 8 extra dividends',
+      'Investor A pays more due to lower discounting on P_2',
+      'Only institutional holders can use Gordon’s model',
     ],
     correctIndex: 0,
     explanation:
-      'Section 7-9 Value Drivers: Growth only creates value when ROIC > WACC! Growing while earning less than your cost of capital (ROIC < WACC) reduces V_op.',
+      'Investor A’s sale price P_2 equals the PV at t = 2 of dividends from Year 3 onward, so the total PV at t = 0 is horizon-invariant!',
   },
 
-  // COST OF CAPITAL / WACC (7 questions)
+  // ---------- COST OF CAPITAL (15e Ch 10) ----------
   {
     id: 'q22',
     topic: 'Cost of Capital',
     difficulty: 'Exam Trap',
     question:
-      'Which balance sheet items MUST BE EXCLUDED when calculating WACC capital structure weights?',
+      'Allied Food Products’ marginal tax rate (federal + state) is 40% (15e Table 10.1), and its balance sheet lists Accounts Payable, Notes Payable, Long-Term Debt, Preferred Stock, and Common Equity. Which rule applies to WACC?',
+    formulaLatex: '\\text{WACC} = w_d r_d(1 - T) + w_p r_p + w_c r_s',
     options: [
-      'Accounts payable and accruals (operating current liabilities).',
-      'Long-term bonds and permanent notes payable.',
-      'Preferred stock.',
-      'Market value of common equity.',
+      'Exclude Accounts Payable; multiply ONLY debt YTM by (1 - 0.40); leave preferred r_p and equity r_s unadjusted',
+      'Include Accounts Payable at 0% weight and multiply both debt & preferred by (1 - 0.40)',
+      'Use old coupon interest rate instead of current bond YTM',
+      'Use book equity from the balance sheet instead of market value Shares × P_0',
     ],
     correctIndex: 0,
     explanation:
-      'Section 9-2: Accounts payable and accruals arise from operating decisions (already reflected in NOWC and FCF), NOT from investor-supplied financing.',
+      'Only investor-supplied debt receives the (1 - T) interest tax shield. Spontaneous AP & Accruals are excluded, and preferred/common dividends are never tax-deductible.',
   },
   {
     id: 'q23',
     topic: 'Cost of Capital',
-    difficulty: 'Core',
+    difficulty: 'Calculation',
     question:
-      'Why is there a cost (r_s) associated with using internal retained earnings instead of treating them as "free" money?',
-    options: [
-      'Opportunity cost: stockholders could invest those funds elsewhere at similar risk to earn r_s.',
-      'Retained earnings incur 10% underwriting flotation fees.',
-      'The IRS taxes retained earnings twice each year.',
-      'Retained earnings carry a contractual coupon rate.',
-    ],
+      'Travis Industries issues perpetual preferred paying $11.00/share at $108.50 market price, paying 5% flotation cost (net $103.075/sh) (15e Prob. 10-14). What is r_p?',
+    formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F)}',
+    options: ['10.67%', '10.14%', '6.40%', '15.67%'],
     correctIndex: 0,
     explanation:
-      'If management retains earnings rather than paying dividends, shareholders lose the opportunity to earn r_s on equivalent-risk stocks—so reinvested earnings must earn at least r_s.',
+      'r_p = $11.00 / $103.075 = 10.67% (remember preferred flotation reduces net price, and NO (1 - T) adjustment!).',
   },
   {
     id: 'q24',
     topic: 'Cost of Capital',
-    difficulty: 'Exam Trap',
+    difficulty: 'Core',
     question:
-      'Suppose a firm has existing 11% coupon bonds trading at a YTM of 8.4%, and its marginal tax rate is 25% (21% federal + 4% state). What is its after-tax cost of debt for WACC?',
-    options: ['6.30%', '8.25%', '8.40%', '11.00%'],
+      'Why does issuing new common equity (r_e) cost MORE than using retained earnings (r_s), and why aren’t retained earnings free (15e Sec. 10-4 & 10-7)?',
+    options: [
+      'Retained earnings carry opportunity cost r_s, while new shares incur underwriting flotation F dropping net proceeds to P_0(1 - F)',
+      'Retained earnings cost 0%, whereas new stock incurs corporate income taxes',
+      'Dividends paid on new shares are not deductible while dividends on old shares are',
+      'Because β rises automatically when new shares are issued',
+    ],
     correctIndex: 0,
     explanation:
-      'Problem 9-2: Always use current marginal YTM (8.4%), NOT the historical coupon rate (11%). After-tax cost = 8.4%(1 - 0.25) = 6.30%.',
+      'Stockholders could earn r_s elsewhere if earnings were paid out (opportunity cost r_s), and investment bankers deduct flotation cost F on newly issued common shares.',
   },
   {
     id: 'q25',
     topic: 'Cost of Capital',
     difficulty: 'Calculation',
     question:
-      'Burnwood Tech issues preferred stock at a market price of $70, paying an annual dividend of 6% on a $60 par value, with 5% flotation costs. What is r_ps?',
-    options: ['5.41%', '5.14%', '6.00%', '6.32%'],
+      'Allied Food Products targets 53% common equity in its capital structure and expects $66 million in additions to retained earnings (15e Eq. 10.10). What is Allied’s Retained Earnings Breakpoint BP_RE?',
+    formulaLatex: 'BP_{RE} = \\frac{\\text{Addition to Retained Earnings}}{w_c}',
+    options: ['$124.53 million', '$66.00 million', '$34.98 million', '$146.67 million'],
     correctIndex: 0,
     explanation:
-      'Problem 9-4: D_ps = 6% × $60 par = $3.60! Net issue price = $70(1 - 0.05) = $66.50. r_ps = $3.60 / $66.50 = 5.41%.',
+      'BP_RE = $66M / 0.53 = $124.53M. Total investment budgets larger than $124.53M exhaust retained earnings and force external stock issuance (r_e > r_s).',
   },
   {
     id: 'q26',
     topic: 'Cost of Capital',
     difficulty: 'Exam Trap',
     question:
-      'Jana’s preferred stock is riskier to investors than its debt, yet the preferred stock’s market yield is LOWER than the YTM on Jana’s debt. Why is this possible (and NOT a mistake)?',
-    options: [
-      'Corporate investors own most preferred stock because 50% of intercorporate dividends are excluded from taxes (10.5% effective tax under TCJA vs 21% on bond interest), bidding up preferred prices and lowering pre-tax yields.',
-      'Preferred dividends are tax-deductible for the issuer.',
-      'Preferred stock has shorter maturity than debt.',
-      'Preferred stock has a higher beta than common stock.',
-    ],
+      'Evanec Company expects D_1 = $3.18, constant g = 6%, P_0 = $36.00, and net new-stock proceeds P_net = $32.40 (15e Prob. 10-7). Find r_e:',
+    formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g',
+    options: ['15.81%', '14.83%', '16.48%', '9.81%'],
     correctIndex: 0,
     explanation:
-      'Chapter 9 Mini Case c(2) + Ch 2 TCJA: Corporations receive a 50% dividend exclusion (10.5% effective tax vs 21% on interest), so corporations accept lower pre-tax yields on preferred stock.',
+      'Divide D_1 = $3.18 by net price $32.40 (0.09815 = 9.81%), then add unadjusted g = 6.00% → 15.81%!',
   },
   {
     id: 'q27',
     topic: 'Cost of Capital',
-    difficulty: 'Calculation',
+    difficulty: 'Core',
     question:
-      'David Ortiz Motors has a target capital structure of 40% debt and 60% equity, bond YTM = 9%, tax rate T = 25%, and WACC = 9.9%. What is its cost of equity r_s?',
-    options: ['12.00%', '10.50%', '11.40%', '13.50%'],
+      'How do Market-Value weights (used in Problems 10-9 Paulson & 10-21 Skye) differ from Book-Value balance sheet figures?',
+    options: [
+      'Common Equity weight MUST use Shares × Market Price P_0 (never Book Common Stock + Retained Earnings)',
+      'Debt weight uses Par Value × 2 instead of Market Value',
+      'Book equity always equals market equity for growing firms',
+      'Market-value weights include Accounts Payable',
+    ],
     correctIndex: 0,
     explanation:
-      'Problem 9-8: 9.9% = 0.40(9%)(1 - 0.25) + 0.60(r_s) = 2.7% + 0.60(r_s) → 0.60(r_s) = 7.2% → r_s = 12.00%.',
+      'In Problem 10-9 (Paulson), book equity was $1,703 whereas MV equity was 576 × $4 = $2,304 (66.38% weight). Market prices reflect true investor capital committed.',
   },
   {
     id: 'q28',
     topic: 'Cost of Capital',
     difficulty: 'Core',
     question:
-      'Which method estimates a division’s beta by finding publicly traded single-business firms in that same industry and averaging their betas?',
-    options: ['Pure Play Method', 'Retention Growth Method', 'Replacement Chain Method', 'Gordon DCF Method'],
+      'According to 15e Sec. 10-9, what error occurs if a multi-division conglomerate applies a single 10% corporate WACC to BOTH a low-risk division (true hurdle 8%) and a high-risk division (true hurdle 12%)?',
+    options: [
+      'It rejects profitable low-risk projects (9% > 8%) and accepts value-destroying high-risk projects (11% < 12%)',
+      'It accepts too many low-risk projects and rejects all high-risk projects',
+      'Division risk averages out so no misallocation occurs',
+      'Beta of the firm drops to zero',
+    ],
     correctIndex: 0,
     explanation:
-      'Section 9-11: The Pure Play method identifies comparable single-product public companies to estimate a division’s proxy beta.',
+      'Using composite WACC flatly biases investment away from safe divisions (rejecting 9% > 8%) and over-invests in speculative divisions (accepting 11% < 12%).',
   },
 
-  // CAPITAL BUDGETING (7 questions)
+  // ---------- CAPITAL BUDGETING & UNEQUAL LIVES (15e Ch 11 & Sec. 12-7) ----------
   {
     id: 'q29',
     topic: 'Capital Budgeting',
     difficulty: 'Core',
     question:
-      'When two projects are INDEPENDENT with normal cash flows, when can NPV and IRR give different accept/reject recommendations?',
+      'Which single metric directly measures dollar increase in shareholder wealth and assumes realistic reinvestment of intermediate inflows at WACC (15e Sec. 11-2 & 11-5)?',
     options: [
-      'Never; for normal independent projects, NPV > 0 if and only if IRR > WACC.',
-      'Whenever WACC is below the crossover rate.',
-      'Whenever one project has a larger initial outlay.',
-      'Whenever the projects have different payback periods.',
+      'Net Present Value (NPV)',
+      'Internal Rate of Return (IRR)',
+      'Regular Payback Period',
+      'Accounting Rate of Return',
     ],
     correctIndex: 0,
     explanation:
-      'Conflicts between NPV and IRR only happen for MUTUALLY EXCLUSIVE projects (when WACC < Crossover Rate) or nonnormal cash flows.',
+      'NPV discounts all cash flows at the opportunity cost of capital (WACC) and gives exact dollar value created.',
   },
   {
     id: 'q30',
     topic: 'Capital Budgeting',
     difficulty: 'Exam Trap',
     question:
-      'Why do NPV and IRR conflict when evaluating two mutually exclusive projects below their crossover rate?',
+      'Non-normal Project M (15e Sec. 11-4) has cash flows [-$1.6M, +$10M, -$10M], yielding IRRs of 25% and 400%. Why do multiple IRRs happen, and what rule breaks the deadlock?',
     options: [
-      'NPV assumes intermediate cash flows are reinvested at WACC, whereas IRR assumes reinvestment at the project’s own IRR.',
-      'NPV ignores cash flows after Year 3.',
-      'IRR discounts Year 0 twice.',
-      'Crossover rate only affects independent projects.',
+      'Two sign changes allow two mathematical roots where NPV = 0; compute NPV or MIRR at WACC instead',
+      'Multiple IRRs occur only when WACC changes mid-project',
+      'Always choose the smaller IRR (25%) and ignore the second one',
+      'Discounted payback eliminates multiple-IRR ambiguity completely',
     ],
     correctIndex: 0,
     explanation:
-      'Reinvestment at WACC is realistic because the firm can always raise/replace capital at WACC; IRR overvalues early cash flows when IRR > WACC.',
+      'Descartes’ rule allows as many IRRs as cash-flow sign reversals. Using NPV or MIRR restores one unambiguous accept/reject verdict.',
   },
   {
     id: 'q31',
     topic: 'Capital Budgeting',
-    difficulty: 'Calculation',
+    difficulty: 'Exam Trap',
     question:
-      'Project A costs $40,000 and pays $9,000/year for 7 years at 11% WACC (NPV = $2,409.77). What is Project A’s Profitability Index (PI)?',
-    options: ['1.06', '0.94', '1.11', '1.25'],
+      'In 15e Problem 11-12, mutually exclusive Projects S (NPV = $51.82, IRR = 12.85%) and L (NPV = $135.26, IRR = 12.70%) are evaluated at WACC = 8.5%. Which project is better, and what is its IRR?',
+    options: [
+      'Project L is better (NPV $135.26 > $51.82); its IRR is 12.70%',
+      'Project S is better because its IRR (12.85%) is higher',
+      'Accept both S and L because both IRRs exceed 8.5%',
+      'Neither creates positive value at 8.5%',
+    ],
     correctIndex: 0,
     explanation:
-      'Problem 10-4: PV of future cash flows = $40,000 + $2,409.77 = $42,409.77. PI = $42,409.77 / $40,000 = 1.06.',
+      'Because WACC = 8.5% lies below the crossover rate, NPV ($135.26 vs $51.82) picks Project L—even though L has the lower IRR (12.70%)!',
   },
   {
     id: 'q32',
     topic: 'Capital Budgeting',
     difficulty: 'Core',
     question:
-      'How many real IRRs can a nonnormal project have if its cash flows are [-$800k, +$5.0M, -$5.0M]?',
+      'Why does Modified IRR (MIRR) avoid BOTH the multiple-IRR bug and unrealistic reinvestment rate of regular IRR (15e Sec. 11-6)?',
+    formulaLatex: '\\text{MIRR} = \\left(\\frac{\\text{TV}}{\\text{PV}_{\\text{Costs}}}\\right)^{1/N} - 1',
     options: [
-      'Two IRRs (25% and 400%) because cash flows change sign twice; use NPV & MIRR instead.',
-      'Exactly one IRR at 25%.',
-      'Zero IRRs because NPV is negative.',
-      'Three IRRs (one for each year).',
+      'It discounts ALL outflows to t = 0 at WACC and compounds ALL positive inflows to Year N at WACC, producing one unique return assuming WACC reinvestment',
+      'It drops negative cash flows in late years completely',
+      'It compounds inflows at the higher IRR rate rather than WACC',
+      'It guarantees agreement with NPV even when scale differs 10x',
     ],
     correctIndex: 0,
     explanation:
-      'Mini Case j: Two sign changes (- → + → -) produce two positive real roots (25% and 400%). Always evaluate using NPV and MIRR.',
+      'Collapsing negative flows to t = 0 and compounding positive flows to t = N leaves just one sign change, and WACC compounding fixes the reinvestment assumption.',
   },
   {
     id: 'q33',
     topic: 'Capital Budgeting',
-    difficulty: 'Exam Trap',
+    difficulty: 'Core',
     question:
-      'Project S and Project L have equal initial outlays ($10,000) and equal 4-year lives. If WACC is BELOW their crossover rate, which metric is guaranteed to agree with NPV while IRR disagrees?',
-    options: ['MIRR', 'Regular Payback', 'Discounted Payback', 'Accounting Rate of Return'],
+      'Discounted Payback improves upon Regular Payback by discounting each cash flow at WACC. Which two flaws of Regular Payback does Discounted Payback STILL suffer from (15e Q 11-2)?',
+    options: [
+      'Ignores cash flows arriving AFTER payback AND relies on an arbitrary cutoff year',
+      'Ignores Time Value of Money AND ignores initial outlay CF_0',
+      'Overstates profitability compared to regular payback',
+      'Fails only when cash flows are constant annuities',
+    ],
     correctIndex: 0,
     explanation:
-      'Ch 10 ST-1d & Sec 10-5: For mutually exclusive projects of equal scale and equal life, MIRR always ranks identically to NPV because both compound inflows at WACC.',
+      'Discounted Payback solves TVM, yet remains blind to huge cash inflows in Years N-1/N after the breakeven point and has no objective cutoff formula.',
   },
   {
     id: 'q34',
     topic: 'Capital Budgeting',
-    difficulty: 'Core',
+    difficulty: 'Exam Trap',
     question:
-      'When evaluating two repeatable mutually exclusive machines with 3-year vs. 6-year lives, which two methods adjust fairly for unequal lives?',
+      'Wisconsin Dairy (15e Ch 12 ST-3) evaluates repeatable Machine W (2-yr life, raw NPV = $20,661) vs. Machine WW (4-yr life, raw NPV = $23,028) at 10% WACC. Why is picking WW from raw NPV wrong?',
     options: [
-      'Replacement Chain (Common Life) and Equivalent Annual Annuity (EAA).',
-      'Regular Payback and Profitability Index.',
-      'IRR and Discounted Payback.',
-      'Raw 3-year NPV vs. Raw 6-year NPV.',
+      'Ignoring Machine W’s Year-2 repeat omits its second cycle (4-yr Chain NPV_W = $37,736 and EAA_W = $11,905 > EAA_WW = $7,265)',
+      'Because raw NPV always favors shorter-lived machines',
+      'Because WACC changes every 2 years in Ch 12',
+      'EAA is always larger for the 4-year machine regardless of inflows',
     ],
     correctIndex: 0,
     explanation:
-      'Section 10-9a: When repeatable projects have different lives, extend the shorter project via Replacement Chain or compare Equivalent Annual Annuities (EAA = NPV / PVIFA).',
+      'Repeatable unequal-life projects MUST be compared over a common life (Replacement Chain) or annual annuity (EAA): Machine W dominates once repeated!',
   },
   {
     id: 'q35',
     topic: 'Capital Budgeting',
-    difficulty: 'Core',
+    difficulty: 'Exam Trap',
     question:
-      'Why does a long-term project (most cash flows in Years 5–10) have a much steeper NPV profile than a short-term project?',
+      'Rini Airlines (15e Prob. 12-15) compares repeatable 5-yr Plane A (-$95M initial, rising to -$105M replacement at Year 5 due to inflation) vs. 10-yr Plane B (-$112M). Should you rely on simple EAA or explicit Replacement Chain?',
     options: [
-      'Distant cash flows are raised to higher powers (1 + r)^t, making their PV far more sensitive to changes in the discount rate r.',
-      'Long-term projects always have larger Year-0 outlays.',
-      'Short-term projects ignore WACC.',
-      'Long-term projects have negative depreciation.',
+      'Explicit Replacement Chain (adding -$105M at t = 5), because EAA implicitly assumes identical non-inflating replacement costs',
+      'Simple EAA from Cycle 1 because it automatically predicts equipment inflation',
+      'Compare only 5-year raw NPV of Plane A to 10-year NPV of Plane B',
+      'Subtract $105M from $95M at Year 0',
     ],
     correctIndex: 0,
     explanation:
-      'Question 10-3: Discounting by (1 + r)^t magnifies discount rate sensitivity for larger t, creating a steeper downward slope on the NPV profile.',
+      'Whenever replacement price or annual cash flows change on future cycles, EAA is biased—only explicit multi-cycle Replacement Chain models the -$105M Year-5 outflow accurately.',
   },
 
-  // TCJA & FCF RULES (5 questions)
+  // ---------- TAX, FCF & RATIOS (15e Ch 3, 4 & App. 12A) ----------
   {
     id: 'q36',
-    topic: 'TCJA & FCF Rules',
+    topic: 'Tax, FCF & Ratios',
     difficulty: 'Core',
     question:
-      'Under the 2017 Tax Cuts and Jobs Act (TCJA) in Brigham & Ehrhardt 16e, what is the federal corporate income tax rate?',
+      'In 15e Chapter 3 (Sec. 3-5), what corporate tax rate applies to corporate dividends received (<20% stake) in the 40% combined tax bracket vs. corporate bond interest?',
     options: [
-      'Flat 21% on all corporate taxable income (with corporate AMT eliminated).',
-      'Progressive brackets peaking at 35% above $18.33M.',
-      'Flat 15% on manufacturing firms and 39% on services.',
-      '28% plus 5% AMT.',
+      '70% of dividends are excluded (12% effective tax at T = 40%), whereas bond interest is 100% taxable at 40%',
+      '50% of dividends are excluded (20% effective tax at T = 40%), while bond interest receives a 70% exclusion',
+      '100% of both dividends and bond interest are tax-exempt',
+      'Dividends are taxed at 40% while municipal bond interest is taxed at 70%',
     ],
     correctIndex: 0,
     explanation:
-      'Section 2-9a: The 2017 TCJA replaced progressive corporate brackets with a flat 21% federal corporate tax rate and eliminated the corporate AMT.',
+      '15e uses the 70% dividend-received exclusion: 30% × 40% = 12% effective tax, leaving 88% after tax vs. 60% on bond interest.',
   },
   {
     id: 'q37',
-    topic: 'TCJA & FCF Rules',
+    topic: 'Tax, FCF & Ratios',
     difficulty: 'Exam Trap',
     question:
-      'Under 2017 TCJA rules, what is the limit on corporate Net Operating Loss (NOL) carryforwards and carrybacks?',
+      'How do 15e Problems 3-14 (Arlington: "all cash is excess") and 3-17 (Powell Panther: "no excess cash") treat Cash and Notes Payable in Net Operating Working Capital (NOWC)?',
     options: [
-      'No carrybacks; prior NOLs carry forward indefinitely to offset up to 80% of current taxable income.',
-      '2-year carryback and 100% carryforward for 20 years.',
-      '5-year carryback and 50% carryforward.',
-      'Losses expire completely after 1 year.',
+      'Always exclude Notes Payable in both; exclude Cash in Arlington (excess cash) and include Cash in Powell Panther (operating cash)',
+      'Exclude Notes Payable AND Cash in all companies no matter what',
+      'Include Notes Payable inside Operating Current Liabilities in both firms',
+      'Include excess cash in NOWC because cash is a current asset on GAAP balance sheets',
     ],
     correctIndex: 0,
     explanation:
-      'Section 2-9c: TCJA eliminated 2-year loss carrybacks and allows indefinite carryforwards capped at 80% of current-year taxable income.',
+      'NOWC = Operating CA - (AP + Accruals): short-term Notes Payable is NEVER included, while Cash enters ONLY when needed for operations (not when marked excess).',
   },
   {
     id: 'q38',
-    topic: 'TCJA & FCF Rules',
+    topic: 'Tax, FCF & Ratios',
     difficulty: 'Calculation',
     question:
-      'Corporation X owns 10% of Corporation Y and receives $1,000,000 in dividends from Y. Under TCJA (50% exclusion, 21% corporate tax), how much tax does X pay on these dividends?',
-    options: ['$105,000 (10.5% effective rate)', '$210,000 (21% effective rate)', '$63,000 (6.3% effective rate)', '$0'],
+      'Arlington Corp. (15e Prob. 3-14) has EBIT = $44,000, T = 40%, ΔNOWC = +$8,220, and Net Plant rising from $46,000 to $48,000. What is Free Cash Flow (FCF)?',
+    formulaLatex: '\\text{FCF} = \\text{EBIT}(1 - T) - \\Delta\\text{NOWC} - \\Delta\\text{NFA}',
+    options: ['$16,180', '$26,400', '$18,180', '$22,180'],
     correctIndex: 0,
     explanation:
-      'Section 2-9d & Problem 2-11: Taxable dividends = $1,000,000 × (1 - 0.50) = $500,000. Tax = 21% × $500,000 = $105,000.',
+      'NOPAT = $44,000(0.60) = $26,400. Subtract ΔOperating Capital ($8,220 + $2,000 = $10,220) → FCF = $16,180!',
   },
   {
     id: 'q39',
-    topic: 'TCJA & FCF Rules',
+    topic: 'Tax, FCF & Ratios',
     difficulty: 'Exam Trap',
     question:
-      'How does the 2017 TCJA cap corporate interest deductions (for firms above the $25M revenue threshold)?',
+      'Be alert for 15e Chapter 4’s textbook formula convention! In Problem 4-22 (Sales = $450,000, Inventory Turnover = 5.0x, GPM = 25% so COGS = $337,500), how does 15e compute Inventories?',
+    formulaLatex: '\\text{Inventory Turnover} = \\frac{\\text{Sales}}{\\text{Inventories}}',
     options: [
-      '30% of EBITDA for 2018–2021, and 30% of EBIT for 2022 and beyond (excess carried forward).',
-      '10% of Total Assets indefinitely.',
-      '50% of Net Income only.',
-      'Interest deductions were completely repealed.',
+      'Sales / 5.0 = $450,000 / 5 = $90,000 (uses Sales, NOT COGS!)',
+      'COGS / 5.0 = $337,500 / 5 = $67,500',
+      'Assets / 5.0 = $60,000',
+      '(Sales + COGS) / 10.0 = $78,750',
     ],
     correctIndex: 0,
     explanation:
-      'Section 2-9b: Deductible interest is limited to 30% of EBITDA (2018–2021) and 30% of EBIT (2022+), with unused interest carried forward.',
+      'Brigham & Houston 15e Chapter 4 defines Inventory Turnover = Sales / Inventories (matching Allied 4.9x and App. B Problem 4-22 Inv = $90,000!).',
   },
   {
     id: 'q40',
-    topic: 'TCJA & FCF Rules',
-    difficulty: 'Exam Trap',
+    topic: 'Tax, FCF & Ratios',
+    difficulty: 'Calculation',
     question:
-      'When calculating Net Operating Working Capital (NOWC), which pair of items must be EXCLUDED?',
+      'A 3-year MACRS project (15e Ch 12 ST-2) has equipment + installation basis = $65,000, expected Year-3 Salvage Value = $10,000, and 3-yr MACRS rates [33%, 45%, 15%, 7%] at T = 40%. What are (1) MACRS Basis and (2) Year-3 After-Tax Salvage Value?',
+    formulaLatex: '\\text{AT Salvage} = SV - T(SV - BV_{\\text{rem}}), \\quad BV_{\\text{rem}} = 0.07 \\times \\text{Basis}',
     options: [
-      'Short-Term Investments (nonoperating current asset) and Notes Payable (investor-supplied financing).',
-      'Accounts Receivable and Accounts Payable.',
-      'Inventories and Accruals.',
-      'Operating Cash and Inventories.',
+      'Basis = $65,000; Remaining BV = $4,550; After-Tax Salvage = $7,820',
+      'Basis = $55,000; Remaining BV = $0; After-Tax Salvage = $6,000',
+      'Basis = $55,000; Remaining BV = $4,550; After-Tax Salvage = $10,000',
+      'Basis = $65,000; Remaining BV = $0; After-Tax Salvage = $6,000',
     ],
     correctIndex: 0,
     explanation:
-      'Section 2-7: NOWC = Operating Current Assets (Cash + AR + Inv) - Operating Current Liabilities (AP + Accruals). Exclude Short-Term Investments and Notes Payable.',
+      'Under App. 12A MACRS, never subtract salvage value from basis ($65,000). After Years 1–3 (93%), 7% remains undepreciated ($4,550), so tax on gain = 0.40(10,000 - 4,550) = $2,180 → AT Salvage = $7,820!',
   },
 ];

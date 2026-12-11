@@ -61,6 +61,13 @@ export function TopBar({
               · {current.whiteboardRef}
             </span>
           )}
+          <span
+            className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-[10px] sm:text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-300 shrink-0"
+            title="All syllabus chapters, formulas, examples, and problems are taken directly from Brigham & Houston 15e (Fundamentals of Financial Management, 15th Edition)"
+          >
+            <span className="lg:hidden">15e Source</span>
+            <span className="hidden lg:inline">Taken from Brigham &amp; Houston 15e</span>
+          </span>
         </div>
       </div>
 
