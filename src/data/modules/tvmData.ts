@@ -22,14 +22,14 @@ export const tvmData: ModuleSectionContent = {
   },
   keyFormulas: [
     {
-      label: 'Lump-Sum FV & PV (Just Flip +N ↔ −N)',
-      latex: 'FV_N = PV(1 + I)^{+N} \\qquad PV = FV_N(1 + I)^{-N} = \\frac{FV_N}{(1 + I)^N}',
-      note: 'Same base formula: move forward with +N, move backward with −N',
+      label: 'Lump-Sum FV & PV (Flip +N → −N)',
+      latex: 'FV_N = PV(1 + I)^{+N} \\qquad PV = FV_N(1 + I)^{-N}',
+      note: 'One formula: +N moves forward, −N moves backward',
     },
     {
-      label: 'Ordinary Annuity FV & PV (Interrelated −N Twin & PV↔FV Bridge)',
-      latex: 'FVA_N = PMT\\left[\\frac{(1+I)^{+N} - 1}{+I}\\right] \\qquad PVA_N = PMT\\left[\\frac{(1+I)^{-N} - 1}{-I}\\right] = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] = \\frac{FVA_N}{(1+I)^N}',
-      note: 'Same FV fraction! Flip +N → −N (and +I → −I, or write 1 − (1+I)^−N), or divide FVA by (1+I)^N',
+      label: 'Ordinary Annuity FV & PV (−N Twin)',
+      latex: 'FVA_N = PMT\\left[\\frac{(1+I)^{+N} - 1}{+I}\\right] \\qquad PVA_N = PMT\\left[\\frac{(1+I)^{-N} - 1}{-I}\\right]',
+      note: 'Take FVA and just change +N → −N (and +I → −I); same answer as FVA / (1+I)^N',
     },
     {
       label: 'Annuity Due Multiplier (15e Eq. 5.4 / 5.5a)',
@@ -37,9 +37,9 @@ export const tvmData: ModuleSectionContent = {
       note: 'Same ordinary formula—just multiply by (1 + I) for start-of-period payments',
     },
     {
-      label: 'Perpetuity (N → ∞ Limit) & Effective Annual Rate',
-      latex: 'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad \\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{M} - 1 \\;\\Longleftrightarrow\\; I_{\\text{NOM}} = M\\left[(1+\\text{EFF\\%})^{1/M}-1\\right]',
-      note: 'As N → ∞, (1+I)^−N → 0 leaves PMT / I; EFF% & APR invert +M ↔ 1/M',
+      label: 'Perpetuity & Effective Annual Rate (15e Eq. 5.6 / 5.10)',
+      latex: 'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad \\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{M} - 1',
+      note: 'Setting N → ∞ kills (1+I)^−N → 0 leaving PMT / I; inverse is I_NOM = M[(1+EFF%)^(1/M) − 1]',
     },
   ],
   mentalModelTitle: 'Core 15e Chapter 5 Manual Solving Architecture',
@@ -181,8 +181,8 @@ export const tvmData: ModuleSectionContent = {
         'Check payment timing on your timeline before picking up your pen: if payments land at the END of each period (t = 1, 2, …, N — the word "one year from today" or default loans), you have an Ordinary Annuity. If the first payment arrives TODAY / at the BEGINNING of each period (t = 0, 1, …, N-1 — leases, scholarships, retirement start-of-year deposits), you have an Annuity Due!',
         'Watch the placement property: PVA_ordinary sits ONE period BEFORE the first payment (so if payments start at t = 4, PVA sits at t = 3 and must be discounted back 3 more years to t = 0!). Meanwhile, FVA_ordinary sits right ON the date of the last payment.',
       ],
-      formulaLatex: '\\begin{gathered} FVA_{\\text{ord}} = PMT\\left[\\frac{(1+I)^{+N} - 1}{+I}\\right] \\qquad PVA_{\\text{ord}} = PMT\\left[\\frac{(1+I)^{-N} - 1}{-I}\\right] = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] = \\frac{FVA_{\\text{ord}}}{(1+I)^N} \\\\[6pt] FVA_{\\text{due}} = FVA_{\\text{ord}}(1 + I) \\qquad PVA_{\\text{due}} = PVA_{\\text{ord}}(1 + I) \\end{gathered}',
-      formulaNote: 'Memorize ONLY FVA: replace +N with −N (and divide by −I, i.e., [1 − (1+I)^−N]/I), or simply compute FVA / (1+I)^N — all give the EXACT same PVA!',
+      formulaLatex: '\\begin{gathered} FVA_{\\text{ord}} = PMT\\left[\\frac{(1+I)^{+N} - 1}{+I}\\right] \\qquad PVA_{\\text{ord}} = PMT\\left[\\frac{(1+I)^{-N} - 1}{-I}\\right] \\\\[6pt] FVA_{\\text{due}} = FVA_{\\text{ord}}(1 + I) \\qquad PVA_{\\text{due}} = PVA_{\\text{ord}}(1 + I) \\end{gathered}',
+      formulaNote: 'One formula trick: change +N → −N and +I → −I in FVA to get PVA (exact same result as FVA / (1+I)^N)!',
       symbolLegend: [
         { symbol: 'PMT', meaning: 'Constant cash flow per period' },
         { symbol: 'N', meaning: 'Exact count of equal payments in the annuity' },
@@ -461,7 +461,7 @@ export const tvmData: ModuleSectionContent = {
         'Walk through Year 1 on Table 5.4 ($100,000 loan at 6% over 5 years → PMT = $23,739.64): Year 1 interest equals 6% × $100,000 = $6,000. The leftover $17,739.64 shrinks principal to $82,260.36. Therefore in Year 2, interest is charged on a SMALLER balance (6% × $82,260.36 = $4,935.62!), freeing $18,804.02 of the exact same PMT to attack principal!',
         'Need the remaining balance after k payments (or total Year-1 interest across 12 months without writing 12 rows)? Remember a classic identity: Remaining Balance at date t equals the Present Value of the remaining (N - t) payments! Then Total Principal Paid = Loan - Bal_t, and Total Interest Paid = (t × PMT) - Principal Paid.',
       ],
-      formulaLatex: '\\begin{gathered} PMT = \\frac{\\text{Loan}}{\\left[\\frac{1-(1+I_{\\text{PER}})^{-N}}{I_{\\text{PER}}}\\right]} \\qquad \\text{Int}_t = \\text{BegBal}_t \\times I_{\\text{PER}} \\qquad \\text{Prin}_t = PMT - \\text{Int}_t \\\\[6pt] \\text{EndBal}_t = \\text{BegBal}_t - \\text{Prin}_t = PMT\\left[\\frac{1-(1+I_{\\text{PER}})^{-(N-t)}}{I_{\\text{PER}}}\\right] \\end{gathered}',
+      formulaLatex: '\\begin{gathered} PMT = \\frac{\\text{Loan}}{\\left[\\frac{(1+I_{\\text{PER}})^{-N} - 1}{-I_{\\text{PER}}}\\right]} \\qquad \\text{Int}_t = \\text{BegBal}_t \\times I_{\\text{PER}} \\qquad \\text{Prin}_t = PMT - \\text{Int}_t \\\\[6pt] \\text{EndBal}_t = \\text{BegBal}_t - \\text{Prin}_t = PMT\\left[\\frac{(1+I_{\\text{PER}})^{-(N-t)} - 1}{-I_{\\text{PER}}}\\right] \\end{gathered}',
       formulaNote: 'Uses the exact same PVIFA (−N) factor twice: full N for PMT, remaining (N − t) for EndBal_t',
       symbolLegend: [
         { symbol: 'BegBal_t', meaning: 'Unpaid loan balance at beginning of period t (= EndBal_{t-1})' },
@@ -552,8 +552,8 @@ export const tvmData: ModuleSectionContent = {
         'Whenever cash flows grow for only 3–4 years (like Problem 5-33’s $9,000 savings growing 5%/yr for 3 years), writing out each year explicitly and compounding at I is crystal clear and error-proof. When growth spans 10–25 years (or when tuition/retirement expenses inflate at rate g before you stop saving), move every real cost/goal onto ONE anchor date (like retirement day or college enrollment day) using (1 + I)/(1 + g) or direct discounting!',
         'Also watch exact timeline placement in Problems 5-39 and 5-40: if deposits start TODAY (t = 0) and finish ON enrollment day (t = 5) — 6 deposits in total — notice the 6th deposit earns zero interest at t = 5, which behaves algebraically just like an ordinary 6-period FVA landing at t = 5!',
       ],
-      formulaLatex: '\\begin{gathered} FVA_{\\text{Grow,Ord}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\qquad PVA_{\\text{Grow,Ord}} = \\frac{FVA_{\\text{Grow,Ord}}}{(1+I)^N} = PMT_1\\left[\\frac{1 - \\left(\\frac{1+g}{1+I}\\right)^N}{I - g}\\right] \\\\[6pt] r_{\\text{real}} = \\frac{1+I}{1+g} - 1 \\qquad \\text{Fractional Year: } FV_{t} = PV(1 + I)^{t} \\quad (e.g.\\; t = 0.75\\text{ yr}) \\end{gathered}',
-      formulaNote: 'Same PVA = FVA / (1+I)^N bridge connects growing FVA and growing PVA (and sets g = 0 back to ordinary annuities!)',
+      formulaLatex: '\\begin{gathered} FVA_{\\text{Grow}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\qquad PVA_{\\text{Grow}} = \\frac{FVA_{\\text{Grow}}}{(1+I)^N} \\\\[6pt] r_{\\text{real}} = \\frac{1+I}{1+g} - 1 \\qquad FV_t = PV(1 + I)^{t} \\quad (e.g.\\; t = 0.75\\text{ yr}) \\end{gathered}',
+      formulaNote: 'Just divide Growing FVA by (1+I)^N to get Growing PVA!',
       symbolLegend: [
         { symbol: 'g', meaning: 'Annual payment step-up or cost inflation rate' },
         { symbol: 'I', meaning: 'Nominal annual investment return / discount rate' },

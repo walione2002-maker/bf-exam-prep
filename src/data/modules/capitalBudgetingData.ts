@@ -38,8 +38,8 @@ export const capitalBudgetingData: ModuleSectionContent = {
     },
     {
       label: 'Equivalent Annual Annuity (Sec. 12-7 — Same as Ch 5 Loan PMT)',
-      latex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\text{PVIFA}(\\text{WACC}, n)} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{1 - (1 + \\text{WACC})^{-n}}{\\text{WACC}}\\right]}',
-      note: 'Identical to Ch 5 Loan PMT = Loan / PVIFA(r, n); use Chain if replacement cost inflates',
+      latex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
+      note: 'Same (−n) PVIFA formula as Ch 5 Loan PMT = Loan / PVIFA(r, n); use Chain if cost inflates',
     },
   ],
   mentalModelTitle: '15e Chapter 11 Decision Rules & Sec. 12-7 Unequal-Life Architecture',
@@ -522,7 +522,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
         'Suppose mutually exclusive Machine W lasts 2 years (NPV = $20,661) and Machine WW lasts 4 years (NPV = $23,028), and both can be repeated at the end of their lives (Ch 12 ST-3 Wisconsin Dairy). Picking WW from raw 1-cycle NPVs commits the classic Unequal-Life Error—because Machine W gets replaced at t = 2 and generates ANOTHER cycle of value in Years 3–4!',
         'You have two exact cures in 15e Section 12-7: (1) Replacement Chain (Common Life): replicate shorter projects over the LCM horizon (e.g., two 2-year cycles of W → NPV = $37,736 > $23,028), or (2) Equivalent Annual Annuity (EAA): spread each project’s 1-cycle NPV into a level annual annuity over its own life (`EAA_W = $11,905/yr > EAA_WW = $7,265/yr`). CRITICAL CAVEAT: if replacement costs inflate (like Problem 12-15), use Replacement Chain with explicit inflated costs!',
       ],
-      formulaLatex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\text{PVIFA}(\\text{WACC}, n)} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{1 - (1 + \\text{WACC})^{-n}}{\\text{WACC}}\\right]} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
+      formulaLatex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
       formulaNote: 'Exact same formula as Ch 5 Amortized Loan PMT = PV / PVIFA(r, n)! (15e Sec. 12-7)',
       symbolLegend: [
         { symbol: 'EAA', meaning: 'Constant annual cash annuity equivalent to one project cycle’s NPV' },

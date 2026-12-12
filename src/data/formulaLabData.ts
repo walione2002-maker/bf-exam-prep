@@ -39,9 +39,9 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-lump-fv-pv',
-            title: 'Single Lump-Sum Compounding (FV) & Discounting (PV) (+N ↔ −N Twin)',
+            title: 'Lump-Sum FV & PV (+N ↔ −N Twin)',
             tag: '15e Eq. 5.1 / 5.2',
-            latex: 'FV_N = PV(1 + I)^{+N} \\qquad PV = FV_N(1 + I)^{-N} = \\frac{FV_N}{(1 + I)^N}',
+            latex: 'FV_N = PV(1 + I)^{+N} \\qquad PV = FV_N(1 + I)^{-N}',
             variables: [
               { symbol: 'PV', meaning: 'Present Value at t = 0 (or start of compounding window)' },
               { symbol: 'FV_N', meaning: 'Future Value at end of period N' },
@@ -49,7 +49,7 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
               { symbol: '+N ↔ −N', meaning: 'Forward uses +N; backward flips ONLY the exponent to −N!' },
             ],
             examRule:
-              'Same core formula! Moving cash forward multiplies by (1 + I)^{+N}; moving cash backward simply flips +N to −N.',
+              'Same core formula! Moving cash forward multiplies by (1 + I)^{+N}; moving backward simply flips +N to −N.',
           },
           {
             id: 'fl-tvm-solve-i-n',
@@ -71,24 +71,23 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-ord-ann',
-            title: 'Ordinary Annuity FVA & PVA (−N Mirror Twin & PV ↔ FV Bridge)',
+            title: 'Ordinary Annuity FVA & PVA (−N Mirror Twin)',
             tag: '15e Eq. 5.3–5.5',
             latex:
-              '\\begin{gathered} FVA_N = PMT\\left[\\frac{(1 + I)^{+N} - 1}{+I}\\right] \\\\[6pt] PVA_N = PMT\\left[\\frac{(1 + I)^{-N} - 1}{-I}\\right] = PMT\\left[\\frac{1 - (1 + I)^{-N}}{I}\\right] = \\frac{FVA_N}{(1 + I)^N} \\end{gathered}',
+              'FVA_N = PMT\\left[\\frac{(1 + I)^{+N} - 1}{+I}\\right] \\qquad PVA_N = PMT\\left[\\frac{(1 + I)^{-N} - 1}{-I}\\right]',
             variables: [
               { symbol: 'PMT', meaning: 'Equal periodic payment at END of each period (t = 1..N)' },
-              { symbol: '−N Trick', meaning: 'Take FVA, swap +N → −N and +I → −I (identical to [1 − (1+I)^−N]/I!)' },
-              { symbol: 'FVA / (1+I)^N', meaning: 'Or compute FVA first and discount that lump sum N periods back to t = 0!' },
+              { symbol: '−N Twin', meaning: 'Take FVA and just change +N → −N and +I → −I (identical to FVA / (1+I)^N)' },
             ],
             examRule:
-              'You only need ONE formula (FVA): replace +N with −N (and negate I so [(1+I)^−N − 1]/(−I) stays positive), OR compute FVA / (1+I)^N. Both give the EXACT same PVA!',
+              'Memorize ONLY FVA: replace +N with −N and divide by −I! Both [(1+I)^−N − 1]/(−I) and [1 − (1+I)^−N]/I and FVA/(1+I)^N produce the exact same number.',
           },
           {
             id: 'fl-tvm-solve-pmt-n',
             title: 'Solving Ordinary Annuity Payment (PMT) & Periods (N)',
             tag: '15e Sec. 5-8 / 5-10',
             latex:
-              '\\begin{gathered} PMT = \\frac{PVA_N}{\\left[\\frac{1-(1+I)^{-N}}{I}\\right]} = \\frac{FVA_N}{\\left[\\frac{(1+I)^N-1}{I}\\right]} \\\\[6pt] N = \\frac{-\\ln\\left(1 - \\frac{PVA \\cdot I}{PMT}\\right)}{\\ln(1+I)} = \\frac{\\ln\\left(1 + \\frac{FVA \\cdot I}{PMT}\\right)}{\\ln(1+I)} \\end{gathered}',
+              '\\begin{gathered} PMT = \\frac{PVA_N}{\\left[\\frac{(1+I)^{-N}-1}{-I}\\right]} = \\frac{FVA_N}{\\left[\\frac{(1+I)^N-1}{I}\\right]} \\\\[6pt] N = \\frac{-\\ln\\left(1 - \\frac{PVA \\cdot I}{PMT}\\right)}{\\ln(1+I)} = \\frac{\\ln\\left(1 + \\frac{FVA \\cdot I}{PMT}\\right)}{\\ln(1+I)} \\end{gathered}',
             variables: [
               { symbol: 'PMT', meaning: 'Required constant installment for loan repayment or savings goal' },
               { symbol: 'N', meaning: 'Number of equal payments required to amortize PV or reach FV' },
@@ -116,10 +115,10 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-perp',
-            title: 'Level & Growing Perpetuities (PVA as N → ∞ · Links Ch 5 ↔ Ch 9)',
+            title: 'Level & Growing Perpetuities (PVA as N → ∞)',
             tag: '15e Eq. 5.6 ↔ Eq. 9.2',
             latex:
-              'PV_{\\text{Perp}} = \\lim_{N\\to\\infty} PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] = \\frac{PMT}{I} \\qquad PV_{\\text{Growing Perp}} = \\frac{PMT_1}{I - g} \\;\\; (I > g)',
+              'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad PV_{\\text{Growing Perp}} = \\frac{PMT_1}{I - g} \\;\\; (I > g)',
             variables: [
               { symbol: 'PMT', meaning: 'Constant payment occurring at the end of every period forever' },
               { symbol: 'g', meaning: 'Constant growth rate (< I) — replace I with (I − g); exact same form as Ch 9 Gordon P_0!' },
@@ -160,10 +159,10 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
           },
           {
             id: 'fl-tvm-amort',
-            title: 'Amortized Loan PMT & Remaining Balance (Same PVIFA Factor = Ch 12-7 EAA)',
+            title: 'Amortized Loan PMT & Remaining Balance (Same PVIFA Twin = Ch 12-7 EAA)',
             tag: '15e Sec. 5-18 ↔ Sec. 12-7',
             latex:
-              '\\begin{gathered} PMT = \\frac{\\text{Loan}}{\\left[\\frac{1-(1+I_{\\text{PER}})^{-N}}{I_{\\text{PER}}}\\right]} \\qquad \\text{Bal}_t = PMT\\left[\\frac{1-(1+I_{\\text{PER}})^{-(N-t)}}{I_{\\text{PER}}}\\right] \\\\[6pt] \\text{Int}_t = \\text{BegBal}_t \\times I_{\\text{PER}} \\qquad \\text{Prin}_t = PMT - \\text{Int}_t \\end{gathered}',
+              '\\begin{gathered} PMT = \\frac{\\text{Loan}}{\\left[\\frac{(1+I_{\\text{PER}})^{-N} - 1}{-I_{\\text{PER}}}\\right]} \\qquad \\text{Bal}_t = PMT\\left[\\frac{(1+I_{\\text{PER}})^{-(N-t)} - 1}{-I_{\\text{PER}}}\\right] \\\\[6pt] \\text{Int}_t = \\text{BegBal}_t \\times I_{\\text{PER}} \\qquad \\text{Prin}_t = PMT - \\text{Int}_t \\end{gathered}',
             variables: [
               { symbol: 'BegBal_t', meaning: 'Remaining principal at start of period t (= EndBal_{t-1})' },
               { symbol: 'N - t', meaning: 'Same (−N) PVIFA twin evaluated on remaining (N − t) payments' },
@@ -173,10 +172,10 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
           },
           {
             id: 'fl-tvm-growing',
-            title: 'Fractional Periods & Growing Annuity (FVA ↔ PVA = FVA / (1+I)^N)',
+            title: 'Fractional Periods & Growing Annuity (PV = FV / (1+I)^N)',
             tag: '15e Sec. 5-17 & Prob 5-33/39/40',
             latex:
-              '\\begin{gathered} r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1 \\qquad FVA_{\\text{Grow}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\\\[6pt] PVA_{\\text{Grow}} = \\frac{FVA_{\\text{Grow}}}{(1+I)^N} = PMT_1\\left[\\frac{1 - \\left(\\frac{1+g}{1+I}\\right)^N}{I - g}\\right] \\qquad FV_t = PV(1 + I)^{t_{\\text{yr}}} \\end{gathered}',
+              '\\begin{gathered} r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1 \\qquad FVA_{\\text{Grow}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\\\[6pt] PVA_{\\text{Grow}} = \\frac{FVA_{\\text{Grow}}}{(1+I)^N} \\qquad FV_t = PV(1 + I)^{t_{\\text{yr}}} \\end{gathered}',
             variables: [
               { symbol: 'I, g', meaning: 'Nominal discount rate & annual payment growth (setting g = 0 returns exact ordinary FVA/PVA!)' },
               { symbol: 'PVA ↔ FVA', meaning: 'Once again, PVA = FVA / (1 + I)^N connects growing streams identically' },
@@ -628,7 +627,7 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
             title: 'Unequal Project Lives: Replacement Chain & EAA (= Ch 5 Loan PMT Twin)',
             tag: '15e Sec. 12-7 ↔ Sec. 5-18',
             latex:
-              '\\begin{gathered} \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k} + \\cdots \\qquad \\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]} = \\frac{\\text{NPV}}{\\left[\\frac{(1+r)^{-N}-1}{-r}\\right]} \\\\[6pt] \\text{Salvage Tax (12A): } \\text{Taxes} = T \\times (SV - BV) \\end{gathered}',
+              '\\begin{gathered} \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k} + \\cdots \\qquad \\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{(1+r)^{-N} - 1}{-r}\\right]} \\\\[6pt] \\text{Salvage Tax (12A): } \\text{Taxes} = T \\times (SV - BV) \\end{gathered}',
             variables: [
               { symbol: 'k', meaning: 'Single-cycle life repeated to common horizon (e.g., 2 yrs → 4 yrs in Ch 12 ST-3)' },
               { symbol: 'EAA ↔ PMT', meaning: 'Identical to Ch 5 Loan PMT = PV / PVIFA(r, N) — same (−N) factor!' },
