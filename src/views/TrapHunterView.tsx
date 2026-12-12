@@ -47,7 +47,7 @@ export function TrapHunterView() {
         <div className="space-y-2 max-w-3xl">
           <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 text-xs font-mono uppercase tracking-wider">
             <AlertTriangle className="w-4 h-4" />
-            15 Classic Finance Traps · Diagnose &amp; Fix Using Manual Formulas
+            {TRAP_HUNTER_ITEMS.length} Classic Finance Traps · Diagnose &amp; Fix Using Manual Formulas
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#F4F4F5]">
             Exam Trap Hunter Lab

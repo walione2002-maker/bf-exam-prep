@@ -87,7 +87,17 @@ export function NumericalPracticeCard({
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-zinc-400">
             <span>{sourceRef}</span>
             <span>·</span>
-            <span>{difficulty}</span>
+            <span
+              className={`px-1.5 py-0.5 rounded font-semibold ${
+                difficulty === 'Challenge'
+                  ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300'
+                  : difficulty === 'Exam Level'
+                    ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300'
+                    : 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+              }`}
+            >
+              {difficulty}
+            </span>
             <span>·</span>
             <span>{marks} Marks</span>
             {(bestScore ?? 0) >= 100 && (

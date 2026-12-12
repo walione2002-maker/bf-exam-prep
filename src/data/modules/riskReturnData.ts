@@ -22,24 +22,24 @@ export const riskReturnData: ModuleSectionContent = {
   },
   keyFormulas: [
     {
-      label: 'Discrete Expected Return, SD, CV & Sharpe Ratio (15e Eq. 8.1–8.3 / 8-2D)',
-      latex: '\\hat{r} = \\sum P_i r_i \\qquad \\sigma = \\sqrt{\\sum (r_i - \\hat{r})^2 P_i} \\qquad CV = \\frac{\\sigma}{\\hat{r}} \\qquad \\text{Sharpe} = \\frac{\\text{Return} - r_{RF}}{\\sigma}',
-      note: 'Stand-alone risk and excess-return performance metrics',
+      label: 'Discrete Probability vs. Historical Est. σ (Same Deviation Square Twin)',
+      latex: '\\sigma_{\\text{prob}} = \\sqrt{\\sum P_i(r_i - \\hat{r})^2} \\quad\\Longleftrightarrow\\quad \\text{Est. } \\sigma_{\\text{hist}} = \\sqrt{\\frac{\\sum (r_t - \\bar{r})^2}{N - 1}}',
+      note: 'Identical squared-deviation core: multiply by P_i for future states, divide by (N − 1) for past years',
     },
     {
-      label: 'Historical Average & Estimated Sample SD (15e Eq. 8.2a)',
-      latex: '\\bar{r}_{\\text{Avg}} = \\frac{1}{N}\\sum_{t=1}^N r_t \\qquad \\text{Est. } \\sigma = \\sqrt{\\frac{\\sum_{t=1}^N (r_t - \\bar{r}_{\\text{Avg}})^2}{N - 1}}',
-      note: 'Historical past returns divide by N − 1 degrees of freedom!',
+      label: 'CV vs. Sharpe Ratio & Linear Weighted Averages (r̂_p ↔ b_p)',
+      latex: 'CV = \\frac{\\sigma}{\\hat{r}}, \\;\\; \\text{Sharpe} = \\frac{\\hat{r} - r_{RF}}{\\sigma} \\qquad \\hat{r}_p = \\sum w_i\\hat{r}_i \\;\\Longleftrightarrow\\; b_p = \\sum w_i b_i',
+      note: 'Return and Beta share the exact same linear weighted sum; σ_p is non-linear via ρ_12',
     },
     {
-      label: 'Portfolio Return & Beta (15e Eq. 8.4 / 8.5 / Slope)',
-      latex: '\\hat{r}_p = \\sum w_i \\hat{r}_i \\qquad b_p = \\sum w_i b_i \\qquad b_i = \\left(\\frac{\\sigma_i}{\\sigma_M}\\right)\\rho_{i,M}',
-      note: 'Both expected return and Beta are exact weighted averages',
+      label: 'Beta Slope Formula & Portfolio Beta Swap Shortcut',
+      latex: 'b_i = \\left(\\frac{\\sigma_i}{\\sigma_M}\\right)\\rho_{i,M} = \\frac{\\text{Cov}(r_i, r_M)}{\\sigma_M^2} \\qquad b_{\\text{new}} = b_{\\text{old}} + \\frac{b_{\\text{bought}} - b_{\\text{sold}}}{N}',
+      note: 'Covariance links σ_p (numerator) and Beta (divide by Market Variance σ_M²)',
     },
     {
-      label: 'CAPM Security Market Line (15e Eq. 8.6 / 8.7)',
-      latex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i',
-      note: 'r_RF = intercept; RP_M = (r_M − r_RF) = SML slope',
+      label: 'CAPM Security Market Line & Shift Equation (15e Eq. 8.6 / 8.7)',
+      latex: 'r_i = (r^* + \\text{IP}) + (RP_M)b_i \\quad\\implies\\quad \\Delta r_i = \\Delta\\text{IP} + b_i(\\Delta RP_M)',
+      note: 'Same linear equation shows total required return AND inflation / risk-aversion shifts!',
     },
   ],
   mentalModelTitle: 'Stand-Alone vs. Portfolio Risk Architecture (15e Ch 8)',
@@ -874,6 +874,141 @@ export const riskReturnData: ModuleSectionContent = {
           label: 'e. Portfolio Beta & Required Return ($7,500 X / $2,500 Y)',
           detail: 'b_p = 0.75(0.9) + 0.25(1.2) = 0.975. r_p = 6% + 0.975(5%) = 10.875% ≈ 10.88%.',
           formulaLatex: 'r_p = 0.75(10.50\\%) + 0.25(12.00\\%) = 10.875\\% \\approx 10.88\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p9',
+      title: 'Merrill Finch Integrated Case: 5-State Risk, Two-Stock Portfolio & Negative Beta',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Integrated Case 8-23(b–j)',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'Using the Merrill Finch Inc. 5-state probability table (T-bills always 3.0%):\n• States [Prob]: Recession [0.1], Below Avg [0.2], Average [0.4], Above Avg [0.2], Boom [0.1].\n• High Tech (b = 1.31): [-29.5%, -9.5%, 12.5%, 27.5%, 42.5%]\n• Collections (b = -0.50): [24.5%, 10.5%, -1.0%, -5.0%, -20.0%]\n• Market (b = 1.00): [-19.5%, -5.5%, 7.5%, 22.5%, 35.5%]\nCompute (a) High Tech E[r] (%), (b) High Tech SD σ (%), (c) High Tech Sharpe Ratio, (d) 50/50 High Tech + Collections Portfolio E[r] (%), (e) 50/50 Portfolio SD σ_p (%), (f) 50/50 Portfolio Sharpe Ratio, and (g) CAPM required return for negative-beta Collections (%).',
+      parts: [
+        { id: 'rr_p9_a', label: '8-23b: High Tech expected return E[r]', unit: '%', expected: 9.90, tolerance: 0.08, decimals: 2 },
+        { id: 'rr_p9_b', label: '8-23c: High Tech standard deviation σ', unit: '%', expected: 20.04, tolerance: 0.15, decimals: 2 },
+        { id: 'rr_p9_c', label: '8-23e: High Tech Sharpe ratio', unit: 'ratio', expected: 0.344, tolerance: 0.015, decimals: 3 },
+        { id: 'rr_p9_d', label: '8-23f: 50/50 HT + Collections E[r]', unit: '%', expected: 5.53, tolerance: 0.1, decimals: 2 },
+        { id: 'rr_p9_e', label: '8-23f: 50/50 Portfolio SD σ_p', unit: '%', expected: 4.62, tolerance: 0.1, decimals: 2 },
+        { id: 'rr_p9_f', label: '8-23f: 50/50 Portfolio Sharpe ratio', unit: 'ratio', expected: 0.547, tolerance: 0.02, decimals: 3 },
+        { id: 'rr_p9_g', label: '8-23j: Collections CAPM required return', unit: '%', expected: 0.50, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '50/50 High Tech + Collections state returns: [-2.5%, +0.5%, +5.75%, +11.25%, +11.25%] → E[r_p] = 5.525%, σ_p = 4.62%!',
+        'Market E[r_M] = 8.00% and r_RF = 3.00% → RP_M = 5.00%. Collections r = 3.0% + (-0.50)(5.0%) = +0.50% < r_RF!',
+      ],
+      manualFormula: 'σ_p = √[Σ P_i (r_{p,i} − E[r_p])^2]; r_Coll = r_RF + (-0.50)(RP_M)',
+      solutionSteps: [
+        {
+          label: 'High Tech & Counter-Cyclical Diversification (8-23b..f)',
+          detail: 'High Tech: E[r] = 9.90%, σ = 20.04%, Sharpe = (9.90−3.0)/20.04 = 0.344. Pairing 50/50 with counter-cyclical Collections slashes σ_p down to 4.62% and boosts Sharpe to 0.547!',
+          formulaLatex: '\\sigma_{\\text{HT}} = 20.04\\% \\xrightarrow{\\text{50/50 Coll}} \\sigma_p = 4.62\\%',
+        },
+        {
+          label: 'Negative-Beta CAPM Insurance (8-23j)',
+          detail: 'r_Coll = 3.0% + (−0.50)(8.0% − 3.0%) = 0.50%. Investors accept less than the 3% T-bill return because Collections pays off in recessions!',
+          formulaLatex: 'r_{\\text{Coll}} = 3.0\\% - 2.5\\% = 0.50\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p10',
+      title: 'Reynolds Inc. Regression Beta, 50/50 Pair & 4-Stock Rebalanced CAPM',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Comprehensive Problem 8-22(a–i Reynolds & Portfolios)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Complete the second half of 15e Problem 8-22 using 2012–2017 data (Bartman beta = 1.539, Winslow 5000 returns = [19.05%, 14.85%, 34.91%, 1.22%, 32.76%]):\nReynolds prices [55.75, 60.00, 57.25, 48.75, 52.30, 48.75], dividends [—, 2.25, 2.50, 2.75, 2.90, 3.00].\nUse historical r_RF = 3.0% for Sharpe Ratio, and forward r_RF = 4.5%, r_M = 10.0% for CAPM.\nCompute (a) Reynolds 5-yr average return (%), (b) Reynolds Est. σ (%), (c) Reynolds regression Beta vs. Winslow 5000, (d) 50% Bartman / 50% Reynolds portfolio Beta, (e) 50/50 portfolio CAPM required return (%), and (f) required return (%) of a 4-stock portfolio: 25% Bartman + 15% Stock A (b=0.769) + 40% Stock B (b=0.985) + 20% Stock C (b=1.423).',
+      parts: [
+        { id: 'rr_p10_a', label: '8-22a: Reynolds 5-yr average return', unit: '%', expected: 2.68, tolerance: 0.1, decimals: 2 },
+        { id: 'rr_p10_b', label: '8-22b: Reynolds sample Est. σ (N−1)', unit: '%', expected: 9.71, tolerance: 0.15, decimals: 2 },
+        { id: 'rr_p10_c', label: '8-22f: Reynolds regression Beta', unit: '', expected: -0.560, tolerance: 0.03, decimals: 3 },
+        { id: 'rr_p10_d', label: '8-22h: 50% Bartman / 50% Reynolds Beta', unit: '', expected: 0.489, tolerance: 0.02, decimals: 3 },
+        { id: 'rr_p10_e', label: '8-22h: 50/50 portfolio required return', unit: '%', expected: 7.19, tolerance: 0.1, decimals: 2 },
+        { id: 'rr_p10_f', label: '8-22i: 4-stock portfolio required return', unit: '%', expected: 10.98, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        'Reynolds holding returns 2013–2017: (60−55.75+2.25)/55.75 = +11.66%, −0.42%, −10.04%, +13.23%, −1.05% → avg = 2.68%, Est. σ = 9.71%.',
+        'Beta = Cov(r_Rey, r_Win) / Var(r_Win) = −0.01071 / 0.01911 = −0.560!',
+      ],
+      manualFormula: 'b_i = Cov(r_i, r_M) / Var(r_M); r_p = 4.5% + b_p(10.0% − 4.5%)',
+      solutionSteps: [
+        {
+          label: 'a–c. Reynolds Holding Returns, Est. σ & Negative Regression Beta',
+          detail: 'Annual returns = [11.66%, −0.42%, −10.04%, 13.23%, −1.05%] → Mean = 2.68%, Est. σ (N−1=4) = 9.71%. Covariance with Winslow = −0.01071 / 0.01911 → Beta = −0.560.',
+          formulaLatex: '\\bar{r}_{\\text{Rey}} = 2.68\\%, \\quad \\text{Est. }\\sigma = 9.71\\%, \\quad b_{\\text{Rey}} = -0.560',
+        },
+        {
+          label: 'd–f. Portfolio Betas & Forward CAPM Required Returns',
+          detail: '50/50 Beta = 0.5(1.539) + 0.5(−0.560) = 0.489 → r = 4.5% + 0.489(5.5%) = 7.19%. 4-Stock Beta = 0.25(1.539)+0.15(0.769)+0.40(0.985)+0.20(1.423) = 1.1787 → r = 4.5% + 1.1787(5.5%) = 10.98%.',
+          formulaLatex: 'r_{50/50} = 7.19\\%, \\qquad r_{4\\text{-stk}} = 10.98\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p11',
+      title: 'Full Historical Portfolio Comparison & SML Inflation vs. Risk Aversion Shifts',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problem 8-20 Full & Case 8-23(j4, k)',
+      difficulty: 'Exam Level',
+      marks: 16,
+      prompt:
+        'Part A (8-20 Full): Historical returns 2013–2017: Stock A = [-18.0%, 33.0%, 15.0%, -0.5%, 27.0%]; Stock B = [-14.5%, 21.8%, 30.5%, -7.6%, 26.3%]. Using Eq. 8.2a (N−1=4), compute for a 50% A / 50% B portfolio: (1) average return (%), (2) Stock A Est. σ (%), (3) Portfolio Est. σ_p (%), and (4) Portfolio CV_p.\nPart B (8-23j4 & k): In Merrill Finch (r_RF = 3.0%, r_M = 8.0%, High Tech b = 1.31, U.S. Rubber b = 0.88), compute (1) required return (%) of a 50/50 High Tech + U.S. Rubber portfolio, and (2) High Tech’s new required return (%) if expected inflation rises by 3 percentage points (holding RP_M constant).',
+      parts: [
+        { id: 'rr_p11_a', label: '8-20b: 50/50 Portfolio average return', unit: '%', expected: 11.30, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p11_b', label: '8-20c: Stock A sample Est. σ_A', unit: '%', expected: 20.80, tolerance: 0.15, decimals: 2 },
+        { id: 'rr_p11_c', label: '8-20c: 50/50 Portfolio Est. σ_p', unit: '%', expected: 20.10, tolerance: 0.15, decimals: 2 },
+        { id: 'rr_p11_d', label: '8-20d: 50/50 Portfolio CV_p', unit: 'ratio', expected: 1.78, tolerance: 0.03, decimals: 2 },
+        { id: 'rr_p11_e', label: '8-23j4: 50/50 HT + USR required return', unit: '%', expected: 8.48, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p11_f', label: '8-23k1: HT required return after +3% inflation', unit: '%', expected: 12.55, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '8-20: 50/50 yearly returns = [-16.25%, 27.40%, 22.75%, -4.05%, 26.65%]. Both σ_A and σ_B are 20.8%, while σ_p drops to 20.1% (CV_p = 20.1/11.3 = 1.78, App. B exact!).',
+        '8-23k1: +3% inflation raises r_RF from 3% to 6% while RP_M stays 5%: r_HT = 6% + 1.31(5%) = 12.55%!',
+      ],
+      manualFormula: 'CV_p = σ_p / r̄_p; Inflation adds ΔIP equally to all assets on SML',
+      solutionSteps: [
+        {
+          label: 'Part A (8-20): Sample Risk Reduction & Coefficient of Variation',
+          detail: 'Portfolio returns = [-16.25, 27.40, 22.75, -4.05, 26.65]% → Avg = 11.30%. σ_A = σ_B = 20.8%, σ_p = 20.1%, CV_p = 20.1 / 11.30 = 1.78 (App. B exact match).',
+          formulaLatex: '\\bar{r}_p = 11.30\\%, \\quad \\sigma_p = 20.1\\%, \\quad CV_p = 1.78',
+        },
+        {
+          label: 'Part B (8-23j4 & k1): Portfolio SML & Parallel Inflation Shift',
+          detail: '50/50 Beta = 0.5(1.31+0.88) = 1.095 → r = 3% + 1.095(5%) = 8.475% ≈ 8.48%. With +3% inflation: r_RF = 6% → r_HT = 6% + 1.31(5%) = 12.55%.',
+          formulaLatex: 'r_{\\text{HU}} = 8.48\\%, \\qquad r_{\\text{HT,new}} = 12.55\\%',
+        },
+      ],
+    },
+    {
+      id: 'rr_p12',
+      title: 'Real Risk-Free Rate Fisher CAPM, Beta Return Spreads & Risk Indifference',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problems 8-9, 8-10, 8-11 & 8-18(d4)',
+      difficulty: 'Exam Level',
+      marks: 14,
+      prompt:
+        'Part A (8-11): Mudd Enterprises investors expect future inflation IP = 3.6% and real risk-free rate r* = 1.0%. Market risk premium RP_M = 6.0%, Mudd beta = 1.5, and its past 5-year realized return averaged 8.5%. Compute Mudd’s forward CAPM required return (%).\nPart B (8-9 & 8-10): (1) Stock R (b=2.0) vs Stock S (b=0.45) when r_M = 10%, r_RF = 5% — compute spread r_R − r_S (%). (2) Beale (b=1.1) vs Foley (b=0.30) when r_M = 11%, r_RF = 4.5% — compute spread (%).\nPart C (8-18d4): Suppose a T-bond offers a certain 7.5% ($37,500 profit on $500,000). A risk-averse investor faces a 50/50 risky stock costing $500,000. Above what expected dollar profit ($) must the risky stock promise before a risk-averter switches from the T-bond?',
+      parts: [
+        { id: 'rr_p12_a', label: '8-11: Mudd CAPM required return', unit: '%', expected: 13.60, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p12_b', label: '8-9: Return spread (r_R − r_S)', unit: '%', expected: 7.75, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p12_c', label: '8-10: Return spread (r_Beale − r_Foley)', unit: '%', expected: 5.20, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p12_d', label: '8-18d4: Minimum risky profit > T-bond ($)', unit: '$', expected: 37500, tolerance: 50, decimals: 0 },
+      ],
+      hints: [
+        '8-11: First build nominal r_RF = r* + IP = 1.0% + 3.6% = 4.6% (ignore past 8.5% realized return!). Then r_Mudd = 4.6% + 1.5(6.0%).',
+        '8-18d4: A risk-averter demands MORE than $37,500 (> 7.5%) to bear volatility; at exactly $37,500 they still pick the riskless T-bond!',
+      ],
+      manualFormula: 'r_RF = r* + IP; Δr = (b_A − b_B)(r_M − r_RF)',
+      solutionSteps: [
+        {
+          label: 'Parts A & B (8-11, 8-9, 8-10): Fisher Risk-Free Rate & SML Spreads',
+          detail: '8-11: r_RF = 1.0 + 3.6 = 4.6% → r = 4.6% + 1.5(6.0%) = 13.60%. 8-9: (2.0 − 0.45)(10 − 5) = 7.75%. 8-10: (1.1 − 0.30)(11 − 4.5) = 5.20% (App. B exact match).',
+          formulaLatex: 'r_{\\text{Mudd}} = 13.60\\%, \\quad \\Delta r_{8\\text{-}9} = 7.75\\%, \\quad \\Delta r_{8\\text{-}10} = 5.20\\%',
+        },
+        {
+          label: 'Part C (8-18d4): Risk Aversion Hurdle',
+          detail: 'A risk-averse investor requires an expected return strictly above 7.5% (expected profit > $37,500 on $500,000) to compensate for stand-alone risk.',
+          formulaLatex: '\\text{Profit Threshold} > \\$37,500 \\;\\;(>7.5\\%)',
         },
       ],
     },

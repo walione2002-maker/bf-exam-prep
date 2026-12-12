@@ -22,24 +22,24 @@ export const fcfTcjaData: ModuleSectionContent = {
   },
   keyFormulas: [
     {
-      label: 'NOWC & Free Cash Flow (Ch 3 · Eq. 3.1 to 3.3)',
-      latex: '\\text{NOWC} = \\text{Op CA} - (\\text{AP} + \\text{Accruals}), \\qquad \\text{FCF} = \\text{EBIT}(1 - T) - \\Delta\\text{NOWC} - \\Delta\\text{NFA}',
-      note: 'Exclude Notes Payable! Include operating cash; exclude cash ONLY if marked "excess"',
+      label: 'NOWC & Two Identical Paths to Free Cash Flow (Eq. 3.1 to 3.3)',
+      latex: '\\text{NOWC} = \\text{Op CA} - (\\text{AP} + \\text{Accruals}), \\qquad \\text{FCF} = \\text{EBIT}(1 - T) - (\\Delta\\text{NOWC} + \\Delta\\text{NFA}) = [\\text{EBIT}(1-T)+\\text{Dep}] - [\\text{CapEx}+\\Delta\\text{NOWC}]',
+      note: 'Because Gross CapEx = ΔNFA + Dep, Depreciation adds and cancels—both formulas give exact same FCF!',
     },
     {
-      label: 'ROIC, EVA & MVA (Ch 3 · Eq. 3.4 to 3.6)',
-      latex: '\\text{EVA} = \\text{EBIT}(1 - T) - (\\text{Total Capital})(\\text{WACC}), \\qquad \\text{MVA} = (\\text{Shares} \\times P_0) - \\text{Book Equity}',
-      note: 'Total Capital = Operating Capital (or Debt + Preferred + Equity if all cash operating)',
+      label: 'ROIC & EVA Spread Twin (Ch 3 · Eq. 3.4 to 3.6)',
+      latex: '\\text{EVA} = \\text{NOPAT} - (\\text{Capital})(\\text{WACC}) = (\\text{ROIC} - \\text{WACC}) \\times \\text{Total Capital}, \\qquad \\text{MVA} = (\\text{Shares}\\times P_0) - \\text{Book Equity}',
+      note: 'Since NOPAT = ROIC × Total Capital, EVA is literally excess return (ROIC − WACC) × Capital!',
     },
     {
       label: 'DuPont Identity & 15e Inventory Turnover (Ch 4)',
-      latex: '\\text{ROE} = \\underbrace{\\frac{\\text{NI}}{\\text{Sales}}}_{\\text{PM}} \\times \\underbrace{\\frac{\\text{Sales}}{\\text{Assets}}}_{\\text{TAT}} \\times \\underbrace{\\frac{\\text{Assets}}{\\text{Equity}}}_{\\text{EM}}, \\qquad \\text{Inv TO} = \\frac{\\text{Sales}}{\\text{Inventories}}',
-      note: '15e Ch 4 uses SALES (not COGS) in the Inventory Turnover numerator!',
+      latex: '\\text{ROE} = \\underbrace{\\frac{\\text{NI}}{\\text{Sales}}}_{\\text{PM}} \\times \\underbrace{\\frac{\\text{Sales}}{\\text{Assets}}}_{\\text{TAT}} \\times \\underbrace{\\frac{\\text{Assets}}{\\text{Equity}}}_{\\text{EM}} = \\text{ROA} \\times \\text{EM}, \\qquad \\text{Inv TO} = \\frac{\\text{Sales}}{\\text{Inventories}}',
+      note: 'Notice Sales and Assets cancel algebraically into NI / Equity; ROA × EM = ROE!',
     },
     {
-      label: 'MACRS Depreciation & After-Tax Salvage (App. 12A)',
-      latex: '\\text{Basis} = \\text{Cost} + \\text{Install}, \\qquad \\text{AT Salvage} = SV - T(SV - BV_{\\text{rem}})',
-      note: 'Never subtract Salvage Value from Basis under MACRS; 3-yr rates = [33%, 45%, 15%, 7%]',
+      label: 'MACRS Depreciation & Unified Disposal Cash Flow (App. 12A)',
+      latex: '\\text{Basis} = \\text{Cost} + \\text{Install}, \\qquad \\text{AT Salvage} = SV - T(SV - BV_{\\text{rem}}) = SV + T(BV_{\\text{rem}} - SV)',
+      note: 'One formula handles BOTH gains (tax paid when SV > BV) and losses (tax refund when SV < BV)!',
     },
   ],
   mentalModelTitle: '15e Bridge Framework Across Ch 3, Ch 4 & App. 12A',
@@ -840,6 +840,142 @@ export const fcfTcjaData: ModuleSectionContent = {
           label: 'Part B (3-1): Balance Sheet Debt & NOWC',
           detail: 'Total Debt = 150k + 750k = $900,000. AP + Accruals = 2.5M − 0.9M − 1.5M = $100,000. NOWC = OpCA ($500k) − OpCL ($100k) = $400,000.',
           formulaLatex: '\\text{NOWC} = \\$500\\text{k} - \\$100\\text{k} = \\$400,000',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p9',
+      title: 'Allied Food Products Lemon Juice Integrated Case (Base vs. 5% Inflation)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Integrated Case 12-23(a–h)',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'Allied Food Products evaluates a 4-year lemon juice project (numbers in $ thousands):\n• Equipment = $200k + $40k shipping/install ($240k 3-yr MACRS basis: 33%, 45%, 15%, 7%).\n• Inventory rises $25k and AP rises $5k at t = 0 (recovered at t = 4). Year-4 Salvage = $25k.\n• Base case (no inflation): 100k units @ $2.00 ($200k revenue), cash costs = 60% of sales, T = 40%, WACC = 10%.\n• Inflation case (Table IC 12.2): Revenues & costs inflate 5%/yr (e.g., Year-1 sales = $210k, Year-4 = $243.1k), yielding Project FCFs [$82.1k, $96.1k, $70.0k, $100.1k].\nCompute (a) Initial outlay magnitude |CF_0| ($k), (b) Base Year-2 operating CF ($k), (c) Base NPV @ 10% ($k), (d) Base IRR (%), (e) 5%-Inflation NPV ($k), and (f) 5%-Inflation MIRR (%).',
+      parts: [
+        { id: 'tcja_p9_a', label: '12-23a: Total Year-0 outlay |CF_0| ($k)', unit: '$', expected: 260.0, tolerance: 0.5, decimals: 1 },
+        { id: 'tcja_p9_b', label: '12-23a: Base Year-2 operating CF ($k)', unit: '$', expected: 91.2, tolerance: 0.3, decimals: 1 },
+        { id: 'tcja_p9_c', label: '12-23c: Base-case NPV @ 10% ($k)', unit: '$', expected: -4.03, tolerance: 0.25, decimals: 2 },
+        { id: 'tcja_p9_d', label: '12-23c: Base-case IRR (%)', unit: '%', expected: 9.28, tolerance: 0.15, decimals: 2 },
+        { id: 'tcja_p9_e', label: '12-23h: 5%-Inflation NPV ($k)', unit: '$', expected: 15.02, tolerance: 0.3, decimals: 2 },
+        { id: 'tcja_p9_f', label: '12-23h: 5%-Inflation MIRR (%)', unit: '%', expected: 11.56, tolerance: 0.15, decimals: 2 },
+      ],
+      hints: [
+        'Base case: MACRS Depr = [79.2, 108.0, 36.0, 16.8] ($k) → Base EBITDA = $80k → OCF_t = 80(0.6) + 0.4(Depr_t) = [79.68, 91.20, 62.40, 54.72]. At t=4 add ATSV (25×0.6 = $15k) + NOWC ($20k) = $89.72k!',
+        'Notice why Base NPV is negative (-$4.03k) while Inflation NPV is positive (+$15.02k): nominal WACC 10% ALREADY builds in 5% inflation, so uninflated revenues created a mismatch trap!',
+      ],
+      manualFormula: 'OCF_t = EBITDA(1−T) + T·Depr_t; Match nominal WACC with nominal (inflated) CFs!',
+      solutionSteps: [
+        {
+          label: 'a–d. Base Case (Unadjusted Revenues vs. Nominal 10% WACC)',
+          detail: 'CF_0 = −$260k. Base CFs = [−260, 79.68, 91.20, 62.40, 89.72] → NPV = −$4.03k, IRR = 9.28% (wrongly rejects!).',
+          formulaLatex: '\\text{Base NPV} = -\\$4.03\\text{k}, \\quad \\text{IRR} = 9.28\\%',
+        },
+        {
+          label: 'e–f. Table IC 12.2 Consistent Inflation Model (5%/yr)',
+          detail: 'Inflating sales & cash costs 5%/yr gives FCFs [82.1, 96.1, 70.0, 100.1] → NPV = +$15.02k ($15.0k), IRR = 12.60%, MIRR = 11.56% (11.6% — ACCEPT!).',
+          formulaLatex: '\\text{Inflated NPV} = +\\$15.02\\text{k}, \\quad \\text{MIRR} = 11.56\\%',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p10',
+      title: 'Replacement Capital Budgeting: Straight-Line Old vs. MACRS New',
+      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problems 12-20 & 12-10 (App. B Verified)',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'Part A (12-20 Darlington Equipment): Old machine bought 5 yrs ago for $85k (10-yr SL, $8,500/yr depr, current BV = $42,500) can be sold TODAY for $55,000 (or for $15,000 at Year 5 if kept). New machine costs $170,000, cuts cash costs $40,000/yr for 5 yrs, has $0 Year-5 salvage, and uses 3-yr MACRS [33%, 45%, 15%, 7%]. T = 40%, WACC = 9%. Compute (1) Year-0 net outlay magnitude |CF_0| ($), (2) incremental Year-1 CF ($), (3) incremental Year-5 CF ($), and (4) Replacement NPV ($).\nPart B (12-10 Dauten Toy): Old machine (BV = $2,100, sells today $2,500, Yr-6 SV $500, SL $350/yr) is replaced by $8,000 5-yr MACRS machine [20%, 32%, 19%, 12%, 11%, 6%] (Yr-6 SV $800, ΔSales +$1,000/yr, cost savings +$1,500/yr, ΔNOWC = $1,500, T = 40%, WACC = 11%). Find (1) Year-0 outlay magnitude |CF_0| ($) and (2) Replacement NPV ($).',
+      parts: [
+        { id: 'tcja_p10_a', label: '12-20a: Darlington Year-0 outlay |CF_0| ($)', unit: '$', expected: 120000, tolerance: 50, decimals: 0 },
+        { id: 'tcja_p10_b', label: '12-20b: Darlington incremental Year-1 CF ($)', unit: '$', expected: 43040, tolerance: 50, decimals: 0 },
+        { id: 'tcja_p10_c', label: '12-20b: Darlington incremental Year-5 CF ($)', unit: '$', expected: 11600, tolerance: 50, decimals: 0 },
+        { id: 'tcja_p10_d', label: '12-20c: Darlington Replacement NPV ($)', unit: '$', expected: 11868.37, tolerance: 35, decimals: 2 },
+        { id: 'tcja_p10_e', label: '12-10: Dauten Year-0 outlay |CF_0| ($)', unit: '$', expected: 7160, tolerance: 15, decimals: 0 },
+        { id: 'tcja_p10_f', label: '12-10: Dauten Replacement NPV @ 11% ($)', unit: '$', expected: 1908.47, tolerance: 15, decimals: 2 },
+      ],
+      hints: [
+        '12-20 Year 0: −170,000 + 55,000 − 0.40(55,000 − 42,500) = −$120,000! Year 1..5: ΔDepr = New_MACRS − $8,500; Year 5 ALSO loses old machine’s after-tax salvage −$15,000(0.6) = −$9,000!',
+        '12-10 Year 0: −8,000 − 1,500(NOWC) + 2,500 − 0.40(2,500 − 2,100) = −$7,160.',
+      ],
+      manualFormula: 'ΔCF_t = ΔSavings(1−T) + T(Depr_new − Depr_old); Subtract forgone old AT salvage at end!',
+      solutionSteps: [
+        {
+          label: 'Part A (12-20): Darlington Replacement Schedule',
+          detail: 'CF_0 = −$120,000. ΔDepr = [47,600; 68,000; 17,000; 3,400; −8,500]. OCF = $24,000 + 0.40(ΔDepr) = [43,040; 51,200; 30,800; 25,360; 20,600]. Less old Yr-5 AT salvage ($9,000) → CF_5 = $11,600. NPV(9%) = $11,868.37 (App. B exact!).',
+          formulaLatex: 'CF_{1..5} = [43,040,\\, 51,200,\\, 30,800,\\, 25,360,\\, 11,600] \\implies \\text{NPV} = \\$11,868.37',
+        },
+        {
+          label: 'Part B (12-10): Dauten Toy Replacement',
+          detail: 'CF_0 = −$7,160. ΔEBITDA = +$2,500/yr; incremental CFs = [2,000; 2,384; 1,968; 1,744; 1,712; 3,232] → NPV(11%) = $1,908.47 (App. B exact!).',
+          formulaLatex: '\\text{NPV}_{12\\text{-}10} = \\$1,908.47',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p11',
+      title: 'Scenario NPV Risk Analysis (12-19) & Tax-Loss Replacement (12-21 Bigbee)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problems 12-19 & 12-21',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'Part A (12-19 Holmes Manufacturing): A $250k machine (3-yr MACRS: 33%, 45%, 15%, 7%) saves $90k/yr pre-tax over a 5-yr operating life, needs $25k NOWC, sells at t = 5 for $23k, T = 40%, WACC = 10%. Scenarios: Worst (p=0.35: $72k sav, $18k SV, $30k NOWC), Base (p=0.35: $90k, $23k, $25k), Best (p=0.30: $108k, $28k, $20k). Compute (1) Base NPV ($), (2) Base IRR (%), (3) Scenario Expected NPV ($), and (4) Scenario SD σ_NPV ($).\nPart B (12-21 Bigbee Bottling): Old machine (BV = $600k, sells TODAY at a loss for $265k, $0 Yr-5 SV, SL $120k/yr) is replaced by $1,175k 5-yr MACRS machine [20%, 32%, 19%, 12%, 11%, 6%] (Yr-5 SV $145k, savings $255k/yr, T = 35%, WACC = 12%). Find (1) Year-0 net outlay |CF_0| ($) and (2) Replacement NPV ($).',
+      parts: [
+        { id: 'tcja_p11_a', label: '12-19a: Holmes Base-case NPV @ 10% ($)', unit: '$', expected: 37035.13, tolerance: 50, decimals: 2 },
+        { id: 'tcja_p11_b', label: '12-19a: Holmes Base-case IRR (%)', unit: '%', expected: 15.30, tolerance: 0.15, decimals: 2 },
+        { id: 'tcja_p11_c', label: '12-19c: Holmes Expected NPV E[NPV] ($)', unit: '$', expected: 34800.20, tolerance: 75, decimals: 2 },
+        { id: 'tcja_p11_d', label: '12-19c: Holmes Scenario SD σ_NPV ($)', unit: '$', expected: 35967.84, tolerance: 100, decimals: 2 },
+        { id: 'tcja_p11_e', label: '12-21a: Bigbee Year-0 outlay |CF_0| ($)', unit: '$', expected: 792750, tolerance: 100, decimals: 0 },
+        { id: 'tcja_p11_f', label: '12-21d: Bigbee Replacement NPV @ 12% ($)', unit: '$', expected: 11819.03, tolerance: 75, decimals: 2 },
+      ],
+      hints: [
+        '12-19c: Worst NPV = −$7,663.52, Base = +$37,035.13, Best = +$81,733.79 → weight by [0.35, 0.35, 0.30]!',
+        '12-21a: Selling old machine at $265k below $600k BV creates a $335k tax loss → tax refund +0.35($335k) = +$117,250! CF_0 = −1,175,000 + 265,000 + 117,250 = −$792,750!',
+      ],
+      manualFormula: 'Tax Shield on Loss = T(BV − Sale); E[NPV] = Σ P_i NPV_i',
+      solutionSteps: [
+        {
+          label: 'Part A (12-19): Base MACRS & Multi-Variable Scenario Risk',
+          detail: 'Base CFs = [−275k, 87k, 99k, 69k, 61k, 92.8k] → NPV = $37,035.13, IRR = 15.30%. Scenarios: Worst −$7,663.52 (0.35), Base $37,035.13 (0.35), Best $81,733.79 (0.30) → E[NPV] = $34,800.20, σ = $35,967.84.',
+          formulaLatex: 'E[\\text{NPV}] = \\$34,800.20, \\qquad \\sigma_{\\text{NPV}} = \\$35,967.84',
+        },
+        {
+          label: 'Part B (12-21): Tax-Loss Credit & Replacement NPV',
+          detail: 'CF_0 = −$792,750. Incremental OCFs = [206,000; 255,350; 201,887.5; 173,100; 169,037.5] + Yr-5 AT SV ($118,925) → Total CF_5 = $287,912.50. NPV(12%) = $11,819.03.',
+          formulaLatex: 'CF_0 = -\\$792,750 \\implies \\text{NPV}_{12\\%} = \\$11,819.03',
+        },
+      ],
+    },
+    {
+      id: 'tcja_p12',
+      title: 'Laiho Comprehensive Statements (3-19) & DuPont Benchmark Audit (4-24)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 3 & 4 · Comprehensive 3-19 & Problem 4-24 (App. B Verified)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (3-19 Laiho Industries, $ thousands): 2017/2018 balance sheets: Cash [89,725 → 102,850], AR [85,527 → 103,365], Inv [34,982 → 38,444], Net FA [42,436 → 67,165]; AP [23,109 → 30,761], Accruals [22,656 → 30,477], Notes [14,217 → 16,717], LT Debt [63,914 → 76,264], Common Equity [128,774 → 157,605] (no excess cash, 10M shares @ $22). 2018 Sales = $455,150k, EBITDA = 15% of Sales, Depr = 11% of 2018 Net FA, Interest = $8,575k, T = 40%, WACC = 10.5%. Compute (1) 2018 Net Income ($k), (2) 2018 FCF ($k), (3) 2018 EVA ($k), and (4) 2018 MVA ($k).\nPart B (4-24 DuPont): Net sales = $795M, NI = $27M, EBIT = $49.5M, Total Assets = $450M, Equity = $315M, Notes = $29M, LT Debt = $50M, T = 40%. Compute (1) DuPont ROE (%) and (2) ROIC (%).',
+      parts: [
+        { id: 'tcja_p12_a', label: '3-19a: Laiho 2018 Net Income ($k)', unit: '$', expected: 31385.61, tolerance: 50, decimals: 2 },
+        { id: 'tcja_p12_b', label: '3-19c: Laiho 2018 Free Cash Flow ($k)', unit: '$', expected: -7150.39, tolerance: 50, decimals: 2 },
+        { id: 'tcja_p12_c', label: '3-19e: Laiho 2018 EVA ($k)', unit: '$', expected: 10219.08, tolerance: 50, decimals: 2 },
+        { id: 'tcja_p12_d', label: '3-19f: Laiho 2018 MVA ($k)', unit: '$', expected: 62395, tolerance: 50, decimals: 0 },
+        { id: 'tcja_p12_e', label: '4-24b: DuPont ROE (%)', unit: '%', expected: 8.57, tolerance: 0.08, decimals: 2 },
+        { id: 'tcja_p12_f', label: '4-24a: Return on Invested Capital ROIC (%)', unit: '%', expected: 7.54, tolerance: 0.06, decimals: 2 },
+      ],
+      hints: [
+        '3-19: EBITDA = 68,272.5k, Depr = 7,388.15k → EBIT = 60,884.35k. NOWC_17 = $164,469k, NOWC_18 = $183,421k (Δ = +$18,952k); ΔNFA = +$24,729k!',
+        '3-19e: Invested Capital = Notes ($16,717k) + LT Debt ($76,264k) + Equity ($157,605k) = $250,586k.',
+      ],
+      manualFormula: 'FCF = EBIT(1−T) − ΔNOWC − ΔNFA; ROIC = EBIT(1−T)/(Notes + LTD + Equity)',
+      solutionSteps: [
+        {
+          label: 'Part A (3-19): Laiho Income, FCF, EVA & MVA',
+          detail: 'NI = (60,884.35 − 8,575)(0.6) = $31,385.61k. NOPAT = $36,530.61k − (18,952 + 24,729) = −$7,150.39k FCF. EVA = 36,530.61 − 250,586(0.105) = $10,219.08k. MVA = $220,000k − $157,605k = $62,395k.',
+          formulaLatex: '\\text{FCF} = -\\$7,150.39\\text{k}, \\quad \\text{EVA} = \\$10,219.08\\text{k}, \\quad \\text{MVA} = \\$62,395\\text{k}',
+        },
+        {
+          label: 'Part B (4-24): DuPont ROE vs. ROIC',
+          detail: 'PM = 27/795 = 3.40%, TATO = 795/450 = 1.77x, EM = 450/315 = 1.4286x → ROE = 8.57% (text rounded 8.6%). ROIC = 49.5(0.6)/(29+50+315) = 29.7/394 = 7.54% (App. B exact!).',
+          formulaLatex: '\\text{ROE} = 8.57\\%, \\qquad \\text{ROIC} = 7.54\\%',
         },
       ],
     },

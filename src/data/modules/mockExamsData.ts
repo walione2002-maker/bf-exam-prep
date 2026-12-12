@@ -867,4 +867,452 @@ export const MOCK_EXAMS: MockExamSpec[] = [
       },
     ],
   },
+  {
+    id: 'mock-5-expected-core',
+    number: 5,
+    title: 'Mock Final 5: Sir’s Predicted Final A — 15e Whiteboard Core (Ch 5, 8, 9, 10, 11)',
+    domain: 'Expected Instructor Final · Brigham & Houston 15e High-Probability EOC Problems',
+    totalMarks: 100,
+    durationMinutes: 180,
+    difficulty: 'Core Exam Level',
+    scenario:
+      'Predicted 3-hour (180-minute) AF2004 Business Finance Final combining the highest-probability end-of-chapter multi-part problems and integrated cases directly from the Brigham & Houston 15e syllabus (Ch 5, 8, 9, 10, and 11). Designed around typical instructor question selection and manual formula steps.',
+    topicsTested: [
+      'Ch 5: Seller Take-Back Balloon Mortgage, Credit APR & Early Savings Power',
+      'Ch 8: 5-Year Historical Stock Beta/SD, Nominal r_RF CAPM & Added-Capital Beta',
+      'Ch 9: Bon Temps Zero-Growth Window, 3-Stage Supernormal DDM & Corporate FCF',
+      'Ch 10: Allied Bond-to-WACC + Breakpoint, Reverse Debt Weight & Retention Growth',
+      'Ch 11: Project A vs B Crossover/MIRR/Payback & Annuity-to-MIRR',
+    ],
+    pacingGuide: [
+      { window: '00–08 min', target: 'Survey all 5 questions; flag balloon Year-3 payoff, 0% growth window & T = 40%' },
+      { window: '08–42 min', target: 'Q1 (Ch 5 TVM: Balloon Mortgage 5-35 + Credit APR 5-28 + 5-42h)' },
+      { window: '42–76 min', target: 'Q2 (Ch 8 Risk & Return: Reynolds 8-22 + Mudd 8-11 + Portfolio 8-16)' },
+      { window: '76–112 min', target: 'Q3 (Ch 9 Bon Temps 9-23h, 9-23g & 9-23j Corporate FCF)' },
+      { window: '112–146 min', target: 'Q4 (Ch 10 Allied Case + Hook 10-11 + Bouchard 10-16)' },
+      { window: '146–180 min', target: 'Q5 (Ch 11 Projects A/B 11-23 + Annuity MIRR 11-21) & final audit' },
+    ],
+    questions: [
+      {
+        id: 'm5-q1',
+        number: 1,
+        title: 'Seller Take-Back Balloon Mortgage, Customer Credit APR & Early Retirement Power',
+        topicTag: '15e Ch 5 · Time Value of Money',
+        marks: 20,
+        prompt:
+          'Part A (15e 5-35): You finance $126,000 for a house via a 5% annual seller take-back mortgage computed on a 30-year end-of-year amortization schedule, with the unpaid remaining principal paid off in full as a Year-3 balloon. Find (a1) regular annual payment PMT ($), (a2) remaining loan balance immediately after the 3rd regular payment ($), and (a3) total Year-3 cash outflow paid to retire the loan ($).\nPart B (15e 5-28): A jewelry store borrows from its bank at 9.00% nominal APR compounded monthly and wants to charge credit customers an EFF% that is 3.00 percentage points higher than the bank’s EFF%. Find (b) the quoted monthly-compounded APR (%) to charge customers.\nPart C (15e 5-42h): An investor deposits $1,825/year (end of year) into an 8% account from age 20 to age 65 (45 years). Find (c1) balance accumulated at age 65 ($), and (c2) how much a 40-year-old (25 years to age 65) must save annually at 8% to tie that same nest egg ($).',
+        parts: [
+          { id: 'm5q1_pmt30', label: 'a1. 30-year amortization regular annual PMT ($)', unit: '$', expected: 8196.48, tolerance: 1.0, decimals: 2 },
+          { id: 'm5q1_bal3', label: 'a2. Remaining principal balance after Year-3 PMT ($)', unit: '$', expected: 120021.34, tolerance: 20, decimals: 2 },
+          { id: 'm5q1_yr3tot', label: 'a3. Total Year-3 cash check (PMT_3 + Balloon) ($)', unit: '$', expected: 128217.83, tolerance: 20, decimals: 2 },
+          { id: 'm5q1_apr', label: 'b. Customer quoted monthly APR (%)', unit: '%', expected: 11.73, tolerance: 0.05, decimals: 2 },
+          { id: 'm5q1_fv45', label: 'c1. Age-20 investor accumulation at 65 ($)', unit: '$', expected: 705372.75, tolerance: 100, decimals: 2 },
+          { id: 'm5q1_pmt25', label: 'c2. Age-40 required annual savings to tie ($)', unit: '$', expected: 9648.64, tolerance: 15, decimals: 2 },
+        ],
+        hints: [
+          'For 5-35 remaining balance after Year 3, take the Present Value of the 27 remaining payments: BAL_3 = PMT × PVIFA(5%, 27)!',
+          'For 5-28, bank EFF% = (1.0075)^12 - 1 = 9.3807%; add 3.00% to get 12.3807%, then convert back to 12 × monthly rate.',
+        ],
+        manualFormula: 'BAL_3 = PMT \\left[\\frac{1 - 1.05^{-27}}{0.05}\\right], \\quad I_{\\text{Nom}} = 12\\left[(1 + \\text{EAR}_{\\text{cust}})^{1/12} - 1\\right]',
+        solutionSteps: [
+          {
+            label: 'Part A (5-35): Seller Take-Back Balloon Schedule',
+            detail: 'PVIFA(5%, 30) = 15.372451 → PMT = $126,000 / 15.372451 = $8,196.48. Remaining balance at Year 3 = $8,196.48 × PVIFA(5%, 27) = $8,196.48 × 14.643034 = $120,021.34. Total Year-3 payment = $8,196.48 + $120,021.34 = $128,217.83.',
+            formulaLatex: 'PMT = \\$8{,}196.48, \\quad BAL_3 = \\$120{,}021.34, \\quad \\text{Total}_3 = \\$128{,}217.83',
+          },
+          {
+            label: 'Parts B & C (5-28 & 5-42h): Customer APR & Compounding Advantage',
+            detail: '5-28: Bank EAR = (1 + 0.09/12)^12 - 1 = 9.3807% → Cust EAR = 12.3807% → Quoted APR = 12 × [(1.123807)^(1/12) - 1] = 11.73%. 5-42h: FV_45 = $1,825 × FVIFA(8%, 45 = 386.5056) = $705,372.75. Age-40 PMT = $705,372.75 / FVIFA(8%, 25 = 73.1059) = $9,648.64.',
+            formulaLatex: 'I_{\\text{Nom}} = 11.73\\%, \\quad FV_{45} = \\$705{,}372.75, \\quad PMT_{25} = \\$9{,}648.64',
+          },
+        ],
+        rubricCriteria: [
+          'Computes 30-yr mortgage PMT and uses 27-yr remaining PV for BAL_3 (8 pts)',
+          'Applies EFF% conversion before adding 3% spread, then de-annualizes to monthly APR (5 pts)',
+          'Solves 45-yr FVIFA and equates 25-yr savings PMT accurately (7 pts)',
+        ],
+      },
+      {
+        id: 'm5-q2',
+        number: 2,
+        title: '5-Year Historical Stock Returns & Beta (8-22), Nominal CAPM (8-11) & Portfolio Shift (8-16)',
+        topicTag: '15e Ch 8 · Risk, Return & CAPM',
+        marks: 20,
+        prompt:
+          'Part A (15e 8-22): Historical data (2012–2017): Reynolds Stock Price = [$55.75, $60.00, $57.25, $48.75, $52.30, $48.75] with Dividends = [$2.00, $2.25, $2.50, $2.75, $2.90, $3.00]. Corresponding 5-year annual returns (2013–2017) for Bartman Industries are [61.02%, 2.91%, 62.79%, -4.18%, 24.75%] (avg = 29.46%, beta = 1.539) and Winslow 5000 Index are [19.05%, 14.85%, 34.91%, 1.22%, 32.75%] (avg = 20.56%). Compute Reynolds’s (a1) 5-year average annual return (%), (a2) sample standard deviation s (%), and (a3) sample regression beta b_R against Winslow 5000. Assuming r_RF = 4.5% and r_M = 10.0%, find (a4) required return (%) on a 50/50 portfolio of Bartman and Reynolds.\nPart B (15e 8-11): Mudd Enterprises has beta = 1.5, real risk-free rate r* = 1.0%, expected inflation IP = 3.6%, and Market Risk Premium = 6.0%. Find (b) Mudd’s required return (%).\nPart C (15e 8-16): You manage a $5.0M portfolio (b = 1.15, required return = 11.475%) when r_RF = 4.0%. You receive $500k new cash and invest in a stock with b = 0.85. Find (c) new $5.5M portfolio required return (%).',
+        parts: [
+          { id: 'm5q2_avgr', label: 'a1. Reynolds 5-year average return (%)', unit: '%', expected: 2.68, tolerance: 0.08, decimals: 2 },
+          { id: 'm5q2_sdr', label: 'a2. Reynolds sample standard deviation (%)', unit: '%', expected: 9.71, tolerance: 0.1, decimals: 2 },
+          { id: 'm5q2_betar', label: 'a3. Reynolds historical regression beta', unit: 'ratio', expected: -0.56, tolerance: 0.03, decimals: 3 },
+          { id: 'm5q2_port50', label: 'a4. 50/50 Bartman+Reynolds CAPM required return (%)', unit: '%', expected: 7.19, tolerance: 0.12, decimals: 2 },
+          { id: 'm5q2_mudd', label: 'b. Mudd Enterprises CAPM required return (%)', unit: '%', expected: 13.6, tolerance: 0.05, decimals: 2 },
+          { id: 'm5q2_p816', label: 'c. New $5.5M portfolio required return (%)', unit: '%', expected: 11.3, tolerance: 0.06, decimals: 2 },
+        ],
+        hints: [
+          'For 2013–2017 Reynolds returns r_t = (P_t - P_{t-1} + D_t) / P_{t-1}, use N - 1 = 4 denominator for sample variance and covariance!',
+          'In 8-16, back out RP_M first: (11.475% - 4.0%) / 1.15 = 6.50%, then apply weighted beta = (5/5.5)(1.15) + (0.5/5.5)(0.85).',
+        ],
+        manualFormula: 's = \\sqrt{\\frac{\\sum (r_t - \\bar{r})^2}{N - 1}}, \\qquad b_i = \\frac{\\sum (r_{i,t} - \\bar{r}_i)(r_{M,t} - \\bar{r}_M)}{\\sum (r_{M,t} - \\bar{r}_M)^2}',
+        solutionSteps: [
+          {
+            label: 'Part A (8-22): Reynolds Returns, Sample SD, Beta & 50/50 CAPM',
+            detail: 'Annual returns: 2013 = (60-55.75+2.25)/55.75 = 11.66%; 2014 = -0.42%; 2015 = -10.04%; 2016 = +13.23%; 2017 = -1.05%. Mean = 2.68%; sample s = 9.71% (using n-1=4). Covariance with Winslow / Var(Winslow) gives negative beta = -0.560. Portfolio beta = 0.5(1.539) + 0.5(-0.560) = 0.4895 → r_p = 4.5% + 0.4895(5.5%) = 7.19%.',
+            formulaLatex: '\\bar{r}_R = 2.68\\%, \\quad s_R = 9.71\\%, \\quad b_R = -0.560, \\quad r_{50/50} = 7.19\\%',
+          },
+          {
+            label: 'Parts B & C (8-11 & 8-16): Nominal Risk-Free SML & Added Cash Beta',
+            detail: '8-11: r_RF = r* + IP = 1.0% + 3.6% = 4.6% → r_Mudd = 4.6% + 1.5(6.0%) = 13.60%. 8-16: RP_M = (11.475% - 4.0%)/1.15 = 6.50%; b_new = (5/5.5)(1.15) + (0.5/5.5)(0.85) = 1.1227 → r_new = 4.0% + 1.1227(6.50%) = 11.30%.',
+            formulaLatex: 'r_{\\text{Mudd}} = 13.60\\%, \\qquad r_{5.5\\text{M}} = 11.30\\%',
+          },
+        ],
+        rubricCriteria: [
+          'Computes total returns including dividends cleanly for all 5 years (4 pts)',
+          'Applies n - 1 sample variance & covariance properly for SD and negative beta (7 pts)',
+          'Constructs nominal r_RF = r* + IP in 8-11 and backs out RP_M in 8-16 (9 pts)',
+        ],
+      },
+      {
+        id: 'm5-q3',
+        number: 3,
+        title: 'Bon Temps Comprehensive Valuation: Zero-Growth Window, 3-Stage DDM & Corporate FCF (9-23)',
+        topicTag: '15e Ch 9 · Integrated Case 9-23',
+        marks: 20,
+        prompt:
+          'Bon Temps Co. (15e Integrated Case 9-23) has b = 1.2, r_RF = 3.0%, r_M = 8.0%, and D_0 = $2.00.\nScenario 1 (Part h — Flat Zero-Growth Period): Dividends experience 0% growth for Years 1, 2, and 3 ($2.00 each), then grow constantly at 4% starting in Year 4. Compute (h1) Horizon Price P_3 ($), (h2) today’s Share Price P_0 ($), and (h3) Year-1 Expected Capital Gains Yield CGY_1 (%).\nScenario 2 (Part g — 3-Stage Supernormal Growth): Dividends grow 30% in Yr 1, 20% in Yr 2, 10% in Yr 3, then 4% forever. Compute (g) intrinsic price P_0 ($).\nScenario 3 (Part j — Corporate FCF Pivot): Bon Temps halts dividends, lowers WACC to 7.0%, projects FCFs = [-$5M, +$10M, +$20M] for Years 1–3 followed by 5% constant growth forever, holds $5M nonoperating assets, $40M total debt + preferred, and 10M common shares. Find (j1) Value of Operations V_op ($M) and (j2) intrinsic price per share P_0 ($).',
+        parts: [
+          { id: 'm5q3_p3h', label: 'h1. Scenario 1 horizon price P_3 ($)', unit: '$', expected: 41.6, tolerance: 0.08, decimals: 2 },
+          { id: 'm5q3_p0h', label: 'h2. Scenario 1 intrinsic price P_0 ($)', unit: '$', expected: 37.19, tolerance: 0.08, decimals: 2 },
+          { id: 'm5q3_cgyh', label: 'h3. Scenario 1 Year-1 capital gains yield (%)', unit: '%', expected: 3.62, tolerance: 0.08, decimals: 2 },
+          { id: 'm5q3_p0g', label: 'g. Scenario 2 3-stage supernormal price P_0 ($)', unit: '$', expected: 62.78, tolerance: 0.15, decimals: 2 },
+          { id: 'm5q3_vop', label: 'j1. Scenario 3 Value of Operations V_op ($M)', unit: '$M', expected: 877.5, tolerance: 1.5, decimals: 2 },
+          { id: 'm5q3_p0j', label: 'j2. Scenario 3 Corporate FCF share price P_0 ($)', unit: '$', expected: 84.25, tolerance: 0.15, decimals: 2 },
+        ],
+        hints: [
+          'First find CAPM r_s = 3.0% + 1.2(8.0% - 3.0%) = 9.00%. In Scenario 1, CGY_1 = r_s - D_1 / P_0 = 9.00% - ($2.00 / $37.19)!',
+          'In Scenario 3, HV_3 = $20M(1.05) / (0.07 - 0.05) = $1,050M; add $5M nonoperating assets AFTER finding V_op and BEFORE subtracting $40M debt/preferred!',
+        ],
+        manualFormula: 'r_s = 3\\% + 1.2(5\\%) = 9.00\\%, \\quad P_0 = \\frac{D_1}{1.09} + \\frac{D_2}{1.09^2} + \\frac{D_3 + P_3}{1.09^3}',
+        solutionSteps: [
+          {
+            label: 'Scenario 1 (9-23h): Zero-Growth Window Valuation & Yield Split',
+            detail: 'D_1 = D_2 = D_3 = $2.00; D_4 = $2.08 → P_3 = $2.08/(0.09 - 0.04) = $41.60. P_0 = 2/1.09 + 2/1.09^2 + ($2 + $41.60)/1.09^3 = $37.19. DY_1 = $2.00 / $37.19 = 5.38% → CGY_1 = 9.00% - 5.38% = 3.62%.',
+            formulaLatex: 'P_3 = \\$41.60, \\quad P_0 = \\$37.19, \\quad \\text{CGY}_1 = 3.62\\%',
+          },
+          {
+            label: 'Scenarios 2 & 3 (9-23g & 9-23j): Supernormal DDM & Corporate FCF Entity Bridge',
+            detail: '9-23g: D_1=$2.60, D_2=$3.12, D_3=$3.432, D_4=$3.569 → P_3 = $71.386 → P_0 = 2.60/1.09 + 3.12/1.09^2 + (3.432+71.386)/1.09^3 = $62.78. 9-23j: HV_3 = 20(1.05)/(0.07-0.05) = $1,050M → V_op = -5/1.07 + 10/1.07^2 + (20+1,050)/1.07^3 = $877.50M → P_0 = (877.50 + 5 - 40)/10 = $84.25.',
+            formulaLatex: 'P_{0,g} = \\$62.78, \\qquad V_{op} = \\$877.50\\text{M}, \\qquad P_{0,j} = \\$84.25',
+          },
+        ],
+        rubricCriteria: [
+          'Finds r_s = 9% via CAPM and anchors P_3 correctly in both 9-23h and 9-23g (8 pts)',
+          'Applies DY_1 + CGY_1 = r_s for Year-1 capital gains yield (3 pts)',
+          'Computes HV_3 = $1,050M, V_op = $877.50M, and includes $5M nonoperating assets cleanly (9 pts)',
+        ],
+      },
+      {
+        id: 'm5-q4',
+        number: 4,
+        title: 'Allied WACC & Breakpoint Schedule (Ch 10 Case), Hook Reverse w_d (10-11) & Bouchard (10-16)',
+        topicTag: '15e Ch 10 · Cost of Capital',
+        marks: 20,
+        prompt:
+          'Part A (15e Ch 10 Allied Food Case): Target capital structure = 45% Debt, 2% Preferred, 53% Common Equity (T = 40%). Existing 15-year, 12% semiannual-coupon bonds ($1,000 par, $60 every 6 months) trade at $1,153.72 (implying 10.00% annual nominal YTM). Preferred stock pays $10 dividend on a $100 issue price with F = 2.5% flotation. Retained earnings of $66M cost r_s = 13.50%, while new common stock costs r_e = 14.10%. Find (a1) after-tax debt cost (%), (a2) preferred cost (%), (a3) WACC using retained earnings (%), (a4) WACC with new common equity (%), and (a5) retained earnings breakpoint ($M).\nPart B (15e 10-11 Hook Industries): Debt + Common equity only; pre-tax r_d = 11%, T = 35%, D_0 = $2.00, g = 7%, P_0 = $24.75, and WACC = 13.95%. Find (b) percentage of Debt w_d (%).\nPart C (15e 10-16 Bouchard Co.): EPS grew from $4.42 (2013) to $6.50 (2018), payout = 40% (D_0 = $2.60), P_0 = $36.00. Find (c) DCF equity cost r_s (%).',
+        parts: [
+          { id: 'm5q4_rdat', label: 'a1. Allied after-tax cost of debt r_d(1-T) (%)', unit: '%', expected: 6.0, tolerance: 0.05, decimals: 2 },
+          { id: 'm5q4_rp', label: 'a2. Allied cost of preferred stock r_p (%)', unit: '%', expected: 10.26, tolerance: 0.05, decimals: 2 },
+          { id: 'm5q4_wacc1', label: 'a3. Allied WACC using retained earnings (%)', unit: '%', expected: 10.06, tolerance: 0.06, decimals: 2 },
+          { id: 'm5q4_wacc2', label: 'a4. Allied WACC issuing new common equity (%)', unit: '%', expected: 10.38, tolerance: 0.06, decimals: 2 },
+          { id: 'm5q4_bp', label: 'a5. Allied retained earnings breakpoint ($M)', unit: '$M', expected: 124.53, tolerance: 0.25, decimals: 2 },
+          { id: 'm5q4_wd', label: 'b. Hook Industries debt weight w_d (%)', unit: '%', expected: 19.97, tolerance: 0.15, decimals: 2 },
+          { id: 'm5q4_rsb', label: 'c. Bouchard 5-yr growth DCF r_s (%)', unit: '%', expected: 15.82, tolerance: 0.1, decimals: 2 },
+        ],
+        hints: [
+          'For Allied preferred, remember NO (1 - T) tax adjustment! Divide $10 by [$100(1 - 0.025) = $97.50].',
+          'For Hook (10-11), compute r_s = $2.00(1.07)/$24.75 + 7% = 15.65%, then solve w_d × 7.15% + (1 - w_d) × 15.65% = 13.95%.',
+        ],
+        manualFormula: '\\text{BP}_{RE} = \\frac{RE}{w_c}, \\qquad w_d = \\frac{r_s - \\text{WACC}}{r_s - r_d(1-T)}',
+        solutionSteps: [
+          {
+            label: 'Part A (Ch 10 Allied): Marginal Component Costs, WACC & Breakpoint',
+            detail: 'r_d(1-T) = 10%(1 - 0.40) = 6.00%. r_p = $10 / $97.50 = 10.26%. WACC_1 = 0.45(6.00%) + 0.02(10.26%) + 0.53(13.50%) = 2.70 + 0.205 + 7.155 = 10.06%. With r_e = 14.10%: WACC_2 = 10.38%. Breakpoint BP_RE = $66M / 0.53 = $124.53M.',
+            formulaLatex: '\\text{WACC}_{RE} = 10.06\\%, \\quad \\text{WACC}_{new} = 10.38\\%, \\quad BP_{RE} = \\$124.53\\text{M}',
+          },
+          {
+            label: 'Parts B & C (10-11 & 10-16): Reverse Weight & Historical Growth',
+            detail: '10-11: r_d(1-T) = 7.15%, r_s = $2.14/$24.75 + 7% = 15.6465% → w_d = (15.6465 - 13.95)/(15.6465 - 7.15) = 19.97%. 10-16: g = (6.50/4.42)^(1/5) - 1 = 8.02% → D_1 = $2.60(1.0802) = $2.81 → r_s = $2.81/$36 + 8.02% = 15.82% (15.81% at g = 8%).',
+            formulaLatex: 'w_d = 19.97\\%, \\qquad g = 8.02\\%, \\qquad r_{s,\\text{Bouchard}} = 15.82\\%',
+          },
+        ],
+        rubricCriteria: [
+          'Verifies Allied debt & flotation-adjusted preferred costs without tax errors (5 pts)',
+          'Computes both WACC regimes and exact $124.53M breakpoint (6 pts)',
+          'Solves Hook w_d = 19.97% and Bouchard 5-yr CAGR r_s accurately (9 pts)',
+        ],
+      },
+      {
+        id: 'm5-q5',
+        number: 5,
+        title: 'Comprehensive Mutually Exclusive Criteria (11-23) & Annuity-to-MIRR (11-21)',
+        topicTag: '15e Ch 11 · Capital Budgeting',
+        marks: 20,
+        prompt:
+          'Part A (15e 11-23): Mutually exclusive Project A = [-$30M, $5M, $10M, $15M, $20M] and Project B = [-$30M, $20M, $10M, $8M, $6M] at WACC = 10%. Compute for Project A: (a1) NPV ($M), (a2) IRR (%), (a3) MIRR (%), (a4) regular Payback Period (yrs), and (a5) exact Crossover Rate (%) where NPV_A = NPV_B.\nPart B (15e 11-21): A project costs $1,000 today and pays identical equal annual cash inflows over Years 1 through 10. Its IRR is 16.0% and the firm’s WACC is 8.0%. Compute (b) the project’s MIRR (%).',
+        parts: [
+          { id: 'm5q5_npva', label: 'a1. Project A NPV at 10% ($M)', unit: '$M', expected: 7.74, tolerance: 0.08, decimals: 2 },
+          { id: 'm5q5_irra', label: 'a2. Project A IRR (%)', unit: '%', expected: 19.19, tolerance: 0.15, decimals: 2 },
+          { id: 'm5q5_mirra', label: 'a3. Project A MIRR at 10% (%)', unit: '%', expected: 16.5, tolerance: 0.12, decimals: 2 },
+          { id: 'm5q5_pba', label: 'a4. Project A Payback Period (yrs)', unit: 'yrs', expected: 3.0, tolerance: 0.05, decimals: 2 },
+          { id: 'm5q5_cross', label: 'a5. Crossover rate between A and B (%)', unit: '%', expected: 13.53, tolerance: 0.15, decimals: 2 },
+          { id: 'm5q5_mirr21', label: 'b. Problem 11-21 level-annuity MIRR (%)', unit: '%', expected: 11.6, tolerance: 0.12, decimals: 2 },
+        ],
+        hints: [
+          'For Crossover Rate, solve IRR of the difference vector (A - B) = [0, -$15M, $0, +$7M, +$14M]!',
+          'For 11-21, find the implicit annuity payment PMT = $1,000 / PVIFA(16%, 10) = $206.90, compound at 8% WACC for 10 years, then take 10th root of (TV / $1,000)!',
+        ],
+        manualFormula: '\\text{NPV}_{A - B} = -\\frac{15}{1+r} + \\frac{7}{(1+r)^3} + \\frac{14}{(1+r)^4} = 0, \\quad \\text{MIRR} = \\left(\\frac{TV}{PV_{\\text{Costs}}}\\right)^{1/N} - 1',
+        solutionSteps: [
+          {
+            label: 'Part A (11-23): NPV, IRR, MIRR, Payback & Crossover',
+            detail: 'NPV_A = -30 + 5/1.1 + 10/1.1^2 + 15/1.1^3 + 20/1.1^4 = $7.74M (beating NPV_B = $6.55M). IRR_A = 19.19% (vs IRR_B = 22.52%). TV_A = 5(1.1)^3 + 10(1.1)^2 + 15(1.1) + 20 = $55.26M → MIRR_A = (55.26/30)^0.25 - 1 = 16.50%. Cumulative CF_A hits $0 exactly at Yr 3 (-30 + 5 + 10 + 15). Diff (A - B) = [0, -15, 0, +7, +14] solves crossover r = 13.53%.',
+            formulaLatex: '\\text{NPV}_A = \\$7.74\\text{M}, \\quad \\text{IRR}_A = 19.19\\%, \\quad \\text{MIRR}_A = 16.50\\%, \\quad r_{\\text{cross}} = 13.53\\%',
+          },
+          {
+            label: 'Part B (11-21): Backing Out Annuity Cash Flow into MIRR',
+            detail: 'PVIFA(16%, 10) = 4.833227 → PMT = $1,000 / 4.833227 = $206.90/yr. Reinvesting at 8% WACC over 10 yrs: TV = $206.90 × FVIFA(8%, 10 = 14.486562) = $2,997.29 → MIRR = (2,997.29 / 1,000)^(1/10) - 1 = 11.60%.',
+            formulaLatex: 'PMT = \\$206.90, \\quad TV = \\$2{,}997.29, \\quad \\text{MIRR} = 11.60\\%',
+          },
+        ],
+        rubricCriteria: [
+          'Computes Project A NPV, IRR, MIRR, and Payback accurately (12 pts)',
+          'Sets up differential vector (A - B) and locates 13.53% crossover rate (4 pts)',
+          'Solves 11-21 two-step IRR-to-PMT-to-MIRR cleanly (4 pts)',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mock-6-expected-hard',
+    number: 6,
+    title: 'Mock Final 6: Sir’s Predicted Final B — Challenging & Integrated Case 15e Paper',
+    domain: 'Expected Hard & Integrated Final · Challenging EOCs + Appendix 9A + Ch 12',
+    totalMarks: 100,
+    durationMinutes: 180,
+    difficulty: 'Hard Integrated Exam',
+    scenario:
+      'High-difficulty predicted 3-hour (180-minute) Business Finance Final featuring Brigham & Houston 15e’s toughest Challenging EOC problems, Integrated Cases, Appendix 9A growth-vs-beta breakevens, and Chapter 12 unequal-life inflation replacement analysis.',
+    topicsTested: [
+      'Hard Ch 5: Twin Millionaires Log N (5-30), Mixed-Date Lawsuit (5-38) & Card Debt (5-37)',
+      'Hard Ch 8: Merrill Finch Portfolio Optimization, Sharpe & CAPM (8-23) + X/Y Portfolio (8-19)',
+      'Hard Ch 9 & 9A: TTC 10-Yr FCF (9-22d) & Chance Chemical Beta Breakeven (9A-3)',
+      'Hard Ch 10: Ziege Marginal Stepwise WACC (10-19c) & Kahn Eq. 9.4 Payout (10-15)',
+      'Hard Ch 11 & 12: Mall Lease (11-18), Pavilion Multiple IRR (11-24i) & Lesseig Replacement (12-16)',
+    ],
+    pacingGuide: [
+      { window: '00–08 min', target: 'Audit timelines: 5-38 Dec 31 2018 shift, 11-18 Month-9 lease, 10-19c tiers' },
+      { window: '08–42 min', target: 'Q1 (Hard Ch 5: Twin Millionaires 5-30 + Lawsuit 5-38 + Card 5-37)' },
+      { window: '42–76 min', target: 'Q2 (Hard Ch 8: Merrill Finch 8-23 Optimization + Stock X/Y 8-19)' },
+      { window: '76–112 min', target: 'Q3 (Hard Ch 9/9A: TTC 10-yr FCF 9-22d + Chance Chemical 9A-3)' },
+      { window: '112–146 min', target: 'Q4 (Hard Ch 10: Ziege Marginal Tiers 10-19c + Kahn 10-15)' },
+      { window: '146–180 min', target: 'Q5 (Hard Ch 11/12: Mall Lease + Pavilion + Lesseig) & final review' },
+    ],
+    questions: [
+      {
+        id: 'm6-q1',
+        number: 1,
+        title: 'Logarithmic N Solving: Twin Millionaires (5-30), Lawsuit Check (5-38) & Card Payoff (5-37)',
+        topicTag: '15e Ch 5 · Hard Log-Time & Mixed Timelines',
+        marks: 20,
+        prompt:
+          'Part A (15e 5-30): Twins Allison and Leslie each receive $10,000 on their 25th birthday and deposit $5,000/yr at the end of each year into early-retirement funds (Allison earns 8%, Leslie earns 13%). Find (a1) age Allison hits $1,000,000, (a2) age Leslie hits $1,000,000, and (a3) annual deposit ($) Allison would need at 8% to reach $1,000,000 at Leslie’s exact winning age.\nPart B (15e 5-38): On Dec 31, 2017 (t = 0), a jury awards lost wages starting at Dec 31, 2016 ($36,000 rising 3%/yr across 5 years: 2016–2020) plus $300,000 pain/suffering and $60,000 legal fees valued at Dec 31, 2017. All amounts adjust at 8% compound interest to the actual payout check on Dec 31, 2018. Find (b) check size ($).\nPart C (15e 5-37): Simon owes $372.71 on a card charging 18% nominal APR (1.5%/month). Find months to pay off paying (c1) $10/month minimum vs (c2) $35/month.',
+        parts: [
+          { id: 'm6q1_agea', label: 'a1. Age Allison reaches $1,000,000 (yrs)', unit: 'yrs', expected: 59.89, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q1_agel', label: 'a2. Age Leslie reaches $1,000,000 (yrs)', unit: 'yrs', expected: 50.08, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q1_pmta', label: 'a3. Allison annual PMT to match Leslie’s age ($)', unit: '$', expected: 12649.64, tolerance: 25, decimals: 2 },
+          { id: 'm6q1_suit', label: 'b. Dec 31, 2018 total lawsuit check ($)', unit: '$', expected: 580191.36, tolerance: 60, decimals: 2 },
+          { id: 'm6q1_cc10', label: 'c1. Months to pay off card at $10/month (mos)', unit: 'mos', expected: 55.0, tolerance: 0.2, decimals: 2 },
+          { id: 'm6q1_cc35', label: 'c2. Months to pay off card at $35/month (mos)', unit: 'mos', expected: 11.69, tolerance: 0.1, decimals: 2 },
+        ],
+        hints: [
+          'In 5-30 with initial PV + ongoing PMT: (PV + PMT/r)(1 + r)^N = FV + PMT/r → solve N via natural logs!',
+          'In 5-38, 2016 wage ($36k) grows 2 yrs at 8%, 2017 grows 1 yr, 2018 stays flat, 2019–2020 discount 1 & 2 yrs, AND $360k lump sum compounds 1 yr!',
+        ],
+        manualFormula: 'N = \\frac{\\ln\\left(\\frac{FV + PMT/r}{PV + PMT/r}\\right)}{\\ln(1 + r)}, \\qquad N_{\\text{card}} = \\frac{-\\ln(1 - PV \\cdot i_m / PMT)}{\\ln(1 + i_m)}',
+        solutionSteps: [
+          {
+            label: 'Part A (5-30): Log Solution for Exact Millionaire Ages',
+            detail: 'Allison (8%): PMT/r = 62,500 → (72,500)(1.08)^N = 1,062,500 → N_A = ln(14.6552)/ln(1.08) = 34.89 yrs → Age = 25 + 34.89 = 59.89 yrs. Leslie (13%): PMT/r = 38,461.54 → (48,461.54)(1.13)^N = 1,038,461.54 → N_L = 25.08 yrs → Age = 50.08 yrs. Allison tying at N_L = 25.08: FV($10k @ 8%, 25.08) = $68,900.28 → Remaining = $931,099.72 / FVIFA(8%, 25.08 = 73.6068) = $12,649.64/yr.',
+            formulaLatex: '\\text{Age}_A = 59.89, \\quad \\text{Age}_L = 50.08, \\quad PMT_A = \\$12{,}649.64',
+          },
+          {
+            label: 'Parts B & C (5-38 & 5-37): Settlement Shift & Monthly Card Payoff',
+            detail: '5-38: 5 growing wages valued at Dec 31, 2018 = $41,990.40 + $40,046.40 + $38,192.40 + $36,424.23 + $34,737.93 = $191,391.36. Pain/legal ($360k × 1.08) = $388,800.00 → Check = $580,191.36. 5-37: i_m = 1.5%/mo → N_10 = -ln(1 - 372.71×0.015/10)/ln(1.015) = 55.00 mos; N_35 = 11.69 mos.',
+            formulaLatex: '\\text{Check}_{2018} = \\$580{,}191.36, \\quad N_{10} = 55.00\\text{ mos}, \\quad N_{35} = 11.69\\text{ mos}',
+          },
+        ],
+        rubricCriteria: [
+          'Applies TVM natural-log identity with nonzero PV and PMT cleanly (9 pts)',
+          'Compound/discounts all 5 rising wages AND $360k lump sum to Dec 31, 2018 (6 pts)',
+          'Solves credit card payoff durations accurately at 1.5%/mo (5 pts)',
+        ],
+      },
+      {
+        id: 'm6-q2',
+        number: 2,
+        title: 'Merrill Finch Portfolio Optimization, Sharpe & CAPM (8-23) + Two-Stock CAPM (8-19)',
+        topicTag: '15e Ch 8 · Integrated Case 8-23 & 8-19',
+        marks: 20,
+        prompt:
+          'Part A (15e Integrated Case 8-23 Merrill Finch): Five economic states with probabilities [0.1, 0.2, 0.4, 0.2, 0.1]: T-Bills = 3.0% across all states; High Tech = [-29.5%, -9.5%, +12.5%, +27.5%, +42.5%]; Collections Inc. = [+24.5%, +10.5%, -1.0%, -5.0%, -20.0%] (E[r] = 1.15%, b_Coll = -0.50); Market Portfolio = [-19.5%, -5.5%, +7.5%, +22.5%, +35.5%] (E[r_M] = 8.0%). A Two-Stock Portfolio puts 50% in High Tech and 50% in Collections (state returns = [-2.5%, +0.5%, +5.75%, +11.25%, +11.25%]). Compute (a1) High Tech expected return E[r_HT] (%), (a2) High Tech probability SD (%), (a3) Two-Stock Portfolio SD (%), (a4) Two-Stock Portfolio Sharpe Ratio, and (a5) Collections’s CAPM required return (%) using r_M = 8.0%.\nPart B (15e 8-19): Stock X has b = 0.9; Stock Y has b = 1.2; r_RF = 6.0%; Market Risk Premium = 5.0%. Find (b) CAPM required return (%) on a portfolio 75% in Stock X and 25% in Stock Y.',
+        parts: [
+          { id: 'm6q2_erht', label: 'a1. High Tech expected return E[r_HT] (%)', unit: '%', expected: 9.9, tolerance: 0.05, decimals: 2 },
+          { id: 'm6q2_sdht', label: 'a2. High Tech standard deviation (%)', unit: '%', expected: 20.04, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q2_sdtwo', label: 'a3. 50/50 Two-Stock Portfolio SD (%)', unit: '%', expected: 4.62, tolerance: 0.08, decimals: 2 },
+          { id: 'm6q2_shtwo', label: 'a4. Two-Stock Portfolio Sharpe Ratio', unit: 'ratio', expected: 0.547, tolerance: 0.015, decimals: 3 },
+          { id: 'm6q2_rcoll', label: 'a5. Collections CAPM required return (%)', unit: '%', expected: 0.5, tolerance: 0.05, decimals: 2 },
+          { id: 'm6q2_p819', label: 'b. 75% X / 25% Y portfolio CAPM required return (%)', unit: '%', expected: 10.88, tolerance: 0.06, decimals: 2 },
+        ],
+        hints: [
+          'For 8-23 probability distribution, do NOT divide variance by N - 1 — weight squared deviations directly by P_i!',
+          'Collections has negative beta b = -0.50, so CAPM required return = 3.0% + (-0.50)(8.0% - 3.0%) = 0.50%!',
+        ],
+        manualFormula: '\\sigma_p = \\sqrt{\\sum P_i (r_{p,i} - E[r_p])^2}, \\qquad \\text{Sharpe} = \\frac{E[r_p] - r_{RF}}{\\sigma_p}',
+        solutionSteps: [
+          {
+            label: 'Part A (8-23): Counter-Cyclical Diversification & Sharpe Triumph',
+            detail: 'E[r_HT] = 0.1(-29.5)+0.2(-9.5)+0.4(12.5)+0.2(27.5)+0.1(42.5) = 9.90%; σ_HT = 20.04%. Two-Stock E[r_two] = 0.5(9.90)+0.5(1.15) = 5.525%; σ_two = sqrt(0.1(-8.025)^2 + ...) = 4.62% → Sharpe = (5.525 - 3.0)/4.621 = 0.547. Collections CAPM = 3.0% + (-0.50)(8.0% - 3.0%) = 0.50%.',
+            formulaLatex: 'E[r_{HT}] = 9.90\\%, \\quad \\sigma_{\\text{two}} = 4.62\\%, \\quad \\text{Sharpe} = 0.547, \\quad r_{\\text{Coll}} = 0.50\\%',
+          },
+          {
+            label: 'Part B (8-19): 75/25 Weighted Portfolio Beta & SML',
+            detail: 'b_p = 0.75(0.9) + 0.25(1.2) = 0.975 → r_p = 6.0% + 0.975(5.0%) = 10.875% ≈ 10.88% (equivalently 0.75×10.5% + 0.25×12.0%).',
+            formulaLatex: 'b_p = 0.975 \\implies r_p = 10.88\\%',
+          },
+        ],
+        rubricCriteria: [
+          'Uses probability weights P_i properly (never n-1) for E[r] and SD (7 pts)',
+          'Demonstrates counter-cyclical variance compression (4.62% SD) & Sharpe = 0.547 (6 pts)',
+          'Computes Collections negative-beta CAPM (0.50%) and 75/25 weighted portfolio (7 pts)',
+        ],
+      },
+      {
+        id: 'm6-q3',
+        number: 3,
+        title: 'TTC 10-Year FCF Valuation (9-22d) & Chance Chemical Beta Breakeven (App. 9A-3)',
+        topicTag: '15e Ch 9 & App. 9A · Challenging Equity Valuation',
+        marks: 20,
+        prompt:
+          'Part A (15e 9-22d TTC Corp.): Management forecasts 10-year FCFs ($M): [5.5, 12.1, 23.8, 44.1, 69.0, 88.8, 107.5, 128.9, 147.1, 161.3], followed by 6% constant FCF growth after Year 10, at WACC = 9%. Market Debt = $1,200M, Preferred = $0, Nonoperating assets = $0, Common shares = 20M. Compute (a1) Year-10 Horizon Value HV_10 ($M), (a2) Value of Operations V_op ($M), and (a3) intrinsic share price P_0 ($).\nPart B (15e 9A-3 Chance Chemical): Currently beta = 1.2, g = 6%, r_M = 9%, r_RF = 6%, D_0 = $2.00. Expanding into consumer products cuts beta to 0.9 while also dropping constant growth g to 4%. Compute (b1) current price P_old ($), (b2) post-expansion price P_new ($), and (b3) exact lower beta b* required for expansion to leave share price unchanged.',
+        parts: [
+          { id: 'm6q3_hv10', label: 'a1. TTC Year-10 Horizon Value HV_10 ($M)', unit: '$M', expected: 5699.27, tolerance: 3, decimals: 2 },
+          { id: 'm6q3_vop', label: 'a2. TTC Value of Operations V_op ($M)', unit: '$M', expected: 2829.44, tolerance: 3, decimals: 2 },
+          { id: 'm6q3_p0ttc', label: 'a3. TTC intrinsic share price P_0 ($)', unit: '$', expected: 81.47, tolerance: 0.2, decimals: 2 },
+          { id: 'm6q3_pold', label: 'b1. Chance Chemical baseline share price ($)', unit: '$', expected: 58.89, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q3_pnew', label: 'b2. Expanded consumer division share price ($)', unit: '$', expected: 44.26, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q3_bstar', label: 'b3. Breakeven beta b* justifying expansion', unit: 'ratio', expected: 0.511, tolerance: 0.015, decimals: 3 },
+        ],
+        hints: [
+          'TTC Horizon Value HV_10 = 161.3(1.06) / (0.09 - 0.06) = $5,699.27M sits at Year 10 alongside FCF_10 = $161.3M!',
+          'In 9A-3, set $2.08 / [(0.06 + 0.03 b*) - 0.04] = $58.8889 and solve algebraically for b*!',
+        ],
+        manualFormula: 'HV_{10} = \\frac{161.3(1.06)}{0.09 - 0.06}, \\qquad \\frac{2.00(1.04)}{(0.06 + 0.03b^*) - 0.04} = \\$58.89',
+        solutionSteps: [
+          {
+            label: 'Part A (9-22d): 10-Year FCF Discounting & Equity Bridge',
+            detail: 'HV_10 = 170.978 / 0.03 = $5,699.27M. Sum PV(FCF_1..10) = $422.58M + PV(HV_10) = $2,406.86M → V_op = $2,829.44M. Equity = $2,829.44M - $1,200M = $1,629.44M / 20M = $81.47/sh.',
+            formulaLatex: 'HV_{10} = \\$5{,}699.27\\text{M}, \\quad V_{op} = \\$2{,}829.44\\text{M}, \\quad P_0 = \\$81.47',
+          },
+          {
+            label: 'Part B (9A-3): Tradeoff Between Systematic Beta & Growth Rate',
+            detail: 'Old: r_s = 6% + 1.2(3%) = 9.60% → P_old = 2.00(1.06)/(0.096 - 0.06) = $58.89. New: r_s = 6% + 0.9(3%) = 8.70% → P_new = 2.00(1.04)/(0.087 - 0.04) = $44.26 (Reject!). Solving 2.08 / (0.02 + 0.03b*) = 58.8889 gives 0.03b* = 0.01532 → b* = 0.511.',
+            formulaLatex: 'P_{\\text{old}} = \\$58.89 \\to P_{\\text{new}} = \\$44.26, \\qquad b^* = 0.511',
+          },
+        ],
+        rubricCriteria: [
+          'Discounts all 10 annual FCFs and HV_10 cleanly without indexing error (10 pts)',
+          'Evaluates old vs new Gordon prices accurately (4 pts)',
+          'Solves quadratic/linear beta breakeven b* = 0.511 cleanly (6 pts)',
+        ],
+      },
+      {
+        id: 'm6-q4',
+        number: 4,
+        title: 'Ziege Stepwise Rising WACC IOS (10-19c) & Kahn Eq. 9.4 Payout (10-15)',
+        topicTag: '15e Ch 10 · Challenging WACC Analysis',
+        marks: 20,
+        prompt:
+          'Part A (15e 10-19c Ziege Systems): Independent projects: H ($3M, Low risk, IRR = 11.5%), F ($5M, Avg risk, IRR = 12.5%), A ($4M, High risk, IRR = 14.0%), C ($3M, Low risk, IRR = 9.5%), E ($6M, High risk, IRR = 12.5%), B ($5M, High risk, IRR = 11.5%), D ($2M, Avg risk, IRR = 9.0%), G ($6M, Low risk, IRR = 7.0%). Base WACC = 10% up to $13M total capital; every additional $5M increment (e.g., $13M–$18M, $18M–$23M) pushes Base WACC up +1%. Risk adjustments remain +2% High, 0% Avg, -2% Low. Compute (a1) Low-risk hurdle rate inside the $13M–$18M tier (%) and (a2) Ziege’s optimal total capital budget ($M).\nPart B (15e 10-15 Kahn Inc.): Target 60% equity / 40% debt funds $10B operating assets; WACC = 13.0%, r_d = 10%, T = 40%, D_1 = $3.00, P_0 = $35.00, expected Net Income = $1.1B. Compute (b1) cost of equity r_s (%), (b2) implied growth g (%), and (b3) expected Dividend Payout Ratio (%) using 15e Eq. 9.4 (g = ROE × b).',
+        parts: [
+          { id: 'm6q4_hurd', label: 'a1. Low-risk hurdle rate in $13M–$18M bracket (%)', unit: '%', expected: 9.0, tolerance: 0.05, decimals: 2 },
+          { id: 'm6q4_budg', label: 'a2. Ziege optimal capital budget ($M)', unit: '$M', expected: 15.0, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q4_rsk', label: 'b1. Kahn implied cost of common equity r_s (%)', unit: '%', expected: 17.67, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q4_gk', label: 'b2. Kahn expected constant growth g (%)', unit: '%', expected: 9.1, tolerance: 0.1, decimals: 2 },
+          { id: 'm6q4_payk', label: 'b3. Kahn expected Dividend Payout Ratio (%)', unit: '%', expected: 50.39, tolerance: 0.2, decimals: 2 },
+        ],
+        hints: [
+          'Rank Ziege projects by excess return (IRR - risk adjustment): H (+3.5%), F (+2.5%), A (+2.0%), C (+1.5%), E (+0.5%)... Notice {H, F, A} = $12M, and adding C ($3M) reaches $15M inside the $13M–$18M tier!',
+          'For Kahn Payout, Equity Capital = 60% × $10B = $6.0B → ROE = $1.1B / $6.0B = 18.333%! Then solve b = g / ROE.',
+        ],
+        manualFormula: '\\text{Hurdle}_{13\\text{--}18,\\text{Low}} = 11\\% - 2\\% = 9\\%, \\quad g = \\text{ROE}(1 - \\text{Payout})',
+        solutionSteps: [
+          {
+            label: 'Part A (10-19c): Marginal Capital Schedule Intersection with IOS',
+            detail: 'Select top projects until marginal risk-adjusted hurdle catches up: H ($3M, 11.5% > 8%) + F ($5M, 12.5% > 10%) + A ($4M, 14% > 12%) = $12M. Next best Project C ($3M, Low) crosses into $13M–$18M where Base WACC jumps to 11% → Low hurdle = 11% - 2% = 9.0% (< C’s 9.5% → ACCEPT C! Budget = $15.0M). Project E (High, 12.5%) in $18M–$23M faces 12% + 2% = 14.0% hurdle → REJECT E.',
+            formulaLatex: '\\text{Optimal Set} = \\{H, F, A, C\\} = \\$15.00\\text{M}',
+          },
+          {
+            label: 'Part B (10-15): Reverse WACC-to-DCF & Eq. 9.4 Retention Bridge',
+            detail: '13.0 = 0.4(10%×0.6) + 0.6 r_s → 0.6 r_s = 10.60 → r_s = 17.67%. Since D_1/P_0 = $3/$35 = 8.57%, g = 17.67% - 8.57% = 9.10%. ROE = $1.1B / ($10B × 0.60) = 18.333% → Retention b = g / ROE = 9.095% / 18.333% = 49.61% → Payout Ratio = 1 - 49.61% = 50.39%.',
+            formulaLatex: 'r_s = 17.67\\%, \\quad g = 9.10\\%, \\quad \\text{Payout} = 50.39\\%',
+          },
+        ],
+        rubricCriteria: [
+          'Orders projects by risk-adjusted spread rather than raw IRR (5 pts)',
+          'Applies 1% marginal tier jump accurately to accept C and reject E ($15M) (5 pts)',
+          'Solves Kahn r_s = 17.67%, g = 9.10%, ROE = 18.33%, and Eq. 9.4 Payout = 50.39% (10 pts)',
+        ],
+      },
+      {
+        id: 'm6-q5',
+        number: 5,
+        title: 'Mall Lease Indifference (11-18), Pavilion Multiple IRR (11-24i) & Lesseig Replacement (12-16)',
+        topicTag: '15e Ch 11 & Ch 12 · Hard Capital Budgeting',
+        marks: 20,
+        prompt:
+          'Part A (15e 11-18 Mall Lease): Store has 60 monthly rent payments of $2,000 remaining (first due in 1 month; store WACC = 12% APR = 1%/month). Mall offers a new 60-month lease: $0 for Months 1–9, then $2,600/month for Months 10–60 (51 payments). Compute (a1) PV cost magnitude of Old Lease ($), (a2) PV cost magnitude of New Lease ($), (a3) indifference monthly rent ($) for Months 10–60, and (a4) indifference nominal annual WACC (% = 12 × monthly IRR of differential stream).\nPart B (15e 11-24i Fair Pavilion): CF = [-$0.8M, +$5.0M, -$5.0M] at WACC = 10%. Find (b1) NPV ($M) and (b2) MIRR (%).\nPart C (15e 12-16 Lesseig Co.): WACC = 9%, 8-year horizon. Machine A costs $8.9M now, yields $4.5M/yr for Years 1–4, and repeats at Year 4 for $9.8M cost yielding $4.7M/yr for Years 5–8. Machine B costs $13.9M and yields $4.3M/yr for Years 1–8. Find (c1) 8-yr NPV_A ($M) and (c2) NPV_B ($M).',
+        parts: [
+          { id: 'm6q5_pvold', label: 'a1. Old lease Month-0 PV cost magnitude ($)', unit: '$', expected: 89910.08, tolerance: 30, decimals: 2 },
+          { id: 'm6q5_pvnew', label: 'a2. New deferred lease Month-0 PV cost magnitude ($)', unit: '$', expected: 94611.45, tolerance: 30, decimals: 2 },
+          { id: 'm6q5_indpmt', label: 'a3. Indifference rent Months 10–60 ($/mo)', unit: '$', expected: 2470.8, tolerance: 2.5, decimals: 2 },
+          { id: 'm6q5_indapr', label: 'a4. Indifference nominal annual WACC (%)', unit: '%', expected: 22.94, tolerance: 0.2, decimals: 2 },
+          { id: 'm6q5_npvp', label: 'b1. World’s Fair Pavilion NPV at 10% ($M)', unit: '$M', expected: -0.39, tolerance: 0.03, decimals: 2 },
+          { id: 'm6q5_mirrp', label: 'b2. World’s Fair Pavilion MIRR at 10% (%)', unit: '%', expected: 5.6, tolerance: 0.12, decimals: 2 },
+          { id: 'm6q5_npvla', label: 'c1. Lesseig 8-year Replacement NPV_A ($M)', unit: '$M', expected: 9.52, tolerance: 0.06, decimals: 2 },
+          { id: 'm6q5_npvlb', label: 'c2. Lesseig 8-year Machine NPV_B ($M)', unit: '$M', expected: 9.9, tolerance: 0.06, decimals: 2 },
+        ],
+        hints: [
+          'For 11-18(c) lease difference stream (Old - New = [+$2,000 × 9 mos, -$600 × 51 mos]), solve the monthly rate r_m making PV = 0 (~1.911%/mo), then multiply by 12!',
+          'For Lesseig Machine A, do NOT use EAA because Year-4 replacement capex rises ($8.9M → $9.8M) and Years 5–8 inflows increase ($4.5M → $4.7M)! Build explicit 8-yr replacement chain.',
+        ],
+        manualFormula: 'PV_{\\text{New}} = \\frac{2{,}600 \\times \\text{PVIFA}(1\\%, 51)}{1.01^9}, \\quad \\text{NPV}_{A,8} = -8.9 + 4.5\\,\\text{PVIFA}(9\\%,4) + \\frac{-9.8 + 4.7\\,\\text{PVIFA}(9\\%,4)}{1.09^4}',
+        solutionSteps: [
+          {
+            label: 'Part A (11-18): Deferred Lease Valuation & Indifference WACC',
+            detail: 'PV_Old = 2,000 × PVIFA(1%, 60 = 44.955038) = $89,910.08. PV_New = [2,600 × PVIFA(1%, 51 = 39.798136)] / 1.01^9 = $103,475.15 / 1.093685 = $94,611.45 (Reject!). Indifference rent = $89,910.08(1.01)^9 / 39.798136 = $2,470.80/mo. Differential stream [+2,000 × 9, -600 × 51] has monthly IRR = 1.9113% → Nominal APR = 22.94%.',
+            formulaLatex: 'PV_{\\text{Old}} = \\$89{,}910.08, \\quad PV_{\\text{New}} = \\$94{,}611.45, \\quad \\text{APR}^* = 22.94\\%',
+          },
+          {
+            label: 'Parts B & C (11-24i & 12-16): Nonnormal MIRR & Asymmetric Replacement Chain',
+            detail: '11-24i: NPV = -0.8 + 5/1.1 - 5/1.1^2 = -$0.39M; PV_Costs = 0.8 + 5/1.21 = $4.9322M; TV = 5(1.1) = $5.50M → MIRR = (5.50/4.9322)^0.5 - 1 = 5.60% (< 10% Reject!). 12-16: NPV_A1 = -8.9 + 4.5(3.23972) = $5.6787M; NPV_A2(@t=4) = -9.8 + 4.7(3.23972) = $5.4267M → NPV_A,8 = 5.6787 + 5.4267/1.09^4 = $9.52M. NPV_B = -13.9 + 4.3(5.53482) = $9.90M (Choose Machine B!).',
+            formulaLatex: '\\text{MIRR}_P = 5.60\\%, \\qquad \\text{NPV}_{A,8} = \\$9.52\\text{M} < \\text{NPV}_B = \\$9.90\\text{M}',
+          },
+        ],
+        rubricCriteria: [
+          'Evaluates monthly deferred-annuity PVs, Month-9 rent equivalence, and 22.94% APR (9 pts)',
+          'Applies MIRR accurately to negative-Salvage Pavilion cash flows (4 pts)',
+          'Builds Lesseig explicit 8-yr replacement chain avoiding invalid EAA shortcut (7 pts)',
+        ],
+      },
+    ],
+  },
 ];

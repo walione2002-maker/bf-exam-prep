@@ -39,17 +39,17 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-lump-fv-pv',
-            title: 'Single Lump-Sum Compounding (FV) & Discounting (PV)',
+            title: 'Single Lump-Sum Compounding (FV) & Discounting (PV) (+N ↔ −N Twin)',
             tag: '15e Eq. 5.1 / 5.2',
-            latex: 'FV_N = PV(1 + I)^N \\qquad PV = \\frac{FV_N}{(1 + I)^N} = FV_N(1 + I)^{-N}',
+            latex: 'FV_N = PV(1 + I)^{+N} \\qquad PV = FV_N(1 + I)^{-N} = \\frac{FV_N}{(1 + I)^N}',
             variables: [
               { symbol: 'PV', meaning: 'Present Value at t = 0 (or start of compounding window)' },
               { symbol: 'FV_N', meaning: 'Future Value at end of period N' },
               { symbol: 'I', meaning: 'Periodic interest rate as decimal (e.g., 8% = 0.08)' },
-              { symbol: 'N', meaning: 'Total compounding periods between PV and FV dates' },
+              { symbol: '+N ↔ −N', meaning: 'Forward uses +N; backward flips ONLY the exponent to −N!' },
             ],
             examRule:
-              'Moving cash forward multiplies by (1 + I)^N; moving cash backward divides by (1 + I)^N. Always count timeline intervals (target t − start t).',
+              'Same core formula! Moving cash forward multiplies by (1 + I)^{+N}; moving cash backward simply flips +N to −N.',
           },
           {
             id: 'fl-tvm-solve-i-n',
@@ -71,17 +71,17 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-ord-ann',
-            title: 'Ordinary Annuity Future Value & Present Value (t = 1..N)',
+            title: 'Ordinary Annuity FVA & PVA (−N Mirror Twin & PV ↔ FV Bridge)',
             tag: '15e Eq. 5.3–5.5',
             latex:
-              '\\begin{gathered} FVA_N = PMT\\left[\\frac{(1 + I)^N - 1}{I}\\right] \\\\[6pt] PVA_N = PMT\\left[\\frac{1 - (1 + I)^{-N}}{I}\\right] = PMT\\left[\\frac{1}{I} - \\frac{1}{I(1+I)^N}\\right] \\end{gathered}',
+              '\\begin{gathered} FVA_N = PMT\\left[\\frac{(1 + I)^{+N} - 1}{+I}\\right] \\\\[6pt] PVA_N = PMT\\left[\\frac{(1 + I)^{-N} - 1}{-I}\\right] = PMT\\left[\\frac{1 - (1 + I)^{-N}}{I}\\right] = \\frac{FVA_N}{(1 + I)^N} \\end{gathered}',
             variables: [
-              { symbol: 'PMT', meaning: 'Equal periodic payment occurring at the END of each period (t = 1..N)' },
-              { symbol: 'FVIFA_{I,N}', meaning: 'Annuity FV factor = [(1 + I)^N − 1] / I' },
-              { symbol: 'PVIFA_{I,N}', meaning: 'Annuity PV factor = [1 − (1 + I)^(-N)] / I' },
+              { symbol: 'PMT', meaning: 'Equal periodic payment at END of each period (t = 1..N)' },
+              { symbol: '−N Trick', meaning: 'Take FVA, swap +N → −N and +I → −I (identical to [1 − (1+I)^−N]/I!)' },
+              { symbol: 'FVA / (1+I)^N', meaning: 'Or compute FVA first and discount that lump sum N periods back to t = 0!' },
             ],
             examRule:
-              'PVA_Ord lands ONE period BEFORE the first payment; FVA_Ord lands ON the exact date of the final payment.',
+              'You only need ONE formula (FVA): replace +N with −N (and negate I so [(1+I)^−N − 1]/(−I) stays positive), OR compute FVA / (1+I)^N. Both give the EXACT same PVA!',
           },
           {
             id: 'fl-tvm-solve-pmt-n',
@@ -116,16 +116,16 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-perp',
-            title: 'Level Perpetuity & Constant-Growth Perpetuity',
-            tag: '15e Eq. 5.6',
+            title: 'Level & Growing Perpetuities (PVA as N → ∞ · Links Ch 5 ↔ Ch 9)',
+            tag: '15e Eq. 5.6 ↔ Eq. 9.2',
             latex:
-              'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad PV_{\\text{Growing Perp}} = \\frac{PMT_1}{I - g} \\;\\; (I > g)',
+              'PV_{\\text{Perp}} = \\lim_{N\\to\\infty} PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] = \\frac{PMT}{I} \\qquad PV_{\\text{Growing Perp}} = \\frac{PMT_1}{I - g} \\;\\; (I > g)',
             variables: [
               { symbol: 'PMT', meaning: 'Constant payment occurring at the end of every period forever' },
-              { symbol: 'g', meaning: 'Constant growth rate (< I) when cash flows step up infinitely' },
+              { symbol: 'g', meaning: 'Constant growth rate (< I) — replace I with (I − g); exact same form as Ch 9 Gordon P_0!' },
             ],
             examRule:
-              'Doubling interest rate I cuts a perpetuity’s PV exactly in half. A perpetuity has an infinite Future Value.',
+              'Perpetuity is NOT a separate formula—as N → ∞, (1+I)^−N vanishes to 0 leaving PMT / I. Replace PMT with D_1 and I with (r_s − g) for Ch 9 stocks!',
           },
           {
             id: 'fl-tvm-uneven',
@@ -146,44 +146,43 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
         items: [
           {
             id: 'fl-tvm-ear',
-            title: 'Periodic Rate (I_PER), APR, Effective Annual Rate (EFF% / EAR)',
+            title: 'APR ↔ EFF% Exact Power-Inverse Twins (+M ↔ 1/M)',
             tag: '15e Eq. 5.9–5.10 / App. C',
             latex:
-              '\\begin{gathered} I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M}, \\quad N_{\\text{total}} = NM, \\quad FV_N = PV\\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{MN} \\\\[6pt] \\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^M - 1.0 \\qquad \\text{APR} = I_{\\text{PER}} \\times M \\end{gathered}',
+              '\\begin{gathered} \\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{+M} - 1 \\quad\\Longleftrightarrow\\quad I_{\\text{NOM}} = M\\left[(1 + \\text{EFF\\%})^{1/M} - 1\\right] \\\\[6pt] I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M}, \\quad N_{\\text{total}} = NM, \\quad FV_N = PV\\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{MN} \\end{gathered}',
             variables: [
               { symbol: 'M', meaning: 'Compounding periods per year (2 = semi, 4 = quarterly, 12 = monthly, 365 = daily)' },
-              { symbol: 'I_NOM', meaning: 'Inverse from EFF%: I_NOM = M × [(1 + EFF)^(1/M) − 1]' },
-              { symbol: 'EFF% vs APR', meaning: 'EFF% (EAR) captures compounding within the year; APR ignores compounding' },
+              { symbol: '+M ↔ 1/M', meaning: 'APR → EFF% raises to +M; EFF% → APR reverses with 1/M power and × M!' },
+              { symbol: 'EFF% vs APR', meaning: 'EFF% (EAR) includes intra-year compounding; APR = I_PER × M' },
             ],
             examRule:
-              'For M > 1 and I > 0: I_PER < I_NOM (APR) < EFF%. When cash flows are annual while bank rates compound M > 1 times/yr, discount using EFF%!',
+              'Notice the exact +M ↔ 1/M symmetry (same inversion used in Lump-Sum FV vs solving rate I!). When payments are annual but rate is monthly, discount by EFF%.',
           },
           {
             id: 'fl-tvm-amort',
-            title: 'Amortized Loan Schedule & Remaining Balance Shortcut',
-            tag: '15e Sec. 5-18 / Table 5.4',
+            title: 'Amortized Loan PMT & Remaining Balance (Same PVIFA Factor = Ch 12-7 EAA)',
+            tag: '15e Sec. 5-18 ↔ Sec. 12-7',
             latex:
               '\\begin{gathered} PMT = \\frac{\\text{Loan}}{\\left[\\frac{1-(1+I_{\\text{PER}})^{-N}}{I_{\\text{PER}}}\\right]} \\qquad \\text{Bal}_t = PMT\\left[\\frac{1-(1+I_{\\text{PER}})^{-(N-t)}}{I_{\\text{PER}}}\\right] \\\\[6pt] \\text{Int}_t = \\text{BegBal}_t \\times I_{\\text{PER}} \\qquad \\text{Prin}_t = PMT - \\text{Int}_t \\end{gathered}',
             variables: [
               { symbol: 'BegBal_t', meaning: 'Remaining principal at start of period t (= EndBal_{t-1})' },
-              { symbol: 'N - t', meaning: 'Remaining number of payments left after period t' },
+              { symbol: 'N - t', meaning: 'Same (−N) PVIFA twin evaluated on remaining (N − t) payments' },
             ],
             examRule:
-              'Interest decreases and principal repayment increases with every payment. Remaining balance equals PV of remaining (N − t) payments.',
+              'Same formula powers Capital Budgeting EAA in Ch 12-7! Loan Payment = Loan / PVIFA(r, N), Remaining Balance = PMT × PVIFA(r, N − t).',
           },
           {
             id: 'fl-tvm-growing',
-            title: 'Fractional Periods & Inflation / Growing Annuity Valuation',
+            title: 'Fractional Periods & Growing Annuity (FVA ↔ PVA = FVA / (1+I)^N)',
             tag: '15e Sec. 5-17 & Prob 5-33/39/40',
             latex:
-              '\\begin{gathered} r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1 \\qquad FVA_{\\text{Grow,Ord}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\\\[6pt] \\text{Partial Yr: } FV_{t} = PV(1 + I)^{t_{\\text{years}}} \\quad \\text{(e.g. } t = 0.75\\text{ yr)} \\end{gathered}',
+              '\\begin{gathered} r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1 \\qquad FVA_{\\text{Grow}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\\\[6pt] PVA_{\\text{Grow}} = \\frac{FVA_{\\text{Grow}}}{(1+I)^N} = PMT_1\\left[\\frac{1 - \\left(\\frac{1+g}{1+I}\\right)^N}{I - g}\\right] \\qquad FV_t = PV(1 + I)^{t_{\\text{yr}}} \\end{gathered}',
             variables: [
-              { symbol: 'I', meaning: 'Nominal annual discount/investment rate' },
-              { symbol: 'g', meaning: 'Annual payment growth or cost inflation rate (problems 5-33, 5-39, 5-40)' },
-              { symbol: 'PMT_1', meaning: 'Year-1 payment; for short N (like 3–4 yrs), verify directly term-by-term' },
+              { symbol: 'I, g', meaning: 'Nominal discount rate & annual payment growth (setting g = 0 returns exact ordinary FVA/PVA!)' },
+              { symbol: 'PVA ↔ FVA', meaning: 'Once again, PVA = FVA / (1 + I)^N connects growing streams identically' },
             ],
             examRule:
-              'For multi-decade inflation retirement problems like 5-39, compound $50,000 × (1 + inflation)^10 to retirement date first, then take PV of the fixed retirement annuity at retirement!',
+              'Notice setting g = 0 inside Growing FVA/PVA collapses directly back into Ordinary FVA/PVA! For multi-decade inflation (5-39), inflate need to retirement date first.',
           },
         ],
       },
@@ -333,7 +332,7 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
               { symbol: 'g', meaning: 'Constant expected annual growth rate (must satisfy g < r_s)' },
             ],
             examRule:
-              'Audit D_0 ("just paid") vs. D_1 ("expected next year") immediately. Constant growth implies g < r_s; negative growth g < 0 is completely valid (see Prob 9-10)!',
+              'Audit D_0 ("just paid") vs. D_1 ("expected next year") immediately. Notice Gordon P_0 = D_1/(r_s − g) IS literally Ch 5 Growing Perpetuity PMT_1/(I − g)—and solving the same equation for r_s gives Ch 10 DCF Equity Cost!',
           },
           {
             id: 'fl-stk-yields',
@@ -378,7 +377,7 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
               { symbol: 'V_p, r_p', meaning: 'Value and required return of preferred stock (15e uses subscript p)' },
             ],
             examRule:
-              'For quarterly preferred dividends (like Prob 9-9): Nominal rate = (4 × D_q) / V_p, and Effective Annual Rate EAR = (1 + D_q / V_p)^4 − 1!',
+              'Preferred Stock V_p = D_p / r_p is simply Gordon Growth with g = 0 (and identical to Ch 5 Perpetuity!). For quarterly preferred (Prob 9-9): Nominal = 4D_q/V_p and EAR = (1 + D_q/V_p)^4 − 1.',
           },
         ],
       },
@@ -497,7 +496,7 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
               { symbol: 'P_p', meaning: 'Current market price of preferred stock (before deducting flotation)' },
             ],
             examRule:
-              'Preferred dividends are NOT tax-deductible to the issuer—NEVER multiply r_p by (1 − T)!',
+              'Preferred dividends are NOT tax-deductible—NEVER multiply r_p by (1 − T)! Notice both r_p and r_e use the EXACT same P → P(1 − F) net-proceeds rule.',
           },
         ],
       },
@@ -591,7 +590,7 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
               { symbol: 'CIF_t', meaning: 'Any positive cash inflow at period t (compounded at WACC r to terminal Year N)' },
             ],
             examRule:
-              'Always yields ONE unique rate (solving the multiple-IRR trap!) and assumes reinvestment at WACC. Matches NPV for equal-scale mutually exclusive projects.',
+              'Modified IRR is literally Ch 5 Lump-Sum CAGR [(FV/PV)^(1/N) − 1] applied to Terminal Inflows / PV of Costs! Always yields one unique rate and reinvests at WACC.',
           },
           {
             id: 'fl-cb-payback',
@@ -626,16 +625,16 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
           },
           {
             id: 'fl-cb-unequal-lives',
-            title: 'Unequal Project Lives: Replacement Chain & EAA (Bridge to Ch 12)',
-            tag: '15e Sec. 12-7',
+            title: 'Unequal Project Lives: Replacement Chain & EAA (= Ch 5 Loan PMT Twin)',
+            tag: '15e Sec. 12-7 ↔ Sec. 5-18',
             latex:
-              '\\begin{gathered} \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k} + \\cdots \\qquad \\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]} \\\\[6pt] \\text{Salvage Tax (12A): } \\text{Taxes} = T \\times (SV - BV) \\end{gathered}',
+              '\\begin{gathered} \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k} + \\cdots \\qquad \\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]} = \\frac{\\text{NPV}}{\\left[\\frac{(1+r)^{-N}-1}{-r}\\right]} \\\\[6pt] \\text{Salvage Tax (12A): } \\text{Taxes} = T \\times (SV - BV) \\end{gathered}',
             variables: [
               { symbol: 'k', meaning: 'Single-cycle life repeated to common horizon (e.g., 2 yrs → 4 yrs in Ch 12 ST-3)' },
-              { symbol: 'EAA', meaning: 'Equivalent Annual Annuity (always selects the same winner as Replacement Chain under constant prices)' },
+              { symbol: 'EAA ↔ PMT', meaning: 'Identical to Ch 5 Loan PMT = PV / PVIFA(r, N) — same (−N) factor!' },
             ],
             examRule:
-              'Apply Replacement Chain / EAA ONLY when unequal-life projects are mutually exclusive AND repeatable! Otherwise compare raw single-cycle NPVs (Ch 12 ST-3b).',
+              'Never memorize a separate EAA formula: just divide NPV by PVIFA(r, N) (exact Ch 5 Loan PMT!). If replacement cost inflates (Prob 12-15), use explicit Replacement Chain.',
           },
         ],
       },

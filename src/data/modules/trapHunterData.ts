@@ -392,4 +392,273 @@ export const TRAP_HUNTER_ITEMS: TrapDrillItem[] = [
     explanation:
       'By 15e Ch 11 definition, ALL cash outflows discount to Year 0 at WACC and ALL inflows compound to Year N at WACC.',
   },
+  {
+    id: 'trap-16',
+    number: 16,
+    title: 'Leaving Lawsuit Pain/Legal Lump Sums at t = 0 Instead of Payout Date',
+    topic: 'Time Value of Money',
+    chapterRef: '15e Ch 5 · Problem 5-38 (Lawsuit Settlement)',
+    symptom:
+      'Bringing all 5 annual wage awards to Dec 31, 2017 while leaving $360,000 pain/legal uncompounded before the actual Dec 31, 2018 payment date.',
+    flawedWork:
+      'PV_2017 = (2016–2020 wages w/ 3% raises at 8%) + $300,000 + $60,000 = $537,214.22 (paid unchanged Dec 31, 2018)',
+    flawedAnswer: '$537,214.22',
+    questionPrompt:
+      'On Dec 31, 2017 (t = 0), a jury awards lost wages starting at Dec 31, 2016 ($36,000 rising 3%/yr across 5 total years: 2016–2020) plus $300,000 pain/suffering and $60,000 legal fees based on Dec 31, 2017. All amounts adjust at 8% compound interest to the Dec 31, 2018 settlement date. Find the true check ($).',
+    expectedAnswer: 580191.36,
+    unit: '$',
+    tolerance: 2.0,
+    decimals: 2,
+    fixFormulaLatex: '\\text{Award}_{2018} = \\left(\\sum_{k=0}^{4} \\frac{36{,}000(1.03)^k}{1.08^{k-1}} + 360{,}000\\right)(1.08)',
+    fixedSteps: [
+      'Value 5 wage years (2016–2020 @ 3% raises) as of Dec 31, 2018 at 8%: $41,990.40 + $40,046.40 + $38,192.40 + $36,424.23 + $34,737.93 = $191,391.36.',
+      'Compound Dec 31, 2017 pain/legal award 1 year forward to Dec 31, 2018: $360,000 × 1.08 = $388,800.00.',
+      'Total settlement check at Dec 31, 2018 = $191,391.36 + $388,800.00 = $580,191.36.',
+    ],
+    hint: 'Every component—both the 5-year growing wages AND the $360,000 pain/legal sum—must be moved to Dec 31, 2018 at 8%!',
+    explanation:
+      'Per 15e Problem 5-38, moving all past, present, and future streams to the common Dec 31, 2018 settlement date compounds t = 0 values by (1.08)^1.',
+  },
+  {
+    id: 'trap-17',
+    number: 17,
+    title: 'Omitting Existing Savings Growth in 6-Deposit College Plan',
+    topic: 'Time Value of Money',
+    chapterRef: '15e Ch 5 · Problem 5-40 (College Funding)',
+    symptom:
+      'Dividing full Year-5 tuition PV ($61,631.26) by the 6-deposit factor without subtracting the compounded $10,000 starting account balance.',
+    flawedWork:
+      'PMT = $61,631.26 / [(1.09^6 - 1) / 0.09] = $61,631.26 / 7.523335 = $8,192.00',
+    flawedAnswer: '$8,192.00',
+    questionPrompt:
+      'College costs ($12,000 today) inflate 6%/yr across 4 start-of-year bills paid at t = 5, 6, 7, 8 (PV at Year 5 at 9% = $61,631.26). The account earns 9%/yr and starts with $10,000 today (t = 0). A father makes 6 equal deposits at t = 0, 1, 2, 3, 4, 5. Subtract compounded initial savings to find each required deposit ($).',
+    expectedAnswer: 6146.88,
+    unit: '$',
+    tolerance: 1.5,
+    decimals: 2,
+    fixFormulaLatex: 'PMT = \\frac{PV_5(\\text{Tuition}) - 10{,}000(1.09)^5}{(1.09^6 - 1) / 0.09}',
+    fixedSteps: [
+      'Compound initial $10,000 over 5 years to enrollment day (t = 5): $10,000 × 1.09^5 = $15,386.24.',
+      'Net funding shortfall at t = 5 = $61,631.26 - $15,386.24 = $46,245.02.',
+      'Divide by FVIFA(9%, 6) = 7.523335 (since 6 deposits at t = 0..5 land right at t = 5 as an ordinary 6-payment FV!): PMT = $46,245.02 / 7.523335 = $6,146.88.',
+    ],
+    hint: 'Initial $10,000 grows to $15,386.24 by t = 5, leaving $46,245.02 to fund with 6 deposits!',
+    explanation:
+      'Deposits at t = 0, 1, 2, 3, 4, 5 end right ON enrollment day t = 5, matching ordinary FVIFA(9%, 6) after netting out $10,000(1.09)^5.',
+  },
+  {
+    id: 'trap-18',
+    number: 18,
+    title: 'Plugging Real Risk-Free Rate r* into CAPM Without Inflation Premium',
+    topic: 'Risk & Return',
+    chapterRef: '15e Ch 8 · Problem 8-11 & Eq. 8.6',
+    symptom:
+      'Inserting real risk-free rate r* = 1.0% directly into SML instead of building nominal r_RF = r* + IP = 4.6% (or using historical average return 8.5%).',
+    flawedWork:
+      'r_i = r* + b × RP_M = 1.0% + 1.5(6.0%) = 10.00%',
+    flawedAnswer: '10.00%',
+    questionPrompt:
+      'Mudd Enterprises has beta = 1.5, real risk-free rate r* = 1.0%, expected inflation IP = 3.6%, Market Risk Premium RP_M = 6.0%, and 5-year historical return of 8.5%. Fix the omitted inflation premium to find CAPM required return (%).',
+    expectedAnswer: 13.6,
+    unit: '%',
+    tolerance: 0.05,
+    decimals: 2,
+    fixFormulaLatex: 'r_{\\text{RF}} = r^* + \\text{IP}, \\qquad r_i = r_{\\text{RF}} + b_i(\\text{RP}_M)',
+    fixedSteps: [
+      'Construct nominal risk-free rate under 15e Eq. 8.6: r_RF = r* + IP = 1.0% + 3.6% = 4.60%.',
+      'Apply CAPM SML (ignoring backward-looking 8.5% historical average): r_i = 4.60% + 1.5(6.0%) = 4.60% + 9.00% = 13.60%.',
+    ],
+    hint: 'CAPM requires the NOMINAL risk-free rate (r* + IP = 4.6%), never r* alone!',
+    explanation:
+      'Per 15e Ch 8, nominal Treasury T-bill return r_RF embeds both real r* and expected inflation IP; past realized averages do not enter SML.',
+  },
+  {
+    id: 'trap-19',
+    number: 19,
+    title: 'Applying Future 4% Growth at Year 0 Across Flat Zero-Growth Years',
+    topic: 'Stocks & Valuation',
+    chapterRef: '15e Ch 9 · Problem 9-23(h)',
+    symptom:
+      'Applying g = 4% immediately in D_1 = $2.08 / (0.09 - 0.04) even though Years 1, 2, and 3 pay flat $2.00 dividends (0% growth).',
+    flawedWork:
+      'P_0 = $2.00(1.04) / (0.09 - 0.04) = $41.60 (skipped 3 zero-growth years!)',
+    flawedAnswer: '$41.60',
+    questionPrompt:
+      'Bon Temps pays D_0 = $2.00 today, has required return r_s = 9%, expects ZERO dividend growth (g = 0%) during Years 1, 2, and 3 ($2.00 each), and then 4% constant growth starting in Year 4. Find true share price P_0 ($).',
+    expectedAnswer: 37.19,
+    unit: '$',
+    tolerance: 0.05,
+    decimals: 2,
+    fixFormulaLatex: 'P_3 = \\frac{D_3(1 + g)}{r_s - g}, \\qquad P_0 = \\frac{D_1}{1.09} + \\frac{D_2}{1.09^2} + \\frac{D_3 + P_3}{1.09^3}',
+    fixedSteps: [
+      'Hold dividends flat in Years 1–3: D_1 = D_2 = D_3 = $2.00.',
+      'Begin 4% constant growth at Year 4: D_4 = $2.00(1.04) = $2.08 → P_3 = $2.08 / (0.09 - 0.04) = $41.60.',
+      'Discount all cash flows back to t = 0: P_0 = 2.00/1.09 + 2.00/1.09^2 + ($2.00 + $41.60)/1.09^3 = 1.8349 + 1.6834 + 33.6672 = $37.19.',
+    ],
+    hint: 'Find P_3 = $2.08 / (0.09 - 0.04) = $41.60 at Year 3, then discount $2, $2, and ($2 + $41.60)!',
+    explanation:
+      'Nonconstant horizon pricing always anchors P_N one year before constant growth begins (here N = 3 because 4% growth starts in Year 4).',
+  },
+  {
+    id: 'trap-20',
+    number: 20,
+    title: 'Forgetting D_1 = D_0(1 + g) Shrinkage on Negative-Growth Stock',
+    topic: 'Stocks & Valuation',
+    chapterRef: '15e Ch 9 · Problem 9-10 (Maxwell Mining)',
+    symptom:
+      'Correctly setting denominator (r_s - g) = 0.10 - (-0.06) = 0.16, but leaving numerator as unadjusted D_0 = $3.00 instead of $2.82.',
+    flawedWork:
+      'P_0 = $3.00 / [0.10 - (-0.06)] = $3.00 / 0.16 = $18.75',
+    flawedAnswer: '$18.75',
+    questionPrompt:
+      'Maxwell Mining’s ore reserves are depleting so earnings and dividends decline constantly at g = -6% per year. If D_0 = $3.00 and required return r_s = 10%, adjust D_1 properly to find true stock value P_0 ($).',
+    expectedAnswer: 17.63,
+    unit: '$',
+    tolerance: 0.05,
+    decimals: 2,
+    fixFormulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{D_0(1 - 0.06)}{0.10 - (-0.06)}',
+    fixedSteps: [
+      'Compute expected Year-1 shrinking dividend: D_1 = D_0(1 + g) = $3.00(1 - 0.06) = $2.82.',
+      'Subtract negative growth in denominator: r_s - g = 0.10 - (-0.06) = 0.16.',
+      'Intrinsic price: P_0 = $2.82 / 0.16 = $17.63.',
+    ],
+    hint: 'Both numerator AND denominator use g = -0.06: D_1 = $3.00(0.94) = $2.82, divided by 0.16!',
+    explanation:
+      'Gordon Growth still holds when g < 0 as long as g applies consistently to D_1 = D_0(1 + g) and (r_s - g) > 0.',
+  },
+  {
+    id: 'trap-21',
+    number: 21,
+    title: 'Including Accounts Payable & Accruals in Market-Value WACC Weights',
+    topic: 'Cost of Capital',
+    chapterRef: '15e Ch 10 · Problem 10-21 (Skye Computer)',
+    symptom:
+      'Adding $900k of non-interest-bearing Accounts Payable & Accruals into Total Debt ($2,100k instead of $1,200k), diluting equity weight.',
+    flawedWork:
+      'Included $900k AP → Debt = $2,100k, Total = $5,150k → WACC = (2100/5150)(6.5%) + (300/5150)(11%) + (2750/5150)(13.58%) = 10.54%',
+    flawedAnswer: '10.54%',
+    questionPrompt:
+      'Skye Computer reports $900k AP & Accruals, $100k Short-Term Debt, $1,100k Long-Term Debt (after-tax cost = 6.50%), 10,000 Preferred shares trading @ $30 (r_p = 11.00%), and 50,000 Common shares trading @ $55 (CAPM retained equity r_s = 13.58%). Exclude AP & Accruals to find true Market-Value WACC (%).',
+    expectedAnswer: 11.4,
+    unit: '%',
+    tolerance: 0.05,
+    decimals: 2,
+    fixFormulaLatex: 'V_{\\text{cap}} = D_{\\text{ST+LT}} + V_p + V_c \\quad (\\text{Exclude AP \\& Accruals})',
+    fixedSteps: [
+      'Sum ONLY investor-supplied market capital: Debt = $100k + $1,100k = $1,200k; Preferred = 10k × $30 = $300k; Common = 50k × $55 = $2,750k → Total = $4,250k.',
+      'Compute weights: w_d = 1,200/4,250 = 28.235%, w_p = 300/4,250 = 7.059%, w_c = 2,750/4,250 = 64.706%.',
+      'WACC = 0.28235(6.50%) + 0.07059(11.00%) + 0.64706(13.58%) = 1.835% + 0.776% + 8.787% = 11.40%.',
+    ],
+    hint: 'Drop $900k AP & Accruals completely so Total Market Capital = $1,200k + $300k + $2,750k = $4,250k!',
+    explanation:
+      'Accounts payable and accruals are spontaneous operating working-capital liabilities, never investor-supplied WACC capital.',
+  },
+  {
+    id: 'trap-22',
+    number: 22,
+    title: 'Misreading WACC Breakpoints by Checking Total Budget Instead of Component Share',
+    topic: 'Cost of Capital',
+    chapterRef: '15e Ch 10 · Problem 10-10 (Olsen Outfitters)',
+    symptom:
+      'Comparing total $8.2M budget directly against $4M debt + $4M RE limits rather than testing each target capital slice separately.',
+    flawedWork:
+      'Since $8.2M > $4M + $4M = $8.0M, student jumps BOTH components: 0.45(13%)(0.6) + 0.55(12.5%) = 10.39%',
+    flawedAnswer: '10.39%',
+    questionPrompt:
+      'Olsen Outfitters targets 45% Debt / 55% Common Equity (T = 40%) for an $8.2M expansion. Retained earnings cap at $4.0M (r_s = 11%, new equity r_e = 12.5%); cheap 9% debt caps at $4.0M (extra debt costs 13%). Test each component’s dollar share of $8.2M to compute true marginal WACC (%).',
+    expectedAnswer: 9.31,
+    unit: '%',
+    tolerance: 0.05,
+    decimals: 2,
+    fixFormulaLatex: '\\text{Need}_{\\text{Eq}} = 0.55(8.2) = \\$4.51\\text{M} > \\$4\\text{M}, \\quad \\text{Need}_{\\text{Debt}} = 0.45(8.2) = \\$3.69\\text{M} \\le \\$4\\text{M}',
+    fixedSteps: [
+      'Equity needed = 55% × $8.2M = $4.51M (> $4.0M RE breakpoint = $4.0M/0.55 = $7.27M) → marginal equity requires new stock at r_e = 12.50%.',
+      'Debt needed = 45% × $8.2M = $3.69M (≤ $4.0M debt breakpoint = $4.0M/0.45 = $8.89M) → marginal debt stays at r_d(1-T) = 9%(1 - 0.40) = 5.40%.',
+      'True Marginal WACC = 0.45(5.40%) + 0.55(12.50%) = 2.430% + 6.875% = 9.31%.',
+    ],
+    hint: 'Compare $3.69M debt against $4.0M cap (stays 9%!) and $4.51M equity against $4.0M RE (uses 12.5%!)!',
+    explanation:
+      'A marginal capital component breakpoint equals Available Component Capital / Target Component Weight, so debt and equity break at different total budgets.',
+  },
+  {
+    id: 'trap-23',
+    number: 23,
+    title: 'Skipping Month-9 Compounding When Equating a Deferred Lease Payment',
+    topic: 'Capital Budgeting',
+    chapterRef: '15e Ch 11 · Problem 11-18(b) (Mall Lease)',
+    symptom:
+      'Dividing Month-0 old lease PV ($89,910.08) directly by PVIFA(1%, 51) instead of compounding it 9 months forward to match the Month 10–60 annuity start date.',
+    flawedWork:
+      'PMT_indiff = $89,910.08 / PVIFA(1%, 51) = $89,910.08 / 39.79814 = $2,259.15',
+    flawedAnswer: '$2,259.15',
+    questionPrompt:
+      'A store’s remaining 60-month lease costs $2,000/mo at 1% monthly WACC (Month-0 PV = $89,910.08). A new lease waives rent for Months 1–9 and charges equal payments for Months 10–60 (51 payments). Align timelines at Month 9 to find the true indifference monthly rent ($).',
+    expectedAnswer: 2470.8,
+    unit: '$',
+    tolerance: 0.5,
+    decimals: 2,
+    fixFormulaLatex: 'PMT = \\frac{PV_0 \\times (1.01)^9}{\\text{PVIFA}(1\\%, 51)}',
+    fixedSteps: [
+      'A 51-payment ordinary annuity covering Months 10–60 anchors its PV one month earlier at Month 9.',
+      'Compound old lease’s Month-0 PV forward 9 months: FV_9 = $89,910.08 × (1.01)^9 = $98,333.33.',
+      'Divide by 51-month PVIFA(1%, 51) = 39.798136: Indifference Rent = $98,333.33 / 39.798136 = $2,470.80/mo.',
+    ],
+    hint: 'Multiply $89,910.08 by (1.01)^9 = $98,333.33 FIRST so both lease PVs sit at Month 9!',
+    explanation:
+      'Under 15e Problem 11-18(b), deferred annuities (Months 10–60) value to t = 9, requiring Month-0 benchmark costs to compound 9 months forward.',
+  },
+  {
+    id: 'trap-24',
+    number: 24,
+    title: 'Repeating Plane A at Historical $95M Cost Instead of $105M Replacement Cost',
+    topic: 'Capital Budgeting',
+    chapterRef: '15e Ch 12 · Problem 12-15 (Rini Airlines)',
+    symptom:
+      'Comparing unequal-life Plane A (5 yrs) either without repeating to 10 yrs OR repeating Year-5 replacement at Year-0 cost ($95M) instead of inflated $105M.',
+    flawedWork:
+      'NPV_A(10yr, wrong $95M) = $41.14M + $41.14M / 1.09^5 = $67.87M',
+    flawedAnswer: '$67.87M',
+    questionPrompt:
+      'Plane A costs $95M today, lasts 5 years, and delivers $35M/yr after-tax inflows at 9% WACC. Replacing Plane A at Year 5 will cost $105M (due to aircraft inflation) while still delivering $35M/yr for Years 6–10. Compute Plane A’s true 10-year common-life Replacement Chain NPV ($M).',
+    expectedAnswer: 61.38,
+    unit: '$M',
+    tolerance: 0.15,
+    decimals: 2,
+    fixFormulaLatex: '\\text{NPV}_{A,10} = -95 + \\sum_{t=1}^{10} \\frac{35}{1.09^t} - \\frac{105}{1.09^5}',
+    fixedSteps: [
+      'Cycle-1 5-yr NPV (Year 0): -95 + 35 × PVIFA(9%, 5) = -95 + 35(3.889651) = $41.14M.',
+      'Cycle-2 5-yr NPV discounted at Year 5 uses $105M replacement cost: NPV_cycle2(at t=5) = -105 + 136.1378 = $31.14M.',
+      '10-year Replacement Chain NPV = $41.14M + $31.14M / 1.09^5 = $41.14M + $20.24M = $61.38M (still beats Plane B’s $48.44M).',
+    ],
+    hint: 'You cannot shortcut with NPV_1 + NPV_1/1.09^5 when replacement costs $105M instead of $95M — use $31.14M for Cycle 2!',
+    explanation:
+      'Per 15e Problem 12-15, EAA and symmetric replication shortcuts fail when future replacement capital expenditure rises with inflation ($95M → $105M).',
+  },
+  {
+    id: 'trap-25',
+    number: 25,
+    title: 'Omitting Tax-Loss Shield When Selling Old Machine Below Book Value',
+    topic: 'Tax, FCF & Ratios',
+    chapterRef: '15e Ch 12 · Problem 12-21 (Bigbee Bottling)',
+    symptom:
+      'Subtracting only old machine cash salvage ($265,000) from new purchase outlay ($1,175,000) while ignoring 35% tax refund on the $335,000 book loss.',
+    flawedWork:
+      'CF_0 = -$1,175,000 + $265,000 = -$910,000 (forgot tax savings on $600,000 BV vs $265,000 sale)',
+    flawedAnswer: '-$910,000',
+    questionPrompt:
+      'Bigbee Bottling buys a new machine for $1,175,000 and sells its old machine today for $265,000 when its remaining Book Value is $600,000 (T = 35%). Include the tax loss shield on disposal to find the true Year-0 Net Cash Flow ($ — enter negative number).',
+    expectedAnswer: -792750,
+    unit: '$',
+    tolerance: 50,
+    decimals: 0,
+    fixFormulaLatex: 'CF_0 = -\\text{Cost}_{\\text{new}} + SV_{\\text{old}} + T(BV_{\\text{old}} - SV_{\\text{old}})',
+    fixedSteps: [
+      'Sale of old asset realizes a taxable capital/operating loss = $265,000 - $600,000 = -$335,000.',
+      'Tax shield (cash tax savings at T = 35%) = 0.35 × $335,000 = +$117,250.',
+      'Year-0 Net Initial Cash Flow = -$1,175,000 + $265,000 + $117,250 = -$792,750.',
+    ],
+    hint: 'Selling below Book Value creates a TAX REFUND (+$117,250) that lowers your Year-0 cash outlay!',
+    explanation:
+      'Under 15e Ch 12 replacement analysis, disposing of an old machine below BV reduces corporate taxes by T(BV - SV), increasing Year-0 after-tax salvage proceeds.',
+  },
 ];

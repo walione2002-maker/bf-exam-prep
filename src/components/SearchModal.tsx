@@ -4,12 +4,14 @@ import {
   ArrowRight,
   BookOpen,
   BookOpenCheck,
+  ClipboardCheck,
   FileSpreadsheet,
   Search,
   X,
 } from 'lucide-react';
 import { ALL_LESSON_MODULES } from '../data/lessonsRegistry';
 import { CHEAT_SHEET_CARDS } from '../data/modules/cheatSheetData';
+import { MOCK_EXAMS } from '../data/modules/mockExamsData';
 import { TRAP_HUNTER_ITEMS } from '../data/modules/trapHunterData';
 import { MODULES_META } from '../data/navigation';
 import type { ModuleId } from '../types';
@@ -22,7 +24,7 @@ interface SearchModalProps {
 
 interface SearchHit {
   id: string;
-  kind: 'Module' | 'Concept' | 'Practice Problem' | 'Exam Trap' | 'Formula Sheet';
+  kind: 'Module' | 'Concept' | 'Practice Problem' | 'Exam Trap' | 'Formula Sheet' | 'Mock Paper';
   title: string;
   subtitle: string;
   targetModule: ModuleId;
@@ -114,7 +116,26 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
       badge: c.badge,
     }));
 
-    return [...moduleHits, ...conceptHits, ...taskHits, ...trapHits, ...cheatHits];
+    const mockHits: SearchHit[] = MOCK_EXAMS.flatMap((m) => [
+      {
+        id: `mock_${m.id}`,
+        kind: 'Mock Paper' as const,
+        title: m.title,
+        subtitle: m.topicsTested.join(' · '),
+        targetModule: 'mock-finals' as ModuleId,
+        badge: `Paper ${m.number}`,
+      },
+      ...m.questions.map((q) => ({
+        id: `mockq_${q.id}`,
+        kind: 'Mock Paper' as const,
+        title: `Paper ${m.number} Q${q.number}: ${q.title}`,
+        subtitle: `${q.topicTag} (${q.marks} Marks)`,
+        targetModule: 'mock-finals' as ModuleId,
+        badge: `P${m.number} · ${q.marks}m`,
+      })),
+    ]);
+
+    return [...moduleHits, ...conceptHits, ...taskHits, ...trapHits, ...cheatHits, ...mockHits];
   }, []);
 
   const filtered = useMemo(() => {
@@ -187,6 +208,9 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                     )}
                     {hit.kind === 'Formula Sheet' && (
                       <BookOpenCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                    )}
+                    {hit.kind === 'Mock Paper' && (
+                      <ClipboardCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     )}
                   </div>
                   <div className="min-w-0">

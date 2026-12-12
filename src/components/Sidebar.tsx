@@ -10,6 +10,7 @@ import { MODULES_META } from '../data/navigation';
 import { getModuleAccent } from '../data/themeAccents';
 import {
   TOTAL_MOCK_EXAMS,
+  TOTAL_QUIZ_QUESTIONS,
   TOTAL_TRAPS,
   useProgress,
 } from '../hooks/useProgress';
@@ -45,7 +46,7 @@ function isModuleDone(
     return Object.keys(progress.passedMocks).length >= TOTAL_MOCK_EXAMS;
   }
   if (mod.id === 'concept-quiz') {
-    return progress.quizCorrectIds.length >= 25;
+    return progress.quizCorrectIds.length >= Math.ceil(TOTAL_QUIZ_QUESTIONS * 0.7);
   }
   return false;
 }

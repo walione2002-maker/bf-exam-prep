@@ -24,22 +24,22 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       label: 'Weighted Average Cost of Capital (Eq. 10.1)',
       latex: '\\text{WACC} = w_d r_d(1 - T) + w_p r_p + w_c r_s',
-      note: 'Target or Market-Value weights summing to 1.0 (exclude AP & Accruals)',
+      note: 'Same linear weighted-sum rule as Portfolio r̂_p & b_p (exclude AP & Accruals!)',
     },
     {
-      label: 'After-Tax Debt & Preferred Stock (Eq. 10.2 & 10.3)',
-      latex: 'r_{d,\\text{AT}} = r_d(1 - T) \\qquad r_p = \\frac{D_p}{P_p(1 - F_p)} = \\frac{D_p}{P_{p,\\text{net}}}',
-      note: 'Interest is tax-deductible (1 - T); preferred dividends are NOT tax-deductible',
+      label: 'After-Tax Debt & Preferred Stock (Universal P → P(1 − F) Rule)',
+      latex: 'r_{d,\\text{AT}} = r_d(1 - T) \\qquad r_p = \\frac{D_p}{P_p(1 - F_p)} \\;\\longleftarrow\\; \\text{Same } P \\to P(1-F)\\text{ pattern as } r_e',
+      note: 'Interest deducts T; Preferred & Common NEVER subtract T, only net price P(1 − F)',
     },
     {
-      label: 'Cost of Retained Earnings r_s (CAPM, DCF, BY+RP)',
+      label: 'Cost of Retained Earnings r_s (CAPM, Rearranged Gordon DCF, BY+RP)',
       latex: 'r_s = r_{RF} + (RP_M)b_i \\quad | \\quad r_s = \\frac{D_1}{P_0} + g \\quad | \\quad r_s = r_d + RP',
-      note: 'Eq. 10.4–10.7; DCF g can also use (Retention Ratio)(ROE) or historical CAGR',
+      note: 'DCF r_s is literally Ch 9 Eq. 9.2 solved for r_s; g = (1 − Payout) × ROE',
     },
     {
-      label: 'New Common Equity r_e & Retained Earnings Breakpoint (Eq. 10.8 & 10.10)',
-      latex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g \\qquad BP_{RE} = \\frac{\\text{Addition to Retained Earnings}}{\\text{Equity Fraction } w_c}',
-      note: 'Marginal WACC steps up once total capital raised exceeds BP_RE',
+      label: 'New Equity r_e & Universal Component Breakpoint Formula',
+      latex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g \\qquad BP_X = \\frac{\\text{Available Component } X}{\\text{Target Weight } w_X}',
+      note: 'Swap P_0 → P_0(1 − F) for r_e; same Breakpoint formula works for both RE/w_c and Debt/w_d!',
     },
   ],
   mentalModelTitle: '15e WACC Rules & Breakpoint Framework',
@@ -877,6 +877,138 @@ export const costOfCapitalData: ModuleSectionContent = {
           label: 'Step 2: Foust WACC',
           detail: 'AT debt = 9%(1 − 0.40) = 5.40%. WACC = 0.40(5.40%) + 0.60(14.606%) = 2.16% + 8.76% = 10.92%.',
           formulaLatex: '\\text{WACC} = 0.40(5.40\\%) + 0.60(14.61\\%) = 10.92\\%',
+        },
+      ],
+    },
+    {
+      id: 'coc_p9',
+      title: 'Ziege Rising Marginal WACC Step-Ups & Midwest Optimal Capital Budget',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problems 10-19(c) Full & 10-5',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (10-19c Ziege Systems Full): Ziege’s base WACC is 10% for up to $13M of capital (+2% for High-risk, −2% for Low-risk). Beyond $13M, each $5M increment (or partial increment: $13M–$18M, $18M–$23M, etc.) increases base WACC by +1 percentage point. Projects ranked by spread over base hurdle: H ($3M, 11.5%, Low), F ($5M, 12.5%, Avg), A ($4M, 14.0%, High), C ($3M, 9.5%, Low), E ($6M, 12.5%, High), B ($5M, 11.5%, High), D ($2M, 9.0%, Avg), G ($6M, 7.0%, Low). Compute (1) marginal Low-risk hurdle rate (%) inside the $13M–$18M bracket, (2) marginal High-risk hurdle rate (%) inside $13M–$18M, and (3) optimal total capital budget ($M).\nPart B (10-5 Midwest Water Works): With constant WACC = 10.5%, independent average-risk projects are A ($1M, 12.0%), B ($2M, 11.5%), C ($2M, 11.2%), D ($2M, 11.0%), E ($1M, 10.7%), F ($1M, 10.3%), G ($1M, 10.2%). Find Midwest’s optimal capital budget ($M).',
+      parts: [
+        { id: 'coc_p9_a', label: '10-19c: Low-risk hurdle rate in $13M–$18M tier', unit: '%', expected: 9.00, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p9_b', label: '10-19c: High-risk hurdle rate in $13M–$18M tier', unit: '%', expected: 13.00, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p9_c', label: '10-19c: Ziege optimal total capital budget ($M)', unit: '$M', expected: 15.00, tolerance: 0.1, decimals: 2 },
+        { id: 'coc_p9_d', label: '10-5: Midwest optimal capital budget ($M)', unit: '$M', expected: 8.00, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        '10-19c: H ($3M) + F ($5M) + A ($4M) = $12M (all clear the initial 10% base hurdles). Next, Project C ($3M) pushes cumulative spending from $12M to $15M into the $13M–$18M bracket where base WACC = 11% (Low hurdle = 11% − 2% = 9.0% < 9.5%, ACCEPTED!).',
+        'Project E ($6M, 12.5%, High) would require a 13%–14% High-risk hurdle above $15M (> 12.5%), so E is REJECTED!',
+      ],
+      manualFormula: 'Accept projects in descending excess-return order until Return < Risk-Adjusted Marginal WACC',
+      solutionSteps: [
+        {
+          label: 'Part A (10-19c): Marginal Step-Up Schedule',
+          detail: 'First $13M: base = 10% (H, F, A = $12M accepted). $13M–$18M tier: base = 11% → Low hurdle = 9.0%, High hurdle = 13.0%. Project C (Low, 9.5% > 9.0%, $3M) brings total to $15M. Next Project E (High, 12.5% < 13.0%) fails! Optimal budget = $15M (H, F, A, C).',
+          formulaLatex: '\\text{Budget}_{10\\text{-}19c} = 3 + 5 + 4 + 3 = \\$15.00\\text{M}',
+        },
+        {
+          label: 'Part B (10-5): Midwest Unconstrained Optimal Budget',
+          detail: 'Accept all independent projects exceeding 10.5% WACC: A ($1M) + B ($2M) + C ($2M) + D ($2M) + E ($1M) = $8.00M (reject F 10.3% & G 10.2%).',
+          formulaLatex: '\\text{Budget}_{10\\text{-}5} = \\$8.00\\text{M}',
+        },
+      ],
+    },
+    {
+      id: 'coc_p10',
+      title: 'Allied Table 10.1 Integrated WACC & Flotation Approach 1 vs. Approach 2',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Table 10.1 & Sec. 10-6A/B',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (15e Allied Table 10.1): Allied targets 45% debt, 2% preferred, and 53% common equity (T = 40%). Pre-tax debt YTM r_d = 10.0%; preferred pays $10.00 on $100 par with 2.5% flotation; retained earnings cost r_s = 13.5% and new common equity cost r_e = 14.1%. Expected additions to retained earnings = $66.0M. Compute (1) Allied preferred cost r_p (%), (2) WACC using retained earnings (%), (3) WACC using new common stock (%), and (4) Retained Earnings Breakpoint BP_RE ($M).\nPart B (Sec. 10-6A Flotation Approach 1): A 1-year project requires $100M in productive investment plus $2M of underwriting flotation costs, and pays $115M at Year 1. Compute its flotation-adjusted return (%).',
+      parts: [
+        { id: 'coc_p10_a', label: 'Allied: Preferred stock cost r_p', unit: '%', expected: 10.26, tolerance: 0.06, decimals: 2 },
+        { id: 'coc_p10_b', label: 'Allied: Composite WACC (retained earnings)', unit: '%', expected: 10.06, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p10_c', label: 'Allied: Composite WACC (new common stock)', unit: '%', expected: 10.38, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p10_d', label: 'Allied: Retained earnings breakpoint BP_RE ($M)', unit: '$M', expected: 124.53, tolerance: 0.25, decimals: 2 },
+        { id: 'coc_p10_e', label: '10-6A: 1-yr return adding $2M flotation to cost', unit: '%', expected: 12.75, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Allied: r_d(1−T) = 10%(0.6) = 6.00%; r_p = 10 / 97.50 = 10.2564% (text rounds 10.3% → WACC 10.1% / 10.4%).',
+        '10-6A: Total Year-0 outlay = $100M + $2M = $102M → Return = ($115M / $102M) − 1 = 12.75% (down from 15.0%!).',
+      ],
+      manualFormula: 'BP_RE = RE / w_c; Approach 1 Return = CF_1 / (Cost + Flotation) − 1',
+      solutionSteps: [
+        {
+          label: 'Part A: Allied Food Products Table 10.1 Verification',
+          detail: 'r_p = $10/$97.50 = 10.26%. WACC_RE = 0.45(6.0%) + 0.02(10.256%) + 0.53(13.5%) = 10.06% (text: 10.1%). WACC_new = 0.45(6.0%) + 0.02(10.256%) + 0.53(14.1%) = 10.38% (text: 10.4%). BP_RE = 66 / 0.53 = $124.53M.',
+          formulaLatex: '\\text{WACC}_{RE} = 10.06\\%, \\quad \\text{WACC}_{new} = 10.38\\%, \\quad BP_{RE} = \\$124.53\\text{M}',
+        },
+        {
+          label: 'Part B (Sec. 10-6A): Adding Flotation Dollars to Year-0 Project Outlay',
+          detail: 'Raising $100M + $2M flotation = $102M initial outlay → $115M / $102M − 1 = 12.75%.',
+          formulaLatex: 'r_{\\text{proj}} = \\frac{\\$115\\text{M}}{\\$102\\text{M}} - 1 = 12.75\\%',
+        },
+      ],
+    },
+    {
+      id: 'coc_p11',
+      title: 'Semiannual Bond YTM Extraction & Double-Breakpoint Marginal WACC',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Sec. 10-2, 10-3 & 10-8 Synthesis',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'A firm targets 40% Debt, 10% Preferred, and 50% Common Equity with T = 40%:\n• Debt: New 20-year, 8% semiannual coupon bonds ($40 every 6 mos, $1,000 par) can be issued at $828.41 (up to $6.8M of debt; beyond $6.8M, new debt costs 12% pre-tax).\n• Preferred: Pays $1.50 quarterly ($6.00/yr) on a $62.50 price with 4% flotation cost.\n• Common Equity: D_0 = $3.00, g = 6%, P_0 = $39.75, new stock flotation F = 10%, and additions to retained earnings = $6.0M.\nCompute (a) after-tax cost of the initial debt tier (%), (b) cost of preferred r_p (%), (c) external equity cost r_e (%), (d) Debt & RE breakpoints ($M) and marginal WACC for a $15.0M capital budget (%), and (e) marginal WACC for a $20.0M capital budget (%).',
+      parts: [
+        { id: 'coc_p11_a', label: 'a. Initial after-tax cost of debt r_d(1−T)', unit: '%', expected: 6.00, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p11_b', label: 'b. Cost of preferred stock r_p', unit: '%', expected: 10.00, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p11_c', label: 'c. Cost of external common equity r_e', unit: '%', expected: 14.89, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p11_d', label: 'd. Marginal WACC for a $15.0M budget', unit: '%', expected: 10.84, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p11_e', label: 'e. Marginal WACC for a $20.0M budget', unit: '%', expected: 11.32, tolerance: 0.08, decimals: 2 },
+      ],
+      hints: [
+        'Bond YTM check: Try 5.0% per 6 mos (N = 40): 40 × PVIFA(5%,40) + 1000/1.05^40 = 40(17.15909) + 142.046 = $828.41 exact! Annual r_d = 10% → AT = 6.00%.',
+        'Breakpoints: BP_RE = $6.0M / 0.50 = $12.0M; BP_debt = $6.8M / 0.40 = $17.0M! So at $15.0M use r_e + cheap debt; at $20.0M use r_e + 12%(0.60) = 7.20% debt!',
+      ],
+      manualFormula: 'BP_RE = 6.0/0.50 = $12M; BP_debt = 6.8/0.40 = $17M',
+      solutionSteps: [
+        {
+          label: 'a–c. Marginal Debt, Preferred & External Equity Costs',
+          detail: 'Bond semi YTM = 5.0% → r_d = 10% → AT = 6.00%. Pref: net = 62.50(0.96) = $60 → r_p = 6/60 = 10.00%. Equity: D_1 = 3.00(1.06) = $3.18 → r_s = 3.18/39.75 + 6% = 14.00%; r_e = 3.18/(39.75×0.90) + 6% = 14.89%.',
+          formulaLatex: 'r_{d,\\text{AT}} = 6.00\\%, \\quad r_p = 10.00\\%, \\quad r_e = 14.89\\%',
+        },
+        {
+          label: 'd–e. Double-Breakpoint Marginal WACC ($15M vs. $20M)',
+          detail: 'BP_RE = $12M, BP_debt = $17M. At $15M ($12M < $15M < $17M): 0.40(6.00) + 0.10(10.00) + 0.50(14.889) = 10.84%. At $20M (> $17M): debt jumps to 7.20% → 0.40(7.20) + 0.10(10.00) + 0.50(14.889) = 11.32%.',
+          formulaLatex: '\\text{WACC}_{15\\text{M}} = 10.84\\%, \\qquad \\text{WACC}_{20\\text{M}} = 11.32\\%',
+        },
+      ],
+    },
+    {
+      id: 'coc_p12',
+      title: 'Skye Book vs. Market Weights + DCF vs. CAPM & Bouchard CAGR Cost',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Problems 10-16 Full & 10-21 Variants',
+      difficulty: 'Exam Level',
+      marks: 15,
+      prompt:
+        'Part A (10-16 Bouchard Full): Bouchard’s EPS grew from $4.42 (2013) to $6.50 (2018) over 5 years. Dividend payout = 40% and stock price P_0 = $36.00. Compute (1) 5-year EPS CAGR g (%), (2) next expected dividend D_1 ($), and (3) cost of retained earnings r_s (%).\nPart B (10-21 Skye Sensitivity): Recall Skye Computer’s debt = $1,200k (AT cost 6.50%), preferred = $250k book / $300k MV (r_p = 11.00%), common = $2,650k book / $2,750k MV (D_0 = $2.10, g = 9%, P_0 = $55.00, CAPM r_s = 13.58%). Compute (1) DCF r_s (%), (2) Market-Value WACC using DCF r_s (%), and (3) Book-Value WACC (excluding $900k AP) using CAPM r_s (%).',
+      parts: [
+        { id: 'coc_p12_a', label: '10-16a: Bouchard 5-yr EPS CAGR g', unit: '%', expected: 8.02, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p12_b', label: '10-16b: Bouchard expected D_1', unit: '$', expected: 2.81, tolerance: 0.03, decimals: 2 },
+        { id: 'coc_p12_c', label: '10-16c: Bouchard cost of equity r_s', unit: '%', expected: 15.81, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p12_d', label: '10-21: Skye DCF cost of equity r_s', unit: '%', expected: 13.16, tolerance: 0.05, decimals: 2 },
+        { id: 'coc_p12_e', label: '10-21: Skye Market-Value WACC (DCF)', unit: '%', expected: 11.13, tolerance: 0.08, decimals: 2 },
+        { id: 'coc_p12_f', label: '10-21: Skye Book-Value WACC (CAPM)', unit: '%', expected: 11.35, tolerance: 0.08, decimals: 2 },
+      ],
+      hints: [
+        '10-16: g = (6.50 / 4.42)^(1/5) − 1 = 8.02% (text rounds 8.0%). D_0 = 0.40(6.50) = $2.60 → D_1 = 2.60(1.0802) = $2.81.',
+        '10-21 Book capital (excl. AP $900k) = 1,200 + 250 + 2,650 = $4,100k → weights [29.27%, 6.10%, 64.63%].',
+      ],
+      manualFormula: 'g = (EPS_5/EPS_0)^{1/5} − 1; Total Book Capital = Debt + Pref + Common Equity (excl. AP)',
+      solutionSteps: [
+        {
+          label: 'Part A (10-16): Bouchard Growth & DCF Cost of Equity',
+          detail: 'g = (6.50/4.42)^0.2 − 1 = 8.02%. D_0 = $2.60 → D_1 = 2.60(1.0802) = $2.81. r_s = 2.81/36 + 8.02% = 15.81%.',
+          formulaLatex: 'g = 8.02\\%, \\quad D_1 = \\$2.81, \\quad r_s = 15.81\\%',
+        },
+        {
+          label: 'Part B (10-21): DCF vs. CAPM & Market vs. Book Comparison',
+          detail: 'DCF r_s = 2.10(1.09)/55 + 9% = 13.16%. Market-Value WACC (DCF) = 0.2824(6.5) + 0.0706(11) + 0.6471(13.16) = 11.13%. Book-Value WACC (CAPM) = (1200/4100)(6.5) + (250/4100)(11) + (2650/4100)(13.58) = 11.35%.',
+          formulaLatex: '\\text{WACC}_{\\text{MV,DCF}} = 11.13\\%, \\qquad \\text{WACC}_{\\text{BV,CAPM}} = 11.35\\%',
         },
       ],
     },

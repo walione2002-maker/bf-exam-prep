@@ -31,11 +31,11 @@ export const VALID_LESSON_IDS = new Set([
 ]);
 
 export const TOTAL_LESSON_MODULES = VALID_LESSON_IDS.size;
-export const TOTAL_PRACTICE_TASKS = 48; // 8 multi-part textbook EOC problems per module
+export const TOTAL_PRACTICE_TASKS = 72; // 12 multi-part textbook EOC problems per module
 export const TOTAL_CONCEPT_CHECKS = 64; // 32 conceptual MCQs + 32 numerical drills across all concepts
-export const TOTAL_TRAPS = 15;
-export const TOTAL_MOCK_EXAMS = 4;
-export const TOTAL_QUIZ_QUESTIONS = 40;
+export const TOTAL_TRAPS = 25;
+export const TOTAL_MOCK_EXAMS = 6;
+export const TOTAL_QUIZ_QUESTIONS = 70;
 
 interface ProgressContextValue {
   progress: ProgressState;

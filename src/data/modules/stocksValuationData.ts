@@ -22,24 +22,24 @@ export const stocksValuationData: ModuleSectionContent = {
   },
   keyFormulas: [
     {
-      label: 'Constant Growth & Expected Return (Eq. 9.2 & 9.3)',
-      latex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{D_1}{r_s - g} \\qquad \\hat{r}_s = \\frac{D_1}{P_0} + g',
-      note: 'Requires constant g < r_s; D_1/P_0 = Dividend Yield, g = Capital Gains Yield',
+      label: 'Constant Growth & Expected Return (Exact Algebraic Twin)',
+      latex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{D_1}{r_s - g} \\;\\Longleftrightarrow\\; \\hat{r}_s = \\frac{D_1}{P_0} + g',
+      note: 'Solve same Eq. 9.2 for P_0 or flip P_0 & (r_s − g) to solve r_s! Always g < r_s',
     },
     {
-      label: 'Nonconstant Growth Horizon Price (Sec. 9-6)',
+      label: 'Nonconstant Growth Horizon Price (Same Gordon Formula at Year N)',
       latex: '\\hat{P}_N = \\frac{D_{N+1}}{r_s - g} = \\frac{D_N(1 + g)}{r_s - g} \\qquad \\hat{P}_0 = \\sum_{t=1}^N \\frac{D_t}{(1+r_s)^t} + \\frac{\\hat{P}_N}{(1+r_s)^N}',
-      note: 'Discount BOTH D_N and horizon price P_N together by (1 + r_s)^N',
+      note: 'Same Gordon equation shifted from t = 0 to t = N; discount (D_N + P_N) together by (1 + r_s)^N',
     },
     {
-      label: 'Perpetual Preferred Stock (Sec. 9-8, Eq. 9.6 & 9.7)',
-      latex: 'V_p = \\frac{D_p}{r_p} \\qquad \\hat{r}_p = \\frac{D_p}{V_p}',
-      note: 'If quarterly dividend: r_Nom = 4(D_q)/V_p and EFF% = (1 + D_q/V_p)^4 - 1',
+      label: 'Perpetual Preferred Stock (Special Case g = 0)',
+      latex: 'V_p = \\frac{D_p}{r_p - 0} = \\frac{D_p}{r_p} \\;\\Longleftrightarrow\\; \\hat{r}_p = \\frac{D_p}{V_p}',
+      note: 'Identical to Ch 5 Perpetuity & Eq. 9.2 with g = 0; quarterly EFF% = (1 + D_q/V_p)^4 − 1',
     },
     {
-      label: 'Corporate (FCF) Valuation Model (Sec. 9-7 & Table 9.2)',
+      label: 'Corporate (FCF) Model (Same Multistage Formula Using FCF & WACC)',
       latex: 'V_{op} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\quad HV_N = \\frac{FCF_N(1+g)}{\\text{WACC} - g}',
-      note: 'P_0 = (V_op + Nonoperating Assets - Debt - Preferred) / Shares',
+      note: 'Exact same 2-part skeleton as Nonconstant DDM (swap D → FCF, r_s → WACC)!',
     },
   ],
   mentalModelTitle: '15e Dividend Growth, Corporate FCF & Preferred Framework',
@@ -886,6 +886,143 @@ export const stocksValuationData: ModuleSectionContent = {
           label: 'Step 2: Equity Bridge to Per-Share Price',
           detail: 'Equity = 2,829.44 − 1,200 = $1,629.44M ÷ 20M shares = $81.47/share.',
           formulaLatex: 'P_0 = \\frac{\\$2,829.44\\text{M} - \\$1,200\\text{M}}{20\\text{M}} = \\$81.47',
+        },
+      ],
+    },
+    {
+      id: 'stk_p9',
+      title: 'Bon Temps Integrated Case: Zero-Growth Delay, Supernormal & Declining g',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Integrated Case 9-23(c–i)',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'Bon Temps Co. has beta = 1.2, r_RF = 3.0%, r_M = 8.0%, and just paid D_0 = $2.00.\nCompute (a) CAPM required return r_s (%), (b) P_0 under constant 4% growth ($), (c) P_0 if dividends grow 30% (Yr 1), 20% (Yr 2), 10% (Yr 3), then 4% forever ($), (d) Year-1 Dividend Yield (%) under part c, (e) P_0 if growth is 0% during Years 1–3 (D_1=D_2=D_3=$2.00) and resumes at 4% in Year 4 ($), (f) Year-1 Capital Gains Yield (%) under part e, and (g) P_0 if dividends decline at a constant -4% per year ($).',
+      parts: [
+        { id: 'stk_p9_a', label: '9-23c: Bon Temps CAPM required return r_s', unit: '%', expected: 9.00, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p9_b', label: '9-23d: Constant 4% growth price P_0', unit: '$', expected: 41.60, tolerance: 0.08, decimals: 2 },
+        { id: 'stk_p9_c', label: '9-23g: 3-stage [30,20,10→4%] price P_0', unit: '$', expected: 62.78, tolerance: 0.12, decimals: 2 },
+        { id: 'stk_p9_d', label: '9-23g: Year-1 Dividend Yield', unit: '%', expected: 4.14, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p9_e', label: '9-23h: 0% Yrs 1–3 then 4% price P_0', unit: '$', expected: 37.19, tolerance: 0.08, decimals: 2 },
+        { id: 'stk_p9_f', label: '9-23h: Year-1 Capital Gains Yield', unit: '%', expected: 3.62, tolerance: 0.06, decimals: 2 },
+        { id: 'stk_p9_g', label: '9-23i: Declining −4% constant growth P_0', unit: '$', expected: 14.77, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '9-23h (classic trap!): D_1 = D_2 = D_3 = $2.00, and D_4 = $2.00(1.04) = $2.08 → P_3 = 2.08 / (0.09 − 0.04) = $41.60! Then discount D_1, D_2, (D_3 + P_3) at 9%.',
+        '9-23i (negative g): D_1 = 2.00(0.96) = $1.92; denominator = 0.09 − (−0.04) = 0.13!',
+      ],
+      manualFormula: '9-23h: P_3 = D_3(1.04)/(r_s−0.04); 9-23i: P_0 = D_0(1−0.04)/(r_s+0.04)',
+      solutionSteps: [
+        {
+          label: 'Parts a–d (9-23c, d, g): CAPM, Constant Growth & 3-Stage Supernormal',
+          detail: 'r_s = 3% + 1.2(5%) = 9.00%. Constant 4%: 2.08/0.05 = $41.60. 3-stage: D=[2.60, 3.12, 3.432], P_3 = 3.432(1.04)/0.05 = $71.3856 → P_0 = $62.78 (DY_1 = 2.60/62.78 = 4.14%).',
+          formulaLatex: 'P_{0,d} = \\$41.60, \\quad P_{0,g} = \\$62.78',
+        },
+        {
+          label: 'Parts e–g (9-23h & i): Delayed Constant Growth & Declining Firm',
+          detail: '9-23h: P_3 = 2.08/0.05 = $41.60 → P_0 = 2/1.09 + 2/1.09^2 + 43.60/1.09^3 = $37.19 (DY_1 = 2/37.19 = 5.38% → CGY_1 = 9% − 5.38% = 3.62%). 9-23i: 1.92/0.13 = $14.77.',
+          formulaLatex: 'P_{0,h} = \\$37.19, \\quad CGY_{1,h} = 3.62\\%, \\quad P_{0,i} = \\$14.77',
+        },
+      ],
+    },
+    {
+      id: 'stk_p10',
+      title: 'Bon Temps Corporate FCF Expansion & Extended 5-Year Taussig Supernormal DDM',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Case 9-23(j) & Problem 9-22(b)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (9-23j Bon Temps FCF): Bon Temps halts dividends and projects FCFs of -$5M (Yr 1), $10M (Yr 2), and $20M (Yr 3), followed by 5% constant growth. WACC = 7.0%, Nonoperating Assets = $5M, Debt + Preferred = $40M, and 10M common shares. Find (1) Horizon Value HV_3 ($M), (2) Value of Operations V_op ($M), and (3) share price P_0 ($).\nPart B (9-22b Taussig Extended): Rework Taussig (D_0 = $1.60, r_s = 10%) assuming 20% supernormal growth lasts 5 YEARS (instead of 2 yrs) before slowing to 6% forever. Compute (1) Horizon Price P_5 ($), (2) intrinsic price P_0 ($), (3) Year-1 Dividend Yield (%), and (4) Year-1 Capital Gains Yield (%).',
+      parts: [
+        { id: 'stk_p10_a', label: '9-23j: Bon Temps HV_3 ($M)', unit: '$M', expected: 1050.00, tolerance: 2, decimals: 2 },
+        { id: 'stk_p10_b', label: '9-23j: Bon Temps Value of Operations ($M)', unit: '$M', expected: 877.50, tolerance: 2, decimals: 2 },
+        { id: 'stk_p10_c', label: '9-23j: Bon Temps stock price P_0', unit: '$', expected: 84.25, tolerance: 0.25, decimals: 2 },
+        { id: 'stk_p10_d', label: '9-22b: Extended 5-yr Taussig P_5', unit: '$', expected: 105.50, tolerance: 0.25, decimals: 2 },
+        { id: 'stk_p10_e', label: '9-22b: Extended 5-yr Taussig P_0', unit: '$', expected: 75.98, tolerance: 0.2, decimals: 2 },
+        { id: 'stk_p10_f', label: '9-22b: Year-1 Capital Gains Yield', unit: '%', expected: 7.47, tolerance: 0.08, decimals: 2 },
+      ],
+      hints: [
+        '9-23j: HV_3 = 20(1.05)/(0.07 − 0.05) = $1,050M! Remember to ADD +$5M nonoperating assets and SUBTRACT -$40M debt before dividing by 10M shares.',
+        '9-22b: D_1..D_5 = [1.9200, 2.3040, 2.7648, 3.3178, 3.9813] → P_5 = 3.9813(1.06)/(0.10 − 0.06) = $105.50.',
+      ],
+      manualFormula: 'V_op = Σ FCF_t/(1+WACC)^t + HV_T/(1+WACC)^T; DY_1 + CGY_1 = r_s',
+      solutionSteps: [
+        {
+          label: 'Part A (9-23j): Bon Temps Negative-FCF Expansion Valuation',
+          detail: 'HV_3 = $1,050M. V_op = −5/1.07 + 10/1.07^2 + 1,070/1.07^3 = −4.673 + 8.734 + 873.440 = $877.50M. Equity = 877.50 + 5 − 40 = $842.50M ÷ 10M = $84.25.',
+          formulaLatex: 'V_{op} = \\$877.50\\text{M}, \\quad P_0 = \\$84.25',
+        },
+        {
+          label: 'Part B (9-22b): Taussig 5-Year Supernormal Growth',
+          detail: 'D_5 = 1.60(1.20)^5 = $3.9813 → P_5 = 3.9813(1.06)/0.04 = $105.50. P_0 = PV(D_1..D_5 @ 10%) + 105.50/1.10^5 = $75.98. DY_1 = 1.92/75.98 = 2.53% → CGY_1 = 10% − 2.53% = 7.47%.',
+          formulaLatex: 'P_5 = \\$105.50, \\quad P_0 = \\$75.98, \\quad CGY_1 = 7.47\\%',
+        },
+      ],
+    },
+    {
+      id: 'stk_p11',
+      title: 'Appendix 9A: Market Equilibrium, Fed/Risk Shocks & Indifference Beta',
+      sourceRef: 'Brigham & Houston 15e, App. 9A · Problems 9A-1, 9A-2 & 9A-3 (App. B Verified)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (9A-1): Given r_RF = 7% and r_M = 11%, Stock C (b = 0.4) sells at $25.00 with D_1 = $1.50 and g = 4%. Find (1) Stock C’s equilibrium required return r_C (%) and (2) equilibrium price P_eq ($) toward which trading drives Stock C.\nPart B (9A-2 Upton): Initially r_RF = 6%, r_M = 10%, b = 1.5, D_1 = $2.25, g = 5%. Compute P_0 ($) under (1) base case, (2) Fed cut lowers r_RF = 5% & r_M = 9%, (3) lower risk aversion drops r_M = 8% (r_RF = 5%), and (4) new management lifts g = 6%, lowers b = 1.3, and sets D_1 = $2.27 (keep r_RF = 5%, r_M = 8%).\nPart C (9A-3 Chance Chemical): Initially b = 1.2, g = 6%, r_M = 9%, r_RF = 6%, D_0 = $2.00. Expanding consumer goods drops g to 4%. What maximum new beta b* would keep P_new ≥ P_old?',
+      parts: [
+        { id: 'stk_p11_a', label: '9A-1: Stock C required return r_C', unit: '%', expected: 8.60, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p11_b', label: '9A-1: Stock C equilibrium price P_eq', unit: '$', expected: 32.61, tolerance: 0.1, decimals: 2 },
+        { id: 'stk_p11_c', label: '9A-2a: Upton initial price', unit: '$', expected: 32.14, tolerance: 0.08, decimals: 2 },
+        { id: 'stk_p11_d', label: '9A-2c: Upton price after RP_M drop', unit: '$', expected: 50.00, tolerance: 0.1, decimals: 2 },
+        { id: 'stk_p11_e', label: '9A-2d: Upton price after overhaul', unit: '$', expected: 78.28, tolerance: 0.15, decimals: 2 },
+        { id: 'stk_p11_f', label: '9A-3b: Indifference beta b* for Chance', unit: '', expected: 0.511, tolerance: 0.02, decimals: 3 },
+      ],
+      hints: [
+        '9A-2: Track SML step by step: (a) r=6%+1.5(4%)=12% → 2.25/0.07; (b) r=5%+1.5(4%)=11% → 2.25/0.06=$37.50; (c) r=5%+1.5(3%)=9.5% → 2.25/0.045; (d) r=5%+1.3(3%)=8.9% → 2.27/0.029.',
+        '9A-3: Old P_0 = 2.00(1.06)/(0.096 − 0.06) = $58.89. Set 2.00(1.04) / (0.06 + 0.03 b* − 0.04) = 58.8889 and solve b*!',
+      ],
+      manualFormula: 'r_s = r_RF + (r_M − r_RF)b; P_0 = D_1 / (r_s − g)',
+      solutionSteps: [
+        {
+          label: 'Parts A & B (9A-1 & 9A-2): Equilibrium Restoration & Multi-Shock Pricing',
+          detail: '9A-1: r_C = 7+4(0.4) = 8.60%, expected return = 1.50/25 + 4% = 10% > 8.6% → price bids up to 1.50/(0.086−0.04) = $32.61. 9A-2: (a) $32.14, (b) $37.50, (c) $50.00, (d) $78.28 (App. B exact match).',
+          formulaLatex: 'P_{9A\\text{-}1} = \\$32.61, \\quad P_{9A\\text{-}2} = \\$32.14 \\rightarrow \\$50.00 \\rightarrow \\$78.28',
+        },
+        {
+          label: 'Part C (9A-3): Indifference Beta Algebraic Solve',
+          detail: 'Old r_s = 6+1.2(3) = 9.6% → P_old = 2.12/0.036 = $58.8889. At b=0.9, g=4%, P_new = 2.08/0.047 = $44.26 (reject!). Indifference: 2.08/(0.02 + 0.03 b*) = 58.8889 → b* = 0.511.',
+          formulaLatex: 'b^* = \\frac{(2.08 / 58.8889) - 0.02}{0.03} = 0.511',
+        },
+      ],
+    },
+    {
+      id: 'stk_p12',
+      title: 'Equilibrium Future Price P_3 (Justus) & WME Yield Transition + Risk Shock',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problems 9-13 & 9-21(c, e, f)',
+      difficulty: 'Exam Level',
+      marks: 15,
+      prompt:
+        'Part A (9-13 Justus Corp.): Justus expects D_1 = $2.25, has beta = 0.9, r_RF = 4.9%, RP_M = 5.0%, and sells at P_0 = $46.00 in equilibrium. Compute (1) CAPM required return r_s (%), (2) implied constant growth g (%), and (3) expected stock price in 3 years P_3 ($).\nPart B (9-21c/e/f WME): WME (D_0 = $1.75) grows 15%/yr for 5 yrs then 5% forever at r_s = 12% (P_0 = $39.44). Compute (1) 2019 Year-1 Dividend Yield (%) & Capital Gains Yield (%), (2) steady-state 2024 Dividend Yield (%), and (3) revised P_0 ($) if 5-yr growth slows to 12%, long-run g drops to 4%, and required return rises to r_s = 14%.',
+      parts: [
+        { id: 'stk_p12_a', label: '9-13: Justus CAPM required return r_s', unit: '%', expected: 9.40, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p12_b', label: '9-13: Justus implied constant growth g', unit: '%', expected: 4.51, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p12_c', label: '9-13: Justus expected price P_3', unit: '$', expected: 52.51, tolerance: 0.1, decimals: 2 },
+        { id: 'stk_p12_d', label: '9-21c: WME 2019 (Year-1) Dividend Yield', unit: '%', expected: 5.10, tolerance: 0.06, decimals: 2 },
+        { id: 'stk_p12_e', label: '9-21c: WME 2024 (Year-6) Dividend Yield', unit: '%', expected: 7.00, tolerance: 0.05, decimals: 2 },
+        { id: 'stk_p12_f', label: '9-21f: Revised WME P_0 (12%/4%/14%)', unit: '$', expected: 24.96, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        '9-13: In equilibrium r_hat = r_s = 4.9% + 0.9(5%) = 9.40% → g = 9.40% − 2.25/46 = 4.5087% → P_3 = 46(1.045087)^3.',
+        '9-21c: D_1 = 1.75(1.15) = $2.0125 → DY_1 = 2.0125/39.44 = 5.10%. By 2024 (constant 5% stage), CGY = g = 5% so DY = 12% − 5% = 7.00%!',
+      ],
+      manualFormula: 'g = r_s − D_1/P_0; P_3 = P_0(1+g)^3; Steady DY = r_s − g_L',
+      solutionSteps: [
+        {
+          label: 'Part A (9-13): Back-Solving Equilibrium g & Projecting P_3',
+          detail: 'r_s = 4.9 + 0.9(5.0) = 9.40%. g = 9.40% − 4.891% = 4.51%. P_3 = 46.00 × (1.045087)^3 = $52.51.',
+          formulaLatex: 'g = 4.51\\%, \\quad \\hat{P}_3 = \\$46.00(1.0451)^3 = \\$52.51',
+        },
+        {
+          label: 'Part B (9-21c/e/f): Yield Convergence & Sensitivity Re-Pricing',
+          detail: '2019 DY = 2.0125/39.44 = 5.10% (CGY = 6.90%); 2024 DY = 12% − 5% = 7.00% (CGY = 5.00%). Under 12%/4%/14%: D_1..D_5 = [1.96, 2.1952, 2.4586, 2.7537, 3.0841], P_5 = 3.0841(1.04)/0.10 = $32.075 → P_0 = $24.96.',
+          formulaLatex: 'DY_{2019} = 5.10\\% \\rightarrow DY_{2024} = 7.00\\%, \\quad P_{0,\\text{new}} = \\$24.96',
         },
       ],
     },

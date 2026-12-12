@@ -1,8 +1,9 @@
-import { BookOpen, BookOpenCheck, Table2 } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Link2, Table2 } from 'lucide-react';
 import { MathBlock } from '../components/MathBlock';
 import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import {
   CHEAT_SHEET_CARDS,
+  INTERRELATED_FORMULA_TWINS,
   MANUAL_SOLVING_ROWS,
 } from '../data/modules/cheatSheetData';
 import { getModuleAccent } from '../data/themeAccents';
@@ -37,6 +38,49 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
           on any chapter card to open its full Formula Lab chapter page!
         </p>
       </div>
+
+      {/* Interrelated Formula Twins — Easy Memory Map (e.g. +N ↔ -N) */}
+      <section className="rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 border-t-4 border-t-indigo-500 bg-white dark:bg-[#111520] overflow-hidden">
+        <div className="px-5 py-4 bg-slate-50/90 dark:bg-[#131826] border-b border-slate-200 dark:border-zinc-800 space-y-1">
+          <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-400 text-xs font-mono font-semibold uppercase tracking-wider">
+            <Link2 className="w-4 h-4" />
+            Learn One Formula → Remember Every Twin (+N ↔ −N &amp; Cross-Chapter Bridges)
+          </div>
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100">
+            Interrelated Formula Twins &amp; Easy Memory Rules
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300">
+            Instead of memorizing 30 unrelated equations, every pair below comes from flipping one sign (such as <code className="font-mono font-semibold text-indigo-700 dark:text-indigo-300">+N → −N</code> in FV/PV annuities), multiplying by <code className="font-mono font-semibold text-indigo-700 dark:text-indigo-300">(1 + I)</code>, or isolating a variable—producing the exact same answers as the textbook formulas.
+          </p>
+        </div>
+
+        <div className="p-4 sm:p-5 grid grid-cols-1 xl:grid-cols-2 gap-4 bg-slate-50/40 dark:bg-[#0B0D14]">
+          {INTERRELATED_FORMULA_TWINS.map((twin) => (
+            <div
+              key={twin.id}
+              className="p-4 rounded-xl bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                  {twin.title}
+                </h4>
+                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30">
+                  {twin.chapters}
+                </span>
+              </div>
+              <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                {twin.memoryTrick}
+              </p>
+              <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/80 dark:border-zinc-800 overflow-x-auto">
+                <MathBlock latex={twin.latex} display />
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">
+                {twin.whyIdentical}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Manual Formula Solving & Interpolation Guide */}
       <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden">

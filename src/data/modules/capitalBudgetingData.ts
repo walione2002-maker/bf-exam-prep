@@ -27,19 +27,19 @@ export const capitalBudgetingData: ModuleSectionContent = {
       note: 'NPV assumes inflows reinvest at WACC; IRR assumes inflows reinvest at IRR',
     },
     {
-      label: 'Modified IRR (Sec. 11-6)',
+      label: 'Modified IRR (Eq. 11.2a — Same Formula as Ch 5 Lump-Sum Rate I)',
       latex: '\\text{MIRR} = \\left(\\frac{\\text{TV}}{\\text{PV}_{\\text{Costs}}}\\right)^{1/N} - 1, \\quad \\text{TV} = \\sum_{t=0}^N CIF_t(1+\\text{WACC})^{N-t}, \\quad \\text{PV}_{\\text{Costs}} = \\sum_{t=0}^N \\frac{|COF_t|}{(1+\\text{WACC})^t}',
-      note: 'Discount ALL negative cash flows to t = 0 and compound ALL inflows to Year N at WACC',
+      note: 'Notice MIRR is literally Ch 5 I = (FV/PV)^(1/N) − 1 applied to total outflows & inflows!',
     },
     {
       label: 'Crossover Rate & Linear Interpolation',
       latex: '\\sum_{t=0}^N \\frac{CF_{A,t} - CF_{B,t}}{(1 + r_{\\text{cross}})^t} = 0 \\qquad r \\approx r_1 + (r_2 - r_1)\\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}',
-      note: 'Solve IRR manually on paper by bracketing NPV_1 > 0 and NPV_2 < 0',
+      note: 'Same bracketing interpolation used for Manual Bond YTM in Ch 10',
     },
     {
-      label: 'Equivalent Annual Annuity (Sec. 12-7)',
-      latex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}} \\times \\text{WACC}}{1 - (1 + \\text{WACC})^{-n}}',
-      note: 'Finds constant annual cash flow equivalent; use Replacement Chain when replacement cost inflates',
+      label: 'Equivalent Annual Annuity (Sec. 12-7 — Same as Ch 5 Loan PMT)',
+      latex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\text{PVIFA}(\\text{WACC}, n)} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{1 - (1 + \\text{WACC})^{-n}}{\\text{WACC}}\\right]}',
+      note: 'Identical to Ch 5 Loan PMT = Loan / PVIFA(r, n); use Chain if replacement cost inflates',
     },
   ],
   mentalModelTitle: '15e Chapter 11 Decision Rules & Sec. 12-7 Unequal-Life Architecture',
@@ -522,8 +522,8 @@ export const capitalBudgetingData: ModuleSectionContent = {
         'Suppose mutually exclusive Machine W lasts 2 years (NPV = $20,661) and Machine WW lasts 4 years (NPV = $23,028), and both can be repeated at the end of their lives (Ch 12 ST-3 Wisconsin Dairy). Picking WW from raw 1-cycle NPVs commits the classic Unequal-Life Error—because Machine W gets replaced at t = 2 and generates ANOTHER cycle of value in Years 3–4!',
         'You have two exact cures in 15e Section 12-7: (1) Replacement Chain (Common Life): replicate shorter projects over the LCM horizon (e.g., two 2-year cycles of W → NPV = $37,736 > $23,028), or (2) Equivalent Annual Annuity (EAA): spread each project’s 1-cycle NPV into a level annual annuity over its own life (`EAA_W = $11,905/yr > EAA_WW = $7,265/yr`). CRITICAL CAVEAT: if replacement costs inflate (like Problem 12-15), use Replacement Chain with explicit inflated costs!',
       ],
-      formulaLatex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}} \\times \\text{WACC}}{1 - (1 + \\text{WACC})^{-n}}',
-      formulaNote: 'Brigham & Houston 15e Section 12-7 Unequal-Life Replacement Chain & EAA',
+      formulaLatex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\text{PVIFA}(\\text{WACC}, n)} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{1 - (1 + \\text{WACC})^{-n}}{\\text{WACC}}\\right]} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
+      formulaNote: 'Exact same formula as Ch 5 Amortized Loan PMT = PV / PVIFA(r, n)! (15e Sec. 12-7)',
       symbolLegend: [
         { symbol: 'EAA', meaning: 'Constant annual cash annuity equivalent to one project cycle’s NPV' },
         { symbol: 'LCM', meaning: 'Least Common Multiple horizon for explicit Replacement Chain' },
@@ -777,8 +777,8 @@ export const capitalBudgetingData: ModuleSectionContent = {
     },
     {
       id: 'cb_p3',
-      title: 'Problems 11-22 & 12-14 · Reverse-Solved MIRR Outflow & Unequal Lives',
-      sourceRef: '15e Problems 11-22 & 12-14 (App. B Verified)',
+      title: 'Problems 11-22 & 12-13 · Reverse-Solved MIRR Outflow & Crockett Unequal Lives',
+      sourceRef: '15e Problems 11-22 & 12-13 (App. B Verified)',
       difficulty: 'Challenge',
       marks: 10,
       prompt:
@@ -968,6 +968,142 @@ export const capitalBudgetingData: ModuleSectionContent = {
           label: 'Machine B Direct 8-Year NPV',
           detail: 'NPV_B = −13.9 + 4.3(5.53482) = $9.90M > $9.52M. Choose Machine B!',
           formulaLatex: '\\text{NPV}_B = \\$9.90\\text{M} > \\text{NPV}_A = \\$9.52\\text{M}',
+        },
+      ],
+    },
+    {
+      id: 'cb_p9',
+      title: 'Store Lease Renegotiation NPV, Breakeven Rent & Crossover APR',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problem 11-18 (App. B Verified)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'A retail store has 60 months remaining on its lease paying $2,000/month (first payment due in 1 month). The landlord offers a new 60-month lease: $0 rent for Months 1–9, followed by $2,600/month for Months 10–60. The store’s WACC is 12% nominal APR (1.0% per month). Compute (a) PV of the existing lease’s cost magnitude |PV_old| ($), (b) PV of the proposed lease’s cost magnitude |PV_new| ($), (c) breakeven Months 10–60 monthly rent ($) making the store indifferent, and (d) nominal annual WACC (%) at which the two leases have identical PV.',
+      parts: [
+        { id: 'cb_p9_a', label: '11-18a: Old lease PV cost magnitude ($)', unit: '$', expected: 89910.08, tolerance: 25, decimals: 2 },
+        { id: 'cb_p9_b', label: '11-18a: New lease PV cost magnitude ($)', unit: '$', expected: 94611.45, tolerance: 25, decimals: 2 },
+        { id: 'cb_p9_c', label: '11-18b: Indifference Months 10–60 rent ($)', unit: '$', expected: 2470.80, tolerance: 2, decimals: 2 },
+        { id: 'cb_p9_d', label: '11-18c: Indifference nominal annual WACC', unit: '%', expected: 22.94, tolerance: 0.2, decimals: 2 },
+      ],
+      hints: [
+        '11-18a: PV_old = 2,000 × PVIFA(1%, 60) = 2,000 × 44.95504. For new lease: discount 51-mo annuity at 1% to t = 9 ($2,600 × 39.80586 = $103,495.24), then discount 9 months back by 1.01^9!',
+        '11-18b: Compound old PV $89,910.08 forward 9 months (× 1.01^9 = $98,351.31), then divide by PVIFA(1%, 51) = 39.80586!',
+        '11-18c: ΔCF = [+2,000 for Months 1..9, −600 for Months 10..60] → solve monthly IRR (1.9117%) × 12 = 22.94%!',
+      ],
+      manualFormula: 'PMT_indiff = [PV_old(1.01)^9] / PVIFA(1%, 51); APR_cross = 12 × IRR(ΔCF)',
+      solutionSteps: [
+        {
+          label: 'a & b. Monthly Lease Cost Comparison & Breakeven Rent',
+          detail: 'Old cost = 2,000(44.95504) = $89,910.08. New cost = 2,600(39.80586)/1.01^9 = $94,611.45 (reject new lease!). Indifference rent = 89,910.08(1.01^9)/39.80586 = $2,470.80/mo.',
+          formulaLatex: '|PV_{\\text{old}}| = \\$89,910.08 < |PV_{\\text{new}}| = \\$94,611.45, \\quad PMT_{\\text{indiff}} = \\$2,470.80',
+        },
+        {
+          label: 'c. Indifference Nominal Annual Discount Rate',
+          detail: 'Monthly ΔCF (Old − New saving) = +$2,000 (Mos 1–9) and −$600 (Mos 10–60) solves to 1.9117%/month → 12 × 1.9117% = 22.94% APR.',
+          formulaLatex: '\\text{APR}_{\\text{crossover}} = 12 \\times 1.9117\\% = 22.94\\%',
+        },
+      ],
+    },
+    {
+      id: 'cb_p10',
+      title: 'Non-Normal World’s Fair Pavilion (11-24i), Oil Timing (11-15) & Reverse MIRR (11-21)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problems 11-24(i), 11-15 & 11-21',
+      difficulty: 'Challenge',
+      marks: 20,
+      prompt:
+        'Part A (11-24i Allied Pavilion): Project P has cash flows ($M): [-$0.8M, +$5.0M, -$5.0M] at WACC = 10%. Compute (1) NPV ($M), (2) Lower IRR (%), (3) Higher IRR (%), and (4) MIRR (%).\nPart B (11-15 Oil Timing): Mutually exclusive Plan A = [-$12M, +$14.4M] (1 yr) and Plan B = [-$12M, +$2.1M/yr × 20 yrs] at WACC = 12%. Compute (1) Plan B NPV ($M) and (2) Crossover Rate (%) between Plan A and Plan B.\nPart C (11-21 Reverse MIRR): A 10-year constant-annuity project costs $1,000, has IRR = 16%, and faces WACC = 8%. Compute (1) annual cash inflow PMT ($) and (2) project MIRR (%).',
+      parts: [
+        { id: 'cb_p10_a', label: '11-24i: Project P NPV @ 10% ($M)', unit: '$M', expected: -0.39, tolerance: 0.02, decimals: 2 },
+        { id: 'cb_p10_b', label: '11-24i: Project P Lower IRR (%)', unit: '%', expected: 25.00, tolerance: 0.1, decimals: 2 },
+        { id: 'cb_p10_c', label: '11-24i: Project P Higher IRR (%)', unit: '%', expected: 400.00, tolerance: 0.5, decimals: 2 },
+        { id: 'cb_p10_d', label: '11-24i: Project P MIRR @ 10%', unit: '%', expected: 5.60, tolerance: 0.08, decimals: 2 },
+        { id: 'cb_p10_e', label: '11-15: Plan B NPV @ 12% ($M)', unit: '$M', expected: 3.69, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p10_f', label: '11-15: Plans A & B Crossover Rate', unit: '%', expected: 16.07, tolerance: 0.15, decimals: 2 },
+        { id: 'cb_p10_g', label: '11-21: 10-yr constant-annuity MIRR @ 8%', unit: '%', expected: 11.60, tolerance: 0.08, decimals: 2 },
+      ],
+      hints: [
+        '11-24i: Quadratic −0.8x^2 + 5x − 5 = 0 gives x = 1/(1+IRR) = 0.80 (IRR=25%) and 0.20 (IRR=400%). For MIRR: PV_Costs = 0.8 + 5/1.1^2 = $4.9322M; TV = 5(1.1) = $5.50M!',
+        '11-21: First recover PMT = 1,000 / PVIFA(16%, 10) = 1,000 / 4.83323 = $206.90 → TV = 206.90 × FVIFA(8%, 10) = $2,997.29 → (2,997.29/1,000)^(1/10) − 1.',
+      ],
+      manualFormula: 'MIRR_{24i} = (5.50 / 4.9322)^{0.5} − 1; PMT_{21} = 1,000 / PVIFA(16%, 10)',
+      solutionSteps: [
+        {
+          label: 'Part A (11-24i): Dual IRRs & Unambiguous MIRR Reject',
+          detail: 'NPV = −0.8 + 5/1.1 − 5/1.21 = −$0.3868M ≈ −$0.39M (REJECT!). Dual IRRs = 25% & 400%. MIRR = (5.50 / 4.93223)^0.5 − 1 = 5.60% (< 10% WACC!).',
+          formulaLatex: '\\text{NPV} = -\\$0.39\\text{M}, \\quad \\text{IRRs} = 25\\%,\\, 400\\%, \\quad \\text{MIRR} = 5.60\\%',
+        },
+        {
+          label: 'Parts B & C (11-15 & 11-21): Oil Timing Crossover & Reverse Annuity MIRR',
+          detail: '11-15: NPV_B = −12 + 2.1×PVIFA(12%,20) = $3.69M (> NPV_A = $0.86M); ΔCF(A−B) = [0, +12.3, −2.1×19] → r_cross = 16.07%. 11-21: PMT = $206.90 → TV = $2,997.29 → MIRR = 11.60%.',
+          formulaLatex: 'r_{\\text{cross}} = 16.07\\%, \\qquad \\text{MIRR}_{11\\text{-}21} = 11.60\\%',
+        },
+      ],
+    },
+    {
+      id: 'cb_p11',
+      title: 'Overton Clothes Full Comparison (12-14), Unequal Lives (12-17) & Utility Mitigation (11-9)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 & 12 · Problems 12-14, 12-17 & 11-9 (App. B Verified)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        'Part A (12-14 Overton Full): Repeatable knitting machines at WACC = 13%: Model 171-3 costs $171,000 and pays $85,000/yr for 3 years; Model 356-6 costs $356,000 and pays $102,400/yr for 6 years. Compute (1) 6-yr Replacement Chain NPV of 171-3 ($), (2) 6-yr NPV of winning Model 356-6 ($), and (3) Model 356-6’s EAA ($/yr).\nPart B (12-17): Repeatable mutually exclusive projects at WACC = 10%: Project X = [-$80,000, $40,000, $60,000, $70,000] (3 yrs) vs. Project Y = [-$75,000, $35,000, $35,000, $35,000, $35,000, $5,000] (5 yrs). Compute winning Project X’s (1) 1-cycle NPV ($) and (2) EAA ($/yr).\nPart C (11-9 Utility): At WACC = 17%, a plant costs $240M yielding $80M/yr × 5 yrs (or $280M yielding $84M/yr × 5 yrs with mitigation). Find NPV ($M) with mitigation.',
+      parts: [
+        { id: 'cb_p11_a', label: '12-14: Model 171-3 6-yr Chain NPV ($)', unit: '$', expected: 49957.09, tolerance: 50, decimals: 2 },
+        { id: 'cb_p11_b', label: '12-14: Model 356-6 6-yr NPV ($)', unit: '$', expected: 53349.10, tolerance: 50, decimals: 2 },
+        { id: 'cb_p11_c', label: '12-14: Model 356-6 winning EAA ($/yr)', unit: '$', expected: 13345.45, tolerance: 15, decimals: 2 },
+        { id: 'cb_p11_d', label: '12-17: Project X 3-yr NPV ($)', unit: '$', expected: 58542.45, tolerance: 50, decimals: 2 },
+        { id: 'cb_p11_e', label: '12-17: Project X winning EAA ($/yr)', unit: '$', expected: 23540.79, tolerance: 25, decimals: 2 },
+        { id: 'cb_p11_f', label: '11-9: Plant NPV with mitigation @ 17% ($M)', unit: '$M', expected: -11.25, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        '12-14: Model 171-3 1-cycle NPV = −171k + 85k×PVIFA(13%,3) = $29,507.28 → 6-yr Chain = 29,507.28(1 + 1/1.13^3) = $49,957.09 (< 356-6’s $53,349.10!).',
+        '12-17: NPV_X = $58,542.45 → EAA_X = 58,542.45 / PVIFA(10%, 3) = 58,542.45 / 2.48685 = $23,540.79 (beats Y’s EAA $10,301).',
+      ],
+      manualFormula: 'Chain_3→6 = NPV_3(1 + (1+r)^{-3}); EAA = NPV / PVIFA(r, n)',
+      solutionSteps: [
+        {
+          label: 'Part A (12-14): Overton Replacement Chain & EAA',
+          detail: '171-3 Chain NPV = $49,957.09 (EAA = $12,496.89). 356-6 NPV = −356k + 102.4k×PVIFA(13%,6) = $53,349.10 (EAA = $13,345.45, App. B exact match). Choose 356-6!',
+          formulaLatex: '\\text{NPV}_{356\\text{-}6} = \\$53,349.10, \\qquad \\text{EAA}_{356\\text{-}6} = \\$13,345.45',
+        },
+        {
+          label: 'Parts B & C (12-17 & 11-9): Project X EAA & Mitigation NPV Loss',
+          detail: '12-17: NPV_X = $58,542.45 ÷ 2.48685 = $23,540.79/yr. 11-9: Without mitigation NPV = +$15.95M (19.86% IRR), whereas with mitigation NPV drops to −$11.25M (15.24% < 17%).',
+          formulaLatex: '\\text{EAA}_X = \\$23,540.79, \\qquad \\text{NPV}_{11\\text{-}9,\\text{mitig}} = -\\$11.25\\text{M}',
+        },
+      ],
+    },
+    {
+      id: 'cb_p12',
+      title: 'High-WACC Regime Flip (11-17d/g) & Profile Sensitivity Matrix (11-6)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problems 11-17(d, g) & 11-6(a, b, c) Full',
+      difficulty: 'Challenge',
+      marks: 16,
+      prompt:
+        'Part A (11-17d/g Regime Flip): Re-evaluate Problem 11-17’s mutually exclusive investments (Project A = [-300, -387, -193, -100, 600, 600, 850, -180]; Project B = [-405, 134, 134, 134, 134, 134, 134, 0]) if WACC jumps from 11% to 18% (exceeding their 14.53% crossover!). Compute (1) NPV_A at 18% ($), (2) NPV_B at 18% ($), (3) MIRR_A at 18% (%), and (4) MIRR_B over 7 yrs at 18% (%).\nPart B (11-6 Full): Project A = [-$25M, $5M, $10M, $17M] and Project B = [-$20M, $10M, $9M, $6M] (crossover = 7.81%). Compute (1) NPV_A at 15% ($M) and (2) NPV_B at 15% ($M).',
+      parts: [
+        { id: 'cb_p12_a', label: '11-17d: Project A NPV @ 18% WACC ($)', unit: '$', expected: 2.66, tolerance: 0.3, decimals: 2 },
+        { id: 'cb_p12_b', label: '11-17d: Project B NPV @ 18% WACC ($)', unit: '$', expected: 63.68, tolerance: 0.3, decimals: 2 },
+        { id: 'cb_p12_c', label: '11-17g: Project A MIRR @ 18% WACC', unit: '%', expected: 18.05, tolerance: 0.1, decimals: 2 },
+        { id: 'cb_p12_d', label: '11-17g: Project B 7-yr MIRR @ 18% WACC', unit: '%', expected: 20.49, tolerance: 0.1, decimals: 2 },
+        { id: 'cb_p12_e', label: '11-6a: Project A NPV @ 15% ($M)', unit: '$M', expected: -1.91, tolerance: 0.05, decimals: 2 },
+        { id: 'cb_p12_f', label: '11-6a: Project B NPV @ 15% ($M)', unit: '$M', expected: -0.55, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        '11-17 at 18%: Notice how long-dated Project A collapses from $240.64 (at 11%) down to $2.66 (at 18%), so Project B ($63.68) takes the lead!',
+        '11-17g: At 18%, PV_Costs_A = $843.25, TV_A = $2,693.10; PV_Costs_B = $405, TV_B (t=7) = $1,492.42.',
+      ],
+      manualFormula: 'Long-term CFs suffer steeper PV drop as WACC rises above crossover',
+      solutionSteps: [
+        {
+          label: 'Part A (11-17d/g): Ranking Reversal at 18% WACC',
+          detail: 'At 18% (> 14.53% crossover), NPV_B = $63.68 > NPV_A = $2.66 (B wins!). MIRR_A = (2,693.10/843.25)^(1/7) − 1 = 18.05%; MIRR_B = (1,492.42/405)^(1/7) − 1 = 20.49%.',
+          formulaLatex: '\\text{NPV}_B(18\\%) = \\$63.68 > \\text{NPV}_A = \\$2.66',
+        },
+        {
+          label: 'Part B (11-6a): Reject Both Above IRR',
+          detail: 'At 15% (> IRR_A 11.10% and > IRR_B 13.18%), both NPVs turn negative: NPV_A = −$1.91M, NPV_B = −$0.55M (App. B exact match). Reject both!',
+          formulaLatex: '\\text{NPV}_A = -\\$1.91\\text{M}, \\quad \\text{NPV}_B = -\\$0.55\\text{M}',
         },
       ],
     },

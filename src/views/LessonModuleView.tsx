@@ -43,6 +43,10 @@ export function LessonModuleView({
   const { progress, toggleLessonComplete, recordTaskPass } = useProgress();
   const [showSimulator, setShowSimulator] = useState(false);
   const [showCapstones, setShowCapstones] = useState(true);
+  const [filtersByModule, setFiltersByModule] = useState<
+    Record<string, 'All' | 'Challenge' | 'Exam Level' | 'Core'>
+  >({});
+  const difficultyFilter = filtersByModule[content.id] ?? 'All';
   const [openWalkthroughs, setOpenWalkthroughs] = useState<Record<string, boolean>>({});
 
   const meta = MODULES_META.find((m) => m.id === content.id);
@@ -399,15 +403,50 @@ export function LessonModuleView({
         </div>
 
         {showCapstones && (
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            {content.practiceProblems.map((prob) => (
-              <NumericalPracticeCard
-                key={prob.id}
-                {...prob}
-                bestScore={progress.passedTasks[prob.id]}
-                onPassScore={recordTaskPass}
-              />
-            ))}
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {(['All', 'Challenge', 'Exam Level', 'Core'] as const).map((tier) => {
+                const count =
+                  tier === 'All'
+                    ? content.practiceProblems.length
+                    : content.practiceProblems.filter((p) => p.difficulty === tier).length;
+                const active = difficultyFilter === tier;
+                return (
+                  <button
+                    key={tier}
+                    type="button"
+                    onClick={() =>
+                      setFiltersByModule((prev) => ({ ...prev, [content.id]: tier }))
+                    }
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                      active
+                        ? tier === 'Challenge'
+                          ? 'bg-rose-600 border-rose-600 text-white'
+                          : 'bg-slate-900 dark:bg-zinc-100 border-slate-900 dark:border-zinc-100 text-white dark:text-zinc-900'
+                        : 'bg-white dark:bg-[#111520] border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700'
+                    }`}
+                  >
+                    {tier === 'Challenge' ? 'Hard / Challenge' : tier} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              {content.practiceProblems
+                .filter(
+                  (prob) =>
+                    difficultyFilter === 'All' || prob.difficulty === difficultyFilter
+                )
+                .map((prob) => (
+                  <NumericalPracticeCard
+                    key={prob.id}
+                    {...prob}
+                    bestScore={progress.passedTasks[prob.id]}
+                    onPassScore={recordTaskPass}
+                  />
+                ))}
+            </div>
           </div>
         )}
       </section>

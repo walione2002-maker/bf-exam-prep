@@ -64,6 +64,16 @@ export function MockFinalsView({ onOpenFormulaLab }: MockFinalsViewProps) {
                       3-HR CORE
                     </span>
                   )}
+                  {m.id === 'mock-5-expected-core' && (
+                    <span className="px-1.5 py-0.2 rounded bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 font-mono text-[10px]">
+                      EXPECTED A
+                    </span>
+                  )}
+                  {m.id === 'mock-6-expected-hard' && (
+                    <span className="px-1.5 py-0.2 rounded bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 font-mono text-[10px]">
+                      EXPECTED B · HARD
+                    </span>
+                  )}
                   {score !== undefined && (
                     <span className="px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono text-[10px]">
                       {score}%
@@ -87,7 +97,7 @@ export function MockFinalsView({ onOpenFormulaLab }: MockFinalsViewProps) {
             <BookOpenCheck className="w-4 h-4" />
             <span>Open Formula Lab</span>
           </button>
-          <ExamTimer initialSeconds={exam.durationMinutes * 60} />
+          <ExamTimer key={exam.id} initialSeconds={exam.durationMinutes * 60} />
         </div>
       </div>
 

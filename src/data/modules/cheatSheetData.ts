@@ -6,6 +6,82 @@ export interface ManualGuideRow {
   trapToWatch: string;
 }
 
+export interface InterrelatedFormulaTwin {
+  id: string;
+  title: string;
+  chapters: string;
+  memoryTrick: string;
+  latex: string;
+  whyIdentical: string;
+}
+
+export const INTERRELATED_FORMULA_TWINS: InterrelatedFormulaTwin[] = [
+  {
+    id: 'twin-lump',
+    title: 'Lump Sum FV ↔ PV (Just Flip +N to −N)',
+    chapters: 'Ch 5',
+    memoryTrick: 'Memorize FV = PV(1 + I)^N → flip exponent +N to −N to get PV!',
+    latex: 'FV_N = PV(1 + I)^{+N} \\quad\\Longleftrightarrow\\quad PV = FV_N(1 + I)^{-N} = \\frac{FV_N}{(1 + I)^N}',
+    whyIdentical: 'Solving the exact same base power for I gives (FV/PV)^(1/N) − 1, and for N gives ln(FV/PV)/ln(1 + I).',
+  },
+  {
+    id: 'twin-annuity',
+    title: 'Annuity FVA ↔ PVA (Friend’s −N Twin & FVA / (1+I)^N)',
+    chapters: 'Ch 5',
+    memoryTrick: 'Take FVA, swap +N → −N (with −I on bottom, or flip numerator to 1 − (1+I)^−N), OR divide FVA by (1+I)^N!',
+    latex: 'FVA_N = PMT\\left[\\frac{(1+I)^{+N}-1}{+I}\\right] \\;\\Longleftrightarrow\\; PVA_N = PMT\\left[\\frac{(1+I)^{-N}-1}{-I}\\right] = PMT\\left[\\frac{1-(1+I)^{-N}}{I}\\right] = \\frac{FVA_N}{(1+I)^N}',
+    whyIdentical: 'Factoring (1+I)^−N out of [(1+I)^N − 1]/I turns it directly into [1 − (1+I)^−N]/I — zero difference in answer!',
+  },
+  {
+    id: 'twin-due-perp',
+    title: 'Ordinary ↔ Annuity Due ↔ Perpetuity (×(1+I) & N → ∞)',
+    chapters: 'Ch 5 → Ch 9',
+    memoryTrick: 'Add (1+I) for Beginning-of-Period (Due); let N → ∞ to erase (1+I)^−N into Perpetuity PMT / I!',
+    latex: 'PVA_{\\text{due}} = PVA_{\\text{ord}}(1+I), \\quad FVA_{\\text{due}} = FVA_{\\text{ord}}(1+I), \\quad \\lim_{N\\to\\infty} PVA_{\\text{ord}} = \\frac{PMT}{I}',
+    whyIdentical: 'Every Due payment shifts 1 period left (+I% extra value). Infinite N makes (1+I)^−∞ = 0, leaving PMT/I.',
+  },
+  {
+    id: 'twin-pmt-eaa',
+    title: 'Loan PMT ↔ Remaining Balance ↔ Capital Budgeting EAA',
+    chapters: 'Ch 5 ↔ Ch 12-7',
+    memoryTrick: 'Divide ANY lump sum or NPV by PVIFA(r, n) = [1 − (1+r)^−n]/r to spread it into equal annual payments!',
+    latex: 'PMT = \\frac{\\text{Loan}}{\\text{PVIFA}(I, N)}, \\qquad \\text{Bal}_t = PMT\\times\\text{PVIFA}(I, N-t), \\qquad \\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\text{PVIFA}(\\text{WACC}, n)}',
+    whyIdentical: 'Amortized loan payments and EAA are the exact same equation converting a Year-0 PV into an n-year level annuity.',
+  },
+  {
+    id: 'twin-gordon-family',
+    title: 'One Perpetuity Fraction → Preferred, Gordon Stock, HV_N & DCF r_s',
+    chapters: 'Ch 5, 9 & 10',
+    memoryTrick: 'One master equation CF_1 / (r − g) powers Preferred (g = 0), Common P_0, Horizon HV_N, AND WACC r_s!',
+    latex: '\\frac{D_p}{r_p - 0} \\;\\Big|\\; \\hat{P}_0 = \\frac{D_1}{r_s - g} \\;\\Big|\\; HV_N = \\frac{FCF_{N+1}}{\\text{WACC} - g_{FCF}} \\;\\Longleftrightarrow\\; r_s = \\frac{D_1}{P_0} + g',
+    whyIdentical: 'Swap g = 0 for preferred, shift 0 → N for Horizon Value, swap D → FCF for corporate V_op, or isolate r_s for WACC!',
+  },
+  {
+    id: 'twin-flotation',
+    title: 'Flotation Cost Twin (Just Swap P → P(1 − F) Everywhere)',
+    chapters: 'Ch 10',
+    memoryTrick: 'Never change g or (1 − T): simply reduce issuing price P by underwriting fee fraction (1 − F)!',
+    latex: 'r_p = \\frac{D_p}{P_p} \\to \\frac{D_p}{P_p(1-F)} \\qquad\\Big|\\qquad r_s = \\frac{D_1}{P_0} + g \\to r_e = \\frac{D_1}{P_0(1-F)} + g',
+    whyIdentical: 'Net proceeds per share equal P(1 − F); investors still expect the exact same dividends D_1 and growth g.',
+  },
+  {
+    id: 'twin-eff-cagr-mirr',
+    title: 'Rate Power Twins: Lump-Sum CAGR ↔ MIRR & APR ↔ EFF%',
+    chapters: 'Ch 5 ↔ Ch 11',
+    memoryTrick: 'MIRR is literally Ch 5 CAGR [(FV/PV)^(1/N) − 1]! APR ↔ EFF% simply swaps +M ↔ 1/M!',
+    latex: '\\text{MIRR} = \\left(\\frac{TV}{PV_{\\text{Costs}}}\\right)^{1/N} - 1 \\;\\equiv\\; I = \\left(\\frac{FV_N}{PV}\\right)^{1/N} - 1 \\qquad\\Big|\\qquad \\text{EFF\\%} = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^{M}-1 \\;\\Leftrightarrow\\; I_{\\text{NOM}} = M\\left[(1+\\text{EFF\\%})^{1/M}-1\\right]',
+    whyIdentical: 'Both CAGR and MIRR find the single compound rate linking a Year-0 PV to a Year-N FV.',
+  },
+  {
+    id: 'twin-risk-eva',
+    title: 'Linear Risk Sums (r̂_p ↔ b_p) & Profit Twins (EVA ↔ ROIC & FCF)',
+    chapters: 'Ch 3, 4 & 8',
+    memoryTrick: 'Expectations & Betas use Σ w_i x_i; EVA = (ROIC − WACC) × Capital; ROE = ROA × Equity Multiplier!',
+    latex: '\\hat{r}_p = \\sum w_i\\hat{r}_i \\;\\leftrightarrow\\; b_p = \\sum w_i b_i \\qquad\\Big|\\qquad \\text{EVA} = (\\text{ROIC} - \\text{WACC})\\times\\text{Capital}',
+    whyIdentical: 'Since NOPAT = ROIC × Capital, NOPAT − Capital×WACC factors cleanly into (ROIC − WACC) × Capital.',
+  },
+];
+
 export const MANUAL_SOLVING_ROWS: ManualGuideRow[] = [
   {
     topic: 'Lump Sums (FV, PV, I, N)',
@@ -14,8 +90,8 @@ export const MANUAL_SOLVING_ROWS: ManualGuideRow[] = [
   },
   {
     topic: 'Annuities (Ordinary vs. Due)',
-    manualMethod: 'PVIFA = [1 - (1+I)^(-N)] / I  |  FVIFA = [(1+I)^N - 1] / I  |  If start-of-period (Due): multiply by (1+I)',
-    trapToWatch: 'Always verify whether payments occur at END (t=1..N) or START (t=0..N-1) before solving!',
+    manualMethod: 'FVIFA = [(1+I)^N − 1]/I  |  PVIFA (−N Twin) = [(1+I)^(-N) − 1]/(−I) = [1 − (1+I)^(-N)]/I = FVIFA/(1+I)^N  |  Due: × (1+I)',
+    trapToWatch: 'Same FV formula! Flip +N to −N with −I (or write 1 − (1+I)^−N), or divide FVA by (1+I)^N. Check END (t=1..N) vs START (t=0..N-1)!',
   },
   {
     topic: 'Nonannual Compounding & EFF%',
@@ -53,10 +129,10 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     description:
       'Lump sums, ordinary vs. start-of-period annuities, perpetuities, EFF% (EAR) vs. APR, loan amortization, and growing/inflation streams.',
     formulas: [
-      { label: 'Single Payment & Inverse Forms', latex: 'FV_N = PV(1+I)^N \\qquad PV = \\frac{FV_N}{(1+I)^N} \\qquad I = \\left(\\frac{FV_N}{PV}\\right)^{1/N}-1 \\qquad N = \\frac{\\ln(FV_N/PV)}{\\ln(1+I)}' },
-      { label: 'Ordinary Annuity (Period-End)', latex: 'PVA_N = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right], \\quad FVA_N = PMT\\left[\\frac{(1+I)^N - 1}{I}\\right]' },
-      { label: 'Annuity Due & Perpetuity', latex: 'PVA_{\\text{due}} = PVA_{\\text{ord}}(1+I), \\quad FVA_{\\text{due}} = FVA_{\\text{ord}}(1+I), \\quad PV_{\\text{Perp}} = \\frac{PMT}{I}' },
-      { label: 'Nonannual & EFF%', latex: 'FV_N = PV\\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^{MN}, \\quad \\text{EFF\\%} = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^M - 1, \\quad r_{\\text{real}} = \\frac{1+I}{1+g}-1' },
+      { label: 'Single Payment (+N ↔ −N) & Inverse Forms', latex: 'FV_N = PV(1+I)^{+N} \\quad\\Longleftrightarrow\\quad PV = FV_N(1+I)^{-N} \\qquad I = \\left(\\frac{FV_N}{PV}\\right)^{1/N}-1 \\qquad N = \\frac{\\ln(FV_N/PV)}{\\ln(1+I)}' },
+      { label: 'Ordinary Annuity (−N Mirror Twin & PV = FV/(1+I)^N)', latex: 'FVA_N = PMT\\left[\\frac{(1+I)^{+N} - 1}{+I}\\right] \\;\\Longleftrightarrow\\; PVA_N = PMT\\left[\\frac{(1+I)^{-N} - 1}{-I}\\right] = PMT\\left[\\frac{1 - (1+I)^{-N}}{I}\\right] = \\frac{FVA_N}{(1+I)^N}' },
+      { label: 'Annuity Due & Perpetuity (N → ∞ Limit)', latex: 'PVA_{\\text{due}} = PVA_{\\text{ord}}(1+I), \\quad FVA_{\\text{due}} = FVA_{\\text{ord}}(1+I), \\quad PV_{\\text{Perp}} = \\lim_{N\\to\\infty} PVA_{\\text{ord}} = \\frac{PMT}{I}' },
+      { label: 'APR ↔ EFF% (+M ↔ 1/M Inverse) & Real Rate', latex: '\\text{EFF\\%} = \\left(1+\\frac{I_{\\text{NOM}}}{M}\\right)^M - 1 \\;\\Longleftrightarrow\\; I_{\\text{NOM}} = M\\left[(1+\\text{EFF\\%})^{1/M}-1\\right], \\quad r_{\\text{real}} = \\frac{1+I}{1+g}-1' },
     ],
     formulaLabPage: {
       chapterPage: 1,
@@ -126,7 +202,7 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     formulas: [
       { label: 'NPV & Manual IRR Interpolation', latex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1+r)^t}, \\quad \\text{IRR} \\approx r_1 + \\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}(r_2 - r_1)' },
       { label: 'MIRR & Payback Equations', latex: '\\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+r)^{N-t}}{\\sum |COF_t|/(1+r)^t}\\right)^{1/N} - 1, \\quad \\text{PB} = k + \\frac{\\text{Unrecovered}}{CF_{k+1}}' },
-      { label: 'Ch 12-7 EAA & Replacement Chain', latex: '\\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]}, \\quad \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k}' },
+      { label: 'Ch 12-7 EAA (= Ch 5 Loan PMT) & Replacement Chain', latex: '\\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{1-(1+r)^{-N}}{r}\\right]} = \\frac{\\text{NPV}}{\\left[\\frac{(1+r)^{-N}-1}{-r}\\right]}, \\quad \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k}' },
     ],
     formulaLabPage: {
       chapterPage: 5,
