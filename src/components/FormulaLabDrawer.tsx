@@ -201,7 +201,7 @@ export function FormulaLabDrawer({
                       </div>
 
                       <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/80 dark:border-zinc-800 overflow-x-auto">
-                        <MathBlock latex={item.latex} display />
+                        <MathBlock latex={item.latex} display showQuickTips={false} />
                       </div>
 
                       {item.variables.length > 0 && (

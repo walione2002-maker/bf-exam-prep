@@ -84,13 +84,58 @@ export const riskReturnData: ModuleSectionContent = {
         'In 15e Table 8.1, Martin Products and U.S. Water both have a 10% expected return r̂ = Sum(P_i × r_i). Yet in a weak economy Martin loses -60% while U.S. Water still earns +5%! Expected return alone cannot separate safe from reckless investments.',
         'Standard deviation σ measures how tightly outcomes cluster around r̂: Martin has σ = 54.22%, while U.S. Water has σ = 3.87%. When two stocks also have different expected returns, use two standardized tie-breakers: Coefficient of Variation (CV = σ / r̂, where LOWER is better) and Sharpe Ratio ((Return - r_RF) / σ, where HIGHER is better!).',
       ],
-      formulaLatex: '\\hat{r} = \\sum_{i=1}^N P_i r_i \\qquad \\sigma = \\sqrt{\\sum_{i=1}^N (r_i - \\hat{r})^2 P_i} \\qquad CV = \\frac{\\sigma}{\\hat{r}} \\qquad \\text{Sharpe} = \\frac{\\text{Return} - r_{RF}}{\\sigma}',
+      formulaLatex: '\\hat{r} = \\sum_{i=1}^N P_i r_i \\qquad \\sigma = \\sqrt{\\sum_{i=1}^N (r_i - \\hat{r})^2 P_i} \\qquad CV = \\frac{\\sigma}{\\hat{r}} \\qquad \\text{Sharpe} = \\frac{\\hat{r} - r_{RF}}{\\sigma}',
       formulaNote: 'Brigham & Houston 15e Equations 8.1, 8.2, 8.3 & Sec. 8-2D Appendix C',
       symbolLegend: [
-        { symbol: 'P_i', meaning: 'Probability of economic demand state i (weights sum to 1.00)' },
-        { symbol: 'σ (SD)', meaning: 'Standard Deviation — total standalone volatility around expected return' },
-        { symbol: 'CV', meaning: 'Coefficient of Variation = Standard deviation ÷ expected return (risk per unit of return; lower is better)' },
-        { symbol: 'Sharpe', meaning: 'Sharpe Ratio = Excess return over risk-free rate (r_RF) ÷ Standard Deviation (higher is better)' },
+        {
+          symbol: 'r̂',
+          fullForm: 'Expected Rate of Return',
+          meaning: 'Probability-weighted average return expected for a single asset across all future economic states (called "r-hat").',
+          formula: 'r̂ = Σ P_i · r_i',
+        },
+        {
+          symbol: 'r_i',
+          fullForm: 'Return in Economic State i',
+          meaning: 'Specific percentage return the stock earns if economic scenario i (e.g., Strong, Normal, Weak) occurs.',
+        },
+        {
+          symbol: 'P_i',
+          fullForm: 'Probability of Economic State i',
+          meaning: 'Likelihood of state i occurring (decimal weights across all N states must sum to 1.00).',
+        },
+        {
+          symbol: 'N',
+          fullForm: 'Number of Possible States',
+          meaning: 'Total count of economic scenarios in the probability distribution (do NOT subtract 1 when probabilities P_i are given).',
+        },
+        {
+          symbol: 'σ (SD)',
+          fullForm: 'Standard Deviation',
+          meaning: 'Greek letter sigma — measures standalone volatility (how widely state returns r_i scatter around r̂).',
+          formula: 'σ = √[Σ P_i(r_i − r̂)²]',
+        },
+        {
+          symbol: 'σ²',
+          fullForm: 'Variance',
+          meaning: 'Probability-weighted average of squared deviations from r̂ (in %² units); take √σ² to get standard deviation σ in %.',
+        },
+        {
+          symbol: 'CV',
+          fullForm: 'Coefficient of Variation',
+          meaning: 'Standalone risk per unit of expected return — lets you compare stocks with different r̂ (lower CV is better).',
+          formula: 'CV = σ / r̂',
+        },
+        {
+          symbol: 'r_RF',
+          fullForm: 'Risk-Free Rate',
+          meaning: 'Baseline yield on a default-free government Treasury security used as the hurdle inside the Sharpe Ratio.',
+        },
+        {
+          symbol: 'Sharpe',
+          fullForm: 'Sharpe Ratio',
+          meaning: 'Excess expected return earned above r_RF per unit of total risk σ (higher Sharpe Ratio is better).',
+          formula: 'Sharpe = (r̂ − r_RF) / σ',
+        },
       ],
       deepExplanation: [
         'For Martin Products vs. U.S. Water assuming r_RF = 4% (Sec. 8-2D): U.S. Water’s CV is 3.87/10 = 0.39 and Sharpe Ratio is (10% - 4%)/3.87% = 1.55. Martin’s CV is 54.22/10 = 5.42 and Sharpe Ratio is (10% - 4%)/54.22% = 0.11. Both criteria agree: U.S. Water dominates on a stand-alone risk-adjusted basis!',
@@ -148,7 +193,7 @@ export const riskReturnData: ModuleSectionContent = {
             'Stock A, because it earned 1.3% of excess return per 1% of standard deviation vs. 0.8% for Stock B',
             'Stock B, because a lower Sharpe ratio always indicates lower risk',
             'They performed identically if both had the same variance',
-            'Neither can be compared without knowing Market Beta',
+            'Neither can be compared without knowing the dollar price per share',
           ],
           correctIndex: 0,
           explanation:
@@ -230,9 +275,49 @@ export const riskReturnData: ModuleSectionContent = {
       formulaLatex: '\\bar{r}_{\\text{Avg}} = \\frac{1}{N}\\sum_{t=1}^N r_t \\qquad \\text{Est. } \\sigma = \\sqrt{\\frac{\\sum_{t=1}^N (r_t - \\bar{r}_{\\text{Avg}})^2}{N - 1}} \\qquad r_t = \\frac{P_t - P_{t-1} + D_t}{P_{t-1}}',
       formulaNote: 'Brigham & Houston 15e Eq. 8.2a & Table 8.3 Historical Sample Standard Deviation',
       symbolLegend: [
-        { symbol: 'N', meaning: 'Number of observed historical return periods (denominator is N − 1!)' },
-        { symbol: 'r_Avg', meaning: 'Arithmetic mean of the N historical annual returns' },
-        { symbol: 'Est. σ', meaning: 'Sample standard deviation estimating future volatility' },
+        {
+          symbol: 'r_t',
+          fullForm: 'Realized Return in Period t',
+          meaning: 'Actual historical return earned in year t from price appreciation plus cash dividend: (P_t − P_{t−1} + D_t) / P_{t−1}.',
+        },
+        {
+          symbol: 'P_t, P_{t-1}',
+          fullForm: 'Ending & Beginning Stock Prices',
+          meaning: 'Stock price at the end of year t (P_t) and at the end of the prior year (P_{t−1}).',
+        },
+        {
+          symbol: 'D_t',
+          fullForm: 'Annual Dividend Paid in Year t',
+          meaning: 'Cash dividend per share received during year t, added to price gain when computing total realized return r_t.',
+        },
+        {
+          symbol: 'N & (N − 1)',
+          fullForm: 'Historical Sample Size & Degrees of Freedom',
+          meaning: 'N is the number of observed past years. Sample variance divides by (N − 1) — NOT N — to match Excel STDEV.',
+        },
+        {
+          symbol: 'r_Avg (r̄)',
+          fullForm: 'Historical Arithmetic Average Return',
+          meaning: 'Simple average of N past realized returns (called "r-bar"): the historical counterpart to Topic 01’s forward-looking r̂.',
+          formula: 'r̄ = (1 / N) Σ r_t',
+        },
+        {
+          symbol: 'Est. σ',
+          fullForm: 'Estimated Sample Standard Deviation',
+          meaning: 'Volatility estimated from past calendar returns using (N − 1) in the denominator (Eq. 8.2a).',
+          formula: 'Est. σ = √[Σ(r_t − r̄)² / (N − 1)]',
+        },
+        {
+          symbol: 'r̄_p, Est. σ_p, CV_p',
+          fullForm: 'Historical Portfolio Average, Sample SD & CV',
+          meaning: 'Same historical formulas applied to a portfolio’s annual realized returns r_{p,t} (e.g., 50% Stock A + 50% Stock B each year).',
+          formula: 'CV_p = Est. σ_p / r̄_p',
+        },
+        {
+          symbol: 'r_RF & Sharpe',
+          fullForm: 'Risk-Free Rate & Historical Sharpe Ratio',
+          meaning: 'Excess historical average return above r_RF divided by sample Est. σ: (r̄ − r_RF) / Est. σ.',
+        },
       ],
       deepExplanation: [
         'Trace Problem 8-20 Step-by-Step: Stock A has 5 past returns [-18.0%, 33.0%, 15.0%, -0.5%, 27.0%]. Sum = 56.5% → Average = 56.5% / 5 = 11.30%.',
@@ -364,9 +449,48 @@ export const riskReturnData: ModuleSectionContent = {
       formulaLatex: '\\hat{r}_p = \\sum_{i=1}^N w_i \\hat{r}_i \\qquad \\sigma_p = \\sqrt{w_1^2\\sigma_1^2 + w_2^2\\sigma_2^2 + 2w_1w_2\\rho_{12}\\sigma_1\\sigma_2}',
       formulaNote: 'Brigham & Houston 15e Eq. 8.4 & Sec. 8-3B Correlation Diversification Principle',
       symbolLegend: [
-        { symbol: 'w_i', meaning: 'Fraction of total portfolio dollars in asset i' },
-        { symbol: 'ρ_12', meaning: 'Correlation coefficient in [-1.0, +1.0]' },
-        { symbol: 'Market Risk', meaning: 'Residual risk remaining (~20% σ) after adding 40–50 stocks' },
+        {
+          symbol: 'r̂_p',
+          fullForm: 'Portfolio Expected Return',
+          meaning: 'Weighted average of the expected returns of all assets held in the portfolio (extends Topic 01’s single-stock r̂ to N assets).',
+          formula: 'r̂_p = Σ w_i · r̂_i',
+        },
+        {
+          symbol: 'r̂_i',
+          fullForm: 'Expected Return of Asset i',
+          meaning: 'Standalone expected return of individual stock i inside the portfolio.',
+        },
+        {
+          symbol: 'w_i (w_1, w_2)',
+          fullForm: 'Portfolio Weight of Asset i',
+          meaning: 'Fraction of total portfolio dollars invested in stock i (weights across all assets sum to 1.00, e.g., 0.50 and 0.50).',
+        },
+        {
+          symbol: 'N',
+          fullForm: 'Number of Assets in Portfolio',
+          meaning: 'Total number of different stocks combined in the portfolio (around N = 40–50 stocks removes diversifiable risk).',
+        },
+        {
+          symbol: 'σ_p',
+          fullForm: 'Portfolio Standard Deviation',
+          meaning: 'Total volatility of the combined portfolio. Unlike r̂_p, σ_p is NOT a simple weighted average — it drops below w_1σ_1 + w_2σ_2 whenever ρ_12 < +1.0.',
+          formula: 'σ_p = √[w_1²σ_1² + w_2²σ_2² + 2w_1w_2ρ_12σ_1σ_2]',
+        },
+        {
+          symbol: 'σ_1, σ_2',
+          fullForm: 'Standalone Standard Deviations of Stocks 1 & 2',
+          meaning: 'Individual standalone volatilities (from Topics 01–02) of the two stocks before combining them.',
+        },
+        {
+          symbol: 'ρ_12 (rho)',
+          fullForm: 'Correlation Coefficient Between Assets 1 & 2',
+          meaning: 'Greek letter rho (ρ), ranging from −1.0 to +1.0, measuring how tightly two stocks move together (+1.0 = no diversification; −1.0 = maximum risk cancellation).',
+        },
+        {
+          symbol: 'σ_M',
+          fullForm: 'Market Risk Floor (Non-Diversifiable SD)',
+          meaning: 'Residual macroeconomic volatility (~20%) that cannot be diversified away even by holding 40–50 random stocks.',
+        },
       ],
       deepExplanation: [
         'Trace 15e Chapter 8 ST-2 carefully: Stock A and Stock B over 2013–2017 have Est. σ_A = 25.84% and Est. σ_B = 23.15%. Combining them 50/50 cuts portfolio SD to 22.96%—only a small drop because their correlation ρ = +0.76 is strongly positive.',
@@ -428,67 +552,67 @@ export const riskReturnData: ModuleSectionContent = {
         mcq: {
           id: 'rr_c3_mcq',
           question:
-            'Portfolio P invests 50% in Stock A (σ = 25%, b = 1.2) and 50% in Stock B (σ = 35%, b = 0.8), with correlation ρ = +0.40 (15e Sec. 8-3 Quick Question). Which two facts are true?',
+            'Portfolio P invests 50% in Stock A (σ_A = 25%, r̂_A = 10%) and 50% in Stock B (σ_B = 35%, r̂_B = 14%), with correlation ρ_12 = +0.40 (15e Sec. 8-3 Quick Question). Which statement about Portfolio P is strictly true?',
           options: [
-            'σ_p is strictly LESS than 30%, while b_p equals exactly 1.0 (Stock A is riskier to a diversified investor)',
-            'σ_p equals 30% and b_p is less than 1.0',
-            'σ_p exceeds 30% and Stock B is riskier to a diversified investor',
-            'Diversification eliminates all risk regardless of correlation',
+            'r̂_p equals exactly 12.0%, while σ_p is strictly LESS than 30.0% because ρ_12 < +1.0 diversifies risk',
+            'Both r̂_p = 12.0% and σ_p = 30.0% equal simple 50/50 weighted averages',
+            'σ_p is greater than 30.0% whenever correlation is positive (+0.40)',
+            'Diversification eliminates all portfolio risk down to 0% whenever ρ_12 < +1.0',
           ],
           correctIndex: 0,
           explanation:
-            'Because ρ = 0.40 < +1.0, diversification reduces σ_p strictly below 0.5(25%) + 0.5(35%) = 30% (25.25% exact). Meanwhile, portfolio beta is linear: 0.5(1.2) + 0.5(0.8) = 1.0, making Stock A (b=1.2) riskier to diversified holders.',
+            'Portfolio expected return is linear: r̂_p = 0.5(10%) + 0.5(14%) = 12.0%. Because ρ_12 = +0.40 < +1.0, imperfect co-movement cuts portfolio standard deviation σ_p strictly below the 30.0% weighted average (exact σ_p = 25.25%).',
         },
         numerical: {
           id: 'rr_c3_num',
-          title: 'Two-Asset σ_p & Problem 8-13 · Equal-Weighted 3-Stock Fund P',
-          sourceRef: '15e Sec. 8-3 & Problem 8-13',
+          title: 'Sec. 8-3 Quick Q · Two-Asset Portfolio Return (r̂_p), σ_p & Correlation Extremes',
+          sourceRef: '15e Sec. 8-3A & 8-3B (Two-Asset Diversification)',
           difficulty: 'Exam Level',
           marks: 7,
           prompt:
-            'Part A (Sec. 8-3 Quick Question): Portfolio P invests 50% in Stock A (σ_A = 25%) and 50% in Stock B (σ_B = 35%), with correlation coefficient ρ = +0.40. Compute the exact portfolio standard deviation σ_p (%).\n\n8-13 CAPM, PORTFOLIO RISK, AND RETURN: Consider the following information for Stocks A, B, and C. The returns on the three stocks are positively correlated, but they are not perfectly correlated. (That is, each of the correlation coefficients is between 0 and 1.)\n• Stock A: Expected Return = 9.55%, Standard Deviation = 15%, Beta = 0.9\n• Stock B: Expected Return = 10.45%, Standard Deviation = 15%, Beta = 1.1\n• Stock C: Expected Return = 12.70%, Standard Deviation = 15%, Beta = 1.6\nFund P has one-third of its funds invested in each of the three stocks. The risk-free rate is 5.5%, and the market is in equilibrium. (That is, required returns equal expected returns.)\na. What is the market risk premium (r_M - r_RF)?\nb. What is the beta of Fund P?\nc. What is the required return of Fund P?\nd. Would you expect the standard deviation of Fund P to be less than 15%, equal to 15%, or greater than 15%? Explain.',
+            'Portfolio P invests 50% (w_1 = 0.50) in Stock A (r̂_1 = 10%, σ_1 = 25%) and 50% (w_2 = 0.50) in Stock B (r̂_2 = 14%, σ_2 = 35%).\n\na. Calculate the portfolio expected return r̂_p (%).\nb. If the correlation coefficient between Stock A and Stock B is ρ_12 = +0.40, calculate the exact portfolio standard deviation σ_p (%).\nc. What would σ_p (%) be if the two stocks had perfect positive correlation (ρ_12 = +1.0)?\nd. What would σ_p (%) be if the two stocks had perfect negative correlation (ρ_12 = −1.0)?',
           parts: [
-            { id: 'sigp', label: 'A. Two-asset portfolio σ_p (%)', unit: '%', expected: 25.25, tolerance: 0.1, decimals: 2 },
-            { id: 'rpm', label: 'B1. Implied Market Risk Premium RP_M (%)', unit: '%', expected: 4.5, tolerance: 0.05, decimals: 2 },
-            { id: 'bp13', label: 'B2. Fund P Beta (b_p)', unit: '', expected: 1.2, tolerance: 0.02, decimals: 2 },
-            { id: 'rp13', label: 'B3. Fund P required return (%)', unit: '%', expected: 10.9, tolerance: 0.05, decimals: 2 },
+            { id: 'rp', label: 'a. Portfolio expected return r̂_p (%)', unit: '%', expected: 12.0, tolerance: 0.05, decimals: 2 },
+            { id: 'sigp', label: 'b. Portfolio σ_p at ρ = +0.40 (%)', unit: '%', expected: 25.25, tolerance: 0.1, decimals: 2 },
+            { id: 'sigpos', label: 'c. Portfolio σ_p at ρ = +1.0 (%)', unit: '%', expected: 30.0, tolerance: 0.05, decimals: 2 },
+            { id: 'signeg', label: 'd. Portfolio σ_p at ρ = −1.0 (%)', unit: '%', expected: 5.0, tolerance: 0.05, decimals: 2 },
           ],
           hints: [
-            'Part A: Var_p = 0.25(625) + 0.25(1225) + 2(0.5)(0.5)(0.4)(25)(35) = 156.25 + 306.25 + 175 = 637.50 → sqrt.',
-            'Part B: Plug Stock A into SML: 9.55% = 5.5% + 0.9(RP_M) → RP_M = 4.5%.',
+            'Part a: r̂_p = 0.50(10%) + 0.50(14%). Part b: Var_p = 0.25(625) + 0.25(1,225) + 2(0.5)(0.5)(0.40)(25)(35) = 637.50 → √637.50.',
+            'At ρ = +1.0, σ_p = w_1σ_1 + w_2σ_2 (no diversification); at ρ = −1.0, σ_p = |w_1σ_1 − w_2σ_2|.',
           ],
           solutionSteps: [
             {
-              label: 'A. Two-Asset Portfolio Standard Deviation σ_p',
+              label: 'a. Portfolio Expected Return r̂_p',
               detail:
-                'Plug w_A = 0.50, w_B = 0.50, σ_A = 25%, σ_B = 35%, ρ = +0.40 into the two-asset variance formula: Var_p = (0.5)²(25)² + (0.5)²(35)² + 2(0.5)(0.5)(0.40)(25)(35) = 0.25(625) + 0.25(1,225) + 0.20(875) = 156.25 + 306.25 + 175.00 = 637.50 (%²) → σ_p = √637.50 = 25.25%.',
+                'Take the weighted average of the two stocks’ expected returns: r̂_p = 0.50(10.0%) + 0.50(14.0%) = 5.0% + 7.0% = 12.00%.',
+              formulaLatex:
+                '\\hat{r}_p = w_1\\hat{r}_1 + w_2\\hat{r}_2 = 0.50(10\\%) + 0.50(14\\%) = 12.00\\%',
+              result: '12.00%',
+            },
+            {
+              label: 'b. Portfolio Standard Deviation σ_p at ρ_12 = +0.40',
+              detail:
+                'Plug w_1 = 0.50, w_2 = 0.50, σ_1 = 25%, σ_2 = 35%, ρ_12 = +0.40 into the two-asset variance equation: Var_p = (0.5)²(25)² + (0.5)²(35)² + 2(0.5)(0.5)(0.40)(25)(35) = 156.25 + 306.25 + 175.00 = 637.50 (%²) → σ_p = √637.50 = 25.25% (below 30%!).',
               formulaLatex:
                 '\\sigma_p = \\sqrt{(0.5)^2(25)^2 + (0.5)^2(35)^2 + 2(0.5)(0.5)(0.4)(25)(35)} = \\sqrt{637.50} = 25.25\\%',
               result: '25.25%',
             },
             {
-              label: 'B1. Implied Market Risk Premium RP_M (Prob 8-13a)',
+              label: 'c. Portfolio Standard Deviation σ_p at ρ_12 = +1.0 (No Diversification)',
               detail:
-                'Since the market is in equilibrium, required return equals expected return. Using Stock A (r_A = 9.55%, b_A = 0.9, r_RF = 5.5%): 9.55% = 5.50% + 0.9(RP_M) → RP_M = (9.55% - 5.50%) / 0.9 = 4.05% / 0.9 = 4.50%. (Stocks B and C confirm the same 4.50% slope.)',
+                'At ρ_12 = +1.0, Var_p = 156.25 + 306.25 + 2(0.5)(0.5)(1.0)(25)(35) = 900.00 (%²) → σ_p = √900 = 30.00% = 0.50(25%) + 0.50(35%), giving zero diversification benefit.',
               formulaLatex:
-                'RP_M = \\frac{r_A - r_{RF}}{b_A} = \\frac{9.55\\% - 5.50\\%}{0.9} = 4.50\\%',
-              result: '4.50%',
+                '\\sigma_p(\\rho=+1) = w_1\\sigma_1 + w_2\\sigma_2 = 0.50(25\\%) + 0.50(35\\%) = 30.00\\%',
+              result: '30.00%',
             },
             {
-              label: 'B2. Equal-Weighted Fund P Beta b_p (Prob 8-13b)',
+              label: 'd. Portfolio Standard Deviation σ_p at ρ_12 = −1.0 (Maximum Diversification)',
               detail:
-                'With one-third (w = 1/3) in each stock: b_p = (1/3)(0.9) + (1/3)(1.1) + (1/3)(1.6) = (0.9 + 1.1 + 1.6) / 3 = 3.6 / 3 = 1.20.',
+                'At ρ_12 = −1.0, the cross-term subtracts: Var_p = 156.25 + 306.25 − 437.50 = 25.00 (%²) → σ_p = √25 = 5.00% = |0.50(25%) − 0.50(35%)|.',
               formulaLatex:
-                'b_p = \\frac{0.9 + 1.1 + 1.6}{3} = \\frac{3.6}{3} = 1.20',
-              result: '1.20',
-            },
-            {
-              label: 'B3. Fund P Required Return r_p (Prob 8-13c)',
-              detail:
-                'Plug r_RF = 5.50%, RP_M = 4.50%, and b_p = 1.20 into CAPM (or average the three returns): r_p = 5.50% + (4.50%)(1.20) = 5.50% + 5.40% = 10.90%.',
-              formulaLatex:
-                'r_p = r_{RF} + (RP_M)b_p = 5.50\\% + 4.50\\%(1.20) = 10.90\\%',
-              result: '10.90%',
+                '\\sigma_p(\\rho=-1) = |w_1\\sigma_1 - w_2\\sigma_2| = |12.5\\% - 17.5\\%| = 5.00\\%',
+              result: '5.00%',
             },
           ],
         },
@@ -507,9 +631,43 @@ export const riskReturnData: ModuleSectionContent = {
       formulaLatex: 'b_i = \\left(\\frac{\\sigma_i}{\\sigma_M}\\right)\\rho_{i,M} = \\frac{\\sum_{t=1}^N (r_{i,t}-\\bar{r}_i)(r_{M,t}-\\bar{r}_M)}{\\sum_{t=1}^N (r_{M,t}-\\bar{r}_M)^2} \\qquad b_p = \\sum_{i=1}^N w_i b_i',
       formulaNote: 'Brigham & Houston 15e Sec. 8-3C & Equation 8.5',
       symbolLegend: [
-        { symbol: 'b = 1.0', meaning: 'Average-risk stock moving 1-for-1 with the broad market' },
-        { symbol: 'b < 0', meaning: 'Countercyclical hedge stock rising when the market falls (like U.S. Water or Pay Up)' },
-        { symbol: 'w_i', meaning: 'Dollar fraction invested in stock i inside the portfolio' },
+        {
+          symbol: 'b_i',
+          fullForm: 'Beta Coefficient of Stock i',
+          meaning: 'Measures systematic market risk — how strongly Stock i moves when the overall market moves (b = 1.0 = average stock; b > 1 = aggressive; b < 1 = defensive; b < 0 = countercyclical hedge).',
+          formula: 'b_i = (σ_i / σ_M) · ρ_{i,M}',
+        },
+        {
+          symbol: 'σ_i, σ_M',
+          fullForm: 'Stock i & Market Standard Deviations',
+          meaning: 'Standalone volatility of Stock i (σ_i) and volatility of the broad market portfolio (σ_M).',
+        },
+        {
+          symbol: 'ρ_{i,M} (rho)',
+          fullForm: 'Correlation of Stock i With the Market',
+          meaning: 'Greek letter rho: measures how closely Stock i moves in tandem with the overall market index M.',
+        },
+        {
+          symbol: 'r_{i,t}, r̄_i, r_{M,t}, r̄_M',
+          fullForm: 'Stock & Market Period Returns and Means',
+          meaning: 'Year-t realized returns and N-year arithmetic average returns for Stock i and Market M used to compute regression slope b_i.',
+        },
+        {
+          symbol: 'b_p',
+          fullForm: 'Portfolio Beta',
+          meaning: 'Systematic market risk of an entire portfolio. Unlike σ_p, portfolio beta IS an exact dollar-weighted average of individual stock betas.',
+          formula: 'b_p = Σ w_i · b_i',
+        },
+        {
+          symbol: 'w_i',
+          fullForm: 'Portfolio Dollar Weight',
+          meaning: 'Dollars invested in stock i divided by total portfolio dollars (when adding new cash, divide by $old + $new).',
+        },
+        {
+          symbol: 'N',
+          fullForm: 'Number of Stocks or Return Periods',
+          meaning: 'Count of equal-weighted stocks in a swap shortcut (1/N weight each) or count of historical years in regression.',
+        },
       ],
       deepExplanation: [
         'For equal-weighted portfolio rebalancing (like 15e Problem 8-14: 20 stocks × $7,500 each, b_p = 1.25; sell one b = 1.00 stock and buy b = 0.80 stock), each stock has weight 1/20 = 5%. Change in beta = (0.80 - 1.00)/20 = -0.01 → new b_p = 1.24!',
@@ -627,9 +785,56 @@ export const riskReturnData: ModuleSectionContent = {
       formulaLatex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i \\qquad \\Delta r_i = \\Delta IP + b_i(\\Delta RP_M) \\qquad \\alpha_i = \\hat{r}_i - r_i',
       formulaNote: 'Brigham & Houston 15e Eq. 8.6, 8.7 & Section 8-4 / 8-5',
       symbolLegend: [
-        { symbol: 'RP_M', meaning: 'Market Risk Premium = r_M − r_RF (note wording carefully!)' },
-        { symbol: 'r_RF', meaning: 'r* + IP (Nominal risk-free yield on SML y-intercept)' },
-        { symbol: 'Alpha (α)', meaning: 'Actual/Expected return minus CAPM required return' },
+        {
+          symbol: 'CAPM',
+          fullForm: 'Capital Asset Pricing Model',
+          meaning: 'Equilibrium pricing equation linking systematic risk (b_i) to minimum required return r_i — diversifiable risk earns zero premium.',
+          formula: 'r_i = r_RF + (RP_M) · b_i',
+        },
+        {
+          symbol: 'SML',
+          fullForm: 'Security Market Line',
+          meaning: 'Straight-line graph of CAPM plotting Required Return (y-axis) vs. Beta (x-axis), with y-intercept r_RF and slope RP_M.',
+        },
+        {
+          symbol: 'r_i',
+          fullForm: 'CAPM Required Rate of Return',
+          meaning: 'Minimum return investors require to hold Stock i given its beta b_i (compare against expected return r̂_i to judge under/overvaluation).',
+        },
+        {
+          symbol: 'r_RF',
+          fullForm: 'Nominal Risk-Free Rate',
+          meaning: 'Treasury yield forming the SML y-intercept, equal to the real risk-free rate r* plus the expected inflation premium IP.',
+          formula: 'r_RF = r* + IP',
+        },
+        {
+          symbol: 'r_M',
+          fullForm: 'Expected Return on the Market',
+          meaning: 'Total required return on the broad market portfolio (b = 1.0). Subtract r_RF to get RP_M.',
+        },
+        {
+          symbol: 'RP_M',
+          fullForm: 'Market Risk Premium',
+          meaning: 'Extra return above r_RF demanded for holding an average-risk stock (b = 1.0). If RP_M is already given, do NOT subtract r_RF again!',
+          formula: 'RP_M = r_M − r_RF',
+        },
+        {
+          symbol: 'ΔIP & ΔRP_M',
+          fullForm: 'Inflation Change vs. Risk-Aversion Change',
+          meaning: 'Greek delta (Δ = change in): ΔIP shifts the entire SML up/down in parallel; ΔRP_M rotates the SML slope around r_RF (hitting high-beta stocks harder).',
+          formula: 'Δr_i = ΔIP + b_i(ΔRP_M)',
+        },
+        {
+          symbol: 'α_i (Alpha)',
+          fullForm: 'Abnormal Return (Alpha)',
+          meaning: 'Greek letter alpha: expected/realized return minus CAPM required return (r̂_i − r_i). Positive α plots above the SML (undervalued).',
+          formula: 'α_i = r̂_i − r_i',
+        },
+        {
+          symbol: 'EMH & M/B',
+          fullForm: 'Efficient Markets Hypothesis & Market-to-Book Ratio',
+          meaning: 'EMH (Sec. 2-7) covers Weak, Semistrong, and Strong price efficiency; Fama-French (Sec. 8-5) found firm Size and Market/Book (M/B) also explain returns.',
+        },
       ],
       deepExplanation: [
         'Study 15e Problem 8-12 closely—that single wording distinction separates A students from C students: in Part (b), "r_RF increases to 5% while the SML slope (RP_M = 6%) remains constant" → r_M ALSO rises from 10% to 11%! Conversely in Part (c), "r_RF stays at 4%, while r_M increases to 12% (slope changes!)" → RP_M widens from 6% to 8%, rotating the SML.',
@@ -829,41 +1034,6 @@ export const riskReturnData: ModuleSectionContent = {
         },
       ],
       finalAnswer: 'Collections adds valuable recession insurance (lowering total portfolio risk)!',
-    },
-    {
-      id: 'rr-ex-2',
-      title: 'Comparing Two Investments Across States (Prob 8-1)',
-      sourceRef: 'Brigham & Houston 15e · Problem 8-1 Pattern',
-      description:
-        'Given Weak 0.1 (-30%), Below Avg 0.1 (-14%), Avg 0.3 (11%), Above Avg 0.3 (20%), Strong 0.2 (45%) with r_RF = 2%, find expected return, σ, CV, and Sharpe Ratio.',
-      givenData: ['Probabilities sum to 1.00', 'r_RF = 2%'],
-      steps: [
-        {
-          label: 'Step 1: Compute Expected Return r̂',
-          detail: 'Multiply each state return by its probability and sum: r̂ = 0.1(-30%) + 0.1(-14%) + 0.3(11%) + 0.3(20%) + 0.2(45%) = -3.0% - 1.4% + 3.3% + 6.0% + 9.0% = 13.90%.',
-          formulaLatex: '\\hat{r} = 0.1(-30) + 0.1(-14) + 0.3(11) + 0.3(20) + 0.2(45) = 13.90\\%',
-          result: '13.90%',
-        },
-        {
-          label: 'Step 2: Compute Variance σ² & Standard Deviation σ',
-          detail: 'Deviations from 13.90% are [-43.9, -27.9, -2.9, +6.1, +31.1]. Variance σ² = 0.1(-43.9)² + 0.1(-27.9)² + 0.3(-2.9)² + 0.3(6.1)² + 0.2(31.1)² = 192.721 + 77.841 + 2.523 + 11.163 + 193.442 = 477.69 (%²) → σ = √477.69 = 21.86%.',
-          formulaLatex: '\\sigma = \\sqrt{477.69} = 21.86\\%',
-          result: '21.86%',
-        },
-        {
-          label: 'Step 3: Compute Coefficient of Variation (CV)',
-          detail: 'Divide standard deviation by expected return: CV = 21.86% / 13.90% = 1.57.',
-          formulaLatex: 'CV = \\frac{\\sigma}{\\hat{r}} = \\frac{21.86\\%}{13.90\\%} = 1.57',
-          result: '1.57',
-        },
-        {
-          label: 'Step 4: Compute Sharpe Ratio (r_RF = 2%)',
-          detail: 'Divide excess expected return above r_RF = 2% by σ: Sharpe = (13.90% - 2.0%) / 21.86% = 11.90% / 21.86% = 0.5445.',
-          formulaLatex: '\\text{Sharpe} = \\frac{13.90\\% - 2.0\\%}{21.86\\%} = 0.5445',
-          result: '0.5445',
-        },
-      ],
-      finalAnswer: 'r̂ = 13.90% · σ = 21.86% · CV = 1.57 · Sharpe = 0.5445',
     },
   ],
   practiceProblems: [
@@ -1575,6 +1745,48 @@ export const riskReturnData: ModuleSectionContent = {
           formulaLatex:
             'E[\\text{Profit}_{\\text{stock}}] > \\$537,500 - \\$500,000 = \\$37,500 \\;\\;(> 7.5\\%)',
           result: '$37,500',
+        },
+      ],
+    },
+    {
+      id: 'rr_p13',
+      title: 'Problem 8-13 · Equal-Weighted 3-Stock Fund P: RP_M, Beta & Required Return',
+      sourceRef: 'Brigham & Houston 15e, Ch. 8 · Problem 8-13',
+      difficulty: 'Exam Level',
+      marks: 10,
+      prompt:
+        '8-13 CAPM, PORTFOLIO RISK, AND RETURN: Consider the following information for Stocks A, B, and C. The returns on the three stocks are positively correlated, but they are not perfectly correlated. (That is, each of the correlation coefficients is between 0 and 1.)\n• Stock A: Expected Return = 9.55%, Standard Deviation = 15%, Beta = 0.9\n• Stock B: Expected Return = 10.45%, Standard Deviation = 15%, Beta = 1.1\n• Stock C: Expected Return = 12.70%, Standard Deviation = 15%, Beta = 1.6\nFund P has one-third of its funds invested in each of the three stocks. The risk-free rate is 5.5%, and the market is in equilibrium. (That is, required returns equal expected returns.)\na. What is the market risk premium (r_M − r_RF)?\nb. What is the beta of Fund P?\nc. What is the required return of Fund P?\nd. Would you expect the standard deviation of Fund P to be less than 15%, equal to 15%, or greater than 15%? Explain.',
+      parts: [
+        { id: 'rr_p13_a', label: 'a. Implied Market Risk Premium RP_M (%)', unit: '%', expected: 4.5, tolerance: 0.05, decimals: 2 },
+        { id: 'rr_p13_b', label: 'b. Fund P Beta (b_p)', unit: '', expected: 1.2, tolerance: 0.02, decimals: 2 },
+        { id: 'rr_p13_c', label: 'c. Fund P required return (%)', unit: '%', expected: 10.9, tolerance: 0.05, decimals: 2 },
+      ],
+      hints: [
+        'Part a: Plug Stock A into SML: 9.55% = 5.5% + 0.9(RP_M) → RP_M = 4.5%.',
+        'Part b–d: b_p = (0.9 + 1.1 + 1.6)/3 = 1.20. Because correlations are strictly < +1.0, Fund P σ_p is strictly less than 15%!',
+      ],
+      manualFormula: 'RP_M = (r_A − r_RF) / b_A; b_p = Σ w_i b_i; r_p = r_RF + (RP_M)b_p',
+      solutionSteps: [
+        {
+          label: 'a. Implied Market Risk Premium RP_M',
+          detail:
+            'Since the market is in equilibrium, required return equals expected return. Using Stock A (r_A = 9.55%, b_A = 0.9, r_RF = 5.5%): 9.55% = 5.50% + 0.9(RP_M) → RP_M = (9.55% − 5.50%) / 0.9 = 4.05% / 0.9 = 4.50%. (Stocks B and C confirm the exact same 4.50% slope.)',
+          formulaLatex: 'RP_M = \\frac{r_A - r_{RF}}{b_A} = \\frac{9.55\\% - 5.50\\%}{0.9} = 4.50\\%',
+          result: '4.50%',
+        },
+        {
+          label: 'b. Equal-Weighted Fund P Beta b_p',
+          detail:
+            'With one-third (w = 1/3) invested in each stock: b_p = (1/3)(0.9) + (1/3)(1.1) + (1/3)(1.6) = 3.6 / 3 = 1.20.',
+          formulaLatex: 'b_p = \\frac{0.9 + 1.1 + 1.6}{3} = \\frac{3.6}{3} = 1.20',
+          result: '1.20',
+        },
+        {
+          label: 'c. Fund P Required Return r_p (and Part d Diversification Check)',
+          detail:
+            'Plug r_RF = 5.50%, RP_M = 4.50%, and b_p = 1.20 into CAPM: r_p = 5.50% + 4.50%(1.20) = 10.90%. For Part d, since each pair has correlation ρ < +1.0, diversification pushes Fund P’s standard deviation strictly LESS than 15%.',
+          formulaLatex: 'r_p = r_{RF} + (RP_M)b_p = 5.50\\% + 4.50\\%(1.20) = 10.90\\% \\quad (\\sigma_p < 15\\%)',
+          result: '10.90% (σ_p < 15%)',
         },
       ],
     },

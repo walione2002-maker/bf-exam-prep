@@ -8,7 +8,7 @@ import {
   ListOrdered,
   XCircle,
 } from 'lucide-react';
-import { GlossaryText } from '../components/GlossaryText';
+import { GlossaryText, InlineQuickTips } from '../components/GlossaryText';
 import { MathBlock } from '../components/MathBlock';
 import { TRAP_HUNTER_ITEMS } from '../data/modules/trapHunterData';
 import { useProgress } from '../hooks/useProgress';
@@ -232,9 +232,12 @@ export function TrapHunterView() {
                 </div>
 
                 <div className="p-5 sm:p-6 space-y-4">
-                  <p className="text-[15px] text-[#292524] dark:text-[#D9DEE8] leading-[1.7] max-w-[74ch]">
-                    <strong>Flawed Scenario:</strong> <GlossaryText text={trap.symptom} />
-                  </p>
+                  <div className="space-y-2 max-w-[74ch]">
+                    <p className="text-[15px] text-[#292524] dark:text-[#D9DEE8] leading-[1.7]">
+                      <strong>Flawed Scenario:</strong> <GlossaryText text={trap.symptom} />
+                    </p>
+                    <InlineQuickTips text={trap.symptom} />
+                  </div>
 
                   {/* Broken Student Work */}
                   <div className="p-3.5 rounded-xl bg-rose-50/75 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-500/30 font-mono text-xs text-rose-900 dark:text-rose-200 flex flex-wrap items-center justify-between gap-2">
@@ -251,7 +254,7 @@ export function TrapHunterView() {
                           htmlFor={trap.id}
                           className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3]"
                         >
-                          {trap.questionPrompt}
+                          <GlossaryText text={trap.questionPrompt} />
                         </label>
                         <div className="flex items-center gap-2 shrink-0">
                           {trap.unit === '$' && (
@@ -345,7 +348,7 @@ export function TrapHunterView() {
                       </div>
                       <div className="p-3.5 rounded-lg bg-white dark:bg-[#14171F] border border-amber-200/80 dark:border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
                         <span className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3]">
-                          {trap.questionPrompt}
+                          <GlossaryText text={trap.questionPrompt} />
                         </span>
                         <span className="px-3 py-1 rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 font-mono text-sm font-bold text-emerald-800 dark:text-emerald-300">
                           {formatExpected(trap)}

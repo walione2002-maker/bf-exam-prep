@@ -124,7 +124,9 @@ export interface PracticeProblemBlock {
 
 export interface FormulaDefinition {
   symbol: string;
+  fullForm?: string;
   meaning: string;
+  formula?: string;
 }
 
 export interface ConceptWalkthrough {

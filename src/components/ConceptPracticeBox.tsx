@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
 import type { ConceptPractice } from '../types';
-import { GlossaryText } from './GlossaryText';
+import { GlossaryText, InlineQuickTips } from './GlossaryText';
 import { MathBlock } from './MathBlock';
 import { formatPartValue } from './NumericalPracticeCard';
 
@@ -184,9 +184,12 @@ export function ConceptPracticeBox({
       {/* QUESTION TYPE 1: CONCEPT CHECK MCQ */}
       {questionType === 'mcq' && (
         <div className="p-5 sm:p-6 space-y-4">
-          <p className="text-[15.5px] font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-[1.7] max-w-[74ch]">
-            <GlossaryText text={mcq.question} />
-          </p>
+          <div className="space-y-2 max-w-[74ch]">
+            <p className="text-[15.5px] font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-[1.7]">
+              <GlossaryText text={mcq.question} />
+            </p>
+            <InlineQuickTips text={mcq.question} />
+          </div>
 
           {mcqTab === 'solve' && (
             <div className="space-y-3">
@@ -220,7 +223,9 @@ export function ConceptPracticeBox({
                       <span className="font-mono text-xs font-bold mt-0.5 text-[#78716C] dark:text-[#8E95A5] shrink-0">
                         {String.fromCharCode(65 + idx)}.
                       </span>
-                      <span className="flex-1 leading-relaxed">{opt}</span>
+                      <span className="flex-1 leading-relaxed">
+                        <GlossaryText text={opt} interactiveClick={false} />
+                      </span>
                       {mcqAnswered && isCorrectChoice && (
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       )}
@@ -264,7 +269,7 @@ export function ConceptPracticeBox({
                     </div>
                   </div>
                   <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
-                    {mcq.explanation}
+                    <GlossaryText text={mcq.explanation} />
                   </p>
                 </div>
               )}
@@ -308,7 +313,7 @@ export function ConceptPracticeBox({
                   Correct Choice: Option {String.fromCharCode(65 + mcq.correctIndex)}
                 </div>
                 <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.75]">
-                  {mcq.explanation}
+                  <GlossaryText text={mcq.explanation} />
                 </p>
               </div>
             </div>
@@ -330,9 +335,12 @@ export function ConceptPracticeBox({
             </div>
           </div>
 
-          <p className="text-[15px] text-[#292524] dark:text-[#D9DEE8] leading-[1.75] whitespace-pre-line max-w-[76ch]">
-            <GlossaryText text={numerical.prompt} />
-          </p>
+          <div className="space-y-2 max-w-[76ch]">
+            <p className="text-[15px] text-[#292524] dark:text-[#D9DEE8] leading-[1.75] whitespace-pre-line">
+              <GlossaryText text={numerical.prompt} />
+            </p>
+            <InlineQuickTips text={numerical.prompt} />
+          </div>
 
           {numerical.givenTable && (
             <div className="overflow-x-auto rounded-xl border border-[#E6E1D6] dark:border-[#282E3D]">
@@ -384,7 +392,7 @@ export function ConceptPracticeBox({
                         htmlFor={`c_${numerical.id}_${part.id}`}
                         className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3]"
                       >
-                        {part.label}
+                        <GlossaryText text={part.label} />
                       </label>
                       <div className="flex items-center gap-2 shrink-0">
                         {part.unit === '$' && (
@@ -494,7 +502,9 @@ export function ConceptPracticeBox({
                   {numerical.hints.map((h, i) => (
                     <div key={i} className="flex items-start gap-2">
                       <span className="font-mono text-xs text-amber-600 mt-0.5">•</span>
-                      <span>{h}</span>
+                      <span>
+                        <GlossaryText text={h} />
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -525,7 +535,7 @@ export function ConceptPracticeBox({
                     className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <span className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3]">
-                      {part.label}
+                      <GlossaryText text={part.label} />
                     </span>
                     <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 font-mono text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 tabular-nums shrink-0">
                       {formatPartValue(part)}
@@ -583,7 +593,7 @@ export function ConceptPracticeBox({
                       <GlossaryText text={st.detail} />
                     </p>
                     {st.formulaLatex && (
-                      <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#12151C] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                      <div className="pt-1 rounded-lg bg-[#FBF9F5] dark:bg-[#12151C] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
                         <MathBlock latex={st.formulaLatex} display />
                       </div>
                     )}

@@ -11,7 +11,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { NumericalInputPart, WorkedStep } from '../types';
-import { GlossaryText } from './GlossaryText';
+import { GlossaryText, InlineQuickTips } from './GlossaryText';
 import { MathBlock } from './MathBlock';
 
 interface NumericalPracticeCardProps {
@@ -185,8 +185,11 @@ export function NumericalPracticeCard({
 
       {/* Question Prompt & Given Data (Always visible across tabs for easy reference) */}
       <div className="p-5 sm:p-6 space-y-5">
-        <div className="text-[15.5px] text-[#292524] dark:text-[#D9DEE8] leading-[1.75] whitespace-pre-line max-w-[76ch]">
-          <GlossaryText text={prompt} />
+        <div className="space-y-2 max-w-[76ch]">
+          <div className="text-[15.5px] text-[#292524] dark:text-[#D9DEE8] leading-[1.75] whitespace-pre-line">
+            <GlossaryText text={prompt} />
+          </div>
+          <InlineQuickTips text={prompt} />
         </div>
 
         {givenTable && (
@@ -350,7 +353,9 @@ export function NumericalPracticeCard({
                   {hints.map((h, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="font-mono text-xs mt-1 text-amber-600">•</span>
-                      <span>{h}</span>
+                      <span>
+                        <GlossaryText text={h} />
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -450,7 +455,7 @@ export function NumericalPracticeCard({
                     <GlossaryText text={st.detail} />
                   </p>
                   {st.formulaLatex && (
-                    <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#12151C] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                    <div className="pt-1 rounded-lg bg-[#FBF9F5] dark:bg-[#12151C] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
                       <MathBlock latex={st.formulaLatex} display />
                     </div>
                   )}

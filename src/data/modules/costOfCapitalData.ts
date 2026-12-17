@@ -74,8 +74,27 @@ export const costOfCapitalData: ModuleSectionContent = {
       formulaLatex: 'r_{d,\\text{AT}} = r_d(1 - T)',
       formulaNote: 'Brigham & Houston 15e Equation 10.2 (Marginal YTM with Interest Tax Shield)',
       symbolLegend: [
-        { symbol: 'r_d', meaning: 'Pre-tax marginal yield to maturity on new corporate bonds' },
-        { symbol: 'T', meaning: 'Corporate marginal tax rate (federal + state, typically 40% in 15e)' },
+        {
+          symbol: 'r_d',
+          fullForm: 'Pre-Tax Marginal Cost of Debt (Bond YTM)',
+          meaning: 'Current market Yield to Maturity (YTM) on new long-term corporate debt — NEVER use the old historical coupon rate!',
+        },
+        {
+          symbol: 'T',
+          fullForm: 'Marginal Corporate Tax Rate',
+          meaning: 'Federal + state corporate tax rate on incremental income (typically 40% in 15e) creating the interest tax shield (1 − T).',
+        },
+        {
+          symbol: 'r_{d,AT}',
+          fullForm: 'After-Tax Cost of Debt',
+          meaning: 'True net cost of debt used inside WACC after subtracting the tax savings from tax-deductible bond interest.',
+          formula: 'r_{d,AT} = r_d(1 − T)',
+        },
+        {
+          symbol: 'YTM',
+          fullForm: 'Yield to Maturity',
+          meaning: 'Market discount rate equating a bond’s current price to its remaining coupon and principal payments.',
+        },
       ],
       deepExplanation: [
         'Accounts payable and accrued wages fluctuate automatically with sales without explicit coupon payments and are netted out when computing NOWC. Only interest-bearing debt (notes payable + long-term bonds), preferred stock, and common equity belong in the WACC pool.',
@@ -172,8 +191,32 @@ export const costOfCapitalData: ModuleSectionContent = {
       formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)} = \\frac{D_p}{P_{p,\\text{net}}}',
       formulaNote: 'Brigham & Houston 15e Equation 10.3 (No corporate tax shield on dividends paid)',
       symbolLegend: [
-        { symbol: 'D_p', meaning: 'Fixed annual preferred dividend ($)' },
-        { symbol: 'P_p(1 - F_p)', meaning: 'Net preferred issuing price per share after flotation costs' },
+        {
+          symbol: 'r_p',
+          fullForm: 'Cost of Preferred Stock',
+          meaning: 'Component cost of preferred equity for WACC. Preferred dividends receive NO corporate tax shield — never multiply by (1 − T)!',
+          formula: 'r_p = D_p / [P_p(1 − F_p)]',
+        },
+        {
+          symbol: 'D_p',
+          fullForm: 'Fixed Annual Preferred Dividend',
+          meaning: 'Dollar dividend paid per preferred share each year (or 4 × quarterly dividend D_q).',
+        },
+        {
+          symbol: 'P_p',
+          fullForm: 'Gross Preferred Issuing Price',
+          meaning: 'Market price per share paid by investors for newly issued preferred stock.',
+        },
+        {
+          symbol: 'F_p',
+          fullForm: 'Preferred Flotation Cost (%)',
+          meaning: 'Investment banker underwriting percentage fee deducted from P_p when issuing new preferred shares.',
+        },
+        {
+          symbol: 'P_{p,net}',
+          fullForm: 'Net Preferred Issuing Proceeds',
+          meaning: 'Actual cash per share received by the issuing company after flotation costs: P_p(1 − F_p).',
+        },
       ],
       deepExplanation: [
         'Because preferred dividends are equity distributions made out of after-tax income, the issuer pays 100% of r_p without any (1 - T) tax reduction—making after-tax debt (e.g., 10% × 0.60 = 6.0%) cheaper than preferred (9.0%) even when market preferred yields sit below bond YTMs.',
@@ -262,8 +305,28 @@ export const costOfCapitalData: ModuleSectionContent = {
       formulaLatex: 'r_s = r_{RF} + (RP_M)b_i \\quad | \\quad r_s = \\frac{D_1}{P_0} + g \\quad | \\quad r_s = r_d + RP_{\\text{equity}}',
       formulaNote: 'Brigham & Houston 15e Equations 10.4–10.7 (Three Independent Equity Cost Estimators)',
       symbolLegend: [
-        { symbol: 'r_s', meaning: 'Cost of internal common equity from retained earnings' },
-        { symbol: 'RP_M', meaning: 'Market risk premium (r_M - r_RF), typically 4%–7% in CAPM' },
+        {
+          symbol: 'r_s',
+          fullForm: 'Cost of Internal Common Equity (Retained Earnings)',
+          meaning: 'Opportunity return stockholders could earn elsewhere on reinvested earnings — NOT free! Estimated via 3 methods below.',
+        },
+        {
+          symbol: 'r_RF, RP_M, b_i',
+          fullForm: 'CAPM Inputs (Risk-Free Rate, Market Risk Premium, Beta)',
+          meaning: 'Method 1 (CAPM from Ch 8): r_s = r_RF + (RP_M)b_i, where RP_M = r_M − r_RF.',
+          formula: 'r_s = r_RF + (RP_M) · b_i',
+        },
+        {
+          symbol: 'D_1, P_0, g',
+          fullForm: 'DCF Inputs (Next Dividend, Current Price, Growth Rate)',
+          meaning: 'Method 2 (Discounted Cash Flow from Ch 9): r_s = D_1 / P_0 + g (where g can come from historical EPS CAGR or ROE × retention).',
+          formula: 'r_s = D_1 / P_0 + g',
+        },
+        {
+          symbol: 'r_d + RP_equity',
+          fullForm: 'Bond-Yield-Plus-Risk-Premium Method',
+          meaning: 'Method 3: adds a judgmental equity risk premium (3%–5%) directly onto the firm’s own pre-tax bond yield r_d.',
+        },
       ],
       deepExplanation: [
         'Common stockholders own both retained earnings and paid-in capital. Retaining net income instead of paying dividends deprives investors of reinvesting at rate r_s on equivalent-risk stocks—making r_s the strict opportunity cost of internal equity.',
@@ -390,8 +453,33 @@ export const costOfCapitalData: ModuleSectionContent = {
       formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g, \\qquad BP_{RE} = \\frac{\\text{Addition to Retained Earnings}}{w_c}',
       formulaNote: 'Brigham & Houston 15e Equations 10.8 & 10.10 (External Equity & Breakpoint)',
       symbolLegend: [
-        { symbol: 'F', meaning: 'Percentage flotation / underwriting fee deducted from P_0' },
-        { symbol: 'BP_RE', meaning: 'Total capital raised before internal retained earnings run out' },
+        {
+          symbol: 'r_e',
+          fullForm: 'Cost of Newly Issued External Common Stock',
+          meaning: 'Higher equity cost incurred once internal Retained Earnings run out and the firm sells new common shares with underwriting fees.',
+          formula: 'r_e = D_1 / [P_0(1 − F)] + g',
+        },
+        {
+          symbol: 'F',
+          fullForm: 'Common Stock Flotation Cost (%)',
+          meaning: 'Percentage underwriting fee deducted from market price P_0, shrinking net proceeds to P_net = P_0(1 − F).',
+        },
+        {
+          symbol: 'D_1, P_0, g',
+          fullForm: 'Next Dividend, Current Price & Growth Rate',
+          meaning: 'Standard DCF equity terms; note flotation cost F only adjusts the dividend yield D_1 / [P_0(1 − F)], NOT g.',
+        },
+        {
+          symbol: 'BP_RE',
+          fullForm: 'Retained Earnings Breakpoint',
+          meaning: 'Maximum total capital budget a firm can fund before exhausting internal Retained Earnings and jumping from r_s to r_e.',
+          formula: 'BP_RE = Addition to RE / w_c',
+        },
+        {
+          symbol: 'w_c',
+          fullForm: 'Target Common Equity Weight',
+          meaning: 'Fraction of the target capital structure funded by common equity (e.g., 0.50 or 0.60).',
+        },
       ],
       deepExplanation: [
         'Notice that flotation F shrinks ONLY the cash the company pockets per share [P_0(1 - F)], leaving investors’ long-run dividend growth rate g completely untouched outside the fraction bar.',
@@ -502,8 +590,32 @@ export const costOfCapitalData: ModuleSectionContent = {
       formulaLatex: '\\text{WACC} = w_d r_d(1 - T) + w_p r_p + w_c r_s',
       formulaNote: 'Brigham & Houston 15e Equation 10.1 & Sec. 10-9 Divisional Risk-Adjusted Hurdle Rates',
       symbolLegend: [
-        { symbol: 'w_d, w_p, w_c', meaning: 'Target (or market-value) capital weights summing to 1.00' },
-        { symbol: 'WACC', meaning: 'Marginal cost of capital for an average-risk project' },
+        {
+          symbol: 'WACC',
+          fullForm: 'Weighted Average Cost of Capital',
+          meaning: 'Blended after-tax marginal cost of all investor-supplied capital — the discount hurdle rate for average-risk projects.',
+          formula: 'WACC = w_d r_d(1 − T) + w_p r_p + w_c r_s',
+        },
+        {
+          symbol: 'w_d, w_p, w_c',
+          fullForm: 'Target Capital Structure Weights (Debt, Preferred, Common)',
+          meaning: 'Market-value or target fractions of Debt, Preferred, and Common Equity summing to 1.00 (never include Accounts Payable or Accruals!).',
+        },
+        {
+          symbol: 'r_d(1 − T)',
+          fullForm: 'After-Tax Cost of Debt',
+          meaning: 'Pre-tax bond YTM r_d reduced by the corporate interest tax shield (1 − T).',
+        },
+        {
+          symbol: 'r_p & r_s / r_e',
+          fullForm: 'Costs of Preferred & Common Equity',
+          meaning: 'Use r_s while total capital budget ≤ BP_RE, and switch to r_e once budget exceeds BP_RE.',
+        },
+        {
+          symbol: 'BP_RE',
+          fullForm: 'Retained Earnings Breakpoint',
+          meaning: 'Capital budget threshold where WACC steps up because internal retained earnings are exhausted.',
+        },
       ],
       deepExplanation: [
         'Market values outperform historical accounting book figures because shareholders evaluate returns against what their shares are worth TODAY (Shares × P_0), not original paid-in par value.',

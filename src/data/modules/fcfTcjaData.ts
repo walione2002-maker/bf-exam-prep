@@ -73,8 +73,27 @@ export const fcfTcjaData: ModuleSectionContent = {
       formulaLatex: '\\text{Tax} = \\text{Base Tax} + T_{\\text{marg}}(\\text{Income} - \\text{Bracket Floor}), \\qquad T_{\\text{avg}} = \\frac{\\text{Total Tax}}{\\text{Taxable Income}}',
       formulaNote: 'Brigham & Houston 15e Tables 3.6 & 3.8 Progressive Tax Schedule',
       symbolLegend: [
-        { symbol: 'T_marg', meaning: 'Tax rate applied to the next incremental dollar (used in WACC & NPV)' },
-        { symbol: 'T_avg', meaning: 'Total tax bill divided by total taxable income (strictly <= T_marg below peak)' },
+        {
+          symbol: 'T_marg',
+          fullForm: 'Marginal Tax Rate',
+          meaning: 'Tax percentage paid on the NEXT dollar of taxable income — always used in WACC debt tax shields and new project decisions.',
+        },
+        {
+          symbol: 'T_avg',
+          fullForm: 'Average Tax Rate',
+          meaning: 'Total tax bill divided by total taxable income (strictly below T_marg under progressive brackets until top flat tier).',
+          formula: 'T_avg = Total Tax / Taxable Income',
+        },
+        {
+          symbol: 'Base Tax & Bracket Floor',
+          fullForm: 'Cumulative Tax & Income Threshold',
+          meaning: 'Total tax already paid on all lower brackets up to Bracket Floor; only dollars above Bracket Floor pay T_marg.',
+        },
+        {
+          symbol: 'r_d(1 − T)',
+          fullForm: 'After-Tax Cost of Debt',
+          meaning: 'Effective cost of bond interest after deducting interest expense against taxable income at marginal rate T.',
+        },
       ],
       deepExplanation: [
         'Under progressive brackets, climbing into a 33% or 39% bracket NEVER causes existing lower dollars of income to be re-taxed at the higher rate; only income above the bracket cutoff is taxed at that marginal percentage.',
@@ -178,8 +197,27 @@ export const fcfTcjaData: ModuleSectionContent = {
       formulaLatex: '\\text{AT Div}_{\\text{corp}} = \\text{Div}(1 - 0.30T), \\qquad \\text{NOL Rule} = \\text{2-Yr Carryback / 20-Yr Carryforward}',
       formulaNote: 'Brigham & Houston 15e Section 3-5 Corporate Dividend Exclusion & NOL Treatment',
       symbolLegend: [
-        { symbol: '0.30T', meaning: 'Effective corporate tax on dividends received after 70% exclusion (12% when T = 40%)' },
-        { symbol: 'NOL', meaning: 'Net Operating Loss carried back 2 prior years for IRS refund, then 20 years forward' },
+        {
+          symbol: 'Div',
+          fullForm: 'Intercorporate Dividends Received',
+          meaning: 'Preferred or common dividends received by one corporation from an <20%-owned stake in another firm.',
+        },
+        {
+          symbol: '0.30T',
+          fullForm: 'Effective Tax Rate on Dividends Received',
+          meaning: 'Because 70% of intercorporate dividends is excluded, only 30% is taxed at corporate rate T (= 12% when T = 40%).',
+          formula: 'AT Div_corp = Div(1 − 0.30T)',
+        },
+        {
+          symbol: 'AT Div_corp',
+          fullForm: 'After-Tax Corporate Dividend Kept',
+          meaning: 'Net cash retained by the receiving corporation after the 12% effective tax (vs. 40% tax on bond interest).',
+        },
+        {
+          symbol: 'NOL',
+          fullForm: 'Net Operating Loss',
+          meaning: 'Negative taxable income in a loss year — under 15e, carried back 2 prior profitable years for an immediate IRS cash refund, then forward up to 20 years.',
+        },
       ],
       deepExplanation: [
         'The 70% exclusion mitigates triple taxation when one corporation owns minority preferred or common shares in another corporation—explaining why corporate buyers eagerly bid up preferred stocks until their pre-tax yield sits below corporate bond yields.',
@@ -276,8 +314,32 @@ export const fcfTcjaData: ModuleSectionContent = {
       formulaLatex: '\\text{NOWC} = \\text{Operating CA} - (\\text{Accounts Payable} + \\text{Accruals})',
       formulaNote: 'Brigham & Houston 15e Equation 3.1 (Exclude short-term Notes Payable & Excess Cash)',
       symbolLegend: [
-        { symbol: 'Operating CA', meaning: 'AR + Inventories (+ Operating Cash unless marked excess)' },
-        { symbol: 'AP + Accruals', meaning: 'Spontaneous non-interest-bearing operating liabilities' },
+        {
+          symbol: 'NOWC',
+          fullForm: 'Net Operating Working Capital',
+          meaning: 'Investor-funded short-term operating capital: excludes short-term Notes Payable and any Excess Cash.',
+          formula: 'NOWC = Operating CA − (AP + Accruals)',
+        },
+        {
+          symbol: 'Operating CA',
+          fullForm: 'Operating Current Assets',
+          meaning: 'Accounts Receivable + Inventories + Operating Cash (EXCLUDE Cash if the problem marks it "excess cash"!).',
+        },
+        {
+          symbol: 'AP + Accruals',
+          fullForm: 'Spontaneous Operating Current Liabilities',
+          meaning: 'Accounts Payable (AP) and Accruals — free vendor/employee credit subtracted inside NOWC. Never include Notes Payable!',
+        },
+        {
+          symbol: 'NWC (GAAP)',
+          fullForm: 'Accounting Net Working Capital',
+          meaning: 'Total Current Assets minus Total Current Liabilities (includes Notes Payable, unlike NOWC).',
+        },
+        {
+          symbol: 'ΔNOWC',
+          fullForm: 'Change in Net Operating Working Capital',
+          meaning: 'Year-over-year increase in NOWC (NOWC_t − NOWC_{t−1}), which consumes cash inside Free Cash Flow.',
+        },
       ],
       deepExplanation: [
         'Short-term Notes Payable represents investor-supplied debt financing rather than free supplier credit, so subtracting it inside NOWC would contaminate operating cash flow with financing flows.',
@@ -387,11 +449,49 @@ export const fcfTcjaData: ModuleSectionContent = {
       formulaLatex: '\\text{FCF} = \\text{EBIT}(1 - T) - (\\Delta\\text{NOWC} + \\Delta\\text{NFA}), \\qquad \\text{EVA} = \\text{EBIT}(1 - T) - (\\text{Capital})(\\text{WACC})',
       formulaNote: 'Brigham & Houston 15e Equations 3.2–3.6 (NOPAT, FCF, ROIC, EVA & MVA)',
       symbolLegend: [
-        { symbol: 'NOPAT', meaning: 'Net Operating Profit After Taxes = EBIT(1 - T)' },
-        { symbol: 'FCF', meaning: 'Free Cash Flow = Cash available to all investors after taxes & net capital investment' },
-        { symbol: 'EVA', meaning: 'Economic Value Added = NOPAT − (Invested Capital × WACC)' },
-        { symbol: 'MVA', meaning: 'Market Value Added = Market Cap − Book Common Equity' },
-        { symbol: 'ΔNFA + ΔNOWC', meaning: 'Net new investment in Net Fixed Assets and Net Operating Working Capital' },
+        {
+          symbol: 'EBIT & T',
+          fullForm: 'Earnings Before Interest & Taxes and Tax Rate',
+          meaning: 'Operating profit (EBIT) before financing interest, taxed at marginal corporate rate T.',
+        },
+        {
+          symbol: 'NOPAT',
+          fullForm: 'Net Operating Profit After Taxes',
+          meaning: 'After-tax operating profit the firm would earn with zero debt, isolating core operating performance.',
+          formula: 'NOPAT = EBIT(1 − T)',
+        },
+        {
+          symbol: 'ΔNOWC + ΔNFA',
+          fullForm: 'Net Investment in Operating Capital',
+          meaning: 'Sum of change in Net Operating Working Capital (ΔNOWC) and change in Net Fixed Assets (ΔNFA = Net Plant & Equipment change).',
+        },
+        {
+          symbol: 'FCF',
+          fullForm: 'Free Cash Flow',
+          meaning: 'Actual operating cash flow available to repay debt, pay dividends, or repurchase stock after funding growth investments.',
+          formula: 'FCF = NOPAT − (ΔNOWC + ΔNFA)',
+        },
+        {
+          symbol: 'WACC & Capital',
+          fullForm: 'After-Tax Cost of Capital & Total Invested Capital',
+          meaning: 'Invested Capital = Notes Payable + Long-Term Debt + Preferred + Common Equity; WACC is the % annual charge on that capital.',
+        },
+        {
+          symbol: 'EVA',
+          fullForm: 'Economic Value Added',
+          meaning: 'Single-year economic profit above the full dollar cost of all invested capital.',
+          formula: 'EVA = NOPAT − (Capital × WACC)',
+        },
+        {
+          symbol: 'MVA',
+          fullForm: 'Market Value Added',
+          meaning: 'Cumulative shareholder wealth created above book equity contributed: (Shares × Stock Price) − Book Common Equity.',
+        },
+        {
+          symbol: 'ROIC',
+          fullForm: 'Return on Invested Capital',
+          meaning: 'Operating return percentage (= NOPAT / Total Invested Capital); firm creates value when ROIC > WACC.',
+        },
       ],
       deepExplanation: [
         'While Net Income mixes in interest deductions and noncash depreciation, FCF isolates the exact pre-financing operating cash flow available to repay debt, pay dividends, buy back stock, or acquire marketable securities.',
@@ -495,8 +595,38 @@ export const fcfTcjaData: ModuleSectionContent = {
       formulaLatex: '\\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inventories}}, \\qquad \\text{ROE} = \\text{PM} \\times \\text{TAT} \\times \\text{EM}, \\qquad \\text{EV} = \\text{MV}_{\\text{Eq}} + \\text{Debt} - \\text{Cash}',
       formulaNote: 'Brigham & Houston 15e Chapter 4 Ratios, DuPont Eq. 4.1 & EV/EBITDA',
       symbolLegend: [
-        { symbol: 'Inv TO', meaning: 'Sales divided by Inventories (15e Chapter 4 textbook ratio)' },
-        { symbol: 'PM × TAT × EM', meaning: 'Profit Margin × Total Assets Turnover × Equity Multiplier = ROE' },
+        {
+          symbol: 'Inv TO_15e',
+          fullForm: 'Inventory Turnover (15e Definition)',
+          meaning: '15e Chapter 4 divides Sales (NOT COGS!) by Inventories — watch this in balance-sheet puzzle problems!',
+          formula: 'Inv TO = Sales / Inventories',
+        },
+        {
+          symbol: 'ROE',
+          fullForm: 'Return on Equity',
+          meaning: 'Net Income divided by Common Equity, decomposed by DuPont into Profitability × Efficiency × Leverage.',
+          formula: 'ROE = PM × TAT × EM',
+        },
+        {
+          symbol: 'PM, TAT, EM',
+          fullForm: 'Profit Margin, Total Assets Turnover & Equity Multiplier',
+          meaning: 'PM = NI/Sales; TAT = Sales/Total Assets; EM = Total Assets/Common Equity (PM × TAT = ROA).',
+        },
+        {
+          symbol: 'ROA & BEP',
+          fullForm: 'Return on Assets & Basic Earning Power',
+          meaning: 'ROA = NI / Total Assets; BEP = EBIT / Total Assets (raw operating earning power before debt & taxes).',
+        },
+        {
+          symbol: 'EV & EBITDA',
+          fullForm: 'Enterprise Value & Earnings Before Interest, Taxes, D&A',
+          meaning: 'EV = Equity Market Cap (MV_Eq) + Total Debt (Notes + LT Debt) − Cash; EV/EBITDA values the whole operating business.',
+        },
+        {
+          symbol: 'M/B & P/E',
+          fullForm: 'Market-to-Book & Price-to-Earnings Ratios',
+          meaning: 'M/B = Market Price / Book Value per Share; P/E = Market Price / Earnings Per Share (EPS).',
+        },
       ],
       deepExplanation: [
         'Breaking ROE into Profit Margin × Total Assets Turnover × Equity Multiplier reveals whether strong shareholder returns stem from operational profitability, efficient asset velocity, or financial leverage.',

@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import { ConceptPracticeBox } from '../components/ConceptPracticeBox';
-import { GlossaryText, KeyTermsDefinitionsBox } from '../components/GlossaryText';
+import { GlossaryText, InlineQuickTips } from '../components/GlossaryText';
 import { MathBlock } from '../components/MathBlock';
 import { NumericalPracticeCard } from '../components/NumericalPracticeCard';
 import { MODULES_META } from '../data/navigation';
@@ -89,7 +89,8 @@ export function LessonModuleView({
 }: LessonModuleViewProps) {
   const { progress, toggleLessonComplete, recordTaskPass } = useProgress();
   const [showChapterGuide, setShowChapterGuide] = useState(true);
-  const [showFormulaSheet, setShowFormulaSheet] = useState(true);
+  const [showFormulaSheet, setShowFormulaSheet] = useState(false);
+  const [showCapstoneExamples, setShowCapstoneExamples] = useState(false);
   const [topicViewMode, setTopicViewMode] = useState<'all' | 'focus'>('all');
   const [focusedTopicIndex, setFocusedTopicIndex] = useState(0);
   const [showSimulator, setShowSimulator] = useState(false);
@@ -202,7 +203,7 @@ export function LessonModuleView({
             Chapter {meta?.number}: {meta?.title}
           </h2>
           <p className="text-[16px] text-[#44403C] dark:text-[#B4BAC8] leading-[1.75] max-w-[72ch]">
-            {content.overview}
+            <GlossaryText text={content.overview} />
           </p>
         </div>
 
@@ -234,20 +235,8 @@ export function LessonModuleView({
             onClick={() => scrollToSection('chapter-start-guide')}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-xs font-semibold text-amber-900 dark:text-amber-200 cursor-pointer"
           >
-            <BookMarked className="w-3.5 h-3.5" />
-            <span>Chapter Explanation &amp; Book Sample</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setShowFormulaSheet(true);
-              setTimeout(() => scrollToSection('chapter-formulas'), 20);
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-indigo-300 cursor-pointer"
-          >
-            <Sigma className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span>Formulas ({content.keyFormulas.length})</span>
+            <Compass className="w-3.5 h-3.5" />
+            <span>Chapter Intro</span>
           </button>
 
           {concepts.map((c, idx) => {
@@ -280,6 +269,32 @@ export function LessonModuleView({
           <button
             type="button"
             onClick={() => {
+              setShowFormulaSheet(true);
+              setTimeout(() => scrollToSection('chapter-formulas'), 20);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-indigo-300 cursor-pointer"
+          >
+            <Sigma className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <span>Formula Summary ({content.keyFormulas.length})</span>
+          </button>
+
+          {content.examples.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowCapstoneExamples(true);
+                setTimeout(() => scrollToSection('chapter-capstones'), 20);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-amber-300 cursor-pointer"
+            >
+              <BookMarked className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span>Worked Examples ({content.examples.length})</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
               setShowCapstones(true);
               setTimeout(() => scrollToSection('chapter-eoc-workbook'), 20);
             }}
@@ -305,16 +320,15 @@ export function LessonModuleView({
         </nav>
       </header>
 
-      {/* START OF CHAPTER: EXPLANATION + EXACT BOOK SAMPLE PROBLEM & ANSWER */}
-      <section id="chapter-start-guide" className="scroll-mt-20 space-y-6">
-        {/* 1. Chapter Explanation */}
+      {/* START OF CHAPTER: CONCISE INTRO & LEARNING ROADMAP */}
+      <section id="chapter-start-guide" className="scroll-mt-20">
         <div className="rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs">
           <div className="px-6 py-4 bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Compass className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-indigo-700 dark:text-indigo-300 font-semibold">
-                  Start Here · Chapter Explanation
+                  Start Here · Chapter Intuition &amp; Roadmap
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
                   {content.analogy.title}
@@ -333,7 +347,7 @@ export function LessonModuleView({
           </div>
 
           {showChapterGuide && (
-            <div className="p-6 space-y-6">
+            <div className="p-6 space-y-5">
               <div className="space-y-3 max-w-[74ch]">
                 <h4 className="text-[16px] font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
                   {content.analogy.headline}
@@ -351,35 +365,8 @@ export function LessonModuleView({
                 </div>
               </div>
 
-              {/* Core Chapter Mental Model Steps */}
-              <div className="space-y-3 pt-2 border-t border-[#EDE9DF] dark:border-[#242938]">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#57534E] dark:text-[#A1A7B5]">
-                  {content.mentalModelTitle}
-                </div>
-                <div className="space-y-3">
-                  {content.mentalModelPoints.map((pt, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
-                    >
-                      <div className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
-                        {pt.title}
-                      </div>
-                      <p className="text-[14.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
-                        {pt.detail}
-                      </p>
-                      {pt.formulaLatex && (
-                        <div className="pt-1 overflow-x-auto rounded-lg bg-white dark:bg-[#181C25] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
-                          <MathBlock latex={pt.formulaLatex} display />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               {/* Learning Goals */}
-              <div className="pt-2 border-t border-[#EDE9DF] dark:border-[#242938] space-y-2">
+              <div className="pt-3 border-t border-[#EDE9DF] dark:border-[#242938] space-y-2">
                 <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#57534E] dark:text-[#A1A7B5]">
                   Chapter Learning Checklist
                 </div>
@@ -392,203 +379,9 @@ export function LessonModuleView({
                   ))}
                 </ul>
               </div>
-
-              {/* Chapter-Wide Key Terms & Abbreviations Definitions */}
-              <KeyTermsDefinitionsBox
-                title="Chapter Key Terms & Abbreviations (Full Forms)"
-                sourceText={[
-                  content.overview,
-                  content.analogy.headline,
-                  ...content.analogy.paragraphs,
-                  content.analogy.takeaway,
-                  ...content.learningGoals,
-                  ...content.mentalModelPoints.map((p) => `${p.title} ${p.detail}`),
-                ].join(' ')}
-              />
             </div>
           )}
         </div>
-
-        {/* 2. EXACT CHAPTER SAMPLE QUESTION & ANSWER FROM THE BOOK */}
-        {content.examples.length > 0 && (
-          <div className="space-y-4">
-            {content.examples.map((ex, exIdx) => (
-              <div
-                key={ex.id}
-                className="rounded-2xl border border-amber-300/90 dark:border-amber-500/35 bg-[#FFFDF7] dark:bg-[#191712] overflow-hidden shadow-2xs"
-              >
-                <div className="px-6 py-4 bg-amber-50/90 dark:bg-[#221E15] border-b border-amber-200/80 dark:border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
-                  <div className="space-y-0.5">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                      <BookMarked className="w-3.5 h-3.5" />
-                      <span>
-                        Chapter Sample Problem &amp; Answer {content.examples.length > 1 ? `#${exIdx + 1}` : ''} · As Is From Book (Reverse-Engineer This)
-                      </span>
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
-                      {ex.title}
-                    </h3>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-md bg-white/90 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-[11px] font-mono font-medium text-amber-900 dark:text-amber-200">
-                    {ex.sourceRef}
-                  </span>
-                </div>
-
-                <div className="p-6 space-y-5">
-                  <div className="space-y-3">
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#78716C] dark:text-[#9CA3B2]">
-                      Exact Textbook Question
-                    </div>
-                    <p className="text-[15.5px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[76ch]">
-                      {ex.description}
-                    </p>
-                    {ex.givenData.length > 0 && (
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {ex.givenData.map((d, di) => (
-                          <span
-                            key={di}
-                            className="px-2.5 py-1 rounded-md bg-white dark:bg-[#14171F] border border-amber-200/80 dark:border-amber-500/25 text-xs font-mono text-[#44403C] dark:text-[#D9DEE8]"
-                          >
-                            {d}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Step-by-Step Book Working */}
-                  <div className="space-y-3">
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
-                      Sample Book Working (Step-by-Step)
-                    </div>
-                    {ex.steps.map((st, si) => (
-                      <div
-                        key={si}
-                        className="p-4 rounded-xl bg-white dark:bg-[#151821] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
-                            {st.label}
-                          </span>
-                          {st.result && (
-                            <span className="px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300">
-                              = {st.result}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-[14.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.7] whitespace-pre-line">
-                          <GlossaryText text={st.detail} />
-                        </p>
-                        {st.formulaLatex && (
-                          <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
-                            <MathBlock latex={st.formulaLatex} display />
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Exact Book Final Answer */}
-                  <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="text-sm font-mono font-bold text-emerald-900 dark:text-emerald-200">
-                      Exact Book Answer: {ex.finalAnswer}
-                    </div>
-                    {ex.manualFormula && (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-800 dark:text-emerald-300">
-                        <FileText className="w-3.5 h-3.5" />
-                        {ex.manualFormula}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* CHAPTER FORMULA SHEET & COMPARISON TABLE */}
-      <section
-        id="chapter-formulas"
-        className="scroll-mt-20 rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs"
-      >
-        <div className="px-6 py-4 bg-[#FBF9F5] dark:bg-[#14171F] flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1D6] dark:border-[#282E3D]">
-          <button
-            type="button"
-            onClick={() => setShowFormulaSheet((v) => !v)}
-            aria-expanded={showFormulaSheet}
-            className="flex items-center gap-2 text-left cursor-pointer"
-          >
-            <Table2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-            <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
-              Chapter Formula Reference ({content.keyFormulas.length})
-            </h3>
-            {showFormulaSheet ? (
-              <ChevronUp className="w-4 h-4 text-[#78716C]" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-[#78716C]" />
-            )}
-          </button>
-          <span className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5]">
-            Manual algebra equations
-          </span>
-        </div>
-
-        {showFormulaSheet && (
-          <div className="p-6 space-y-5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {content.keyFormulas.map((f, i) => (
-                <div
-                  key={i}
-                  className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
-                >
-                  <div className="text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300">
-                    {f.label}
-                  </div>
-                  <div className="overflow-x-auto bg-white dark:bg-[#181C25] rounded-lg px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
-                    <MathBlock latex={f.latex} display />
-                  </div>
-                  <div className="text-xs text-[#57534E] dark:text-[#A1A7B5] leading-relaxed">
-                    {f.note}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {content.comparisonTable && (
-              <div className="overflow-x-auto rounded-xl border border-[#E6E1D6] dark:border-[#282E3D]">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5] font-mono text-xs">
-                      {content.comparisonTable.headers.map((h, i) => (
-                        <th key={i} className="px-4 py-3 font-semibold">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#EDE9DF] dark:divide-[#242938]">
-                    {content.comparisonTable.rows.map((row, idx) => (
-                      <tr key={idx}>
-                        <td className="px-4 py-3 font-mono text-xs sm:text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3] whitespace-nowrap">
-                          {row.feature}
-                        </td>
-                        {row.columns.map((col, cIdx) => (
-                          <td
-                            key={cIdx}
-                            className="px-4 py-3 text-sm text-[#44403C] dark:text-[#C8CDD8]"
-                          >
-                            {col}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        )}
       </section>
 
       {/* TOPIC VIEW CONTROLS BAR */}
@@ -678,7 +471,7 @@ export function LessonModuleView({
                 {concept.title}
               </h3>
               <p className="text-[15px] text-[#57534E] dark:text-[#A1A7B5] leading-relaxed">
-                {concept.subtitle}
+                <GlossaryText text={concept.subtitle} />
               </p>
             </div>
 
@@ -710,47 +503,24 @@ export function LessonModuleView({
                     ))}
                   </div>
                 )}
+                <InlineQuickTips
+                  text={[...concept.intuition, ...(concept.deepExplanation ?? [])].join(' ')}
+                  excludeLatex={concept.formulaLatex}
+                  className="pt-1"
+                />
               </div>
 
-              {/* Topic Key Terms & Full Forms Box */}
-              <KeyTermsDefinitionsBox
-                title={`Topic ${concept.number} Terms & Full Forms`}
-                sourceText={[
-                  concept.title,
-                  concept.subtitle,
-                  ...concept.intuition,
-                  ...(concept.deepExplanation ?? []),
-                  concept.walkthrough.scenario,
-                  concept.practice.mcq.question,
-                  concept.practice.numerical.prompt,
-                ].join(' ')}
-              />
-
-              {/* Core Formula & Symbol Legend */}
+              {/* Core Formula */}
               {concept.formulaLatex && (
-                <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-indigo-200/80 dark:border-indigo-500/25 p-4 space-y-3">
+                <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-indigo-200/80 dark:border-indigo-500/25 p-4 space-y-2.5">
                   {concept.formulaNote && (
                     <div className="text-xs font-medium text-indigo-800 dark:text-indigo-300">
-                      {concept.formulaNote}
+                      <GlossaryText text={concept.formulaNote} />
                     </div>
                   )}
-                  <div className="overflow-x-auto bg-white dark:bg-[#181C25] rounded-lg px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                  <div className="bg-white dark:bg-[#181C25] rounded-lg px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
                     <MathBlock latex={concept.formulaLatex} display />
                   </div>
-                  {concept.symbolLegend && concept.symbolLegend.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs pt-1">
-                      {concept.symbolLegend.map((item, idx) => (
-                        <div key={idx} className="flex items-baseline gap-2">
-                          <code className="font-mono font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
-                            {item.symbol}
-                          </code>
-                          <span className="text-[#57534E] dark:text-[#A1A7B5]">
-                            {item.meaning}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </div>
               )}
 
@@ -762,10 +532,11 @@ export function LessonModuleView({
                     <span>Common Mistake to Avoid</span>
                   </div>
                   <p className="text-sm font-semibold text-amber-950 dark:text-amber-100 leading-snug">
-                    {concept.commonMistake.trap}
+                    <GlossaryText text={concept.commonMistake.trap} />
                   </p>
                   <p className="text-sm text-amber-900/90 dark:text-amber-200/85 leading-relaxed">
-                    <strong>How to do it right:</strong> {concept.commonMistake.howToAvoid}
+                    <strong>How to do it right:</strong>{' '}
+                    <GlossaryText text={concept.commonMistake.howToAvoid} />
                   </p>
                 </div>
               )}
@@ -815,6 +586,7 @@ export function LessonModuleView({
                     <p className="text-[15px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[74ch]">
                       <GlossaryText text={concept.walkthrough.scenario} />
                     </p>
+                    <InlineQuickTips text={concept.walkthrough.scenario} className="mt-2" />
                   </div>
 
                   <div className="space-y-2.5">
@@ -833,7 +605,7 @@ export function LessonModuleView({
                           <GlossaryText text={st.detail} />
                         </p>
                         {st.formulaLatex && (
-                          <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                          <div className="pt-1 rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
                             <MathBlock latex={st.formulaLatex} display />
                           </div>
                         )}
@@ -863,6 +635,234 @@ export function LessonModuleView({
           </article>
         );
       })}
+
+      {/* CHAPTER SYNTHESIS & FORMULA SUMMARY (AFTER TOPICS) */}
+      <section
+        id="chapter-formulas"
+        className="scroll-mt-20 rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs"
+      >
+        <div className="px-6 py-4 bg-[#FBF9F5] dark:bg-[#14171F] flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1D6] dark:border-[#282E3D]">
+          <button
+            type="button"
+            onClick={() => setShowFormulaSheet((v) => !v)}
+            aria-expanded={showFormulaSheet}
+            className="flex items-center gap-2 text-left cursor-pointer"
+          >
+            <Table2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+              Chapter Synthesis &amp; Formula Summary ({content.keyFormulas.length})
+            </h3>
+            {showFormulaSheet ? (
+              <ChevronUp className="w-4 h-4 text-[#78716C]" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-[#78716C]" />
+            )}
+          </button>
+          <span className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5]">
+            {showFormulaSheet ? 'Hide' : 'Expand for full-chapter review'}
+          </span>
+        </div>
+
+        {showFormulaSheet && (
+          <div className="p-6 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {content.keyFormulas.map((f, i) => (
+                <div
+                  key={i}
+                  className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
+                >
+                  <div className="text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300">
+                    {f.label}
+                  </div>
+                      <div className="bg-white dark:bg-[#181C25] rounded-lg px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                    <MathBlock latex={f.latex} display />
+                  </div>
+                  <div className="text-xs text-[#57534E] dark:text-[#A1A7B5] leading-relaxed">
+                    <GlossaryText text={f.note} />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {content.mentalModelPoints.length > 0 && (
+              <div className="space-y-3 pt-2 border-t border-[#EDE9DF] dark:border-[#242938]">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#57534E] dark:text-[#A1A7B5]">
+                  {content.mentalModelTitle}
+                </div>
+                <div className="space-y-3">
+                  {content.mentalModelPoints.map((pt, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
+                    >
+                      <div className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                        {pt.title}
+                      </div>
+                      <p className="text-[14.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                        <GlossaryText text={pt.detail} />
+                      </p>
+                      {pt.formulaLatex && (
+                        <div className="pt-1 rounded-lg bg-white dark:bg-[#181C25] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                          <MathBlock latex={pt.formulaLatex} display />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {content.comparisonTable && (
+              <div className="overflow-x-auto rounded-xl border border-[#E6E1D6] dark:border-[#282E3D]">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5] font-mono text-xs">
+                      {content.comparisonTable.headers.map((h, i) => (
+                        <th key={i} className="px-4 py-3 font-semibold">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#EDE9DF] dark:divide-[#242938]">
+                    {content.comparisonTable.rows.map((row, idx) => (
+                      <tr key={idx}>
+                        <td className="px-4 py-3 font-mono text-xs sm:text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3] whitespace-nowrap">
+                          {row.feature}
+                        </td>
+                        {row.columns.map((col, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className="px-4 py-3 text-sm text-[#44403C] dark:text-[#C8CDD8]"
+                          >
+                            <GlossaryText text={col} />
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* CHAPTER CAPSTONE WORKED EXAMPLES (MULTI-TOPIC BOOK CASES) */}
+      {content.examples.length > 0 && (
+        <section
+          id="chapter-capstones"
+          className="scroll-mt-20 rounded-2xl border border-amber-300/90 dark:border-amber-500/35 bg-[#FFFDF7] dark:bg-[#191712] overflow-hidden shadow-2xs"
+        >
+          <div className="px-6 py-4 bg-amber-50/90 dark:bg-[#221E15] flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/80 dark:border-amber-500/25">
+            <button
+              type="button"
+              onClick={() => setShowCapstoneExamples((v) => !v)}
+              aria-expanded={showCapstoneExamples}
+              className="flex items-center gap-2 text-left cursor-pointer"
+            >
+              <BookMarked className="w-4 h-4 text-amber-800 dark:text-amber-300 shrink-0" />
+              <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+                Chapter Capstone Worked Examples ({content.examples.length})
+              </h3>
+              {showCapstoneExamples ? (
+                <ChevronUp className="w-4 h-4 text-amber-800 dark:text-amber-300" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-amber-800 dark:text-amber-300" />
+              )}
+            </button>
+            <span className="text-xs font-mono text-amber-900 dark:text-amber-200">
+              {showCapstoneExamples ? 'Hide' : 'Expand integrated book solutions'}
+            </span>
+          </div>
+
+          {showCapstoneExamples && (
+            <div className="p-6 space-y-6">
+              {content.examples.map((ex, exIdx) => (
+                <div
+                  key={ex.id}
+                  className="rounded-xl border border-amber-200/90 dark:border-amber-500/30 bg-white dark:bg-[#151821] overflow-hidden"
+                >
+                  <div className="px-5 py-3.5 bg-amber-50/60 dark:bg-[#221E15] border-b border-amber-200/70 dark:border-amber-500/20 flex flex-wrap items-center justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                        Capstone Worked Example {content.examples.length > 1 ? `#${exIdx + 1}` : ''}
+                      </div>
+                      <h4 className="text-base font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+                        {ex.title}
+                      </h4>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-md bg-white/90 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-[11px] font-mono font-medium text-amber-900 dark:text-amber-200">
+                      {ex.sourceRef}
+                    </span>
+                  </div>
+
+                  <div className="p-5 space-y-4">
+                    <div className="space-y-2.5">
+                      <p className="text-[15px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[76ch]">
+                        <GlossaryText text={ex.description} />
+                      </p>
+                      <InlineQuickTips text={ex.description} />
+                      {ex.givenData.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {ex.givenData.map((d, di) => (
+                            <span
+                              key={di}
+                              className="px-2.5 py-1 rounded-md bg-[#FBF9F5] dark:bg-[#14171F] border border-amber-200/80 dark:border-amber-500/25 text-xs font-mono text-[#44403C] dark:text-[#D9DEE8]"
+                            >
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {ex.steps.map((st, si) => (
+                        <div
+                          key={si}
+                          className="p-3.5 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-1.5"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                              {st.label}
+                            </span>
+                            {st.result && (
+                              <span className="px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300">
+                                = {st.result}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[14.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.7] whitespace-pre-line">
+                            <GlossaryText text={st.detail} />
+                          </p>
+                          {st.formulaLatex && (
+                            <div className="pt-1 rounded-lg bg-white dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                              <MathBlock latex={st.formulaLatex} display />
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="text-sm font-mono font-bold text-emerald-900 dark:text-emerald-200">
+                        Exact Book Answer: {ex.finalAnswer}
+                      </div>
+                      {ex.manualFormula && (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-800 dark:text-emerald-300">
+                          <FileText className="w-3.5 h-3.5" />
+                          {ex.manualFormula}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* INTERACTIVE VISUAL EXPLORER */}
       {hasSimulator && (

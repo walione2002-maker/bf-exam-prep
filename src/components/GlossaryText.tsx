@@ -1,92 +1,134 @@
 import { useMemo, useState } from 'react';
-import { BookText, ChevronDown, ChevronUp } from 'lucide-react';
 import {
+  extractGlossaryEntriesFromLatex,
   extractGlossaryTermsFromText,
-  GLOSSARY_MAP,
+  tokenizeGlossaryText,
   type GlossaryEntry,
 } from '../data/glossary';
 
+interface FloatingTipState {
+  entry: GlossaryEntry;
+  x: number;
+  y: number;
+  placeBelow: boolean;
+}
+
+function QuickTipPopover({ tip }: { tip: FloatingTipState }) {
+  return (
+    <span
+      role="tooltip"
+      style={{
+        left: `${tip.x}px`,
+        top: `${tip.y}px`,
+        transform: tip.placeBelow
+          ? 'translate(-50%, 8px)'
+          : 'translate(-50%, calc(-100% - 8px))',
+      }}
+      className="fixed z-[80] w-72 max-w-[calc(100vw-24px)] pointer-events-none p-3 rounded-xl bg-[#1C1917] dark:bg-[#0E1118] text-white border border-indigo-400/40 shadow-xl text-left space-y-1"
+    >
+      <span className="flex flex-wrap items-baseline gap-1.5 text-xs">
+        <code className="px-1.5 py-0.5 rounded bg-indigo-500/30 font-mono font-bold text-indigo-200">
+          {tip.entry.term}
+        </code>
+        <strong className="font-semibold text-white">{tip.entry.fullForm}</strong>
+      </span>
+      <span className="block text-[11.5px] text-zinc-200 leading-relaxed">
+        {tip.entry.definition}
+      </span>
+      {tip.entry.formula && (
+        <code className="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10.5px] text-emerald-300">
+          {tip.entry.formula}
+        </code>
+      )}
+    </span>
+  );
+}
+
 /**
- * Renders prose with interactive definitions for abbreviations/terms like CV, SD, WACC, NOWC, etc.
- * Hovering shows native title tooltip; clicking toggles an inline definition chip right below or inline.
+ * Renders prose with instant Quick-Tip popovers (on hover/focus) and click-to-pin cards
+ * for every finance abbreviation, Greek symbol, and subscripted notation.
  */
 export function GlossaryText({
   text,
   className = '',
+  interactiveClick = true,
 }: {
   text: string;
   className?: string;
+  interactiveClick?: boolean;
 }) {
   const [activeTerm, setActiveTerm] = useState<GlossaryEntry | null>(null);
+  const [hoverTip, setHoverTip] = useState<FloatingTipState | null>(null);
 
-  const parts = useMemo(() => {
-    const terms = extractGlossaryTermsFromText(text);
-    if (terms.length === 0) return [{ kind: 'text' as const, value: text }];
+  const parts = useMemo(() => tokenizeGlossaryText(text), [text]);
 
-    const tokens = Array.from(
-      new Set(terms.flatMap((t) => [t.term, ...(t.aliases ?? [])]))
-    )
-      .filter((t) => t.length >= 2 && /^[A-Za-z0-9_/%-]+$/.test(t))
-      .sort((a, b) => b.length - a.length)
-      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-
-    if (tokens.length === 0) return [{ kind: 'text' as const, value: text }];
-
-    const regex = new RegExp(
-      `(?<![A-Za-z0-9_])(${tokens.join('|')})(?![A-Za-z0-9_])`,
-      'g'
+  const openHover = (el: HTMLElement, entry: GlossaryEntry) => {
+    if (typeof window === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    const halfWidth = 152;
+    const x = Math.min(
+      Math.max(rect.left + rect.width / 2, halfWidth),
+      window.innerWidth - halfWidth
     );
-    const out: Array<
-      | { kind: 'text'; value: string }
-      | { kind: 'term'; value: string; entry: GlossaryEntry }
-    > = [];
-    let lastIdx = 0;
-    let match: RegExpExecArray | null;
-    while ((match = regex.exec(text)) !== null) {
-      if (match.index > lastIdx) {
-        out.push({ kind: 'text', value: text.slice(lastIdx, match.index) });
-      }
-      const entry = GLOSSARY_MAP[match[1].toLowerCase()];
-      if (entry) {
-        out.push({ kind: 'term', value: match[1], entry });
-      } else {
-        out.push({ kind: 'text', value: match[1] });
-      }
-      lastIdx = regex.lastIndex;
-    }
-    if (lastIdx < text.length) {
-      out.push({ kind: 'text', value: text.slice(lastIdx) });
-    }
-    return out;
-  }, [text]);
+    const placeBelow = rect.top < 150;
+    const y = placeBelow ? rect.bottom : rect.top;
+    setHoverTip({ entry, x, y, placeBelow });
+  };
 
   return (
     <span className={className}>
-      {parts.map((part, idx) =>
-        part.kind === 'text' ? (
-          <span key={idx}>{part.value}</span>
-        ) : (
-          <button
+      {parts.map((part, idx) => {
+        if (part.kind === 'text' || !part.entry) {
+          return <span key={idx}>{part.value}</span>;
+        }
+        const entry = part.entry;
+        return (
+          <span
             key={idx}
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActiveTerm((prev) =>
-                prev?.term === part.entry.term ? null : part.entry
-              );
-            }}
-            title={`${part.entry.fullForm}: ${part.entry.definition}`}
-            className="inline underline decoration-dotted decoration-indigo-500/70 dark:decoration-indigo-400/70 underline-offset-3 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium cursor-help"
+            role={interactiveClick ? 'button' : undefined}
+            tabIndex={interactiveClick ? 0 : undefined}
+            onMouseEnter={(e) => openHover(e.currentTarget, entry)}
+            onMouseLeave={() => setHoverTip(null)}
+            onFocus={(e) => openHover(e.currentTarget, entry)}
+            onBlur={() => setHoverTip(null)}
+            onClick={
+              interactiveClick
+                ? (e) => {
+                    e.stopPropagation();
+                    setHoverTip(null);
+                    setActiveTerm((prev) =>
+                      prev?.term === entry.term ? null : entry
+                    );
+                  }
+                : undefined
+            }
+            onKeyDown={
+              interactiveClick
+                ? (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setActiveTerm((prev) =>
+                        prev?.term === entry.term ? null : entry
+                      );
+                    }
+                  }
+                : undefined
+            }
+            className="inline border-b border-dotted border-indigo-500/75 dark:border-indigo-400/75 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/75 dark:hover:bg-indigo-500/15 rounded-[2px] font-medium cursor-help transition-colors"
           >
             {part.value}
-          </button>
-        )
-      )}
-      {activeTerm && (
-        <span className="block mt-2 p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200 dark:border-indigo-500/30 text-xs sm:text-[13px] text-[#1C1917] dark:text-[#EAEDF3] leading-relaxed">
+          </span>
+        );
+      })}
+
+      {hoverTip && <QuickTipPopover tip={hoverTip} />}
+
+      {interactiveClick && activeTerm && (
+        <span className="block mt-2 p-3 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-500/30 text-xs sm:text-[13px] text-[#1C1917] dark:text-[#EAEDF3] leading-relaxed">
           <span className="flex items-center justify-between gap-2 mb-1">
             <strong className="font-semibold text-indigo-800 dark:text-indigo-300">
-              {activeTerm.term} — {activeTerm.fullForm}
+              {activeTerm.term} = {activeTerm.fullForm}
             </strong>
             <button
               type="button"
@@ -100,7 +142,7 @@ export function GlossaryText({
             {activeTerm.definition}
           </span>
           {activeTerm.formula && (
-            <code className="inline-block mt-1.5 px-2 py-0.5 rounded bg-white dark:bg-[#14171F] border border-indigo-200/80 dark:border-indigo-500/25 font-mono text-[11px] text-indigo-800 dark:text-indigo-300">
+            <code className="inline-block mt-1.5 px-2 py-0.5 rounded bg-white dark:bg-[#14171F] border border-indigo-200/80 dark:border-indigo-500/25 font-mono text-[11px] text-emerald-800 dark:text-emerald-300">
               {activeTerm.formula}
             </code>
           )}
@@ -111,71 +153,126 @@ export function GlossaryText({
 }
 
 /**
- * Automatically lists all abbreviations & technical terms appearing in a chapter/topic
- * with their full forms, definitions, and formulas so students never get lost on acronyms like CV, SD, BEP, etc.
+ * Compact 1-line Quick-Tip chip strip rendered locally right below dense blocks
+ * (prompts, walkthrough scenarios, formulas, or prose blocks) for only the symbols/abbreviations used there.
  */
-export function KeyTermsDefinitionsBox({
-  sourceText,
-  title = 'Key Terms & Definitions (Full Forms)',
-  defaultOpen = true,
+export function QuickTipChips({
+  entries,
+  label = 'Quick Tips',
+  className = '',
 }: {
-  sourceText: string;
-  title?: string;
-  defaultOpen?: boolean;
+  entries: GlossaryEntry[];
+  label?: string;
+  className?: string;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const terms = useMemo(() => extractGlossaryTermsFromText(sourceText), [sourceText]);
+  const [selected, setSelected] = useState<GlossaryEntry | null>(null);
+  const [hoverTip, setHoverTip] = useState<FloatingTipState | null>(null);
 
-  if (terms.length === 0) return null;
+  if (entries.length === 0) return null;
+
+  const openHover = (el: HTMLElement, entry: GlossaryEntry) => {
+    if (typeof window === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    const halfWidth = 152;
+    const x = Math.min(
+      Math.max(rect.left + rect.width / 2, halfWidth),
+      window.innerWidth - halfWidth
+    );
+    const placeBelow = rect.top < 150;
+    const y = placeBelow ? rect.bottom : rect.top;
+    setHoverTip({ entry, x, y, placeBelow });
+  };
 
   return (
-    <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] overflow-hidden">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#F3EFE6]/60 dark:hover:bg-[#191D28] transition-colors cursor-pointer"
-      >
-        <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
-          <BookText className="w-3.5 h-3.5 shrink-0" />
-          <span>
-            {title} ({terms.length})
-          </span>
+    <div className={`space-y-1.5 ${className}`}>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#78716C] dark:text-[#8E95A5] mr-0.5">
+          {label}:
         </span>
-        {open ? (
-          <ChevronUp className="w-4 h-4 text-[#78716C]" />
-        ) : (
-          <ChevronDown className="w-4 h-4 text-[#78716C]" />
-        )}
-      </button>
-
-      {open && (
-        <div className="px-4 pb-4 pt-1 border-t border-[#EDE9DF] dark:border-[#242938] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {terms.map((t) => (
-            <div
-              key={t.term}
-              className="p-3 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] space-y-1"
+        {entries.map((entry) => {
+          const isOpen = selected?.term === entry.term;
+          return (
+            <button
+              key={entry.term}
+              type="button"
+              onMouseEnter={(e) => openHover(e.currentTarget, entry)}
+              onMouseLeave={() => setHoverTip(null)}
+              onClick={() => {
+                setHoverTip(null);
+                setSelected((prev) =>
+                  prev?.term === entry.term ? null : entry
+                );
+              }}
+              className={`inline-flex items-baseline gap-1 px-2 py-0.5 rounded-md border text-[11px] transition-colors cursor-pointer ${
+                isOpen
+                  ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-400 dark:border-indigo-500/50 text-indigo-900 dark:text-indigo-200'
+                  : 'bg-white/90 dark:bg-[#181C25] border-[#E6E1D6] dark:border-[#282E3D] hover:border-indigo-300 dark:hover:border-indigo-500/40 text-[#44403C] dark:text-[#C8CDD8]'
+              }`}
             >
-              <div className="flex flex-wrap items-baseline gap-1.5">
-                <code className="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 font-mono text-xs font-bold text-indigo-800 dark:text-indigo-300">
-                  {t.term}
-                </code>
-                <span className="text-xs font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
-                  = {t.fullForm}
-                </span>
-              </div>
-              <p className="text-xs text-[#57534E] dark:text-[#A1A7B5] leading-relaxed">
-                {t.definition}
-              </p>
-              {t.formula && (
-                <div className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 pt-0.5">
-                  {t.formula}
-                </div>
-              )}
-            </div>
-          ))}
+              <code className="font-mono font-bold text-indigo-700 dark:text-indigo-300">
+                {entry.term}
+              </code>
+              <span className="text-[#57534E] dark:text-[#9CA3B2]">
+                = {entry.shortLabel ?? entry.fullForm}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {hoverTip && <QuickTipPopover tip={hoverTip} />}
+
+      {selected && (
+        <div className="p-2.5 rounded-lg bg-indigo-50/75 dark:bg-indigo-950/30 border border-indigo-200/90 dark:border-indigo-500/30 text-xs text-[#1C1917] dark:text-[#EAEDF3] space-y-1">
+          <div className="flex items-center justify-between gap-2">
+            <strong className="font-semibold text-indigo-800 dark:text-indigo-300">
+              {selected.term} — {selected.fullForm}
+            </strong>
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              className="text-[10px] font-mono text-[#78716C] hover:text-[#1C1917] dark:hover:text-white cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+          <p className="text-[#44403C] dark:text-[#C8CDD8] leading-relaxed">
+            {selected.definition}
+          </p>
+          {selected.formula && (
+            <code className="inline-block px-2 py-0.5 rounded bg-white dark:bg-[#14171F] border border-indigo-200/80 dark:border-indigo-500/25 font-mono text-[11px] text-emerald-800 dark:text-emerald-300">
+              {selected.formula}
+            </code>
+          )}
         </div>
       )}
     </div>
   );
+}
+
+/**
+ * Automatically lists short Quick-Tip chips for terms/symbols inside a text block,
+ * optionally excluding symbols already shown in a nearby formula.
+ */
+export function InlineQuickTips({
+  text,
+  excludeLatex,
+  label = 'Quick Tips',
+  className = '',
+}: {
+  text: string;
+  excludeLatex?: string;
+  label?: string;
+  className?: string;
+}) {
+  const entries = useMemo(() => {
+    const found = extractGlossaryTermsFromText(text);
+    if (!excludeLatex) return found;
+    const formulaSet = new Set(
+      extractGlossaryEntriesFromLatex(excludeLatex).map((e) => e.term)
+    );
+    return found.filter((e) => !formulaSet.has(e.term));
+  }, [text, excludeLatex]);
+
+  return <QuickTipChips entries={entries} label={label} className={className} />;
 }

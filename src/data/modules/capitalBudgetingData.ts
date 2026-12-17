@@ -73,8 +73,27 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1 + \\text{WACC})^t}',
       formulaNote: 'Brigham & Houston 15e Equation 11.1 (Gold standard capital budgeting criterion)',
       symbolLegend: [
-        { symbol: 'CF_t', meaning: 'Expected after-tax incremental cash flow in Year t (CF_0 usually negative)' },
-        { symbol: 'WACC', meaning: 'Project risk-adjusted Weighted Average Cost of Capital' },
+        {
+          symbol: 'NPV',
+          fullForm: 'Net Present Value',
+          meaning: 'Present value of all future project cash inflows minus initial investment cost — directly measures dollar shareholder wealth created (accept if NPV > 0).',
+          formula: 'NPV = Σ CF_t / (1 + WACC)^t',
+        },
+        {
+          symbol: 'CF_t & CF_0',
+          fullForm: 'Incremental Project Cash Flow in Year t',
+          meaning: 'After-tax project cash flow in Year t; CF_0 is the initial investment outflow at t = 0 (usually negative).',
+        },
+        {
+          symbol: 'WACC',
+          fullForm: 'Project Risk-Adjusted Cost of Capital',
+          meaning: 'Hurdle discount rate used to bring future project cash flows back to t = 0.',
+        },
+        {
+          symbol: 'N',
+          fullForm: 'Project Economic Life (Years)',
+          meaning: 'Final operating year of the project.',
+        },
       ],
       deepExplanation: [
         'Because NPV converts every future cash flow to present dollars using the firm’s true opportunity cost of capital (WACC), positive NPV directly increases the market value of common stock by that exact dollar amount.',
@@ -180,8 +199,27 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\sum_{t=0}^N \\frac{CF_t}{(1 + \\text{IRR})^t} = 0',
       formulaNote: 'Brigham & Houston 15e Equation 11.2 (Independent normal rule: accept if IRR > WACC)',
       symbolLegend: [
-        { symbol: 'IRR', meaning: 'Discount rate forcing project Net Present Value to exact $0' },
-        { symbol: 'r_low, r_high', meaning: 'Bracketing trial rates yielding NPV_1 > 0 and NPV_2 < 0 for interpolation' },
+        {
+          symbol: 'IRR',
+          fullForm: 'Internal Rate of Return',
+          meaning: 'Discount rate that forces a project’s NPV to equal exactly $0 (accept independent normal project if IRR > WACC).',
+          formula: 'Σ CF_t / (1 + IRR)^t = 0',
+        },
+        {
+          symbol: 'CF_t',
+          fullForm: 'Project Cash Flow in Year t',
+          meaning: 'Normal projects have one sign change (− then all +) and 1 unique IRR; non-normal projects (multiple sign changes) can have multiple IRRs.',
+        },
+        {
+          symbol: 'r_low, r_high',
+          fullForm: 'Trial Bracketing Rates for Interpolation',
+          meaning: 'Two test discount rates straddling NPV = $0 (NPV_low > 0 and NPV_high < 0) to solve IRR on paper.',
+        },
+        {
+          symbol: 'x = 1 / (1 + IRR)',
+          fullForm: 'Quadratic Substitution Variable',
+          meaning: 'Algebraic substitution for 3-period non-normal projects (ax² + bx + c = 0) yielding two roots IRR_1 and IRR_2.',
+        },
       ],
       deepExplanation: [
         'For normal independent projects (1 initial outflow followed by inflows), NPV slopes smoothly downward so NPV > 0 whenever IRR > WACC—producing identical accept/reject calls as NPV.',
@@ -280,8 +318,22 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\sum_{t=0}^N \\frac{CF_{A,t} - CF_{B,t}}{(1 + r_{\\text{cross}})^t} = 0',
       formulaNote: 'Brigham & Houston 15e Section 11-5 NPV Profiles & Crossover Rate',
       symbolLegend: [
-        { symbol: 'r_cross', meaning: 'Discount rate where NPV_A = NPV_B (IRR of incremental cash flows ΔCF)' },
-        { symbol: 'ΔCF', meaning: 'Year-by-year difference between Project A and Project B cash flows' },
+        {
+          symbol: 'r_cross',
+          fullForm: 'Crossover Rate',
+          meaning: 'Discount rate where two mutually exclusive projects have identical NPV (NPV_A = NPV_B), found as the IRR of incremental cash flows ΔCF.',
+          formula: 'Σ (CF_{A,t} − CF_{B,t}) / (1 + r_cross)^t = 0',
+        },
+        {
+          symbol: 'ΔCF',
+          fullForm: 'Incremental Cash Flow Stream',
+          meaning: 'Year-by-year cash flow difference (CF_{A,t} − CF_{B,t}) used to compute r_cross.',
+        },
+        {
+          symbol: 'NPV Profile',
+          fullForm: 'Net Present Value Sensitivity Curve',
+          meaning: 'Plot of NPV (vertical axis) vs. WACC (horizontal axis); conflicts between NPV and IRR happen ONLY when WACC < r_cross (always pick higher NPV!).',
+        },
       ],
       deepExplanation: [
         'A lower WACC discounts distant cash flows gently, tilting NPV profiles steeply in favor of larger or back-loaded projects like Project L; a higher WACC crushes distant inflows faster, favoring quick-return projects like Project S.',
@@ -394,8 +446,27 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+\\text{WACC})^{N-t}}{\\sum |COF_t|/(1+\\text{WACC})^t}\\right)^{1/N} - 1',
       formulaNote: 'Brigham & Houston 15e Section 11-6 Modified Internal Rate of Return',
       symbolLegend: [
-        { symbol: 'TV', meaning: 'Terminal Value: future value at Year N of all positive inflows compounded at WACC' },
-        { symbol: 'PV_Costs', meaning: 'Present value at t = 0 of all negative outflows discounted at WACC' },
+        {
+          symbol: 'MIRR',
+          fullForm: 'Modified Internal Rate of Return',
+          meaning: 'Superior percentage return assuming cash inflows reinvest at WACC (never IRR), fixing multiple IRRs and ranking conflicts more cleanly.',
+          formula: 'MIRR = (TV / PV_Costs)^(1/N) − 1',
+        },
+        {
+          symbol: 'CIF_t & TV',
+          fullForm: 'Cash Inflows & Terminal Value at Year N',
+          meaning: 'Each positive inflow CIF_t is compounded forward (N − t) years at WACC and summed into Terminal Value TV.',
+        },
+        {
+          symbol: 'COF_t & PV_Costs',
+          fullForm: 'Cash Outflows & Present Value of Costs',
+          meaning: 'All negative outflows |COF_t| (whether at t = 0, mid-life, or Year N!) are discounted back to t = 0 at WACC and summed into PV_Costs.',
+        },
+        {
+          symbol: 'N & WACC',
+          fullForm: 'Project Life & Reinvestment/Discount Rate',
+          meaning: 'N is the project’s final year; WACC is used for BOTH discounting costs and compounding inflows.',
+        },
       ],
       deepExplanation: [
         'By separating negative cash flows into t = 0 and positive cash flows into t = N, MIRR converts any irregular non-normal project into a single normalized cash flow pair [-PV_Costs, +TV] with strictly one unique solution.',
@@ -501,8 +572,22 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\text{Payback} = \\text{Years Before Full Recovery} + \\frac{\\text{Unrecovered Cost at Start of Year}}{\\text{Cash Flow During Recovery Year}}',
       formulaNote: 'Brigham & Houston 15e Section 11-7 (Discounted Payback discounts each CF by (1 + WACC)^t first)',
       symbolLegend: [
-        { symbol: 'PB', meaning: 'Payback Period — Years to recover nominal initial cost from undiscounted inflows' },
-        { symbol: 'DPB', meaning: 'Discounted Payback Period — Years to recover initial cost using discounted cash flows PV(CF_t)' },
+        {
+          symbol: 'PB',
+          fullForm: 'Regular Payback Period (Years)',
+          meaning: 'Years needed to recover initial cost from undiscounted nominal cash flows (measures liquidity, ignores TVM and post-payback cash flows).',
+          formula: 'PB = Full Yrs + (Unrecovered / CF_recovery)',
+        },
+        {
+          symbol: 'DPB',
+          fullForm: 'Discounted Payback Period (Years)',
+          meaning: 'Years needed to recover initial cost using discounted present-value cash flows PV(CF_t) = CF_t / (1 + WACC)^t.',
+        },
+        {
+          symbol: 'PV(CF_t)',
+          fullForm: 'Discounted Cash Flow in Year t',
+          meaning: 'Year-t cash inflow brought back to t = 0 at WACC before tracking cumulative recovery.',
+        },
       ],
       deepExplanation: [
         'Payback serves as a useful secondary gauge of capital turnover speed and liquidity exposure when small businesses face tight credit rationing (15e Q 11-7).',
@@ -615,8 +700,27 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
       formulaNote: 'Exact same formula as Ch 5 Amortized Loan PMT = PV / PVIFA(r, n)! (15e Sec. 12-7)',
       symbolLegend: [
-        { symbol: 'EAA', meaning: 'Equivalent Annual Annuity — Constant annual cash annuity equivalent to one project cycle’s NPV' },
-        { symbol: 'LCM', meaning: 'Least Common Multiple — Common horizon for explicit Replacement Chain comparison' },
+        {
+          symbol: 'EAA',
+          fullForm: 'Equivalent Annual Annuity',
+          meaning: 'Converts a repeatable project’s 1-cycle NPV into an equivalent constant annual cash flow over its own life n so unequal-lived machines can be compared directly.',
+          formula: 'EAA = NPV_{1-cycle} / PVIFA(WACC, n)',
+        },
+        {
+          symbol: 'NPV_{1-cycle}',
+          fullForm: 'Single-Cycle Net Present Value',
+          meaning: 'Standard NPV of one full installation cycle (over life n years) before repeating.',
+        },
+        {
+          symbol: 'LCM',
+          fullForm: 'Least Common Multiple Horizon',
+          meaning: 'Shared replacement horizon for the Replacement Chain method (e.g., 6 years for 2-yr vs. 3-yr projects).',
+        },
+        {
+          symbol: 'n & WACC',
+          fullForm: 'Single-Cycle Life & Cost of Capital',
+          meaning: 'Project life n (e.g., 2 yrs vs. 3 yrs) and discount rate WACC used in PVIFA(WACC, n).',
+        },
       ],
       deepExplanation: [
         'When two mutually exclusive projects are NOT repeatable (one-time opportunities), simply pick the higher single-cycle NPV. When they ARE repeatable at the end of their useful lives, raw 1-cycle NPVs unfairly handicap the shorter asset (15e Q 12-13).',
@@ -729,9 +833,43 @@ export const capitalBudgetingData: ModuleSectionContent = {
       formulaLatex: '\\text{OCF}_t = \\text{EBITDA}(1 - T) + T(\\text{Depr}_t), \\qquad \\text{AT Salv} = SV - T(SV - BV_{\\text{rem}})',
       formulaNote: 'Brigham & Houston 15e Chapter 12 & Appendix 12A Project Cash Flow Estimation',
       symbolLegend: [
-        { symbol: 'MACRS', meaning: 'Modified Accelerated Cost Recovery System — IRS front-loaded tax depreciation schedule' },
-        { symbol: 'Basis', meaning: 'Depreciable Basis = Cost + Shipping + Installation (NEVER subtract Salvage Value!)' },
-        { symbol: 'BV_rem', meaning: 'Remaining Book Value — Undepreciated MACRS basis left at disposal (e.g., 7% after Yr 3 of 3-yr MACRS)' },
+        {
+          symbol: 'OCF_t',
+          fullForm: 'Operating Cash Flow in Year t',
+          meaning: 'After-tax project operating cash flow combining after-tax EBITDA plus the depreciation tax shield T(Depr_t).',
+          formula: 'OCF_t = EBITDA(1 − T) + T(Depr_t)',
+        },
+        {
+          symbol: 'EBITDA & T',
+          fullForm: 'Operating Earnings Before D&A & Tax Rate',
+          meaning: 'Incremental revenue minus cash operating costs (before depreciation), taxed at corporate marginal rate T.',
+        },
+        {
+          symbol: 'MACRS & Depr_t',
+          fullForm: 'Modified Accelerated Cost Recovery System & Year-t Depreciation',
+          meaning: 'IRS front-loaded tax depreciation schedule (e.g., 3-yr MACRS: 33.33%, 44.45%, 14.81%, 7.41%).',
+        },
+        {
+          symbol: 'Basis',
+          fullForm: 'Depreciable Basis',
+          meaning: 'Full installed cost = Equipment Price + Shipping + Installation (NEVER subtract salvage value under MACRS!).',
+        },
+        {
+          symbol: 'SV & BV_rem',
+          fullForm: 'Salvage Value & Remaining Book Value',
+          meaning: 'SV is pre-tax resale price at project end; BV_rem is undepreciated basis left at disposal.',
+        },
+        {
+          symbol: 'AT Salv',
+          fullForm: 'After-Tax Salvage Cash Flow',
+          meaning: 'Net cash received from selling the asset after paying tax on gain (or receiving tax refund if SV < BV_rem!).',
+          formula: 'AT Salv = SV − T(SV − BV_rem)',
+        },
+        {
+          symbol: 'ΔNOWC & |CF_0|',
+          fullForm: 'Working Capital Investment & Initial Outlay',
+          meaning: 'Initial working capital outlay ΔNOWC is spent at t = 0 inside |CF_0| and recovered dollar-for-dollar in the final year.',
+        },
       ],
       deepExplanation: [
         'Under MACRS, half-year convention spreads a 3-year asset across 4 tax years [33%, 45%, 15%, 7%]. Faster Year 1–2 depreciation boosts the PV of Depreciation Tax Shields over Straight-Line (Problem 12-6).',

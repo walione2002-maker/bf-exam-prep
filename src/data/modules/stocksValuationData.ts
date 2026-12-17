@@ -76,9 +76,33 @@ export const stocksValuationData: ModuleSectionContent = {
       formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{D_1}{r_s - g}',
       formulaNote: 'Brigham & Houston 15e Equation 9.2 (Requires constant growth g < r_s)',
       symbolLegend: [
-        { symbol: 'D_0', meaning: 'Most recent dividend already paid (must multiply by 1 + g to obtain D_1)' },
-        { symbol: 'D_1', meaning: 'Next expected year-end dividend' },
-        { symbol: 'r_s, g', meaning: 'Required rate of return on common equity and constant growth rate' },
+        {
+          symbol: 'P̂_0',
+          fullForm: 'Intrinsic Stock Price Today',
+          meaning: 'Estimated fair value per common share today (t = 0) based on discounted future dividends.',
+          formula: 'P̂_0 = D_1 / (r_s − g)',
+        },
+        {
+          symbol: 'D_0',
+          fullForm: 'Most Recent Dividend Paid',
+          meaning: 'Cash dividend just paid at t = 0 ("last year’s dividend"). Must grow by (1 + g) before putting in the numerator!',
+        },
+        {
+          symbol: 'D_1',
+          fullForm: 'Next Expected Annual Dividend',
+          meaning: 'Dividend expected at the end of Year 1 (= D_0(1 + g)). Goes directly into the Gordon Growth numerator.',
+          formula: 'D_1 = D_0(1 + g)',
+        },
+        {
+          symbol: 'r_s',
+          fullForm: 'Required Return on Common Stock',
+          meaning: 'Minimum annual return stockholders demand for holding this stock (must be strictly greater than g for constant growth!).',
+        },
+        {
+          symbol: 'g',
+          fullForm: 'Constant Annual Dividend Growth Rate',
+          meaning: 'Perpetual annual growth rate of dividends and stock price (can be 0% or negative for declining firms like Maxwell Mining).',
+        },
       ],
       deepExplanation: [
         'Gordon’s Constant-Growth Equation assumes dividends, earnings, and share price all grow at constant rate g in perpetuity. Even if g is negative—such as a depleting mine or shrinking legacy product line—the algebraic identity P_0 = D_0(1 + g) / (r_s - g) still converges cleanly because (r_s - g) becomes (r_s + |g|).',
@@ -171,8 +195,33 @@ export const stocksValuationData: ModuleSectionContent = {
       formulaLatex: '\\hat{r}_s = \\frac{D_1}{P_0} + g = \\text{Dividend Yield} + \\text{Capital Gains Yield}',
       formulaNote: 'Brigham & Houston 15e Equation 9.3 & Constant-Growth Price Escalation P_t = P_0(1+g)^t',
       symbolLegend: [
-        { symbol: 'D_1 / P_0', meaning: 'Expected Dividend Yield over the coming year' },
-        { symbol: 'g', meaning: 'Expected Capital Gains Yield (and annual price appreciation rate)' },
+        {
+          symbol: 'r̂_s',
+          fullForm: 'Expected Rate of Return on Common Stock',
+          meaning: 'Total percentage return investors expect over the coming year (= Dividend Yield + Capital Gains Yield; equals r_s in equilibrium).',
+          formula: 'r̂_s = D_1 / P_0 + g',
+        },
+        {
+          symbol: 'P_0',
+          fullForm: 'Current Market Stock Price',
+          meaning: 'Actual trading price of one share today (t = 0).',
+        },
+        {
+          symbol: 'D_1 / P_0 (DY)',
+          fullForm: 'Expected Dividend Yield',
+          meaning: 'Percentage cash income return expected from next year’s dividend D_1 relative to today’s price P_0.',
+        },
+        {
+          symbol: 'g (CGY)',
+          fullForm: 'Expected Capital Gains Yield',
+          meaning: 'Percentage price appreciation per year: (P̂_1 − P_0) / P_0, which equals constant growth rate g.',
+        },
+        {
+          symbol: 'P̂_t',
+          fullForm: 'Expected Future Stock Price at Year t',
+          meaning: 'Under constant growth, share price grows at rate g each year: P̂_t = P_0(1 + g)^t.',
+          formula: 'P̂_t = P_0(1 + g)^t',
+        },
       ],
       deepExplanation: [
         'When a constant-growth firm retains a larger slice of net income to reinvest at its ROE, current payout (Dividend Yield D_1/P_0) declines while long-run growth rate (Capital Gains Yield g) increases. In equilibrium, the sum D_1/P_0 + g remains equal to CAPM required return r_s.',
@@ -272,8 +321,32 @@ export const stocksValuationData: ModuleSectionContent = {
       formulaLatex: '\\hat{P}_N = \\frac{D_{N+1}}{r_s - g} = \\frac{D_N(1 + g)}{r_s - g}, \\qquad \\hat{P}_0 = \\sum_{t=1}^N \\frac{D_t}{(1 + r_s)^t} + \\frac{\\hat{P}_N}{(1 + r_s)^N}',
       formulaNote: 'Brigham & Houston 15e Section 9-6 Horizon Date Valuation Model',
       symbolLegend: [
-        { symbol: 'N', meaning: 'Horizon date: final year of supernormal/nonconstant growth' },
-        { symbol: 'P_N', meaning: 'Continuing / horizon stock price standing at Year N' },
+        {
+          symbol: 'N',
+          fullForm: 'Horizon Year (End of Nonconstant Growth)',
+          meaning: 'Last year of the uneven/supernormal growth phase; constant perpetual growth g begins right after Year N (in Year N+1).',
+        },
+        {
+          symbol: 'D_t',
+          fullForm: 'Projected Dividend in Year t',
+          meaning: 'Year-by-year forecast dividend during the nonconstant phase (t = 1..N; may be $0 in delayed-dividend growth stocks).',
+        },
+        {
+          symbol: 'g_super & g',
+          fullForm: 'Supernormal vs. Constant Long-Run Growth',
+          meaning: 'Temporary high growth rate during Years 1..N (g_super), followed by sustainable perpetual growth rate (g) from Year N+1 onward.',
+        },
+        {
+          symbol: 'P̂_N (HV_N)',
+          fullForm: 'Horizon (Terminal) Stock Price at Year N',
+          meaning: 'Lump-sum stock value standing AT Year N representing all constant-growth dividends from Year N+1 to infinity.',
+          formula: 'P̂_N = D_N(1 + g) / (r_s − g)',
+        },
+        {
+          symbol: 'r_s & P̂_0',
+          fullForm: 'Required Equity Return & Today’s Intrinsic Price',
+          meaning: 'Discount each D_t by (1 + r_s)^t AND discount P̂_N back N years by (1 + r_s)^N — never (N + 1)!',
+        },
       ],
       deepExplanation: [
         'During supernormal growth years (t ≤ N), Dividend Yield D_t / P_{t-1} starts below steady state while Capital Gains Yield (P_t - P_{t-1}) / P_{t-1} is unusually high. Once growth slows to constant rate g after Year N, Dividend Yield settles up to r_s - g and Capital Gains Yield equals g every year thereafter.',
@@ -379,8 +452,27 @@ export const stocksValuationData: ModuleSectionContent = {
       formulaLatex: 'V_p = \\frac{D_p}{r_p}, \\qquad r_{\\text{Nom}} = \\frac{4D_q}{V_p}, \\qquad \\text{EFF\\%} = \\left(1 + \\frac{D_q}{V_p}\\right)^4 - 1',
       formulaNote: 'Brigham & Houston 15e Equations 9.6 & 9.7 and Sec. 9-9 Equilibrium',
       symbolLegend: [
-        { symbol: 'V_p, D_p', meaning: 'Perpetual preferred stock price and fixed annual dividend ($)' },
-        { symbol: 'r_p', meaning: 'Required / nominal annual return on preferred stock' },
+        {
+          symbol: 'V_p',
+          fullForm: 'Preferred Stock Intrinsic Value / Price',
+          meaning: 'Market price of a preferred share, valued as a perpetuity of fixed preferred dividends.',
+          formula: 'V_p = D_p / r_p',
+        },
+        {
+          symbol: 'D_p & D_q',
+          fullForm: 'Annual vs. Quarterly Preferred Dividend',
+          meaning: 'D_p is total annual preferred dividend (= Stated % × Par Value); D_q is the quarterly preferred dividend (D_p = 4 × D_q).',
+        },
+        {
+          symbol: 'r_p',
+          fullForm: 'Required Return on Preferred Stock',
+          meaning: 'Annual preferred yield (= D_p / V_p), or quarterly yield (= D_q / V_p) when dividends are paid every 3 months.',
+        },
+        {
+          symbol: 'r_Nom & EFF%',
+          fullForm: 'Nominal Annual Preferred Yield vs. Effective Annual Yield',
+          meaning: 'Quarterly preferred quotes r_Nom = 4(D_q / V_p) and true compound EFF% = (1 + D_q / V_p)^4 − 1.',
+        },
       ],
       deepExplanation: [
         'Because preferred stock pays fixed perpetual cash flows with zero growth (g = 0), Eq. 9.6 is simply Gordon’s Model with g = 0%. Like long-term perpetual bonds, its market price carries high interest-rate sensitivity.',

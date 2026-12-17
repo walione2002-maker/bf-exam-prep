@@ -89,10 +89,35 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: 'FV_N = PV(1 + I)^N \\qquad PV = \\frac{FV_N}{(1 + I)^N} \\qquad I = \\left(\\frac{FV_N}{PV}\\right)^{1/N} - 1 \\qquad N = \\frac{\\ln(FV_N / PV)}{\\ln(1 + I)}',
       formulaNote: 'Brigham & Houston 15e Chapter 5 Appendix C equations and exact algebraic inverses',
       symbolLegend: [
-        { symbol: 'PV', meaning: 'Present Value at t = 0 (or start of compounding window)' },
-        { symbol: 'FV_N', meaning: 'Future Value at the end of period N' },
-        { symbol: 'I', meaning: 'Opportunity cost / periodic interest rate per period (decimal)' },
-        { symbol: 'N', meaning: 'Total number of compounding periods elapsed' },
+        {
+          symbol: 'PV',
+          fullForm: 'Present Value',
+          meaning: 'Dollar value today (at t = 0, or start of compounding window) of a future lump sum.',
+          formula: 'PV = FV_N / (1 + I)^N',
+        },
+        {
+          symbol: 'FV_N',
+          fullForm: 'Future Value at Period N',
+          meaning: 'Accumulated dollar amount at the end of N periods after earning compound interest.',
+          formula: 'FV_N = PV(1 + I)^N',
+        },
+        {
+          symbol: 'I',
+          fullForm: 'Interest Rate per Period',
+          meaning: 'Annual (or periodic) opportunity-cost / compound growth rate expressed as a decimal (e.g., 6% = 0.06).',
+          formula: 'I = (FV_N / PV)^(1/N) − 1',
+        },
+        {
+          symbol: 'N',
+          fullForm: 'Number of Compounding Periods',
+          meaning: 'Total periods elapsed between PV and FV_N; solved using natural logarithms (ln) when unknown.',
+          formula: 'N = ln(FV_N / PV) / ln(1 + I)',
+        },
+        {
+          symbol: 'ln',
+          fullForm: 'Natural Logarithm',
+          meaning: 'Scientific calculator function used to bring an unknown exponent N down from (1 + I)^N.',
+        },
       ],
       deepExplanation: [
         'Look closely at 15e Problem 5-11 (Sawyer Corporation): sales grew from $2.5 million in 2012 to $5.0 million in 2017 over 5 years. A student might claim: "Sales doubled (+100%) in 5 years, so growth was 100% / 5 = 20% per year." Why is that dead wrong? Because at 20% compound annual growth, $2.5M × (1.20)^5 = $6.22M, not $5.0M!',
@@ -184,9 +209,37 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: '\\begin{gathered} FVA_{\\text{ord}} = PMT\\left[\\frac{(1+I)^{+N} - 1}{+I}\\right] \\qquad PVA_{\\text{ord}} = PMT\\left[\\frac{(1+I)^{-N} - 1}{-I}\\right] \\\\[6pt] FVA_{\\text{due}} = FVA_{\\text{ord}}(1 + I) \\qquad PVA_{\\text{due}} = PVA_{\\text{ord}}(1 + I) \\end{gathered}',
       formulaNote: 'One formula trick: change +N → −N and +I → −I in FVA to get PVA (exact same result as FVA / (1+I)^N)!',
       symbolLegend: [
-        { symbol: 'PMT', meaning: 'Constant cash flow per period' },
-        { symbol: 'N', meaning: 'Exact count of equal payments in the annuity' },
-        { symbol: '(1 + I)', meaning: 'Annuity Due conversion multiplier (each flow arrives 1 period earlier)' },
+        {
+          symbol: 'PMT',
+          fullForm: 'Periodic Payment',
+          meaning: 'Equal dollar cash flow paid or received every period across the annuity stream.',
+        },
+        {
+          symbol: 'N & I',
+          fullForm: 'Number of Payments & Periodic Rate',
+          meaning: 'N is the exact count of equal PMT payments (not calendar years if payments are skipped/deferred); I is the rate per period.',
+        },
+        {
+          symbol: 'FVA_ord & PVA_ord',
+          fullForm: 'Ordinary Annuity Future & Present Value',
+          meaning: 'Value at end (FVA) or start (PVA) when equal payments arrive at the END of each period (t = 1..N).',
+        },
+        {
+          symbol: 'FVA_due & PVA_due',
+          fullForm: 'Annuity Due Future & Present Value',
+          meaning: 'Value when equal payments arrive at the BEGINNING of each period (t = 0..N−1) — simply multiply ordinary annuity by (1 + I).',
+          formula: 'Annuity Due = Ordinary × (1 + I)',
+        },
+        {
+          symbol: 'FVIFA / PVIFA',
+          fullForm: 'Annuity Future / Present Value Interest Factor',
+          meaning: 'Bracketed multiplier [(1+I)^N − 1]/I (for FV) or [1 − (1+I)^−N]/I (for PV) per $1 of PMT.',
+        },
+        {
+          symbol: 'Bal_t',
+          fullForm: 'Remaining Account Balance at Date t',
+          meaning: 'Account balance after compounding prior balance by (1 + I) and subtracting period-t withdrawal PMT.',
+        },
       ],
       deepExplanation: [
         'Consider Problem 5-31 ("Required Lump Sum Payment"): starting next year (t = 1), you need $5,000 annually for 4 years (t = 1, 2, 3, 4) to finish college while earning 6%. Your uncle deposits a lump sum today (t = 0). That deposit equals PVA_ord = $5,000 × [(1 - 1.06^-4)/0.06] = $17,325.53.',
@@ -292,9 +345,32 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: 'PV_{\\text{Perp}} = \\frac{PMT}{I} \\qquad PV_{\\text{Uneven}} = \\sum_{t=1}^N \\frac{CF_t}{(1 + I)^t} \\qquad FV_{\\text{Uneven}} = PV_{\\text{Uneven}}(1 + I)^N',
       formulaNote: 'Brigham & Houston 15e Eq. 5.6, 5.7 & 5.8 (Appendix C)',
       symbolLegend: [
-        { symbol: 'PMT / I', meaning: 'PV of an infinite level payment starting at t = 1 (one period later)' },
-        { symbol: 'CF_t', meaning: 'Specific cash flow received at the end of year t' },
-        { symbol: 'PV(1+I)^N', meaning: 'Single-step Future Value identity for any uneven stream' },
+        {
+          symbol: 'PV_Perp',
+          fullForm: 'Present Value of a Perpetuity',
+          meaning: 'Today’s value of an infinite series of equal payments starting one period later (at t = 1).',
+          formula: 'PV_Perp = PMT / I',
+        },
+        {
+          symbol: 'PMT & I',
+          fullForm: 'Perpetual Payment & Discount Rate',
+          meaning: 'Constant dollar cash flow paid forever (PMT) divided by the required periodic interest rate (I).',
+        },
+        {
+          symbol: 'CF_t',
+          fullForm: 'Cash Flow at Period t',
+          meaning: 'Uneven dollar cash flow arriving at the end of specific year t (varies from year to year).',
+        },
+        {
+          symbol: 'PV_Uneven',
+          fullForm: 'Present Value of an Uneven Stream',
+          meaning: 'Sum of each individual CF_t discounted separately by (1 + I)^t back to t = 0.',
+        },
+        {
+          symbol: 'FV_Uneven',
+          fullForm: 'Future Value of an Uneven Stream',
+          meaning: 'Year-N accumulated value, computed in one step by compounding PV_Uneven forward N years: PV_Uneven × (1 + I)^N.',
+        },
       ],
       deepExplanation: [
         'Examine 15e Question 5-5 carefully: "To find the PV of an uneven series, you must discount every flow separately—annuity shortcuts can never help." FALSE! Suppose Years 1–3 each pay $150, followed by $250, $300, $500 (like Problem 5-7!). You can group Years 1–3 as a 3-year ordinary annuity ($150 × PVIFA(11%, 3) = $366.56), OR simply sum all 6 discounted terms.',
@@ -399,10 +475,33 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: '\\begin{gathered} I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M} \\qquad N_{\\text{total}} = NM \\qquad FV_N = PV\\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{MN} \\\\[6pt] \\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^M - 1.0 \\qquad I_{\\text{NOM}} = M\\left[(1 + \\text{EFF})^{1/M} - 1\\right] \\end{gathered}',
       formulaNote: 'Brigham & Houston 15e Eq. 5.9, Eq. 5.10 & Appendix C (EFF%)',
       symbolLegend: [
-        { symbol: 'I_NOM (APR)', meaning: 'Quoted nominal annual rate without intra-year compounding' },
-        { symbol: 'I_PER', meaning: 'Rate actually applied per compounding period (= I_NOM / M)' },
-        { symbol: 'EFF% (EAR)', meaning: 'True annual equivalent rate incorporating all M compounding periods' },
-        { symbol: 'M', meaning: 'Periods per year (2 = semi, 4 = quarterly, 12 = monthly, 365 = daily)' },
+        {
+          symbol: 'I_NOM (APR)',
+          fullForm: 'Nominal Quoted Annual Rate (Annual Percentage Rate)',
+          meaning: 'Stated annual rate before intra-year compounding (= I_PER × M). Never plug APR directly into monthly/quarterly formulas without dividing by M!',
+        },
+        {
+          symbol: 'M',
+          fullForm: 'Compounding Periods per Year',
+          meaning: 'Frequency per year: 2 = semiannual, 4 = quarterly, 12 = monthly, 365 = daily.',
+        },
+        {
+          symbol: 'I_PER',
+          fullForm: 'Periodic Interest Rate',
+          meaning: 'Actual interest rate applied in each single compounding period (= I_NOM / M).',
+          formula: 'I_PER = I_NOM / M',
+        },
+        {
+          symbol: 'N_total (MN)',
+          fullForm: 'Total Compounding Periods',
+          meaning: 'Total number of sub-annual periods over N years (= Years × M).',
+        },
+        {
+          symbol: 'EFF% (EAR)',
+          fullForm: 'Effective Annual Rate',
+          meaning: 'True annual compound rate earned/paid after accounting for intra-year compounding — always compare loans using EFF%.',
+          formula: 'EFF% = (1 + I_NOM / M)^M − 1',
+        },
       ],
       deepExplanation: [
         'Study 15e Problem 5-28 ("Nominal Interest Rate and Extending Credit"): your jewelry store borrows from its bank at 9% nominal monthly (EFF% = (1 + 0.09/12)^12 - 1 = 9.38069%). You want to charge credit customers an EFF% that is 3 percentage points higher: EFF%_cust = 12.38069%. To quote customers a monthly APR, invert EFF% using I_NOM = 12 × [(1.1238069)^(1/12) - 1] = 11.73%!',
@@ -500,9 +599,42 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: '\\begin{gathered} PMT = \\frac{\\text{Loan}}{\\left[\\frac{(1+I_{\\text{PER}})^{-N} - 1}{-I_{\\text{PER}}}\\right]} \\qquad \\text{Int}_t = \\text{BegBal}_t \\times I_{\\text{PER}} \\qquad \\text{Prin}_t = PMT - \\text{Int}_t \\\\[6pt] \\text{EndBal}_t = \\text{BegBal}_t - \\text{Prin}_t = PMT\\left[\\frac{(1+I_{\\text{PER}})^{-(N-t)} - 1}{-I_{\\text{PER}}}\\right] \\end{gathered}',
       formulaNote: 'Uses the exact same PVIFA (−N) factor twice: full N for PMT, remaining (N − t) for EndBal_t',
       symbolLegend: [
-        { symbol: 'BegBal_t', meaning: 'Unpaid loan balance at beginning of period t (= EndBal_{t-1})' },
-        { symbol: 'Int_t', meaning: 'Tax-deductible interest component (= BegBal_t × I_PER)' },
-        { symbol: 'Prin_t', meaning: 'Principal paydown component (= PMT − Int_t; increases every period)' },
+        {
+          symbol: 'Loan',
+          fullForm: 'Initial Loan Principal (PV_0)',
+          meaning: 'Total amount borrowed at t = 0, equal to the PV of all N fixed payments.',
+        },
+        {
+          symbol: 'PMT',
+          fullForm: 'Fixed Amortized Loan Payment',
+          meaning: 'Constant total payment (Interest + Principal) made each period until EndBal_N = $0.',
+          formula: 'PMT = Loan / PVIFA(I_PER, N)',
+        },
+        {
+          symbol: 'I_PER & N',
+          fullForm: 'Periodic Rate & Total Payments',
+          meaning: 'Rate per payment period (I_NOM / M) and total number of payments (Years × M).',
+        },
+        {
+          symbol: 'BegBal_t',
+          fullForm: 'Beginning Unpaid Balance in Period t',
+          meaning: 'Remaining loan principal owed at the start of period t (equals prior period’s EndBal_{t−1}).',
+        },
+        {
+          symbol: 'Int_t',
+          fullForm: 'Interest Paid in Period t',
+          meaning: 'Dollar interest charged on BegBal_t (= BegBal_t × I_PER); shrinks every period as principal is repaid.',
+        },
+        {
+          symbol: 'Prin_t',
+          fullForm: 'Principal Repaid in Period t',
+          meaning: 'Portion of PMT reducing loan principal (= PMT − Int_t); grows larger every period.',
+        },
+        {
+          symbol: 'EndBal_t',
+          fullForm: 'Ending Unpaid Loan Balance After Period t',
+          meaning: 'Remaining principal (= BegBal_t − Prin_t), also equal to PV of the remaining (N − t) payments.',
+        },
       ],
       deepExplanation: [
         'Look at Problem 5-35 (Seller Take-Back Balloon Note): suppose you borrow $126,000 amortized on a 30-year schedule at 5% ($8,196.48/yr — affordable!), YET the loan includes a 3-year balloon requiring full payoff at the end of Year 3. What is the ending Year-3 loan balance? Simply compute the PV of the remaining 27 payments: $8,196.48 × PVIFA(5%, 27) = $120,021.34 (plus the Year-3 regular payment = $128,217.83 total due!).',
@@ -599,9 +731,37 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: '\\begin{gathered} FVA_{\\text{Grow}} = PMT_1\\left[\\frac{(1+I)^N - (1+g)^N}{I - g}\\right] \\qquad PVA_{\\text{Grow}} = \\frac{FVA_{\\text{Grow}}}{(1+I)^N} \\\\[6pt] r_{\\text{real}} = \\frac{1+I}{1+g} - 1 \\qquad FV_t = PV(1 + I)^{t} \\quad (e.g.\\; t = 0.75\\text{ yr}) \\end{gathered}',
       formulaNote: 'Just divide Growing FVA by (1+I)^N to get Growing PVA!',
       symbolLegend: [
-        { symbol: 'g', meaning: 'Annual payment step-up or cost inflation rate' },
-        { symbol: 'I', meaning: 'Nominal annual investment return / discount rate' },
-        { symbol: 'r_real', meaning: 'Exact purchasing-power return (= (1 + I)/(1 + g) - 1, NEVER approximate as I - g)' },
+        {
+          symbol: 'PMT_1',
+          fullForm: 'First Payment in a Growing Annuity',
+          meaning: 'Initial dollar deposit or cash flow at t = 1 before annual step-ups at rate g begin.',
+        },
+        {
+          symbol: 'g',
+          fullForm: 'Annual Growth / Inflation Rate',
+          meaning: 'Constant annual rate at which deposits or living/college costs inflate each year.',
+        },
+        {
+          symbol: 'I',
+          fullForm: 'Nominal Annual Investment / Discount Rate',
+          meaning: 'Annual nominal return earned on invested savings or used to discount future costs.',
+        },
+        {
+          symbol: 'FVA_Grow & PVA_Grow',
+          fullForm: 'Growing Annuity Future & Present Value',
+          meaning: 'Accumulated value (FVA_Grow) and today’s value (PVA_Grow = FVA_Grow / (1+I)^N) of N payments growing at rate g.',
+        },
+        {
+          symbol: 'r_real',
+          fullForm: 'Exact Real (Inflation-Adjusted) Return',
+          meaning: 'True purchasing-power rate after removing inflation g via Fisher’s exact formula (never approximate as I − g!).',
+          formula: 'r_real = (1 + I) / (1 + g) − 1',
+        },
+        {
+          symbol: 't (Fractional)',
+          fullForm: 'Fractional Time Period (e.g., 0.75 yr)',
+          meaning: 'Partial year elapsed (such as 9 months = 9/12 = 0.75 yr) raised as a fractional exponent in (1 + I)^t.',
+        },
       ],
       deepExplanation: [
         'Walk carefully through 15e Problem 5-40 ("Required Annuity Payments" for College): Daughter is 13, enters college at t = 5 for 4 years (tuition due at START of college years: t = 5, 6, 7, 8). Current annual cost = $12,000 growing 6%/yr, bank pays 9%. Cost at t = 5 is 12,000(1.06)^5 = $16,058.71; at t = 6 is $17,022.23; at t = 7 is $18,043.56; at t = 8 is $19,126.18. Discounted back to enrollment day t = 5 at 9%, PV_college@5 = 16,058.71 + 17,022.23/1.09 + 18,043.56/1.09^2 + 19,126.18/1.09^3 = $61,631.26!',

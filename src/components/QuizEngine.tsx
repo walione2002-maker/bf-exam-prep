@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
 import type { QuizQuestion, QuizTopic } from '../types';
-import { GlossaryText } from './GlossaryText';
+import { GlossaryText, InlineQuickTips } from './GlossaryText';
 import { MathBlock } from './MathBlock';
 
 interface QuizEngineProps {
@@ -228,6 +228,7 @@ export function QuizEngine({ questions }: QuizEngineProps) {
                   <h4 className="text-[15.5px] font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75]">
                     <GlossaryText text={q.question} />
                   </h4>
+                  <InlineQuickTips text={q.question} excludeLatex={q.formulaLatex} />
 
                   {q.formulaLatex && (
                     <div className="p-3.5 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] overflow-x-auto">
@@ -270,7 +271,9 @@ export function QuizEngine({ questions }: QuizEngineProps) {
                               <span className="font-mono font-bold text-[#78716C] dark:text-[#8E95A5] shrink-0">
                                 {String.fromCharCode(65 + optIdx)}.
                               </span>
-                              <span className="leading-[1.6]">{opt}</span>
+                              <span className="leading-[1.6]">
+                                <GlossaryText text={opt} interactiveClick={false} />
+                              </span>
                             </button>
                           );
                         })}
@@ -281,7 +284,7 @@ export function QuizEngine({ questions }: QuizEngineProps) {
                           <strong className="text-indigo-700 dark:text-indigo-300">
                             Working / Explanation:
                           </strong>{' '}
-                          {q.explanation}
+                          <GlossaryText text={q.explanation} />
                         </div>
                       )}
                     </div>
