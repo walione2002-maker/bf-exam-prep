@@ -4,10 +4,23 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
+import { ALL_LESSON_MODULES } from '../data/lessonsRegistry';
+import { MOCK_EXAMS } from '../data/modules/mockExamsData';
+import { QUIZ_QUESTIONS } from '../data/modules/quizData';
+import { TRAP_HUNTER_ITEMS } from '../data/modules/trapHunterData';
 import type { ProgressState } from '../types';
+import {
+  clearRemoteUserData,
+  fetchRemoteUserData,
+  mergeProgressStates,
+  queueRemoteSave,
+  subscribeSyncStatus,
+  type SyncStatus,
+} from '../utils/ipSync';
 
 const STORAGE_KEY = 'bf_exam_progress_v1';
 
@@ -21,25 +34,25 @@ const DEFAULT_STATE: ProgressState = {
   quizCorrectIds: [],
 };
 
-export const VALID_LESSON_IDS = new Set([
-  'tvm',
-  'risk-return',
-  'stocks-valuation',
-  'cost-of-capital',
-  'capital-budgeting',
-  'fcf-tcja',
-]);
+export const VALID_LESSON_IDS = new Set<string>(ALL_LESSON_MODULES.map((m) => m.id));
 
-export const TOTAL_LESSON_MODULES = VALID_LESSON_IDS.size;
-export const TOTAL_PRACTICE_TASKS = 72; // 12 multi-part textbook EOC problems per module
-export const TOTAL_CONCEPT_CHECKS = 64; // 32 conceptual MCQs + 32 numerical drills across all concepts
-export const TOTAL_TRAPS = 25;
-export const TOTAL_MOCK_EXAMS = 6;
-export const TOTAL_QUIZ_QUESTIONS = 70;
+export const TOTAL_LESSON_MODULES = ALL_LESSON_MODULES.length;
+export const TOTAL_PRACTICE_TASKS = ALL_LESSON_MODULES.reduce(
+  (acc, m) => acc + m.practiceProblems.length,
+  0
+);
+export const TOTAL_CONCEPT_CHECKS = ALL_LESSON_MODULES.reduce(
+  (acc, m) => acc + (m.conceptSections?.length ?? 0) * 2,
+  0
+);
+export const TOTAL_TRAPS = TRAP_HUNTER_ITEMS.length;
+export const TOTAL_MOCK_EXAMS = MOCK_EXAMS.length;
+export const TOTAL_QUIZ_QUESTIONS = QUIZ_QUESTIONS.length;
 
 interface ProgressContextValue {
   progress: ProgressState;
   readinessPercent: number;
+  syncStatus: SyncStatus;
   toggleLessonComplete: (id: string) => void;
   recordTaskPass: (taskId: string, scorePct: number) => void;
   recordConceptCheckPass: (checkId: string) => void;
@@ -81,6 +94,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     return DEFAULT_STATE;
   });
 
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('loading');
+  const didResetRef = useRef(false);
+
+  useEffect(() => subscribeSyncStatus(setSyncStatus), []);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -89,15 +107,51 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   }, [progress]);
 
+  useEffect(() => {
+    let active = true;
+    void fetchRemoteUserData().then((res) => {
+      if (!active || didResetRef.current) return;
+      if (res.found && res.state?.progress) {
+        const remoteProg = res.state.progress;
+        setProgress((prev) => {
+          const merged = mergeProgressStates(prev, remoteProg);
+          if (JSON.stringify(merged) !== JSON.stringify(remoteProg)) {
+            queueRemoteSave({ progress: merged });
+          }
+          return merged;
+        });
+      } else if (!res.offline) {
+        setProgress((prev) => {
+          const hasAnyLocal =
+            prev.completedLessons.length > 0 ||
+            Object.keys(prev.passedTasks).length > 0 ||
+            (prev.solvedConceptChecks?.length ?? 0) > 0 ||
+            prev.solvedTraps.length > 0 ||
+            Object.keys(prev.passedMocks).length > 0 ||
+            prev.quizCorrectIds.length > 0;
+          if (hasAnyLocal) {
+            queueRemoteSave({ progress: prev });
+          }
+          return prev;
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const toggleLessonComplete = useCallback((id: string) => {
     setProgress((prev) => {
       const exists = prev.completedLessons.includes(id);
-      return {
+      const next: ProgressState = {
         ...prev,
         completedLessons: exists
           ? prev.completedLessons.filter((x) => x !== id)
           : [...prev.completedLessons, id],
       };
+      queueRemoteSave({ progress: next });
+      return next;
     });
   }, []);
 
@@ -105,10 +159,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((prev) => {
       const best = Math.max(prev.passedTasks[taskId] ?? 0, scorePct);
       if (prev.passedTasks[taskId] === best) return prev;
-      return {
+      const next: ProgressState = {
         ...prev,
         passedTasks: { ...prev.passedTasks, [taskId]: best },
       };
+      queueRemoteSave({ progress: next });
+      return next;
     });
   }, []);
 
@@ -116,20 +172,24 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((prev) => {
       const current = prev.solvedConceptChecks ?? [];
       if (current.includes(checkId)) return prev;
-      return {
+      const next: ProgressState = {
         ...prev,
         solvedConceptChecks: [...current, checkId],
       };
+      queueRemoteSave({ progress: next });
+      return next;
     });
   }, []);
 
   const recordTrapSolved = useCallback((trapId: string) => {
     setProgress((prev) => {
       if (prev.solvedTraps.includes(trapId)) return prev;
-      return {
+      const next: ProgressState = {
         ...prev,
         solvedTraps: [...prev.solvedTraps, trapId],
       };
+      queueRemoteSave({ progress: next });
+      return next;
     });
   }, []);
 
@@ -137,10 +197,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((prev) => {
       const best = Math.max(prev.passedMocks[examId] ?? 0, scorePct);
       if (prev.passedMocks[examId] === best) return prev;
-      return {
+      const next: ProgressState = {
         ...prev,
         passedMocks: { ...prev.passedMocks, [examId]: best },
       };
+      queueRemoteSave({ progress: next });
+      return next;
     });
   }, []);
 
@@ -148,15 +210,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((prev) => {
       const merged = Array.from(new Set([...prev.quizCorrectIds, ...questionIds]));
       if (merged.length === prev.quizCorrectIds.length) return prev;
-      return {
+      const next: ProgressState = {
         ...prev,
         quizCorrectIds: merged,
       };
+      queueRemoteSave({ progress: next });
+      return next;
     });
   }, []);
 
   const resetProgress = useCallback(() => {
+    didResetRef.current = true;
     setProgress(DEFAULT_STATE);
+    void clearRemoteUserData();
   }, []);
 
   const readinessPercent = useMemo(() => {
@@ -188,6 +254,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       value={{
         progress,
         readinessPercent,
+        syncStatus,
         toggleLessonComplete,
         recordTaskPass,
         recordConceptCheckPass,

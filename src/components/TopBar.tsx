@@ -6,6 +6,7 @@ import {
   Moon,
   Search,
   Sun,
+  Type,
 } from 'lucide-react';
 import { MODULES_META } from '../data/navigation';
 import { getModuleAccent } from '../data/themeAccents';
@@ -29,19 +30,20 @@ export function TopBar({
   onOpenSearch,
   onOpenFormulaLab,
 }: TopBarProps) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, fontScale, cycleFontScale } = useTheme();
   const current = MODULES_META.find((m) => m.id === activeModule);
   const accent = getModuleAccent(activeModule);
+  const fontScaleLabel =
+    fontScale === 'large' ? 'A+' : fontScale === 'compact' ? 'A-' : 'A';
 
   return (
-    <header className="h-14 sticky top-0 z-30 bg-white/85 dark:bg-[#0E111A]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-zinc-800/80 pt-[env(safe-area-inset-top)] px-3.5 sm:px-6 flex items-center justify-between gap-3 relative">
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-500 via-sky-500 via-indigo-500 via-amber-500 to-rose-500" />
+    <header className="h-14 sticky top-0 z-30 bg-[#FCFBF8]/92 dark:bg-[#151821]/92 backdrop-blur-md border-b border-[#E6E1D6] dark:border-[#262B38] pt-[env(safe-area-inset-top)] px-4 sm:px-8 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
         {!focusMode && (
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden min-w-[36px] min-h-[36px] p-2 rounded-lg text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-zinc-800/70 flex items-center justify-center shrink-0 cursor-pointer"
+            className="lg:hidden min-w-[36px] min-h-[36px] p-2 rounded-lg text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white hover:bg-[#EFECE4] dark:hover:bg-[#1F2430] flex items-center justify-center shrink-0 cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="w-4 h-4" />
@@ -50,28 +52,15 @@ export function TopBar({
 
         <div className="min-w-0 flex items-center gap-2 text-sm">
           <span className={`w-2 h-2 rounded-full ${accent.dot} shrink-0`} />
-          <span className="font-mono text-xs text-slate-400 dark:text-zinc-500 hidden sm:inline shrink-0">
-            AF2004
-          </span>
-          <span className="text-slate-300 dark:text-zinc-700 hidden sm:inline shrink-0">
-            /
-          </span>
-          <h1 className="font-semibold text-slate-900 dark:text-zinc-100 truncate">
+          <h1 className="font-semibold text-[#1C1917] dark:text-[#EAEDF3] truncate">
             <span className="sm:hidden">{current?.shortTitle}</span>
             <span className="hidden sm:inline">{current?.title}</span>
           </h1>
-          {current?.whiteboardRef && (
-            <span className={`hidden md:inline text-xs font-mono font-medium ${accent.badgeText} shrink-0`}>
-              · {current.whiteboardRef}
+          {current?.chapterRef && (
+            <span className="hidden md:inline text-xs font-mono text-[#78716C] dark:text-[#8E95A5] shrink-0">
+              · {current.chapterRef}
             </span>
           )}
-          <span
-            className="inline-flex items-center px-2 py-0.5 rounded-md bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-sky-500/15 border border-emerald-400/40 dark:border-emerald-400/35 text-[10px] sm:text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-300 shrink-0"
-            title="All syllabus chapters, formulas, examples, and problems are taken directly from Brigham & Houston 15e (Fundamentals of Financial Management, 15th Edition)"
-          >
-            <span className="lg:hidden">15e Source</span>
-            <span className="hidden lg:inline">Taken from Brigham &amp; Houston 15e</span>
-          </span>
         </div>
       </div>
 
@@ -79,13 +68,13 @@ export function TopBar({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="h-8 inline-flex items-center justify-center gap-2 px-2.5 rounded-lg bg-white dark:bg-zinc-900/80 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 text-xs text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+          className="h-8 inline-flex items-center justify-center gap-2 px-2.5 rounded-lg bg-white dark:bg-[#1B202C] hover:bg-[#F3EFE6] dark:hover:bg-[#232938] border border-[#E6E1D6] dark:border-[#2B3242] text-xs text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white transition-colors cursor-pointer"
           title="Search formulas & chapters (Ctrl+K)"
           aria-label="Search syllabus"
         >
           <Search className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Search</span>
-          <kbd className="hidden sm:inline text-[10px] font-mono px-1 rounded bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700">
+          <kbd className="hidden sm:inline text-[10px] font-mono px-1 rounded bg-[#F7F5F0] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#2B3242]">
             ⌘K
           </kbd>
         </button>
@@ -93,12 +82,12 @@ export function TopBar({
         <button
           type="button"
           onClick={onOpenFormulaLab}
-          className="h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 border border-indigo-200 dark:border-indigo-500/35 text-xs font-medium text-indigo-700 dark:text-indigo-200 transition-colors cursor-pointer"
-          title="Open Complete 5-Chapter Formula Sheet (Formula Lab)"
+          className="h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 border border-indigo-200 dark:border-indigo-500/30 text-xs font-medium text-indigo-800 dark:text-indigo-200 transition-colors cursor-pointer"
+          title="Open Formula Sheet (Formula Lab)"
           aria-label="Open Formula Lab"
         >
           <BookOpenCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-          <span className="hidden sm:inline">Formula Lab</span>
+          <span className="hidden sm:inline">Formulas</span>
         </button>
 
         <button
@@ -106,16 +95,16 @@ export function TopBar({
           onClick={onToggleFocusMode}
           className={`hidden lg:inline-flex h-8 items-center justify-center gap-1.5 px-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
             focusMode
-              ? 'bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-slate-900 dark:border-zinc-100'
-              : 'bg-white dark:bg-zinc-900/80 hover:bg-slate-100 dark:hover:bg-zinc-800 border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'
+              ? 'bg-[#1C1917] dark:bg-[#EAEDF3] text-white dark:text-[#11141B] border-[#1C1917] dark:border-[#EAEDF3]'
+              : 'bg-white dark:bg-[#1B202C] hover:bg-[#F3EFE6] dark:hover:bg-[#232938] border-[#E6E1D6] dark:border-[#2B3242] text-[#57534E] dark:text-[#A1A7B5]'
           }`}
-          title={focusMode ? 'Show sidebar navigation' : 'Hide sidebar for distraction-free focus'}
+          title={focusMode ? 'Show sidebar navigation' : 'Hide sidebar for distraction-free study'}
           aria-label="Toggle focus reading mode"
         >
           {focusMode ? (
             <>
               <Minimize2 className="w-3.5 h-3.5" />
-              <span>Exit Focus</span>
+              <span>Show Menu</span>
             </>
           ) : (
             <>
@@ -127,9 +116,20 @@ export function TopBar({
 
         <button
           type="button"
+          onClick={cycleFontScale}
+          className="h-8 inline-flex items-center justify-center gap-1 px-2 rounded-lg bg-white dark:bg-[#1B202C] hover:bg-[#F3EFE6] dark:hover:bg-[#232938] border border-[#E6E1D6] dark:border-[#2B3242] text-xs font-mono font-semibold text-[#57534E] dark:text-[#A1A7B5] transition-colors cursor-pointer"
+          title={`Text size: ${fontScale} (click to cycle Default → Large → Compact)`}
+          aria-label={`Change reading text size (currently ${fontScale})`}
+        >
+          <Type className="w-3.5 h-3.5 text-[#78716C] dark:text-[#7D8596]" />
+          <span>{fontScaleLabel}</span>
+        </button>
+
+        <button
+          type="button"
           onClick={toggleTheme}
-          className="h-8 w-8 inline-flex items-center justify-center rounded-lg bg-white dark:bg-zinc-900/80 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors cursor-pointer"
-          title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          className="h-8 w-8 inline-flex items-center justify-center rounded-lg bg-white dark:bg-[#1B202C] hover:bg-[#F3EFE6] dark:hover:bg-[#232938] border border-[#E6E1D6] dark:border-[#2B3242] text-[#57534E] dark:text-[#A1A7B5] transition-colors cursor-pointer"
+          title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Warm Paper Light Mode'}
           aria-label="Toggle color theme"
         >
           {theme === 'light' ? (

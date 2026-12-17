@@ -10,11 +10,6 @@ export function ExamTimer({ initialSeconds = 180 * 60 }: ExamTimerProps) {
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
-    setSecondsLeft(initialSeconds);
-    setRunning(false);
-  }, [initialSeconds]);
-
-  useEffect(() => {
     if (!running) return;
     const timer = window.setInterval(() => {
       setSecondsLeft((prev) => {

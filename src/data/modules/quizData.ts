@@ -7,7 +7,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     topic: 'TVM',
     difficulty: 'Core',
     question:
-      'If two bank CDs quote identical nominal APR = 8.0%, Bank A compounds quarterly while Bank B compounds monthly (15e Ch 5 ST-3). Which bank gives investors a higher Effective Annual Rate (EFF%)?',
+      'If two bank CDs quote identical nominal APR = 8.0%, Bank A compounds quarterly while Bank B compounds monthly (15e Ch 5 ST-4 pattern). Which bank gives investors a higher Effective Annual Rate (EFF%)?',
     formulaLatex: '\\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{Nom}}}{M}\\right)^M - 1',
     options: [
       'Bank B (monthly compounding: 8.30% vs. Bank A’s 8.24%)',
@@ -709,7 +709,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     topic: 'Risk & Return',
     difficulty: 'Calculation',
     question:
-      'Using 15e Problem 8-22 (Reynolds Inc. 2012–2017 prices/dividends giving 5 annual returns [-20.0%, 10.0%...-style sample] with sample avg = 2.68%, sample σ = 9.71%, and Winslow 5000 beta = -0.560), if r_RF = 4.5% and r_M = 10.0%, what is Reynolds’s CAPM required return vs Bartman’s (b = 1.539)?',
+      'Using 15e Problem 8-22 (Reynolds Inc. 2012–2017 prices/dividends giving 5 annual returns [11.66%, -0.42%, -10.04%, 13.23%, -1.05%] with sample avg = 2.68%, sample σ = 9.71%, and Winslow 5000 beta = -0.560), if r_RF = 4.5% and r_M = 10.0%, what is Reynolds’s CAPM required return vs Bartman’s (b = 1.539)?',
     formulaLatex: 'r_i = r_{RF} + b_i(r_M - r_{RF})',
     options: [
       'Reynolds = 1.42% (< r_RF because beta is negative!) and Bartman = 12.96% → 50/50 portfolio = 7.19%',

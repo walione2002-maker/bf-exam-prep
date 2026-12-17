@@ -1,22 +1,26 @@
 import { useState } from 'react';
 import {
+  Calculator,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   FileText,
-  HelpCircle,
+  KeyRound,
   Lightbulb,
+  ListOrdered,
   RotateCcw,
   XCircle,
 } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
 import type { ConceptPractice } from '../types';
+import { GlossaryText } from './GlossaryText';
 import { MathBlock } from './MathBlock';
+import { formatPartValue } from './NumericalPracticeCard';
 
 interface ConceptPracticeBoxProps {
   conceptTitle: string;
   practice: ConceptPractice;
 }
+
+type QuestionTab = 'solve' | 'answer' | 'working';
 
 function parseNum(raw: string): number {
   const cleaned = raw.replace(/[$,%\s,]/g, '').trim();
@@ -29,9 +33,10 @@ export function ConceptPracticeBox({
   practice,
 }: ConceptPracticeBoxProps) {
   const { progress, recordConceptCheckPass } = useProgress();
-  const [activeTab, setActiveTab] = useState<'mcq' | 'numerical'>('numerical');
+  const [questionType, setQuestionType] = useState<'mcq' | 'numerical'>('mcq');
 
   // MCQ state
+  const [mcqTab, setMcqTab] = useState<QuestionTab>('solve');
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const { mcq, numerical } = practice;
   const mcqAnswered = selectedOption !== null;
@@ -39,10 +44,10 @@ export function ConceptPracticeBox({
   const mcqSaved = (progress.solvedConceptChecks ?? []).includes(mcq.id);
 
   // Numerical state
+  const [numTab, setNumTab] = useState<QuestionTab>('solve');
   const [values, setValues] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
   const [showHints, setShowHints] = useState(false);
-  const [showSolution, setShowSolution] = useState(false);
 
   const numSaved = (progress.solvedConceptChecks ?? []).includes(numerical.id);
 
@@ -61,7 +66,8 @@ export function ConceptPracticeBox({
   });
 
   const correctCount = results.filter((r) => r.isCorrect).length;
-  const allCorrect = correctCount === numerical.parts.length && numerical.parts.length > 0;
+  const allCorrect =
+    correctCount === numerical.parts.length && numerical.parts.length > 0;
 
   const handleCheckNumerical = () => {
     setChecked(true);
@@ -75,172 +81,278 @@ export function ConceptPracticeBox({
     setChecked(false);
   };
 
+  const activeSubTab = questionType === 'mcq' ? mcqTab : numTab;
+  const setActiveSubTab = (tab: QuestionTab) => {
+    if (questionType === 'mcq') setMcqTab(tab);
+    else setNumTab(tab);
+  };
+
   return (
-    <div className="rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 border-t-4 border-t-indigo-500 bg-slate-50/75 dark:bg-[#0D101A] overflow-hidden">
-      {/* Header Bar with Clean Switcher */}
-      <div className="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-zinc-800/80 bg-white dark:bg-[#111520] flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0" />
-          <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200 truncate">
-            Practice After Concept: {conceptTitle}
+    <div className="rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] shadow-2xs overflow-hidden">
+      {/* Top Switcher Bar: Question Type (Concept MCQ vs Numerical Drill) + Mode Tabs */}
+      <div className="px-5 py-3.5 border-b border-[#E6E1D6] dark:border-[#282E3D] bg-[#FBF9F5] dark:bg-[#14171F] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#78716C] dark:text-[#8E95A5]">
+            Practice · {conceptTitle.split('(')[0].trim()}
           </span>
+          <div className="inline-flex items-center p-0.5 rounded-lg bg-[#EFECE4] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#282E3D]">
+            <button
+              type="button"
+              onClick={() => setQuestionType('mcq')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                questionType === 'mcq'
+                  ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                  : 'text-[#57534E] dark:text-[#9CA3B2] hover:text-[#1C1917] dark:hover:text-white'
+              }`}
+            >
+              <span>Concept MCQ</span>
+              {(mcqSaved || (mcqAnswered && mcqCorrect)) && (
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuestionType('numerical')}
+              className={`px-3 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                questionType === 'numerical'
+                  ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                  : 'text-[#57534E] dark:text-[#9CA3B2] hover:text-[#1C1917] dark:hover:text-white'
+              }`}
+            >
+              <span>Numerical Drill</span>
+              {(numSaved || (checked && allCorrect)) && (
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              )}
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+        {/* Solve | Know Answer | Show Working Tabs */}
+        <div
+          role="tablist"
+          aria-label="Practice mode tabs"
+          className="inline-flex items-center p-1 rounded-xl bg-[#EFECE4] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#282E3D] gap-1"
+        >
           <button
             type="button"
-            onClick={() => setActiveTab('mcq')}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              activeTab === 'mcq'
-                ? 'bg-indigo-600 text-white shadow-2xs'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+            role="tab"
+            aria-selected={activeSubTab === 'solve'}
+            onClick={() => setActiveSubTab('solve')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              activeSubTab === 'solve'
+                ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                : 'text-[#57534E] dark:text-[#9CA3B2] hover:text-[#1C1917] dark:hover:text-white'
             }`}
           >
-            <span>1. Concept Check</span>
-            {(mcqSaved || (mcqAnswered && mcqCorrect)) && (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-            )}
+            <Calculator className="w-3.5 h-3.5" />
+            <span>Solve</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setActiveTab('numerical')}
-            className={`px-2.5 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              activeTab === 'numerical'
-                ? 'bg-emerald-600 text-white shadow-2xs'
-                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+            role="tab"
+            aria-selected={activeSubTab === 'answer'}
+            onClick={() => setActiveSubTab('answer')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              activeSubTab === 'answer'
+                ? 'bg-amber-600 text-white shadow-2xs'
+                : 'text-[#57534E] dark:text-[#9CA3B2] hover:text-amber-700 dark:hover:text-amber-300'
             }`}
           >
-            <span>2. Numerical Drill</span>
-            {(numSaved || (checked && allCorrect)) && (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-            )}
+            <KeyRound className="w-3.5 h-3.5" />
+            <span>Know Answer</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeSubTab === 'working'}
+            onClick={() => setActiveSubTab('working')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+              activeSubTab === 'working'
+                ? 'bg-indigo-600 text-white shadow-2xs'
+                : 'text-[#57534E] dark:text-[#9CA3B2] hover:text-indigo-700 dark:hover:text-indigo-300'
+            }`}
+          >
+            <ListOrdered className="w-3.5 h-3.5" />
+            <span>Show Working</span>
           </button>
         </div>
       </div>
 
-      {/* Tab 1: Quick Concept MCQ */}
-      {activeTab === 'mcq' && (
-        <div className="p-4 sm:p-5 space-y-4">
-          <p className="text-[15px] font-medium text-slate-900 dark:text-zinc-100 leading-relaxed">
-            {mcq.question}
+      {/* QUESTION TYPE 1: CONCEPT CHECK MCQ */}
+      {questionType === 'mcq' && (
+        <div className="p-5 sm:p-6 space-y-4">
+          <p className="text-[15.5px] font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-[1.7] max-w-[74ch]">
+            <GlossaryText text={mcq.question} />
           </p>
 
-          <div className="space-y-2">
-            {mcq.options.map((opt, idx) => {
-              const isSelected = selectedOption === idx;
-              const isCorrectChoice = idx === mcq.correctIndex;
+          {mcqTab === 'solve' && (
+            <div className="space-y-3">
+              <div className="space-y-2">
+                {mcq.options.map((opt, idx) => {
+                  const isSelected = selectedOption === idx;
+                  const isCorrectChoice = idx === mcq.correctIndex;
 
-              let btnStyle =
-                'bg-white dark:bg-[#141418] border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-800 dark:text-zinc-200';
-              if (mcqAnswered) {
-                if (isCorrectChoice) {
-                  btnStyle =
-                    'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-400 dark:border-emerald-500/50 text-emerald-950 dark:text-emerald-100';
-                } else if (isSelected) {
-                  btnStyle =
-                    'bg-rose-50/70 dark:bg-rose-950/25 border-rose-400 dark:border-rose-500/50 text-rose-950 dark:text-rose-100';
-                } else {
-                  btnStyle =
-                    'bg-white/60 dark:bg-[#111114] border-slate-200 dark:border-zinc-800/60 text-slate-500 dark:text-zinc-500';
-                }
-              }
+                  let btnStyle =
+                    'bg-[#FBF9F5] dark:bg-[#13161E] border-[#E6E1D6] dark:border-[#282E3D] hover:border-indigo-300 dark:hover:border-indigo-500/40 text-[#1C1917] dark:text-[#D9DEE8]';
+                  if (mcqAnswered) {
+                    if (isCorrectChoice) {
+                      btnStyle =
+                        'bg-emerald-50/80 dark:bg-emerald-950/25 border-emerald-400 dark:border-emerald-500/50 text-emerald-950 dark:text-emerald-100';
+                    } else if (isSelected) {
+                      btnStyle =
+                        'bg-rose-50/80 dark:bg-rose-950/25 border-rose-400 dark:border-rose-500/50 text-rose-950 dark:text-rose-100';
+                    } else {
+                      btnStyle =
+                        'bg-[#FBF9F5]/60 dark:bg-[#13161E]/60 border-[#EDE9DF] dark:border-[#242938] text-[#78716C] dark:text-[#7D8596]';
+                    }
+                  }
 
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleSelectOption(idx)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-lg border text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${btnStyle}`}
-                >
-                  <span className="font-mono text-xs font-semibold mt-0.5 text-slate-400 dark:text-zinc-500 shrink-0">
-                    {String.fromCharCode(65 + idx)}.
-                  </span>
-                  <span className="flex-1 leading-relaxed">{opt}</span>
-                  {mcqAnswered && isCorrectChoice && (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  )}
-                  {mcqAnswered && isSelected && !isCorrectChoice && (
-                    <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleSelectOption(idx)}
+                      className={`w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors flex items-start gap-3 cursor-pointer ${btnStyle}`}
+                    >
+                      <span className="font-mono text-xs font-bold mt-0.5 text-[#78716C] dark:text-[#8E95A5] shrink-0">
+                        {String.fromCharCode(65 + idx)}.
+                      </span>
+                      <span className="flex-1 leading-relaxed">{opt}</span>
+                      {mcqAnswered && isCorrectChoice && (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      )}
+                      {mcqAnswered && isSelected && !isCorrectChoice && (
+                        <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
 
-          {mcqAnswered && (
-            <div className="p-3.5 rounded-lg bg-white dark:bg-[#141418] border border-slate-200 dark:border-zinc-800 space-y-2">
+              {mcqAnswered && (
+                <div className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className={`text-xs font-semibold ${
+                        mcqCorrect
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-rose-700 dark:text-rose-400'
+                      }`}
+                    >
+                      {mcqCorrect ? 'Correct!' : 'Not quite — review the working:'}
+                    </span>
+                    <div className="flex items-center gap-3">
+                      {!mcqCorrect && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedOption(null)}
+                          className="text-xs font-medium text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white cursor-pointer"
+                        >
+                          Try Again
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setQuestionType('numerical')}
+                        className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+                      >
+                        Go to Numerical Drill →
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                    {mcq.explanation}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {mcqTab === 'answer' && (
+            <div className="rounded-xl bg-[#FFFBEB]/85 dark:bg-[#1C1912] border border-amber-200 dark:border-amber-500/30 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`text-xs font-semibold ${
-                    mcqCorrect
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-rose-700 dark:text-rose-400'
-                  }`}
-                >
-                  {mcqCorrect ? 'Spot on!' : 'Review the logic:'}
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                  <KeyRound className="w-3.5 h-3.5" />
+                  Correct Option
                 </span>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('numerical')}
-                  className="text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                  onClick={() => setMcqTab('working')}
+                  className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
                 >
-                  Continue to Numerical Drill →
+                  Show Working →
                 </button>
               </div>
-              <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
-                {mcq.explanation}
-              </p>
+              <div className="p-3.5 rounded-lg bg-white dark:bg-[#14171F] border border-amber-200/80 dark:border-amber-500/25 flex items-start gap-2.5">
+                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 shrink-0">
+                  {String.fromCharCode(65 + mcq.correctIndex)}
+                </span>
+                <span className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-relaxed">
+                  {mcq.options[mcq.correctIndex]}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {mcqTab === 'working' && (
+            <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-indigo-200/90 dark:border-indigo-500/30 p-4 space-y-3">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
+                <ListOrdered className="w-4 h-4" />
+                <span>Step-by-Step Reasoning</span>
+              </div>
+              <div className="p-3.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2">
+                <div className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                  Correct Choice: Option {String.fromCharCode(65 + mcq.correctIndex)}
+                </div>
+                <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.75]">
+                  {mcq.explanation}
+                </p>
+              </div>
             </div>
           )}
         </div>
       )}
 
-      {/* Tab 2: Numerical Practice Drill */}
-      {activeTab === 'numerical' && (
-        <div className="p-4 sm:p-5 space-y-4">
+      {/* QUESTION TYPE 2: NUMERICAL PRACTICE DRILL */}
+      {questionType === 'numerical' && (
+        <div className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+              <div className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5]">
                 {numerical.sourceRef} · {numerical.difficulty} · {numerical.marks} Marks
               </div>
-              <h5 className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-zinc-100 mt-0.5">
+              <h5 className="text-base font-semibold text-[#1C1917] dark:text-[#EAEDF3] mt-0.5">
                 {numerical.title}
               </h5>
             </div>
-
-            <button
-              type="button"
-              onClick={handleResetNumerical}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-            >
-              <RotateCcw className="w-3 h-3" /> Clear
-            </button>
           </div>
 
-          <p className="text-sm sm:text-[14.5px] text-slate-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
-            {numerical.prompt}
+          <p className="text-[15px] text-[#292524] dark:text-[#D9DEE8] leading-[1.75] whitespace-pre-line max-w-[76ch]">
+            <GlossaryText text={numerical.prompt} />
           </p>
 
           {numerical.givenTable && (
-            <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
-              <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto rounded-xl border border-[#E6E1D6] dark:border-[#282E3D]">
+              <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-slate-100 dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 font-mono text-slate-600 dark:text-zinc-400">
+                  <tr className="bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] font-mono text-[#57534E] dark:text-[#A1A7B5]">
                     {numerical.givenTable.headers.map((h, i) => (
-                      <th key={i} className="px-3 py-2 font-semibold">
+                      <th key={i} className="px-3.5 py-2.5 font-semibold">
                         {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-zinc-800 font-mono tabular-nums">
+                <tbody className="divide-y divide-[#EDE9DF] dark:divide-[#242938] font-mono tabular-nums">
                   {numerical.givenTable.rows.map((row, ri) => (
-                    <tr key={ri} className="bg-white dark:bg-[#111114]">
+                    <tr key={ri} className="bg-white dark:bg-[#181C25]">
                       {row.map((cell, ci) => (
                         <td
                           key={ci}
-                          className="px-3 py-2 text-slate-700 dark:text-zinc-300"
+                          className="px-3.5 py-2.5 text-[#1C1917] dark:text-[#D9DEE8]"
                         >
                           {cell}
                         </td>
@@ -252,157 +364,226 @@ export function ConceptPracticeBox({
             </div>
           )}
 
-          <div className="space-y-2.5">
-            {results.map(({ part, isCorrect }) => (
-              <div
-                key={part.id}
-                className={`p-3 rounded-lg border transition-colors ${
-                  checked
-                    ? isCorrect
-                      ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-400/70 dark:border-emerald-500/45'
-                      : 'bg-rose-50/60 dark:bg-rose-950/20 border-rose-400/70 dark:border-rose-500/45'
-                    : 'bg-white dark:bg-[#141418] border-slate-200 dark:border-zinc-800'
-                }`}
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label
-                    htmlFor={`c_${numerical.id}_${part.id}`}
-                    className="text-sm font-medium text-slate-800 dark:text-zinc-200"
+          {/* SOLVE TAB */}
+          {numTab === 'solve' && (
+            <div className="space-y-4">
+              <div className="space-y-2.5">
+                {results.map(({ part, isCorrect }) => (
+                  <div
+                    key={part.id}
+                    className={`p-3.5 rounded-xl border transition-colors ${
+                      checked
+                        ? isCorrect
+                          ? 'bg-emerald-50/70 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-500/40'
+                          : 'bg-rose-50/70 dark:bg-rose-950/20 border-rose-300 dark:border-rose-500/40'
+                        : 'bg-[#FBF9F5] dark:bg-[#13161E] border-[#E6E1D6] dark:border-[#282E3D]'
+                    }`}
                   >
-                    {part.label}
-                  </label>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {part.unit === '$' && (
-                      <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">
-                        $
-                      </span>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <label
+                        htmlFor={`c_${numerical.id}_${part.id}`}
+                        className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3]"
+                      >
+                        {part.label}
+                      </label>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {part.unit === '$' && (
+                          <span className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5]">
+                            $
+                          </span>
+                        )}
+                        <input
+                          id={`c_${numerical.id}_${part.id}`}
+                          type="text"
+                          inputMode="decimal"
+                          value={values[part.id] ?? ''}
+                          onChange={(e) => {
+                            setValues((prev) => ({
+                              ...prev,
+                              [part.id]: e.target.value,
+                            }));
+                            if (checked) setChecked(false);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              handleCheckNumerical();
+                            }
+                          }}
+                          placeholder={part.placeholder ?? 'Enter value'}
+                          className="w-36 px-3 py-1.5 rounded-lg bg-white dark:bg-[#11141B] border border-[#D6D0C4] dark:border-[#32394A] text-sm font-mono tabular-nums text-[#1C1917] dark:text-white focus:outline-none focus:border-indigo-500"
+                        />
+                        {part.unit && part.unit !== '$' && (
+                          <span className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5] min-w-[26px]">
+                            {part.unit}
+                          </span>
+                        )}
+                        {checked &&
+                          (isCorrect ? (
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                          ) : (
+                            <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                          ))}
+                      </div>
+                    </div>
+                    {checked && !isCorrect && (
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-rose-700 dark:text-rose-300">
+                        <span>
+                          Expected: {formatPartValue(part)} (±{part.tolerance})
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setNumTab('working')}
+                          className="font-sans font-semibold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+                        >
+                          See Step-by-Step Working →
+                        </button>
+                      </div>
                     )}
-                    <input
-                      id={`c_${numerical.id}_${part.id}`}
-                      type="text"
-                      inputMode="decimal"
-                      value={values[part.id] ?? ''}
-                      onChange={(e) => {
-                        setValues((prev) => ({
-                          ...prev,
-                          [part.id]: e.target.value,
-                        }));
-                        if (checked) setChecked(false);
-                      }}
-                      placeholder={part.placeholder ?? 'Enter value'}
-                      className="w-32 sm:w-36 px-2.5 py-1.5 rounded-md bg-slate-50 dark:bg-[#09090B] border border-slate-300 dark:border-zinc-700 text-sm font-mono tabular-nums text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
-                    />
-                    {part.unit && part.unit !== '$' && (
-                      <span className="text-xs font-mono text-slate-500 dark:text-zinc-400 min-w-[26px]">
-                        {part.unit}
-                      </span>
-                    )}
-                    {checked &&
-                      (isCorrect ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
-                      ))}
                   </div>
-                </div>
-                {checked && !isCorrect && (
-                  <div className="mt-1.5 text-xs font-mono text-rose-700 dark:text-rose-300">
-                    Expected: {part.unit === '$' ? '$' : ''}
-                    {part.expected.toFixed(part.decimals ?? 2)}
-                    {part.unit && part.unit !== '$' ? ` ${part.unit}` : ''} (±
-                    {part.tolerance})
-                  </div>
-                )}
+                ))}
               </div>
-            ))}
-          </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleCheckNumerical}
-                className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors cursor-pointer"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Check Answer</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowHints((h) => !h)}
-                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#141418] border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 cursor-pointer"
-              >
-                <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-                <span>{showHints ? 'Hide Hints' : 'Hint'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowSolution((s) => !s)}
-                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#141418] border border-slate-200 dark:border-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 cursor-pointer"
-              >
-                <HelpCircle className="w-3.5 h-3.5 text-cyan-500" />
-                <span>{showSolution ? 'Hide Solution' : 'Step-by-Step Solution'}</span>
-                {showSolution ? (
-                  <ChevronUp className="w-3.5 h-3.5" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5" />
-                )}
-              </button>
-            </div>
-
-            {checked && (
-              <span
-                className={`text-xs font-mono font-semibold ${
-                  allCorrect
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : 'text-amber-700 dark:text-amber-400'
-                }`}
-              >
-                {correctCount}/{numerical.parts.length} correct
-              </span>
-            )}
-          </div>
-
-          {showHints && (
-            <div className="p-3.5 rounded-lg bg-white dark:bg-[#141418] border border-slate-200 dark:border-zinc-800 space-y-1 text-sm text-slate-700 dark:text-zinc-300">
-              {numerical.hints.map((h, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <span className="font-mono text-xs text-amber-500 mt-0.5">›</span>
-                  <span>{h}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {showSolution && (
-            <div className="p-4 rounded-lg bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-                  Worked Solution
-                </span>
-                {numerical.manualFormula && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
-                    <FileText className="w-3 h-3" />
-                    Manual Formula: {numerical.manualFormula}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCheckNumerical}
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Check Answer</span>
+                  </button>
+
+                  {numerical.hints.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowHints((h) => !h)}
+                      className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FBF9F5] dark:bg-[#14171F] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-amber-800 dark:text-amber-300 cursor-pointer"
+                    >
+                      <Lightbulb className="w-3.5 h-3.5" />
+                      <span>{showHints ? 'Hide Hints' : 'Hint'}</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleResetNumerical}
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#14171F] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#57534E] dark:text-[#A1A7B5] cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Clear</span>
+                  </button>
+                </div>
+
+                {checked && (
+                  <span
+                    className={`text-xs font-mono font-semibold ${
+                      allCorrect
+                        ? 'text-emerald-700 dark:text-emerald-400'
+                        : 'text-amber-700 dark:text-amber-400'
+                    }`}
+                  >
+                    {correctCount}/{numerical.parts.length} correct
                   </span>
                 )}
               </div>
+
+              {showHints && (
+                <div className="p-3.5 rounded-xl bg-amber-50/75 dark:bg-[#1D1A13] border border-amber-200 dark:border-amber-500/30 space-y-1 text-sm text-amber-950 dark:text-amber-100/90">
+                  {numerical.hints.map((h, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span className="font-mono text-xs text-amber-600 mt-0.5">•</span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* KNOW ANSWER TAB */}
+          {numTab === 'answer' && (
+            <div className="rounded-xl bg-[#FFFBEB]/85 dark:bg-[#1C1912] border border-amber-200 dark:border-amber-500/30 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>Exact Answer Key</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setNumTab('working')}
+                  className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+                >
+                  Show Step-by-Step Working →
+                </button>
+              </div>
+              <div className="divide-y divide-amber-200/70 dark:divide-amber-500/20 rounded-lg border border-amber-200/80 dark:border-amber-500/25 bg-white dark:bg-[#14171F] overflow-hidden">
+                {numerical.parts.map((part) => (
+                  <div
+                    key={part.id}
+                    className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <span className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3]">
+                      {part.label}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 font-mono text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 tabular-nums shrink-0">
+                      {formatPartValue(part)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              {numerical.manualFormula && (
+                <div className="p-2.5 rounded-lg bg-white/80 dark:bg-[#14171F] border border-amber-200/70 dark:border-amber-500/20 flex items-start gap-2 text-xs font-mono text-[#44403C] dark:text-[#C8CDD8]">
+                  <FileText className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
+                  <span>{numerical.manualFormula}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* SHOW WORKING TAB */}
+          {numTab === 'working' && (
+            <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-indigo-200/90 dark:border-indigo-500/30 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
+                  <ListOrdered className="w-4 h-4" />
+                  Complete Step-by-Step Working
+                </span>
+                {numerical.manualFormula && (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#44403C] dark:text-[#C8CDD8]">
+                    <FileText className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
+                    {numerical.manualFormula}
+                  </span>
+                )}
+              </div>
+
               <div className="space-y-2.5">
                 {numerical.solutionSteps.map((st, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-zinc-800/80 space-y-1"
+                    className="p-3.5 rounded-xl bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] space-y-1.5"
                   >
-                    <div className="text-xs font-mono font-semibold text-slate-800 dark:text-zinc-200">
-                      {st.label}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-[11px] font-mono font-bold text-indigo-700 dark:text-indigo-300">
+                          Step {idx + 1}
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                          {st.label}
+                        </span>
+                      </div>
+                      {st.result && (
+                        <span className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300">
+                          = {st.result}
+                        </span>
+                      )}
                     </div>
-                    <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
-                      {st.detail}
+                    <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                      <GlossaryText text={st.detail} />
                     </p>
                     {st.formulaLatex && (
-                      <div className="pt-1 overflow-x-auto text-sm">
+                      <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#12151C] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
                         <MathBlock latex={st.formulaLatex} display />
                       </div>
                     )}

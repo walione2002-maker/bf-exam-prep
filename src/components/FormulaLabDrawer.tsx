@@ -15,9 +15,11 @@ import { MathBlock } from './MathBlock';
 
 const LAB_PAGE_MODULE_IDS = [
   'tvm',
+  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
+  'corporate-valuation',
   'capital-budgeting',
 ] as const;
 
@@ -85,17 +87,17 @@ export function FormulaLabDrawer({
         className="fixed inset-0 bg-slate-900/45 dark:bg-black/75 backdrop-blur-xs"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-3xl h-dvh bg-slate-50 dark:bg-[#0B0B0E] border-l border-slate-200 dark:border-[#27272A] shadow-2xl flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+      <div className="relative z-10 w-full max-w-3xl h-dvh bg-[#F7F5F0] dark:bg-[#11141B] border-l border-[#E6E1D6] dark:border-[#282E3D] shadow-2xl flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         {/* Top Header */}
-        <div className="min-h-14 px-4 sm:px-5 py-2.5 border-b border-slate-200 dark:border-[#27272A] flex items-center justify-between gap-3 bg-white dark:bg-[#111114] shrink-0">
+        <div className="min-h-14 px-4 sm:px-5 py-2.5 border-b border-[#E6E1D6] dark:border-[#282E3D] flex items-center justify-between gap-3 bg-[#FCFBF8] dark:bg-[#151821] shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <BookOpenCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <BookOpenCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-[#F4F4F5] truncate">
-                Formula Lab · Complete 5-Chapter Formula Sheet
+              <h2 className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3] truncate">
+                Formula Lab · 7-Module Formula Sheet
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
-                Taken from Brigham &amp; Houston 15e · 5 Strategic Chapter Pages · 100% Manual Paper Equations (Zero Financial Calculator)
+              <p className="text-[11px] text-[#78716C] dark:text-[#8E95A5] truncate">
+                Brigham &amp; Houston 15e · Manual Paper Equations
               </p>
             </div>
           </div>
@@ -103,7 +105,7 @@ export function FormulaLabDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[38px] min-h-[38px] p-2 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-[#27272A] text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-[#F4F4F5] flex items-center justify-center shrink-0 cursor-pointer"
+            className="min-w-[38px] min-h-[38px] p-2 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
             aria-label="Close Formula Lab"
           >
             <X className="w-4 h-4" />
@@ -111,7 +113,7 @@ export function FormulaLabDrawer({
         </div>
 
         {/* 5 Strategic Chapter Page Tabs */}
-        <div className="px-4 sm:px-5 py-2.5 bg-white dark:bg-[#111114] border-b border-slate-200 dark:border-[#27272A] space-y-2.5 shrink-0">
+        <div className="px-4 sm:px-5 py-2.5 bg-[#FCFBF8] dark:bg-[#151821] border-b border-[#E6E1D6] dark:border-[#282E3D] space-y-2.5 shrink-0">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             {FORMULA_LAB_CHAPTERS.map((chap) => {
               const isActive = chap.pageNumber === activePage;
@@ -158,7 +160,7 @@ export function FormulaLabDrawer({
             <div className={`absolute inset-x-0 top-0 h-1 ${currentAccent.cardTopStripe}`} />
             <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
               <span className={`text-[11px] font-mono font-semibold uppercase tracking-wider ${currentAccent.badgeText}`}>
-                Page {currentChapter.pageNumber} of 5 · {currentChapter.chapterBadge}
+                Page {currentChapter.pageNumber} of 7 · {currentChapter.chapterBadge}
               </span>
               <span className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${currentAccent.badgeBg} ${currentAccent.badgeText}`}>
                 {currentChapter.groups.reduce((acc, g) => acc + g.items.length, 0)} Formulas
@@ -243,14 +245,14 @@ export function FormulaLabDrawer({
           </button>
 
           <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">
-            Page {activePage} / 5 · {currentChapter.shortTab}
+            Page {activePage} / 7 · {currentChapter.shortTab}
           </span>
 
           <button
             type="button"
-            disabled={activePage === 5}
+            disabled={activePage === 7}
             onClick={() =>
-              setActivePage((p) => Math.min(5, p + 1) as FormulaLabPageNumber)
+              setActivePage((p) => Math.min(7, p + 1) as FormulaLabPageNumber)
             }
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-xs font-semibold text-emerald-800 dark:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >

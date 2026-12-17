@@ -3,22 +3,22 @@ import type { ModuleSectionContent } from '../../types';
 export const stocksValuationData: ModuleSectionContent = {
   id: 'stocks-valuation',
   overview:
-    'Stocks & Their Valuation (Brigham & Houston 15e · Chapter 9) covers the core equity valuation engines tested on the final exam: the Discounted Dividend Model (constant growth, expected yields, and nonconstant horizon price P_N), the Corporate Valuation (Free Cash Flow) Model, market-multiple and EVA alternatives (TripleJ Corp.), and Preferred Stock valuation (nominal vs. effective return).',
+    'Equity Valuation: Dividends & Preferred Stock (Brigham & Houston 15e · Ch 9 Sec. 9-1 to 9-6, 9-8, 9-9 & App. 9A) focuses purely on stockholder-level valuation using TVM (Module 1), ROE (Module 2), and CAPM r_s (Module 3)—zero WACC needed! Master Gordon constant/declining growth, yield decomposition, nonconstant horizon price P_N, and perpetual preferred stock (which directly unlock r_p and DCF r_s for WACC in Module 5; Corporate FCF Valuation at WACC follows in Module 6).',
   learningGoals: [
-    'Value constant-growth common stocks using P_0 = D_1 / (r_s - g), distinguish D_0 from D_1, and compute Dividend Yield + Capital Gains Yield.',
+    'Value constant-growth and declining-growth common stocks using P_0 = D_1 / (r_s - g) and distinguish D_0 from D_1.',
+    'Rearrange Gordon’s formula to solve expected return r_hat_s = D_1/P_0 + g (Dividend Yield + Capital Gains Yield) and future prices P_t.',
     'Value nonconstant (supernormal and delayed) dividend stocks by discounting explicit dividends plus the terminal Horizon Price P_N back from Year N.',
-    'Apply the Corporate Valuation Model (V_op = PV of FCF + HV_N at WACC), add nonoperating assets, subtract Debt & Preferred Stock, and divide by shares.',
-    'Price perpetual preferred stocks (V_p = D_p / r_p) including quarterly-dividend nominal vs. effective rates, and understand Market Equilibrium.',
+    'Price perpetual preferred stocks (V_p = D_p / r_p) including quarterly-dividend nominal vs. effective rates, and analyze Market Equilibrium (App. 9A).',
   ],
   analogy: {
-    title: 'Two Ways to Price a Bakery: Cash Register vs. Owner Dividends',
-    headline: 'Either value the whole bakery via FCF and pay off the bank, or discount the owner’s dividend checks directly.',
+    title: 'Pricing a Bakery Directly From Owner Dividend Checks',
+    headline: 'Discount the common or preferred dividend stream at the equityholders’ required return r_s (from CAPM) — no WACC required yet.',
     paragraphs: [
-      'Suppose a bakery generates free cash flow before paying its mortgage. The Corporate (FCF) Valuation Model values the ENTIRE bakery operations (V_op), adds spare T-bills/cash (nonoperating assets), subtracts the bank loan and preferred shares, and divides what remains by common shares to get intrinsic stock price.',
-      'Alternatively, if the bakery steadily distributes earnings as dividends, you simply discount all expected future dividends back to today at the stockholders’ required return r_s to get the exact same intrinsic value—regardless of how long any individual investor plans to hold the shares.',
+      'When a company steadily distributes earnings as dividends, valuing a share is pure TVM: discount every expected future dividend back to today at the stockholders’ required return r_s (learned in Module 3 CAPM)—regardless of how long any individual investor plans to hold the shares.',
+      'Even better: flipping these exact two formulas (V_p = D_p/r_p and P_0 = D_1/(r_s - g)) gives r_p = D_p/P_p and r_s = D_1/P_0 + g—the exact component equity costs you need in Module 5 (WACC)! Then in Module 6, once you know WACC, you will value non-dividend firms via the Corporate (FCF) Valuation Model.',
     ],
     takeaway:
-      'FCF discounts at WACC (cash flows to ALL investors → subtract Debt & Preferred at the end). Dividends discount at r_s (cash flows to COMMON stockholders only).',
+      'Common dividends discount at r_s (equity cost). Preferred dividends (g = 0) discount at r_p. Both prepare you directly for Module 5 (WACC)!',
   },
   keyFormulas: [
     {
@@ -37,12 +37,12 @@ export const stocksValuationData: ModuleSectionContent = {
       note: 'Identical to Ch 5 Perpetuity & Eq. 9.2 with g = 0; quarterly EFF% = (1 + D_q/V_p)^4 − 1',
     },
     {
-      label: 'Corporate (FCF) Model (Same Multistage Formula Using FCF & WACC)',
-      latex: 'V_{op} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\quad HV_N = \\frac{FCF_N(1+g)}{\\text{WACC} - g}',
-      note: 'Exact same 2-part skeleton as Nonconstant DDM (swap D → FCF, r_s → WACC)!',
+      label: 'Sustainable Retention Growth & Equilibrium Price Projection',
+      latex: 'g = (1 - \\text{Payout})\\times \\text{ROE}, \\qquad \\hat{P}_t = \\hat{P}_0(1 + g)^t',
+      note: 'Links Module 2 DuPont ROE to DDM growth g; used again in Module 5 WACC!',
     },
   ],
-  mentalModelTitle: '15e Dividend Growth, Corporate FCF & Preferred Framework',
+  mentalModelTitle: '15e Dividend Growth, Preferred Stock & Market Equilibrium Framework',
   mentalModelPoints: [
     {
       title: '1. D_0 vs. D_1 — The Number One Reading Check in Chapter 9',
@@ -57,9 +57,9 @@ export const stocksValuationData: ModuleSectionContent = {
       formulaLatex: '\\hat{r}_s = \\underbrace{\\frac{D_{t+1}}{\\hat{P}_t}}_{\\text{Dividend Yield}} + \\underbrace{\\frac{\\hat{P}_{t+1} - \\hat{P}_t}{\\hat{P}_t}}_{\\text{Capital Gains Yield}}',
     },
     {
-      title: '3. Corporate Valuation (Allied Food Products Table 9.2 & Alternative Multiples)',
+      title: '3. Bridge to Module 5 (WACC) & Module 6 (Corporate FCF Model)',
       detail:
-        'Many growth firms pay zero dividends (like Shome Industries ST-4 or Brandtly 9-19). Discounting FCF at WACC values Operating Assets (V_op). Remember the bridge: add Nonoperating Assets (cash/ST investments), subtract Market Value of Debt and Preferred Stock, and divide by common shares. 15e Sec. 9-7 also links Enterprise Value / EBITDA multiples (TripleJ Corp.) and EVA to equity value.',
+        'Learning DDM and Preferred Stock BEFORE Cost of Capital gives you r_p = D_p/P_p and DCF r_s = D_1/P_0 + g cleanly with zero forward gaps. Once you master WACC in Module 5, Module 6 unlocks the Corporate FCF Model (Ch 9 Sec. 9-7) for non-dividend firms.',
     },
   ],
   conceptSections: [
@@ -92,13 +92,15 @@ export const stocksValuationData: ModuleSectionContent = {
         steps: [
           {
             label: 'Step 1: Convert Last Dividend D_0 Into Next Year’s Expected Dividend D_1',
-            detail: 'Since D_0 = $1.00 was just paid, grow it by (1 + g) = 1.04.',
-            formulaLatex: 'D_1 = \\$1.00(1.04) = \\$1.04',
+            detail: 'Since D_0 = $1.00 was just paid, grow it by (1 + g) = 1 + 0.04 = 1.04 to obtain next year’s expected dividend.',
+            formulaLatex: 'D_1 = D_0(1 + g) = \\$1.00(1 + 0.04) = \\$1.04',
+            result: '$1.04',
           },
           {
             label: 'Step 2: Apply Constant Growth Valuation Formula (Eq. 9.2)',
-            detail: 'Divide D_1 = $1.04 by (r_s - g) = 0.09 - 0.04 = 0.05.',
-            formulaLatex: '\\hat{P}_0 = \\frac{\\$1.04}{0.09 - 0.04} = \\frac{\\$1.04}{0.05} = \\$20.80',
+            detail: 'Compute the spread (r_s - g) = 0.09 - 0.04 = 0.05, then divide D_1 = $1.04 by 0.05.',
+            formulaLatex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{\\$1.04}{0.09 - 0.04} = \\frac{\\$1.04}{0.05} = \\$20.80',
+            result: '$20.80',
           },
         ],
         finalAnswer: 'Keller Medical Products intrinsic value P_0 = $20.80 (matching market price in equilibrium)',
@@ -130,7 +132,7 @@ export const stocksValuationData: ModuleSectionContent = {
           difficulty: 'Core',
           marks: 6,
           prompt:
-            'Part A (9-2): Tresnan Brothers is expected to pay a $1.80 dividend at year-end (D_1 = $1.80). Dividends grow at a constant 4% per year, and r_s = 10%. Find P_0.\nPart B (9-10): Maxwell Mining Co.’s ore reserves are depleting, so dividends decline at a constant -6% per year. If D_0 = $3.00 and r_s = 10%, find Maxwell Mining’s stock value today.',
+            '9-2 CONSTANT GROWTH VALUATION: Tresnan Brothers is expected to pay a $1.80 per share dividend at the end of the year (i.e., D_1 = $1.80). The dividend is expected to grow at a constant rate of 4% a year. The required rate of return on the stock, r_s, is 10%. What is the stock’s current value per share?\n\n9-10 VALUATION OF A DECLINING GROWTH STOCK: Maxwell Mining Company’s ore reserves are being depleted, so its sales are falling. Also, because its pit is getting deeper each year, its costs are rising. As a result, the company’s earnings and dividends are declining at the constant rate of 6% per year. If D_0 = $3 and r_s = 10%, what is the value of Maxwell Mining’s stock?',
           parts: [
             { id: 'tresnan', label: 'A. Tresnan Brothers stock value P_0 ($)', unit: '$', expected: 30.0, tolerance: 0.05, decimals: 2 },
             { id: 'maxwell', label: 'B. Maxwell Mining declining stock value P_0 ($)', unit: '$', expected: 17.63, tolerance: 0.05, decimals: 2 },
@@ -141,14 +143,16 @@ export const stocksValuationData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A (9-2): Direct D_1 Constant Growth',
-              detail: 'Since D_1 = $1.80 is already at t = 1, divide directly by (0.10 - 0.04) = 0.06.',
-              formulaLatex: '\\hat{P}_0 = \\frac{\\$1.80}{0.10 - 0.04} = \\$30.00',
+              label: 'Part A (9-2): Tresnan Brothers Constant Growth Value P_0',
+              detail: 'Since D_1 = $1.80 is already at t = 1, do not multiply by (1 + g). Subtract g = 0.04 from r_s = 0.10 to get 0.06, then divide $1.80 / 0.06 = $30.00.',
+              formulaLatex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{\\$1.80}{0.10 - 0.04} = \\frac{\\$1.80}{0.06} = \\$30.00',
+              result: '$30.00',
             },
             {
-              label: 'Part B (9-10): Negative Constant Growth',
-              detail: 'D_1 = $3.00(0.94) = $2.82; denominator = 0.10 - (-0.06) = 0.16.',
-              formulaLatex: '\\hat{P}_0 = \\frac{\\$3.00(0.94)}{0.10 + 0.06} = \\frac{\\$2.82}{0.16} = \\$17.625 \\approx \\$17.63',
+              label: 'Part B (9-10): Maxwell Mining Declining Growth Value P_0',
+              detail: 'First compute D_1 = D_0(1 + g) = $3.00 × (1 - 0.06) = $3.00 × 0.94 = $2.82. Then compute r_s - g = 0.10 - (-0.06) = 0.16, and divide $2.82 / 0.16 = $17.625 ≈ $17.63.',
+              formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$3.00(1 - 0.06)}{0.10 - (-0.06)} = \\frac{\\$2.82}{0.16} = \\$17.625 \\approx \\$17.63',
+              result: '$17.63',
             },
           ],
         },
@@ -182,13 +186,15 @@ export const stocksValuationData: ModuleSectionContent = {
         steps: [
           {
             label: 'Step 1: Compute Dividend Yield and Expected Capital Gains Yield',
-            detail: 'D_1 = $1.04, so Dividend Yield = $1.04 / $20.80 = 5.00% and Capital Gains Yield = g = 4.00%.',
-            formulaLatex: '\\hat{r}_s = \\frac{\\$1.04}{\\$20.80} + 4.0\\% = 5.0\\% + 4.0\\% = 9.0\\%',
+            detail: 'First find D_1 = D_0(1 + g) = $1.00(1.04) = $1.04. Dividend Yield = $1.04 / $20.80 = 0.0500 (5.00%), and Capital Gains Yield = g = 4.00%. Their sum equals r_hat_s = 9.00%.',
+            formulaLatex: '\\hat{r}_s = \\frac{D_1}{P_0} + g = \\frac{\\$1.04}{\\$20.80} + 4.00\\% = 5.00\\% + 4.00\\% = 9.00\\%',
+            result: 'Div Yield = 5.00%, Cap Gains Yield = 4.00%',
           },
           {
             label: 'Step 2: Project Expected Stock Price P_1',
-            detail: 'P_1 = D_2 / (r_s - g) = P_0(1 + g). Price gain = $21.632 - $20.80 = $0.832 (4.0% of $20.80!).',
-            formulaLatex: '\\hat{P}_1 = \\$20.80(1.04) = \\$21.63',
+            detail: 'Under constant growth, price escalates at g = 4% per year: P_1 = $20.80 × 1.04 = $21.632 ≈ $21.63 (a $0.832 gain, which is 4.0% of $20.80). Equivalently, D_2 / (r_s - g) = $1.0816 / 0.05 = $21.632.',
+            formulaLatex: '\\hat{P}_1 = P_0(1 + g) = \\$20.80(1.04) = \\$21.632 \\approx \\$21.63',
+            result: '$21.63',
           },
         ],
         finalAnswer: 'Div Yield = 5.00% · Cap Gains Yield = 4.00% · P_1 = $21.63',
@@ -220,7 +226,7 @@ export const stocksValuationData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 8,
           prompt:
-            'Part A (9-3): Holtzman Clothiers’s stock sells for $38.00, just paid D_0 = $2.00, and grows at a constant 5% per year. Find (a1) expected price P_1 in 1 year and (a2) required return r_s (%).\nPart B (9-13): Justus Corp. will pay D_1 = $2.25, has Beta = 0.9, r_RF = 4.9%, RP_M = 5.0%, and sells at P_0 = $46.00 in equilibrium. Find Justus’s expected price at Year 3 (P_3).',
+            '9-3 CONSTANT GROWTH VALUATION: Holtzman Clothiers’s stock currently sells for $38.00 a share. It just paid a dividend of $2.00 a share (i.e., D_0 = $2.00). The dividend is expected to grow at a constant rate of 5% a year. What stock price is expected 1 year from now? What is the required rate of return?\n\n9-13 CONSTANT GROWTH: You are considering an investment in Justus Corporation’s stock, which is expected to pay a dividend of $2.25 a share at the end of the year (D_1 = $2.25) and has a beta of 0.9. The risk-free rate is 4.9%, and the market risk premium is 5%. Justus currently sells for $46.00 a share, and its dividend is expected to grow at some constant rate, g. Assuming the market is in equilibrium, what does the market believe will be the stock price at the end of 3 years? (That is, what is P_3?)',
           parts: [
             { id: 'holtz_p1', label: 'A1. Holtzman expected price P_1 ($)', unit: '$', expected: 39.9, tolerance: 0.05, decimals: 2 },
             { id: 'holtz_rs', label: 'A2. Holtzman required return r_s (%)', unit: '%', expected: 10.53, tolerance: 0.05, decimals: 2 },
@@ -232,14 +238,22 @@ export const stocksValuationData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A (9-3): Holtzman P_1 & r_s',
-              detail: 'D_1 = $2.10; P_1 = 38(1.05) = $39.90; r_s = 2.10/38.00 + 0.05 = 5.526% + 5% = 10.53%.',
-              formulaLatex: 'P_1 = \\$39.90, \\qquad r_s = \\frac{\\$2.10}{\\$38.00} + 0.05 = 10.53\\%',
+              label: 'Part A1 (9-3): Holtzman Expected Price at Year 1, P_1',
+              detail: 'Under constant growth g = 5%, stock price grows at g each year: P_1 = P_0(1 + g) = $38.00 × 1.05 = $39.90.',
+              formulaLatex: '\\hat{P}_1 = P_0(1 + g) = \\$38.00(1 + 0.05) = \\$39.90',
+              result: '$39.90',
             },
             {
-              label: 'Part B (9-13): Equilibrium CAPM → Implied g → P_3',
-              detail: 'r_s = 4.9% + 0.9(5%) = 9.40%. g = 0.094 - 2.25/46 = 0.045087 (4.5087%).',
-              formulaLatex: '\\hat{P}_3 = \\$46.00(1.045087)^3 = \\$52.51',
+              label: 'Part A2 (9-3): Holtzman Required Rate of Return r_s',
+              detail: 'Convert D_0 = $2.00 to D_1 = $2.00(1.05) = $2.10. Dividend Yield = $2.10 / $38.00 = 0.055263 (5.5263%). Add g = 5.00% to get r_s = 10.5263% ≈ 10.53%.',
+              formulaLatex: 'r_s = \\frac{D_1}{P_0} + g = \\frac{\\$2.00(1.05)}{\\$38.00} + 0.05 = 0.055263 + 0.05 = 10.53\\%',
+              result: '10.53%',
+            },
+            {
+              label: 'Part B (9-13): Justus Equilibrium CAPM → Implied g → Expected Price P_3',
+              detail: 'First compute CAPM required return: r_s = 4.9% + 0.9(5.0%) = 9.40%. In equilibrium, r_s = D_1/P_0 + g, so Dividend Yield = $2.25 / $46.00 = 4.8913% and implied g = 9.40% - 4.8913% = 4.5087%. Grow current price $46.00 at 4.5087% for 3 years: $46.00 × (1.045087)^3 = $46.00 × 1.141451 = $52.5067 ≈ $52.51.',
+              formulaLatex: 'P_3 = P_0\\left(1 + r_s - \\frac{D_1}{P_0}\\right)^3 = \\$46.00\\left(1 + 0.094 - \\frac{2.25}{46.00}\\right)^3 = \\$46.00(1.045087)^3 = \\$52.51',
+              result: '$52.51',
             },
           ],
         },
@@ -266,25 +280,28 @@ export const stocksValuationData: ModuleSectionContent = {
         'Whether growth begins immediately (Holt 9-4, Snyder ST-3) or is delayed through zero-dividend years (Computech 9-14), N is ALWAYS the last year before constant growth g begins in Year N + 1.',
       ],
       walkthrough: {
-        title: 'Two-Year Supernormal Growth Stock (Problem 9-4 · Holt Enterprises)',
+        title: 'Nonconstant Growth Valuation (Problem 9-4 · Holt Enterprises)',
         sourceRef: 'Brigham & Houston 15e · Problem 9-4 (App. B Verified)',
         scenario:
-          'Holt Enterprises recently paid D_0 = $2.75. Dividends will grow 18% for 2 years, then 6% forever thereafter. If r_s = 12%, find Horizon Date N, Horizon Price P_2, and Intrinsic Value P_0.',
+          '9-4 NONCONSTANT GROWTH VALUATION: Holt Enterprises recently paid a dividend, D_0, of $2.75. It expects to have nonconstant growth of 18% for 2 years followed by a constant rate of 6% thereafter. The firm’s required return is 12%.\na. How far away is the horizon date?\nb. What is the firm’s horizon, or continuing, value?\nc. What is the firm’s intrinsic value today, P̂_0?',
         steps: [
           {
-            label: 'Step 1: Project Explicit Dividends Through Horizon Date N = 2',
-            detail: 'Nonconstant growth ends after Year 2, so N = 2 is the horizon date.',
-            formulaLatex: 'D_1 = \\$2.75(1.18) = \\$3.2450, \\qquad D_2 = \\$3.2450(1.18) = \\$3.8291',
+            label: 'Step 1: Identify Horizon Date N = 2 and Project Explicit Dividends D_1, D_2',
+            detail: 'Nonconstant 18% growth lasts for 2 years before slowing to 6% in Year 3, so Horizon Date N = 2. Compute D_1 = $2.75(1.18) = $3.2450 and D_2 = $3.2450(1.18) = $3.8291.',
+            formulaLatex: 'N = 2, \\qquad D_1 = D_0(1.18) = \\$2.75(1.18) = \\$3.2450, \\qquad D_2 = D_1(1.18) = \\$3.2450(1.18) = \\$3.8291',
+            result: 'N = 2 years (D_1 = $3.2450, D_2 = $3.8291)',
           },
           {
             label: 'Step 2: Compute Horizon Price P_2 at t = 2 Using D_3',
-            detail: 'Grow D_2 by constant g = 6% to get D_3 = 3.8291(1.06) = $4.0588, then capitalize at (0.12 - 0.06).',
-            formulaLatex: '\\hat{P}_2 = \\frac{\\$3.8291(1.06)}{0.12 - 0.06} = \\$67.6474 \\approx \\$67.65',
+            detail: 'Grow D_2 by constant growth g = 6% to get D_3 = $3.8291(1.06) = $4.058846, then divide by (r_s - g) = 0.12 - 0.06 = 0.06.',
+            formulaLatex: '\\hat{P}_2 = \\frac{D_2(1 + g)}{r_s - g} = \\frac{\\$3.8291(1.06)}{0.12 - 0.06} = \\frac{\\$4.058846}{0.06} = \\$67.6474 \\approx \\$67.65',
+            result: '$67.65',
           },
           {
-            label: 'Step 3: Discount D_1 and (D_2 + P_2) at r_s = 12%',
-            detail: '2.8973 + 63.8482(0.79719...) = $59.88.',
-            formulaLatex: '\\hat{P}_0 = \\frac{\\$3.2450}{1.12} + \\frac{\\$3.8291 + \\$67.6474}{1.12^2} = \\$2.8973 + \\$56.9806 = \\$59.88',
+            label: 'Step 3: Discount D_1 and (D_2 + P_2) Back to Today at r_s = 12%',
+            detail: 'PV(D_1) = $3.2450 / 1.12 = $2.8973. Total Year-2 cash flow = D_2 + P_2 = $3.8291 + $67.6474 = $71.4765; PV(Year 2) = $71.4765 / 1.12^2 = $71.4765 / 1.2544 = $56.9807. Sum = $2.8973 + $56.9807 = $59.8780 ≈ $59.88.',
+            formulaLatex: '\\hat{P}_0 = \\frac{D_1}{1 + r_s} + \\frac{D_2 + \\hat{P}_2}{(1 + r_s)^2} = \\frac{\\$3.2450}{1.12} + \\frac{\\$3.8291 + \\$67.6474}{1.12^2} = \\$2.8973 + \\$56.9807 = \\$59.88',
+            result: '$59.88',
           },
         ],
         finalAnswer: 'Horizon N = 2 years · P_2 = $67.65 · P_0 = $59.88',
@@ -316,7 +333,7 @@ export const stocksValuationData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 9,
           prompt:
-            'Computech Corp. pays $0 dividends in Years 1 and 2, pays its first dividend D_3 = $0.50 three years from today, grows dividends by 35% per year in Years 4 and 5, and grows at a constant 7% per year after Year 5. If required return r_s = 13%, compute (a) D_5 ($), (b) Horizon Price P_5 ($), and (c) Intrinsic Stock Value today P_0 ($).',
+            '9-14 NONCONSTANT GROWTH: Computech Corporation is expanding rapidly and currently needs to retain all of its earnings; hence, it does not pay dividends. However, investors expect Computech to begin paying dividends, beginning with a dividend of $0.50 coming 3 years from today. The dividend should grow rapidly—at a rate of 35% per year—during Years 4 and 5, but after Year 5, growth should be a constant 7% per year. If the required return on Computech is 13%, what is the value of the stock today? (Also record intermediate values D_5 and horizon price P̂_5.)',
           parts: [
             { id: 'd5', label: 'a. Dividend in Year 5, D_5 ($)', unit: '$', expected: 0.91, tolerance: 0.01, decimals: 2 },
             { id: 'p5', label: 'b. Horizon price at Year 5, P_5 ($)', unit: '$', expected: 16.25, tolerance: 0.05, decimals: 2 },
@@ -328,106 +345,22 @@ export const stocksValuationData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'a & b. Project D_3..D_5 and Horizon Price P_5',
-              detail: 'D_4 = $0.675, D_5 = $0.91125 (~$0.91). D_6 = 0.91125(1.07) = $0.9750375.',
-              formulaLatex: 'D_5 = \\$0.91125, \\qquad \\hat{P}_5 = \\frac{\\$0.9750375}{0.13 - 0.07} = \\$16.2506',
+              label: 'a. Project Dividends Through Year 5 (D_5)',
+              detail: 'Dividends are $0 in Years 1–2 and start at D_3 = $0.50. Grow at 35% in Year 4 (D_4 = $0.50 × 1.35 = $0.6750) and 35% in Year 5 (D_5 = $0.6750 × 1.35 = $0.91125 ≈ $0.91).',
+              formulaLatex: 'D_5 = D_3(1 + g_{\\text{super}})^2 = \\$0.50(1.35)^2 = \\$0.91125 \\approx \\$0.91',
+              result: '$0.91',
             },
             {
-              label: 'c. Discount All Cash Flows at 13%',
-              detail: 'Discount D_3 at 1.13^3, D_4 at 1.13^4, and (D_5 + P_5 = 17.1619) at 1.13^5.',
-              formulaLatex: '\\hat{P}_0 = \\frac{0.50}{1.13^3} + \\frac{0.675}{1.13^4} + \\frac{17.1619}{1.13^5} = 0.3465 + 0.4140 + 9.3148 = \\$10.08',
-            },
-          ],
-        },
-      },
-    },
-    {
-      id: 'stk-c4',
-      number: '04',
-      title: 'Corporate Valuation (FCF) Model & Multiples Alternatives (Sec. 9-7 & Table 9.2)',
-      subtitle: 'Discounting firm-wide Free Cash Flow at WACC, bridging to Equity, and EV/EBITDA valuation.',
-      intuition: [
-        'As shown in Allied Food Products (Table 9.2), firms that retain earnings or pay no dividends cannot be valued easily with dividends. The Corporate (Free Cash Flow) Valuation Model first finds Value of Operations (V_op): discount each explicit year’s FCF plus Horizon Value HV_N = FCF_N(1 + g) / (WACC - g) back at WACC.',
-        'Because FCF belongs to ALL capital providers (bondholders, preferred shareholders, and common shareholders) AND ignores cash/marketable securities sitting outside operations, you MUST execute the 3-step Entity Bridge: Total Firm Value = V_op + Nonoperating Assets → Common Equity = Total Firm Value - Market Value of Debt - Preferred Stock → P_0 = Common Equity / Shares.',
-        '15e Section 9-7 also highlights three market-based/accounting alternatives: P/E Multiples, Enterprise Value / EBITDA (TripleJ Corp.), and Economic Value Added (EVA) valuation.',
-      ],
-      formulaLatex: 'V_{op} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\qquad P_0 = \\frac{V_{op} + \\text{NonOp} - \\text{Debt} - \\text{Pref}}{\\text{Shares}}',
-      formulaNote: 'Brigham & Houston 15e Section 9-7 & Table 9.2 Corporate Valuation Model',
-      symbolLegend: [
-        { symbol: 'V_op', meaning: 'Present value of operating FCFs discounted at WACC' },
-        { symbol: 'NonOp', meaning: 'Short-term investments / excess cash outside core operations' },
-      ],
-      deepExplanation: [
-        'Unlike dividend models that value ONLY common equity, FCF is generated by all operating assets before servicing interest or dividends—so discounting at WACC yields Value of Operations (V_op).',
-        '15e Sec. 9-7 extends this exact entity logic to EV/EBITDA multiples (TripleJ): EV measures Debt + Equity - Cash, so backing out Debt and adding back Cash/Equivalents recovers Common Equity Value.',
-      ],
-      walkthrough: {
-        title: 'Enterprise Value (EV / EBITDA) Stock Valuation (TripleJ Corporation)',
-        sourceRef: 'Brigham & Houston 15e · Section 9-7 Text Example',
-        scenario:
-          'TripleJ Corp.’s forecasted EBITDA is $3 billion and its industry average EV/EBITDA multiple is 10x. TripleJ has $11 billion market value of debt, $6 billion cash & equivalents, and 1 billion common shares. Estimate its intrinsic stock price.',
-        steps: [
-          {
-            label: 'Step 1: Estimate Total Enterprise Value via Industry Multiple',
-            detail: 'Multiply EBITDA ($3B) by industry EV/EBITDA (10x).',
-            formulaLatex: '\\text{EV} = 10 \\times \\$3\\text{B} = \\$30\\text{B}',
-          },
-          {
-            label: 'Step 2: Bridge EV to Market Value of Equity & Share Price',
-            detail: 'Add cash ($6B) and subtract debt ($11B) → $25B equity across 1B shares.',
-            formulaLatex: '\\text{Equity} = \\$30\\text{B} + \\$6\\text{B} - \\$11\\text{B} = \\$25\\text{B} \\implies \\hat{P}_0 = \\frac{\\$25\\text{B}}{1\\text{B}} = \\$25.00',
-          },
-        ],
-        finalAnswer: 'TripleJ EV = $30B · Common Equity = $25B · Estimated Price = $25.00/share',
-      },
-      commonMistake: {
-        trap: 'Discounting FCFs at r_s instead of WACC, or dividing V_op directly by shares without adjusting for Nonoperating Assets & Debt',
-        whyWrong: 'FCF is pre-financing cash flow shared across debt and equity, so discounting at r_s mismatches risk and leaves debt unsubtracted.',
-        howToAvoid: 'Always memorize the Corporate Bridge: V_op (@ WACC) + NonOp Assets − Debt − Preferred = Common Equity.',
-      },
-      practice: {
-        mcq: {
-          id: 'stk_c4_mcq',
-          question:
-            'When using the Corporate Valuation Model (15e Question 9-8), how do non-operating assets (such as short-term marketable securities above operating cash needs) affect a firm’s intrinsic equity value?',
-          options: [
-            'They are added to Value of Operations (V_op) before subtracting Debt and Preferred Stock',
-            'They are included inside FCF each year and discounted at WACC twice',
-            'They are subtracted from Debt before computing V_op',
-            'They have zero impact because only physical plant creates value',
-          ],
-          correctIndex: 0,
-          explanation:
-            'V_op captures ONLY operating assets generating FCF. Nonoperating marketable securities are real value owned by the firm, so Total Value = V_op + Nonoperating Assets.',
-        },
-        numerical: {
-          id: 'stk_c4_num',
-          title: 'Problems 9-5 & 9-15 · Constant FCF (Scampini) & Multistage FCF (Dantzler)',
-          sourceRef: '15e Problems 9-5 & 9-15 (App. B Verified)',
-          difficulty: 'Exam Level',
-          marks: 9,
-          prompt:
-            'Part A (9-5): Scampini Technologies expects FCF_1 = $25M next year, growing at 4% forever. It has $0 debt/preferred/nonoperating assets, WACC = 10%, and 40M shares. Find intrinsic share price P_0.\nPart B (9-15): Dantzler Corp. projects FCFs of Year 1 = -$11M, Year 2 = $17M, Year 3 = $45M, then 5% constant growth. WACC = 11%, nonoperating assets = $0, Debt = $112.60M, and shares = 25M. Compute (b1) HV_3 ($M), (b2) V_op ($M), and (b3) P_0 ($).',
-          parts: [
-            { id: 'scampini', label: 'A. Scampini share price P_0 ($)', unit: '$', expected: 10.42, tolerance: 0.05, decimals: 2 },
-            { id: 'hv3', label: 'B1. Dantzler Horizon Value HV_3 ($M)', unit: '$', expected: 787.5, tolerance: 0.5, decimals: 2 },
-            { id: 'vop', label: 'B2. Dantzler Value of Operations V_op ($M)', unit: '$', expected: 612.6, tolerance: 0.5, decimals: 2 },
-            { id: 'p0', label: 'B3. Dantzler price per share P_0 ($)', unit: '$', expected: 20.0, tolerance: 0.1, decimals: 2 },
-          ],
-          hints: [
-            'Scampini: FCF_1 is ALREADY next year’s FCF → V_op = $25M / (0.10 - 0.04) = $416.67M.',
-            'Dantzler: HV_3 = 45(1.05)/(0.11 - 0.05) = $787.50M. Then discount (-11, +17, 45+787.50) at 11%.',
-          ],
-          solutionSteps: [
-            {
-              label: 'Part A (9-5): Scampini Constant-Growth FCF',
-              detail: 'V_op = 25 / 0.06 = $416.67M. With 0 debt and 40M shares, P_0 = 416.6667 / 40 = $10.42.',
-              formulaLatex: 'P_0 = \\frac{\\$25\\text{M} / (0.10 - 0.04)}{40\\text{M}} = \\$10.42',
+              label: 'b. Compute Horizon Price at Year 5 (P_5)',
+              detail: 'Constant 7% growth begins in Year 6, so D_6 = D_5(1.07) = $0.91125 × 1.07 = $0.9750375. Divide by (r_s - g) = 0.13 - 0.07 = 0.06 to get $16.250625 ≈ $16.25.',
+              formulaLatex: '\\hat{P}_5 = \\frac{D_5(1 + g)}{r_s - g} = \\frac{\\$0.91125(1.07)}{0.13 - 0.07} = \\frac{\\$0.9750375}{0.06} = \\$16.2506 \\approx \\$16.25',
+              result: '$16.25',
             },
             {
-              label: 'Part B (9-15): Dantzler Horizon, V_op & Share Price',
-              detail: 'HV_3 = 47.25/0.06 = $787.50M. V_op = -11/1.11 + 17/1.11^2 + 832.50/1.11^3 = -9.91 + 13.80 + 608.72 = $612.60M.',
-              formulaLatex: 'P_0 = \\frac{\\$612.60\\text{M} - \\$112.60\\text{M}}{25\\text{M}} = \\frac{\\$500.00\\text{M}}{25\\text{M}} = \\$20.00',
+              label: 'c. Discount Explicit Dividends and P_5 at 13% to Find P_0',
+              detail: 'Discount D_3 = $0.50 by 1.13^3 = 1.442897 ($0.3465), D_4 = $0.6750 by 1.13^4 = 1.630474 ($0.4140), and (D_5 + P_5 = $0.91125 + $16.250625 = $17.161875) by 1.13^5 = 1.842435 ($9.3148). Sum = $0.3465 + $0.4140 + $9.3148 = $10.0753 ≈ $10.08.',
+              formulaLatex: '\\hat{P}_0 = \\frac{D_3}{1.13^3} + \\frac{D_4}{1.13^4} + \\frac{D_5 + \\hat{P}_5}{1.13^5} = \\frac{0.50}{1.13^3} + \\frac{0.6750}{1.13^4} + \\frac{17.1619}{1.13^5} = 0.3465 + 0.4140 + 9.3148 = \\$10.08',
+              result: '$10.08',
             },
           ],
         },
@@ -435,7 +368,7 @@ export const stocksValuationData: ModuleSectionContent = {
     },
     {
       id: 'stk-c5',
-      number: '05',
+      number: '04',
       title: 'Preferred Stock Valuation, Nominal/Effective Rates & Equilibrium (Sec. 9-8 & 9-9)',
       subtitle: 'Pricing perpetuity preferred shares, handling quarterly payouts, and market equilibrium dynamics.',
       intuition: [
@@ -454,20 +387,22 @@ export const stocksValuationData: ModuleSectionContent = {
         'Always check payout frequency on exam questions: quarterly preferred dividends require distinguishing stated nominal rate (4 × quarterly yield) from Effective Annual Rate EFF%.',
       ],
       walkthrough: {
-        title: 'Preferred Stock Rate Sensitivity (Problem 9-8 · Earley Corporation)',
+        title: 'Preferred Stock Valuation (Problem 9-8 · Earley Corporation)',
         sourceRef: 'Brigham & Houston 15e · Problem 9-8',
         scenario:
-          'Earley Corp. issued perpetual preferred stock with $100 par value and an 8% annual dividend ($8.00). Find its market value when required yield is (a) 7% and (b) 9%.',
+          '9-8 PREFERRED STOCK VALUATION: Earley Corporation issued perpetual preferred stock with an 8% annual dividend. The stock currently yields 7%, and its par value is $100.\na. What is the stock’s value?\nb. Suppose interest rates rise and pull the preferred stock’s yield up to 9%. What is its new market value?',
         steps: [
           {
             label: 'Step 1: Value at 7% Yield',
-            detail: 'D_p = 8% × $100 = $8.00. Divide by r_p = 0.07.',
-            formulaLatex: 'V_p(7\\%) = \\frac{\\$8.00}{0.07} = \\$114.29',
+            detail: 'Compute fixed annual dividend D_p = 8% × $100 par = $8.00. Divide by required return r_p = 0.07: $8.00 / 0.07 = $114.2857 ≈ $114.29.',
+            formulaLatex: 'V_p(7\\%) = \\frac{D_p}{r_p} = \\frac{0.08 \\times \\$100}{0.07} = \\frac{\\$8.00}{0.07} = \\$114.29',
+            result: '$114.29',
           },
           {
             label: 'Step 2: Value After Yields Rise to 9%',
-            detail: 'Fixed dividends cannot rise when market rates climb, forcing price down.',
-            formulaLatex: 'V_p(9\\%) = \\frac{\\$8.00}{0.09} = \\$88.89',
+            detail: 'Fixed $8.00 dividends cannot rise when market rates climb to 9%, so divide $8.00 / 0.09 = $88.8889 ≈ $88.89.',
+            formulaLatex: 'V_p(9\\%) = \\frac{D_p}{r_p} = \\frac{\\$8.00}{0.09} = \\$88.89',
+            result: '$88.89',
           },
         ],
         finalAnswer: 'At 7%: V_p = $114.29 · At 9%: V_p = $88.89',
@@ -499,7 +434,7 @@ export const stocksValuationData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 6,
           prompt:
-            'Avondale Aeronautics has perpetual preferred stock outstanding with a $100 par value. It pays a quarterly dividend of $1.00 and sells today for $45.00. Compute (a) its nominal annual rate of return (%) and (b) its effective annual rate of return EFF% (%).',
+            '9-9 PREFERRED STOCK RETURNS: Avondale Aeronautics has perpetual preferred stock outstanding with a par value of $100. The stock pays a quarterly dividend of $1.00 and its current price is $45.\na. What is its nominal annual rate of return?\nb. What is its effective annual rate of return?',
           parts: [
             { id: 'nom', label: 'a. Nominal annual rate of return (%)', unit: '%', expected: 8.89, tolerance: 0.05, decimals: 2 },
             { id: 'eff', label: 'b. Effective annual rate of return EFF% (%)', unit: '%', expected: 9.19, tolerance: 0.05, decimals: 2 },
@@ -510,14 +445,16 @@ export const stocksValuationData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'a. Nominal Annual Rate',
-              detail: 'Annual stated payout = 4 × $1.00 = $4.00 on a $45.00 price.',
-              formulaLatex: 'r_{\\text{Nom}} = \\frac{4 \\times \\$1.00}{\\$45.00} = 8.8889\\% \\approx 8.89\\%',
+              label: 'a. Nominal Annual Rate of Return',
+              detail: 'Annual stated dividend = 4 quarters × $1.00 = $4.00. Divide by current price V_p = $45.00 (equivalently 4 × quarterly yield 2.2222%): $4.00 / $45.00 = 0.088889 = 8.89%.',
+              formulaLatex: 'r_{\\text{Nom}} = \\frac{4 D_q}{V_p} = \\frac{4 \\times \\$1.00}{\\$45.00} = \\frac{\\$4.00}{\\$45.00} = 8.8889\\% \\approx 8.89\\%',
+              result: '8.89%',
             },
             {
               label: 'b. Effective Annual Rate (EFF%)',
-              detail: 'Compound the quarterly yield r_q = 1/45 = 0.022222 across 4 quarters.',
-              formulaLatex: '\\text{EFF\\%} = \\left(1 + \\frac{1}{45}\\right)^4 - 1 = (1.022222)^4 - 1 = 9.19\\%',
+              detail: 'Compute quarterly periodic return r_q = $1.00 / $45.00 = 0.022222 (2.2222%), then compound over 4 quarters: (1.022222)^4 - 1 = 1.091896 - 1 = 0.091896 = 9.19%.',
+              formulaLatex: '\\text{EFF\\%} = \\left(1 + \\frac{D_q}{V_p}\\right)^4 - 1 = \\left(1 + \\frac{1.00}{45.00}\\right)^4 - 1 = (1.022222)^4 - 1 = 9.19\\%',
+              result: '9.19%',
             },
           ],
         },
@@ -525,28 +462,24 @@ export const stocksValuationData: ModuleSectionContent = {
     },
   ],
   comparisonTable: {
-    title: '15e Stock Valuation Models Side-by-Side',
-    headers: ['Feature', 'Discounted Dividend Model', 'Corporate (FCF) Model', 'Perpetual Preferred'],
+    title: '15e Dividend & Preferred Stock Models Side-by-Side',
+    headers: ['Feature', 'Constant Growth DDM', 'Nonconstant DDM', 'Perpetual Preferred'],
     rows: [
       {
         feature: 'Cash Flow Stream',
-        columns: ['Common dividends (D_t)', 'Firm-wide FCF_t', 'Fixed dividend (D_p)'],
+        columns: ['Growing dividends D_t', 'Explicit D_1..D_N + P_N', 'Fixed dividend (D_p)'],
       },
       {
         feature: 'Discount Rate',
-        columns: ['Cost of equity (r_s)', 'Company WACC', 'Preferred yield (r_p)'],
+        columns: ['Cost of equity (r_s)', 'Cost of equity (r_s)', 'Preferred yield (r_p)'],
       },
       {
-        feature: 'What PV Produces',
-        columns: ['Share price P_0 directly', 'Value of Operations (V_op)', 'Preferred price V_p'],
+        feature: 'Valuation Formula',
+        columns: ['P_0 = D_1 / (r_s − g)', 'PV(D_1..D_N) + P_N/(1+r_s)^N', 'V_p = D_p / r_p'],
       },
       {
-        feature: 'Bridge to Common P_0',
-        columns: ['Already per share', '(V_op + NonOp - Debt - Pref) / Shares', 'N/A (senior to common)'],
-      },
-      {
-        feature: 'Horizon Formula (Year N)',
-        columns: ['P_N = D_N(1+g)/(r_s - g)', 'HV_N = FCF_N(1+g)/(WACC - g)', 'Constant forever'],
+        feature: 'Rearranged Cost (Mod 5 WACC)',
+        columns: ['r_s = D_1 / P_0 + g', 'N/A (constant stage at N)', 'r_p = D_p / V_p'],
       },
     ],
   },
@@ -573,16 +506,6 @@ export const stocksValuationData: ModuleSectionContent = {
         'At horizon year N, add cash flows: CF_N = D_N + P_N, then discount the combined sum by (1 + r_s)^N.',
       fixFormulaLatex: 'CF_N = D_N + \\hat{P}_N \\quad \\text{discounted by } (1 + r_s)^N',
     },
-    {
-      id: 'stk-trap-fcf-nonop',
-      title: 'Trap #3: Forgetting Nonoperating Assets or Subtracting Debt Wrong in FCF Valuation',
-      summary:
-        'Dividing V_op directly by common shares without adding Marketable Securities and subtracting Debt + Preferred Stock.',
-      whyItFails:
-        'V_op covers only operating assets owed to all investors (debt, preferred, and common) while ignoring nonoperating cash/investments.',
-      fixSummary:
-        'Common Equity = V_op + Nonoperating Assets - Debt - Preferred Stock → divide by Common Shares.',
-    },
   ],
   examples: [
     {
@@ -595,13 +518,15 @@ export const stocksValuationData: ModuleSectionContent = {
       steps: [
         {
           label: 'Step 1: Solve Implied Growth Rate g',
-          detail: 'Plug D_1 = 2.40(1 + g) into Eq. 9.2 and solve algebraically.',
-          formulaLatex: '\\$36 = \\frac{\\$2.40(1 + g)}{0.12 - g} \\implies 4.32 - 36g = 2.40 + 2.40g \\implies 38.4g = 1.92 \\implies g = 5.0\\%',
+          detail: 'Substitute P_0 = $36.00, D_0 = $2.40, and r_s = 0.12 into P_0 = D_0(1 + g) / (r_s - g). Cross-multiply: 36(0.12 - g) = 2.40(1 + g) → 4.32 - 36g = 2.40 + 2.40g → 38.40g = 1.92 → g = 1.92 / 38.40 = 0.05 (5.00%).',
+          formulaLatex: 'P_0 = \\frac{D_0(1 + g)}{r_s - g} \\implies \\$36 = \\frac{\\$2.40(1 + g)}{0.12 - g} \\implies 4.32 - 36g = 2.40 + 2.40g \\implies g = \\frac{1.92}{38.40} = 5.0\\%',
+          result: '5.0%',
         },
         {
           label: 'Step 2: Project P_5 Using Constant Price Growth',
-          detail: 'In constant growth, stock price grows by g = 5% every year.',
-          formulaLatex: '\\hat{P}_5 = \\$36.00(1.05)^5 = \\frac{\\$2.40(1.05)^6}{0.12 - 0.05} = \\$45.95',
+          detail: 'In constant-growth equilibrium, share price grows at g = 5% every year: P_5 = $36.00 × (1.05)^5 = $36.00 × 1.276282 = $45.9461 ≈ $45.95. Check via D_6/(r_s - g): $2.40(1.05)^6 / 0.07 = $3.21623 / 0.07 = $45.95.',
+          formulaLatex: '\\hat{P}_5 = P_0(1 + g)^5 = \\$36.00(1.05)^5 = \\frac{\\$2.40(1.05)^6}{0.12 - 0.05} = \\$45.95',
+          result: '$45.95',
         },
       ],
       finalAnswer: 'g = 5.0% · P_5 = $45.95',
@@ -616,23 +541,27 @@ export const stocksValuationData: ModuleSectionContent = {
       steps: [
         {
           label: 'Step 1: Project Explicit Dividends D_1, D_2, D_3',
-          detail: 'Compound sequentially from D_0 = $1.15.',
+          detail: 'Compound sequentially from D_0 = $1.15: D_1 = $1.15(1.15) = $1.3225; D_2 = $1.3225(1.15) = $1.520875 ≈ $1.5209; D_3 = $1.520875(1.13) = $1.718589 ≈ $1.7186.',
           formulaLatex: 'D_1 = 1.15(1.15) = \\$1.3225, \\quad D_2 = 1.3225(1.15) = \\$1.5209, \\quad D_3 = 1.5209(1.13) = \\$1.7186',
+          result: 'D_1 = $1.3225, D_2 = $1.5209, D_3 = $1.7186',
         },
         {
           label: 'Step 2: Compute Horizon Price P_3 at N = 3',
-          detail: 'Use D_4 = D_3(1.06) = $1.8217.',
-          formulaLatex: '\\hat{P}_3 = \\frac{\\$1.7186(1.06)}{0.12 - 0.06} = \\$30.36',
+          detail: 'Constant 6% growth starts in Year 4, so D_4 = $1.718589(1.06) = $1.821704. Divide by (r_s - g) = 0.12 - 0.06 = 0.06: $1.821704 / 0.06 = $30.3617 ≈ $30.36.',
+          formulaLatex: '\\hat{P}_3 = \\frac{D_3(1 + g)}{r_s - g} = \\frac{\\$1.7186(1.06)}{0.12 - 0.06} = \\frac{\\$1.8217}{0.06} = \\$30.3617 \\approx \\$30.36',
+          result: '$30.36',
         },
         {
-          label: 'Step 3: Discount D_1, D_2, and (D_3 + P_3) at 12%',
-          detail: 'PV(Divs) = $3.62; PV(P_3) = 30.3617 / 1.12^3 = $21.61.',
-          formulaLatex: '\\hat{P}_0 = \\frac{1.3225}{1.12} + \\frac{1.5209}{1.12^2} + \\frac{1.7186 + 30.3617}{1.12^3} = \\$25.23',
+          label: 'Step 3: Discount D_1, D_2, and (D_3 + P_3) at 12% to Find P_0',
+          detail: 'PV(D_1) = 1.3225/1.12 = $1.1808; PV(D_2) = 1.5209/1.12^2 = $1.2124; PV(D_3) = 1.7186/1.12^3 = $1.2233 (sum PV of dividends = $3.6165 ≈ $3.62). PV(P_3) = 30.3617/1.12^3 = $21.6109 ≈ $21.61. Total P_0 = $3.6165 + $21.6109 = $25.2274 ≈ $25.23.',
+          formulaLatex: '\\hat{P}_0 = \\frac{1.3225}{1.12} + \\frac{1.5209}{1.12^2} + \\frac{1.7186 + 30.3617}{1.12^3} = 1.1808 + 1.2124 + 22.8342 = \\$25.23',
+          result: '$25.23',
         },
         {
           label: 'Step 4: Expected P_1, P_2, and Year 1 Yields',
-          detail: 'P_1 = (1.5209/1.12) + (32.0803/1.12^2) = $26.93; P_2 = 32.0803/1.12 = $28.64. Div Yield_1 = 1.3225/25.23 = 5.24%; Cap Gains Yield_1 = 6.76%.',
-          formulaLatex: '\\text{Div Yield}_1 + \\text{Cap Gains Yield}_1 = 5.24\\% + 6.76\\% = 12.00\\%',
+          detail: 'At t = 1: P_1 = 1.5209/1.12 + (1.7186 + 30.3617)/1.12^2 = 1.3579 + 25.5742 = $26.9321 ≈ $26.93. At t = 2: P_2 = (1.7186 + 30.3617)/1.12 = $28.6431 ≈ $28.64. Year 1 Dividend Yield = 1.3225 / 25.2274 = 5.24%; Capital Gains Yield = (26.9321 - 25.2274)/25.2274 = 6.76% (sum = 12.00%).',
+          formulaLatex: '\\hat{P}_1 = \\$26.93, \\quad \\hat{P}_2 = \\$28.64, \\quad \\text{DY}_1 = \\frac{1.3225}{25.23} = 5.24\\%, \\quad \\text{CGY}_1 = 12.00\\% - 5.24\\% = 6.76\\%',
+          result: 'P_1 = $26.93, P_2 = $28.64, DY_1 = 5.24%, CGY_1 = 6.76%',
         },
       ],
       finalAnswer: 'P_0 = $25.23 · P_1 = $26.93 · P_2 = $28.64 · P_3 = $30.36',
@@ -646,7 +575,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 12,
       prompt:
-        'Part A (9-18a Taussig Technologies): TTC has D_0 = $1.60, grows at 20% for 2 years, and then grows at 6% constantly. With r_s = 10%, compute (a1) stock price P_0 ($), (a2) Year 1 Dividend Yield (%), and (a3) Year 1 Capital Gains Yield (%).\nPart B (9-21 WME): WME just paid D_0 = $1.75, expects 15% annual dividend growth for 5 years followed by 5% constant growth, and r_s = 12%. Find (b1) Horizon Price P_5 ($) and (b2) intrinsic price P_0 ($).',
+        '9-18 NONCONSTANT GROWTH STOCK VALUATION (Part a): Taussig Technologies Corporation (TTC) has been growing at a rate of 20% per year in recent years. This same growth rate is expected to last for another 2 years, then decline to g_n = 6%.\na. If D_0 = $1.60 and r_s = 10%, what is TTC’s stock worth today? What are its expected dividend, and capital gains yields at this time, that is, during Year 1?\n\n9-21 NONCONSTANT GROWTH (Parts a & b): Assume that it is now January 1, 2019. Wayne-Martin Electric Inc. (WME) has developed a solar panel capable of generating 200% more electricity than any other solar panel currently on the market. As a result, WME is expected to experience a 15% annual growth rate for the next 5 years. Other firms will have developed comparable technology by the end of 5 years, and WME’s growth rate will slow to 5% per year indefinitely. Stockholders require a return of 12% on WME’s stock. The most recent annual dividend (D_0), which was paid yesterday, was $1.75 per share.\na. Calculate WME’s expected dividends for 2019, 2020, 2021, 2022, and 2023.\nb. Calculate the value of the stock today, P̂_0. Proceed by finding the present value of the dividends expected at the end of 2019, 2020, 2021, 2022, and 2023 plus the present value of the stock price that should exist at the end of 2023. The year end 2023 stock price can be found by using the constant growth equation. Notice that to find the December 31, 2023, price, you must use the dividend expected in 2024, which is 5% greater than the 2023 dividend.',
       parts: [
         { id: 'ttc_p0', label: 'A1. Taussig stock price P_0 ($)', unit: '$', expected: 54.11, tolerance: 0.1, decimals: 2 },
         { id: 'ttc_dy', label: 'A2. Taussig Year 1 dividend yield (%)', unit: '%', expected: 3.55, tolerance: 0.05, decimals: 2 },
@@ -660,76 +589,66 @@ export const stocksValuationData: ModuleSectionContent = {
       ],
       solutionSteps: [
         {
-          label: 'Part A (9-18a): Taussig P_0 & Year 1 Yield Split',
-          detail: 'P_0 = 1.92/1.10 + (2.304 + 61.056)/1.10^2 = $54.11; P_1 = 63.36/1.10 = $57.60. DY_1 = 1.92/54.11 = 3.55%, CGY_1 = (57.60-54.11)/54.11 = 6.45%.',
-          formulaLatex: '\\hat{P}_0 = \\$54.11, \\quad DY_1 = 3.55\\%, \\quad CGY_1 = 6.45\\%',
+          label: 'A1 (9-18a): Taussig Stock Price Today P_0',
+          detail: 'Project 20% supernormal dividends: D_1 = $1.60(1.20) = $1.92, D_2 = $1.92(1.20) = $2.304. Constant 6% starts in Year 3, so D_3 = $2.304(1.06) = $2.44224 and Horizon Price P_2 = $2.44224 / (0.10 - 0.06) = $61.056. Discount at 10%: PV(D_1) = 1.92/1.10 = $1.7455; PV(D_2 + P_2) = (2.304 + 61.056)/1.10^2 = 63.36/1.21 = $52.3636. Sum = $1.7455 + $52.3636 = $54.1091 ≈ $54.11.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_1}{1 + r_s} + \\frac{D_2 + \\hat{P}_2}{(1 + r_s)^2} = \\frac{1.92}{1.10} + \\frac{2.304 + 61.056}{1.10^2} = 1.7455 + 52.3636 = \\$54.11',
+          result: '$54.11',
         },
         {
-          label: 'Part B (9-21): WME 5-Year Supernormal Growth',
-          detail: 'Discount D_1..D_4 plus (D_5 + P_5 = $56.318) back to today at 12%.',
-          formulaLatex: '\\hat{P}_5 = \\$52.80, \\qquad \\hat{P}_0 = \\$39.44',
+          label: 'A2 (9-18a): Taussig Year 1 Dividend Yield',
+          detail: 'Divide next expected dividend D_1 = $1.92 by today’s intrinsic price P_0 = $54.1091: $1.92 / $54.1091 = 0.035484 = 3.55%.',
+          formulaLatex: '\\text{DY}_1 = \\frac{D_1}{\\hat{P}_0} = \\frac{\\$1.92}{\\$54.1091} = 3.548\\% \\approx 3.55\\%',
+          result: '3.55%',
+        },
+        {
+          label: 'A3 (9-18a): Taussig Year 1 Capital Gains Yield',
+          detail: 'Expected price at Year 1 is P_1 = (D_2 + P_2)/1.10 = $63.36 / 1.10 = $57.60. Capital Gains Yield = ($57.60 - $54.1091)/$54.1091 = 6.45% (equivalently r_s - DY_1 = 10.00% - 3.55% = 6.45%).',
+          formulaLatex: '\\text{CGY}_1 = \\frac{\\hat{P}_1 - \\hat{P}_0}{\\hat{P}_0} = \\frac{57.60 - 54.11}{54.11} = r_s - \\text{DY}_1 = 10.00\\% - 3.55\\% = 6.45\\%',
+          result: '6.45%',
+        },
+        {
+          label: 'B1 (9-21a): WME Explicit Dividends (2019–2023) & Horizon Price P_5',
+          detail: 'Compound D_0 = $1.75 at 15% for 5 years: D_1 = $2.0125, D_2 = $2.3144, D_3 = $2.6615, D_4 = $3.0608, D_5 = $3.5199. Constant 5% starts in 2024: D_6 = $3.5199(1.05) = $3.6959. Divide by (r_s - g) = 0.12 - 0.05 = 0.07: $3.6959 / 0.07 = $52.7981 ≈ $52.80.',
+          formulaLatex: '\\hat{P}_5 = \\frac{D_5(1 + g)}{r_s - g} = \\frac{\\$3.5199(1.05)}{0.12 - 0.05} = \\frac{\\$3.6959}{0.07} = \\$52.7981 \\approx \\$52.80',
+          result: '$52.80',
+        },
+        {
+          label: 'B2 (9-21b): WME Stock Price Today P_0',
+          detail: 'Discount D_1..D_5 at r_s = 12%: 2.0125/1.12 ($1.7969) + 2.3144/1.12^2 ($1.8450) + 2.6615/1.12^3 ($1.8944) + 3.0608/1.12^4 ($1.9452) + 3.5199/1.12^5 ($1.9973) = $9.4787 PV of dividends. Add PV(P_5) = $52.7981 / 1.12^5 = $29.9591. Total P_0 = $9.4787 + $29.9591 = $39.4378 ≈ $39.44.',
+          formulaLatex: '\\hat{P}_0 = \\sum_{t=1}^{5} \\frac{D_t}{1.12^t} + \\frac{\\hat{P}_5}{1.12^5} = 9.4787 + \\frac{52.7981}{1.12^5} = 9.4787 + 29.9591 = \\$39.44',
+          result: '$39.44',
         },
       ],
     },
     {
-      id: 'stk_p2',
-      title: 'Problems 9-19 & 9-20 · Brandtly Industries & Abner Airlines Corporate FCF Valuation',
-      sourceRef: '15e Problems 9-19 & 9-20 (App. B Verified)',
-      difficulty: 'Exam Level',
-      marks: 10,
-      prompt:
-        'Part A (9-19 Brandtly): Zero-dividend Brandtly projects FCFs of $3M, $6M, $8M, and $16M in Years 1–4, then 3% constant growth. WACC = 9%, Nonoperating Assets = $15M, Debt+Preferred = $75M, and Shares = 7.5M. Find (a1) HV_4 ($M), (a2) V_op ($M), and (a3) P_0 ($).\nPart B (9-20 Abner Airlines): Expected 2019 EBIT(1-T) = $400M, Depr = $140M, CapEx = $225M, ΔNOWC = $0. Constant FCF growth = 6%, WACC = 10%, Nonoperating Assets = $200M, Debt = $3,875M ($3.875B), and 200M shares. Find (b1) FCF_1 ($M) and (b2) P_0 ($).',
-      parts: [
-        { id: 'hv4', label: 'A1. Brandtly Horizon value HV_4 ($M)', unit: '$', expected: 274.67, tolerance: 0.5, decimals: 2 },
-        { id: 'vop19', label: 'A2. Brandtly Value of Operations V_op ($M)', unit: '$', expected: 219.9, tolerance: 0.5, decimals: 2 },
-        { id: 'p019', label: 'A3. Brandtly share price P_0 ($)', unit: '$', expected: 21.32, tolerance: 0.1, decimals: 2 },
-        { id: 'fcf20', label: 'B1. Abner Airlines 2019 FCF_1 ($M)', unit: '$', expected: 315.0, tolerance: 0.5, decimals: 2 },
-        { id: 'p020', label: 'B2. Abner Airlines share price P_0 ($)', unit: '$', expected: 21.0, tolerance: 0.1, decimals: 2 },
-      ],
-      hints: [
-        'Brandtly HV_4 = 16(1.03)/(0.09 - 0.03) = $274.67M. Total value = V_op + $15M; subtract $75M debt/pref.',
-        'Abner FCF_1 = EBIT(1-T) + Depr - CapEx - ΔNOWC = 400 + 140 - 225 - 0 = $315M.',
-      ],
-      solutionSteps: [
-        {
-          label: 'Part A (9-19): Brandtly Multistage FCF Valuation',
-          detail: 'PV(FCF 1..4) = $25.31M; HV_4 = $274.67M → PV(HV_4) = $194.58M → V_op = $219.90M.',
-          formulaLatex: 'P_0 = \\frac{\\$219.90 + \\$15 - \\$75}{7.5} = \\frac{\\$159.90\\text{M}}{7.5\\text{M}} = \\$21.32',
-        },
-        {
-          label: 'Part B (9-20): Abner Airlines Constant-Growth FCF',
-          detail: 'FCF_1 = $315M → V_op = 315 / (0.10 - 0.06) = $7,875M. Equity = 7,875 + 200 - 3,875 = $4,200M.',
-          formulaLatex: 'P_0 = \\frac{\\$4,200\\text{M}}{200\\text{M}} = \\$21.00',
-        },
-      ],
-    },
-    {
-      id: 'stk_p3',
-      title: 'Ch 9 ST-4 & Problem 9-16 · Shome Industries FCF & Carnes Cosmetics Reverse-Solved g',
-      sourceRef: '15e Ch 9 ST-4 & Problem 9-16 (App. A & B Verified)',
+      id: 'stk_p3_ddm',
+      title: 'Problem 9-16 · Carnes Cosmetics Reverse-Solved Post-Horizon Growth g',
+      sourceRef: '15e Problem 9-16 (App. B Verified)',
       difficulty: 'Challenge',
-      marks: 10,
+      marks: 8,
       prompt:
-        'Part A (ST-4 Shome Industries): Zero-dividend Shome projects FCFs of $5M, $9M, and $12M in Years 1–3, then 4% constant growth. WACC = 10%, Debt+Preferred = $27.2727M, Nonoperating Assets = $10M, and 5M shares. Compute (a1) V_op ($M) and (a2) Shome’s share price P_0 ($).\nPart B (9-16 Carnes Cosmetics): Carnes stock sells at $30.00, just paid D_0 = $1.00, grows 30% for 3 years, then grows forever at constant rate g. With r_s = 9%, back-solve for long-run growth rate g (%).',
+        '9-16 NONCONSTANT GROWTH: Carnes Cosmetics Co.’s stock price is $30, and it recently paid a $1.00 dividend. This dividend is expected to grow by 30% for the next 3 years, then grow forever at a constant rate, g; and r_s = 9%. At what constant rate is the stock expected to grow after Year 3?',
       parts: [
-        { id: 'shome_vop', label: 'A1. Shome Value of Operations V_op ($M)', unit: '$', expected: 177.27, tolerance: 0.25, decimals: 2 },
-        { id: 'shome_p0', label: 'A2. Shome share price P_0 ($)', unit: '$', expected: 32.0, tolerance: 0.1, decimals: 2 },
-        { id: 'carnes_g', label: 'B. Carnes implied long-run growth g (%)', unit: '%', expected: 2.25, tolerance: 0.05, decimals: 2 },
+        { id: 'carnes_p3', label: 'a. Implied Horizon Price P_3 ($)', unit: '$', expected: 33.27, tolerance: 0.1, decimals: 2 },
+        { id: 'carnes_g', label: 'b. Carnes implied long-run growth g (%)', unit: '%', expected: 2.25, tolerance: 0.05, decimals: 2 },
       ],
       hints: [
-        'Shome HV_3 = 12(1.04)/(0.10 - 0.04) = $208.00M. Discount (5, 9, 12+208) at 10%.',
-        'Carnes: D_1=$1.30, D_2=$1.69, D_3=$2.197. Subtract PV(D_1..D_3) = $4.309 from $30.00 → PV(P_3) = $25.691 → P_3 = $33.271 = 2.197(1+g)/(0.09 - g)!',
+        'D_1=$1.30, D_2=$1.69, D_3=$2.197. Subtract PV(D_1..D_3) = $4.309 from $30.00 → PV(P_3) = $25.691.',
+        'Compound PV(P_3) forward 3 years: P_3 = 25.691 × 1.09^3 = $33.271 = 2.197(1+g)/(0.09 - g)!',
       ],
+      manualFormula: 'P_3 = [P_0 − PV(D_1..D_3)] × (1+r_s)^3; P_3 = D_3(1+g)/(r_s − g)',
       solutionSteps: [
         {
-          label: 'Part A (ST-4): Shome Corporate FCF Bridge',
-          detail: 'HV_3 = $208M → V_op = 5/1.1 + 9/1.21 + 220/1.331 = $177.2727M.',
-          formulaLatex: 'P_0 = \\frac{177.2727 + 10 - 27.2727}{5} = \\frac{\\$160.00\\text{M}}{5\\text{M}} = \\$32.00',
+          label: 'a. Isolate Implied Horizon Price P_3 From Market Price $30.00',
+          detail: 'Compute explicit dividends: D_1 = $1.00(1.30) = $1.30, D_2 = $1.30(1.30) = $1.69, D_3 = $1.69(1.30) = $2.197. Discount at 9%: PV(D_1..D_3) = 1.30/1.09 ($1.1927) + 1.69/1.09^2 ($1.4224) + 2.197/1.09^3 ($1.6965) = $4.3116. Subtract from P_0 = $30.00 to isolate PV(P_3) = $30.00 - $4.3116 = $25.6884, then compound forward 3 years: P_3 = $25.6884 × 1.09^3 = $25.6884 × 1.295029 = $33.2672 ≈ $33.27.',
+          formulaLatex: '\\hat{P}_3 = \\left[P_0 - \\sum_{t=1}^{3} \\frac{D_t}{(1+r_s)^t}\\right](1+r_s)^3 = (30.00 - 4.3116)(1.09)^3 = 25.6884(1.295029) = \\$33.27',
+          result: '$33.27',
         },
         {
-          label: 'Part B (9-16): Algebraic Reverse-Solve for Post-Year-3 Growth g',
-          detail: 'P_3 = [30 - (1.30/1.09 + 1.69/1.09^2 + 2.197/1.09^3)] × 1.09^3 = $33.271.',
-          formulaLatex: '33.271 = \\frac{2.197(1 + g)}{0.09 - g} \\implies 2.9944 - 33.271g = 2.197 + 2.197g \\implies g = \\frac{0.7974}{35.468} = 2.25\\%',
+          label: 'b. Algebraic Reverse-Solve for Post-Year-3 Constant Growth g',
+          detail: 'Set Horizon Price formula P_3 = D_3(1 + g) / (r_s - g) equal to $33.2672: 33.2672(0.09 - g) = 2.197(1 + g) → 2.9940 - 33.2672g = 2.197 + 2.197g → 35.4642g = 0.7970 → g = 0.7970 / 35.4642 = 0.022475 = 2.25%.',
+          formulaLatex: '\\hat{P}_3 = \\frac{D_3(1 + g)}{r_s - g} \\implies 33.2672 = \\frac{2.197(1 + g)}{0.09 - g} \\implies g = \\frac{2.9940 - 2.1970}{33.2672 + 2.1970} = \\frac{0.7970}{35.4642} = 2.25\\%',
+          result: '2.25%',
         },
       ],
     },
@@ -740,7 +659,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 12,
       prompt:
-        'Part A (9-1): Weston Corp. just paid D_0 = $1.00. Dividends grow 12%/yr for Years 1–3, then 5%/yr thereafter. Compute expected D_3 and D_5.\n\nPart B (9-11): A stock has D_1 = $2.75, constant growth g = 5%, and required return r_s = 15%. What is P_0 today and expected price P_4 in 4 years?',
+        '9-1 DPS CALCULATION: Weston Corporation just paid a dividend of $1.00 a share (i.e., D_0 = $1.00). The dividend is expected to grow 12% a year for the next 3 years and then at 5% a year thereafter. What is the expected dividend per share for each of the next 5 years?\n\n9-11 VALUATION OF A CONSTANT GROWTH STOCK: A stock is expected to pay a dividend of $2.75 at the end of the year (i.e., D_1 = $2.75), and it should continue to grow at a constant rate of 5% a year. If its required return is 15%, what is the stock’s expected price 4 years from today?',
       parts: [
         { id: 'stk_p4_a', label: '9-1: Expected dividend D_3', unit: '$', expected: 1.40, tolerance: 0.02, decimals: 2 },
         { id: 'stk_p4_b', label: '9-1: Expected dividend D_5', unit: '$', expected: 1.55, tolerance: 0.02, decimals: 2 },
@@ -754,14 +673,28 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: 'D_t = D_{t-1}(1 + g_t); P_4 = P_0(1 + g)^4',
       solutionSteps: [
         {
-          label: 'Part A (9-1): Two-Stage Dividend Rollout',
-          detail: 'D_1=$1.12, D_2=$1.2544, D_3=$1.4049 (≈ $1.40). Then D_4 = 1.4049(1.05)=$1.4752, D_5 = 1.4752(1.05) = $1.5489 (≈ $1.55).',
-          formulaLatex: 'D_3 = \\$1.4049, \\quad D_5 = \\$1.5489',
+          label: '9-1(a): Weston Expected Dividend D_3',
+          detail: 'Grow D_0 = $1.00 at 12% per year for 3 years: D_1 = $1.00(1.12) = $1.1200, D_2 = $1.1200(1.12) = $1.2544, D_3 = $1.2544(1.12) = $1.4049 ≈ $1.40.',
+          formulaLatex: 'D_3 = D_0(1 + g_1)^3 = \\$1.00(1.12)^3 = \\$1.4049 \\approx \\$1.40',
+          result: '$1.40',
         },
         {
-          label: 'Part B (9-11): Constant Growth Price Trajectory',
-          detail: 'P_0 = 2.75 / (0.15 − 0.05) = $27.50. Then P_4 = 27.50 × (1.05)^4 = $33.43.',
-          formulaLatex: 'P_0 = \\$27.50, \\quad P_4 = \\$27.50(1.05)^4 = \\$33.43',
+          label: '9-1(b): Weston Expected Dividend D_5',
+          detail: 'Starting from D_3 = $1.404928, grow at the constant 5% rate for Years 4 and 5: D_4 = $1.404928(1.05) = $1.4752, D_5 = $1.4752(1.05) = $1.5489 ≈ $1.55.',
+          formulaLatex: 'D_5 = D_3(1 + g_2)^2 = \\$1.4049(1.05)^2 = \\$1.5489 \\approx \\$1.55',
+          result: '$1.55',
+        },
+        {
+          label: '9-11(a): Current Stock Price P_0',
+          detail: 'D_1 = $2.75 is already given at t = 1. Divide by (r_s - g) = 0.15 - 0.05 = 0.10: $2.75 / 0.10 = $27.50.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{\\$2.75}{0.15 - 0.05} = \\frac{\\$2.75}{0.10} = \\$27.50',
+          result: '$27.50',
+        },
+        {
+          label: '9-11(b): Expected Stock Price at Year 4, P_4',
+          detail: 'Under constant 5% growth, stock price appreciates at g = 5% annually: P_4 = $27.50 × (1.05)^4 = $27.50 × 1.215506 = $33.4264 ≈ $33.43.',
+          formulaLatex: '\\hat{P}_4 = P_0(1 + g)^4 = \\$27.50(1.05)^4 = \\$33.4264 \\approx \\$33.43',
+          result: '$33.43',
         },
       ],
     },
@@ -772,7 +705,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 10,
       prompt:
-        'Part A (9-6): Farley Inc.’s perpetual preferred stock trades at $30 and pays $2.75 annual dividend. Find its required return.\n\nPart B (9-7): What is the nominal rate of return on a $100-par perpetual preferred stock with a 10% stated dividend ($10/yr) if its market price is (1) $61, (2) $90, or (3) $138?',
+        '9-6 PREFERRED STOCK VALUATION: Farley Inc. has perpetual preferred stock outstanding that sells for $30 a share and pays a dividend of $2.75 at the end of each year. What is the required rate of return?\n\n9-7 PREFERRED STOCK RATE OF RETURN: What will be the nominal rate of return on a perpetual preferred stock with a $100 par value, a stated dividend of 10% of par, and a current market price of (a) $61, (b) $90, (c) $100, and (d) $138?',
       parts: [
         { id: 'stk_p5_a', label: '9-6: Farley preferred return', unit: '%', expected: 9.17, tolerance: 0.05, decimals: 2 },
         { id: 'stk_p5_b', label: '9-7: Return if price = $61', unit: '%', expected: 16.39, tolerance: 0.05, decimals: 2 },
@@ -786,9 +719,28 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: 'r_p = D_p / V_p',
       solutionSteps: [
         {
-          label: '9-6 & 9-7: Preferred Yields',
-          detail: '9-6: 2.75/30 = 9.17%. 9-7: D_p = $10 → $10/$61 = 16.39%, $10/$90 = 11.11%, $10/$138 = 7.25%.',
-          formulaLatex: 'r_p = \\frac{D_p}{V_p}',
+          label: '9-6: Farley Inc. Preferred Required Rate of Return',
+          detail: 'Perpetual preferred stock has g = 0, so r_p = D_p / V_p. Divide annual dividend $2.75 by market price $30.00: $2.75 / $30.00 = 0.091667 = 9.17%.',
+          formulaLatex: 'r_p = \\frac{D_p}{V_p} = \\frac{\\$2.75}{\\$30.00} = 9.1667\\% \\approx 9.17\\%',
+          result: '9.17%',
+        },
+        {
+          label: '9-7(a): Nominal Preferred Return at Market Price = $61',
+          detail: 'Compute fixed annual dividend D_p = 10% × $100 par = $10.00. At V_p = $61.00, r_p = $10.00 / $61.00 = 0.163934 = 16.39%.',
+          formulaLatex: 'r_p = \\frac{D_p}{V_p} = \\frac{0.10 \\times \\$100}{\\$61.00} = \\frac{\\$10.00}{\\$61.00} = 16.39\\%',
+          result: '16.39%',
+        },
+        {
+          label: '9-7(b): Nominal Preferred Return at Market Price = $90',
+          detail: 'Using fixed dividend D_p = $10.00 and market price V_p = $90.00: r_p = $10.00 / $90.00 = 0.111111 = 11.11%. (Note: at $100 par, r_p = $10/$100 = 10.00%.)',
+          formulaLatex: 'r_p = \\frac{D_p}{V_p} = \\frac{\\$10.00}{\\$90.00} = 11.11\\%',
+          result: '11.11%',
+        },
+        {
+          label: '9-7(d): Nominal Preferred Return at Market Price = $138',
+          detail: 'Using fixed dividend D_p = $10.00 and market price V_p = $138.00: r_p = $10.00 / $138.00 = 0.072464 = 7.25%.',
+          formulaLatex: 'r_p = \\frac{D_p}{V_p} = \\frac{\\$10.00}{\\$138.00} = 7.25\\%',
+          result: '7.25%',
         },
       ],
     },
@@ -799,7 +751,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 12,
       prompt:
-        'Part A (9-8): Earley Corp. perpetual preferred stock ($100 par, 8% annual dividend) yields 7% today, then rates rise pushing its yield to 9%. Find its value at 7% and 9%.\n\nPart B (9-12a): Mather Co. just paid D_0 = $1.25 with r_s = 8%. Compute P_0 if constant growth rate g equals: (1) −2%, (2) 0%, (3) 3%, and (4) 5%.',
+        '9-8 PREFERRED STOCK VALUATION: Earley Corporation issued perpetual preferred stock with an 8% annual dividend. The stock currently yields 7%, and its par value is $100.\na. What is the stock’s value?\nb. Suppose interest rates rise and pull the preferred stock’s yield up to 9%. What is its new market value?\n\n9-12 VALUATION OF A CONSTANT GROWTH STOCK (Part a): Investors require an 8% rate of return on Mather Company’s stock (i.e., r_s = 8%).\na. What is its value if the previous dividend was D_0 = $1.25 and investors expect dividends to grow at a constant annual rate of (1) -2%, (2) 0%, (3) 3%, or (4) 5%?',
       parts: [
         { id: 'stk_p6_a', label: '9-8a: Preferred value @ 7%', unit: '$', expected: 114.29, tolerance: 0.05, decimals: 2 },
         { id: 'stk_p6_b', label: '9-8b: Preferred value @ 9%', unit: '$', expected: 88.89, tolerance: 0.05, decimals: 2 },
@@ -814,14 +766,40 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: 'V_p = D_p / r_p; P_0 = D_0(1+g) / (r_s − g)',
       solutionSteps: [
         {
-          label: 'Part A (9-8): Interest-Rate Inverse Effect',
-          detail: 'D_p = $8. At 7%: 8/0.07 = $114.29. At 9%: 8/0.09 = $88.89.',
-          formulaLatex: 'V_p(7\\%) = \\$114.29 \\rightarrow V_p(9\\%) = \\$88.89',
+          label: '9-8a: Earley Preferred Stock Value at 7% Yield',
+          detail: 'Fixed preferred dividend D_p = 8% × $100 par = $8.00. Divide by r_p = 0.07: $8.00 / 0.07 = $114.2857 ≈ $114.29.',
+          formulaLatex: 'V_p = \\frac{D_p}{r_p} = \\frac{0.08 \\times \\$100}{0.07} = \\frac{\\$8.00}{0.07} = \\$114.29',
+          result: '$114.29',
         },
         {
-          label: 'Part B (9-12a): Gordon Sensitivity Across g',
-          detail: 'g=−2%: 1.225/0.10=$12.25; g=0%: 1.25/0.08=$15.63; g=3%: 1.2875/0.05=$25.75; g=5%: 1.3125/0.03=$43.75.',
-          formulaLatex: 'P_0 = \\frac{1.25(1+g)}{0.08 - g}',
+          label: '9-8b: Earley Preferred Stock Value After Yield Rises to 9%',
+          detail: 'With fixed dividend D_p = $8.00 and higher required yield r_p = 0.09: V_p = $8.00 / 0.09 = $88.8889 ≈ $88.89.',
+          formulaLatex: 'V_p = \\frac{D_p}{r_p} = \\frac{\\$8.00}{0.09} = \\$88.89',
+          result: '$88.89',
+        },
+        {
+          label: '9-12a(1): Mather Common Stock Value P_0 at g = −2%',
+          detail: 'Compute D_1 = D_0(1 + g) = $1.25(1 - 0.02) = $1.225. Denominator = r_s - g = 0.08 - (-0.02) = 0.10. Divide $1.225 / 0.10 = $12.25.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$1.25(0.98)}{0.08 - (-0.02)} = \\frac{\\$1.225}{0.10} = \\$12.25',
+          result: '$12.25',
+        },
+        {
+          label: '9-12a(2): Mather Common Stock Value P_0 at g = 0%',
+          detail: 'At zero growth, D_1 = D_0(1 + 0) = $1.25 and denominator = 0.08 - 0 = 0.08. Divide $1.25 / 0.08 = $15.625 ≈ $15.63.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$1.25(1.00)}{0.08 - 0.00} = \\frac{\\$1.25}{0.08} = \\$15.625 \\approx \\$15.63',
+          result: '$15.63',
+        },
+        {
+          label: '9-12a(3): Mather Common Stock Value P_0 at g = 3%',
+          detail: 'Compute D_1 = $1.25(1.03) = $1.2875 and denominator = 0.08 - 0.03 = 0.05. Divide $1.2875 / 0.05 = $25.75.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$1.25(1.03)}{0.08 - 0.03} = \\frac{\\$1.2875}{0.05} = \\$25.75',
+          result: '$25.75',
+        },
+        {
+          label: '9-12a(4): Mather Common Stock Value P_0 at g = 5%',
+          detail: 'Compute D_1 = $1.25(1.05) = $1.3125 and denominator = 0.08 - 0.05 = 0.03. Divide $1.3125 / 0.03 = $43.75.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$1.25(1.05)}{0.08 - 0.05} = \\frac{\\$1.3125}{0.03} = \\$43.75',
+          result: '$43.75',
         },
       ],
     },
@@ -832,7 +810,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 14,
       prompt:
-        'Part A (9-17): Bahnsen Inc. has D_0 = $2.00, constant growth g = 5%, r_s = 12%, and horizon price P_3 = $34.73. Compute (1) PV of Years 1–3 dividends, (2) PV of P_3, and (3) intrinsic stock price P_0.\n\nPart B (9-3): Holtzman’s stock sells for P_0 = $38.00, just paid D_0 = $2.00, and grows at constant g = 5%. Find expected next year’s price P_1 and implied required return r_s.',
+        '9-17 CONSTANT GROWTH: Your broker offers to sell you some shares of Bahnsen & Co. common stock that paid a dividend of $2.00 yesterday. Bahnsen’s dividend is expected to grow at 5% per year for the next 3 years. If you buy the stock, you plan to hold it for 3 years and then sell it. The appropriate discount rate is 12%.\na. Find the expected dividend for each of the next 3 years; that is, calculate D_1, D_2, and D_3. Note that D_0 = $2.00.\nb. Given that the first dividend payment will occur 1 year from now, find the present value of the dividend stream; that is, calculate the PVs of D_1, D_2, and D_3, and then sum these PVs.\nc. You expect the price of the stock 3 years from now to be $34.73; that is, you expect P̂_3 to equal $34.73. Discounted at a 12% rate, what is the present value of this expected future stock price? In other words, calculate the PV of $34.73.\nd. If you plan to buy the stock, hold it for 3 years, and then sell it for $34.73, what is the most you should pay for it today?\ne. Use Equation 9.2 to calculate the present value of this stock. Assume that g = 5% and that it is constant.\nf. Is the value of this stock dependent upon how long you plan to hold it? In other words, if your planned holding period was 2 years or 5 years rather than 3 years, would this affect the value of the stock today, P̂_0? Explain.\n\n9-3 CONSTANT GROWTH VALUATION: Holtzman Clothiers’s stock currently sells for $38.00 a share. It just paid a dividend of $2.00 a share (i.e., D_0 = $2.00). The dividend is expected to grow at a constant rate of 5% a year. What stock price is expected 1 year from now? What is the required rate of return?',
       parts: [
         { id: 'stk_p7_a', label: '9-17: PV of D_1..D_3 @ 12%', unit: '$', expected: 5.28, tolerance: 0.05, decimals: 2 },
         { id: 'stk_p7_b', label: '9-17: PV of P_3 ($34.73 @ 12%)', unit: '$', expected: 24.72, tolerance: 0.05, decimals: 2 },
@@ -847,45 +825,34 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: 'P_0 = Σ D_t/(1+r_s)^t + P_3/(1+r_s)^3; r_s = D_1/P_0 + g',
       solutionSteps: [
         {
-          label: 'Part A (9-17): 3-Year Dividend + Horizon Split',
-          detail: 'PV(Divs) = 2.10/1.12 + 2.205/1.12^2 + 2.31525/1.12^3 = 1.875 + 1.758 + 1.648 = $5.28. PV(P_3) = 34.73/1.12^3 = $24.72. Sum = $30.00.',
-          formulaLatex: 'P_0 = \\$5.28 + \\$24.72 = \\$30.00',
+          label: '9-17(a–b): PV of Bahnsen Dividends D_1..D_3 at 12%',
+          detail: 'Project dividends at 5%: D_1 = $2.00(1.05) = $2.10, D_2 = $2.10(1.05) = $2.205, D_3 = $2.205(1.05) = $2.31525. Discount at r_s = 12%: PV(D_1) = 2.10/1.12 = $1.8750, PV(D_2) = 2.205/1.12^2 = $1.7578, PV(D_3) = 2.31525/1.12^3 = $1.6479. Sum = $1.8750 + $1.7578 + $1.6479 = $5.2808 ≈ $5.28.',
+          formulaLatex: '\\text{PV}(D_{1..3}) = \\frac{2.10}{1.12} + \\frac{2.205}{1.12^2} + \\frac{2.31525}{1.12^3} = 1.8750 + 1.7578 + 1.6479 = \\$5.28',
+          result: '$5.28',
         },
         {
-          label: 'Part B (9-3): Holtzman P_1 & r_s',
-          detail: 'P_1 = 38.00(1.05) = $39.90. r_s = 2.10/38 + 0.05 = 5.526% + 5% = 10.53%.',
-          formulaLatex: 'r_s = \\frac{\\$2.10}{\\$38.00} + 5\\% = 10.53\\%',
-        },
-      ],
-    },
-    {
-      id: 'stk_p8',
-      title: '10-Year Corporate Valuation Model (FCF Bridge)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problem 9-22(d)',
-      difficulty: 'Challenge',
-      marks: 18,
-      prompt:
-        'Taussig Technologies (TTC) projects 10 years of Free Cash Flows ($M): Year 1 = $5.5, Yr 2 = $12.1, Yr 3 = $23.8, Yr 4 = $44.1, Yr 5 = $69.0, Yr 6 = $88.8, Yr 7 = $107.5, Yr 8 = $128.9, Yr 9 = $147.1, Yr 10 = $161.3. After Year 10, FCF grows at a constant g = 6% forever. WACC = 9%, Debt = $1,200M, zero preferred stock, zero non-operating assets, and 20M common shares. Calculate HV_10, Total Value of Operations, and intrinsic share price P_0.',
-      parts: [
-        { id: 'stk_p8_a', label: 'Horizon Value at Year 10 (HV_10, $M)', unit: '$M', expected: 5699.27, tolerance: 3, decimals: 2 },
-        { id: 'stk_p8_b', label: 'Value of Operations V_op ($M)', unit: '$M', expected: 2829.44, tolerance: 3, decimals: 2 },
-        { id: 'stk_p8_c', label: 'Estimated intrinsic stock price P_0', unit: '$', expected: 81.47, tolerance: 0.25, decimals: 2 },
-      ],
-      hints: [
-        'HV_10 = FCF_10(1 + g) / (WACC − g) = 161.3(1.06) / (0.09 − 0.06) = 170.978 / 0.03.',
-        'V_op = PV(FCF_1..FCF_10 @ 9%) [$422.00M] + HV_10 / (1.09)^10 [$2,407.43M]. Then subtract $1,200M debt and divide by 20M shares.',
-      ],
-      manualFormula: 'HV_10 = FCF_10(1.06)/(0.09−0.06); P_0 = (V_op − Debt) / Shares',
-      solutionSteps: [
-        {
-          label: 'Step 1: Horizon Value & PV of Operating CFs',
-          detail: 'HV_10 = 161.3(1.06)/0.03 = $5,699.27M. PV(FCF_1..10 @ 9%) = $422.00M and PV(HV_10) = 5,699.27/1.09^10 = $2,407.43M → V_op = $2,829.44M.',
-          formulaLatex: 'HV_{10} = \\$5,699.27\\text{M}, \\quad V_{\\text{op}} = \\$2,829.44\\text{M}',
+          label: '9-17(c): PV of Expected Year-3 Selling Price P_3 = $34.73',
+          detail: 'Discount P_3 = $34.73 back 3 years at r_s = 12%: $34.73 / 1.12^3 = $34.73 / 1.404928 = $24.7201 ≈ $24.72.',
+          formulaLatex: '\\text{PV}(\\hat{P}_3) = \\frac{\\hat{P}_3}{(1 + r_s)^3} = \\frac{\\$34.73}{1.12^3} = \\frac{\\$34.73}{1.404928} = \\$24.72',
+          result: '$24.72',
         },
         {
-          label: 'Step 2: Equity Bridge to Per-Share Price',
-          detail: 'Equity = 2,829.44 − 1,200 = $1,629.44M ÷ 20M shares = $81.47/share.',
-          formulaLatex: 'P_0 = \\frac{\\$2,829.44\\text{M} - \\$1,200\\text{M}}{20\\text{M}} = \\$81.47',
+          label: '9-17(d–e): Intrinsic Price Today P_0',
+          detail: 'Add PV of dividends ($5.2808) and PV of Year-3 price ($24.7201) to get $30.0009 ≈ $30.00. Check via Eq. 9.2 constant growth: D_1 / (r_s - g) = $2.10 / (0.12 - 0.05) = $2.10 / 0.07 = $30.00 (confirming holding-period independence).',
+          formulaLatex: '\\hat{P}_0 = \\text{PV}(D_{1..3}) + \\text{PV}(\\hat{P}_3) = \\$5.28 + \\$24.72 = \\frac{\\$2.10}{0.12 - 0.05} = \\$30.00',
+          result: '$30.00',
+        },
+        {
+          label: '9-3(a): Holtzman Expected Year-1 Stock Price P_1',
+          detail: 'Under constant growth g = 5%, price grows at g each year: P_1 = P_0(1 + g) = $38.00 × 1.05 = $39.90.',
+          formulaLatex: '\\hat{P}_1 = P_0(1 + g) = \\$38.00(1.05) = \\$39.90',
+          result: '$39.90',
+        },
+        {
+          label: '9-3(b): Holtzman Implied Required Return r_s',
+          detail: 'Compute D_1 = $2.00(1.05) = $2.10. Dividend Yield = $2.10 / $38.00 = 0.055263 (5.5263%). Add Capital Gains Yield g = 5.00%: r_s = 5.5263% + 5.00% = 10.5263% ≈ 10.53%.',
+          formulaLatex: 'r_s = \\frac{D_1}{P_0} + g = \\frac{\\$2.10}{\\$38.00} + 0.05 = 5.5263\\% + 5.00\\% = 10.53\\%',
+          result: '10.53%',
         },
       ],
     },
@@ -896,7 +863,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 20,
       prompt:
-        'Bon Temps Co. has beta = 1.2, r_RF = 3.0%, r_M = 8.0%, and just paid D_0 = $2.00.\nCompute (a) CAPM required return r_s (%), (b) P_0 under constant 4% growth ($), (c) P_0 if dividends grow 30% (Yr 1), 20% (Yr 2), 10% (Yr 3), then 4% forever ($), (d) Year-1 Dividend Yield (%) under part c, (e) P_0 if growth is 0% during Years 1–3 (D_1=D_2=D_3=$2.00) and resumes at 4% in Year 4 ($), (f) Year-1 Capital Gains Yield (%) under part e, and (g) P_0 if dividends decline at a constant -4% per year ($).',
+        '9-23 STOCK VALUATION (Integrated Case: Mutual of Chicago Insurance Company — Parts c, d, g, h & i): Robert Balik and Carol Kiefer have asked you to analyze the Bon Temps Company, an employment agency that supplies word-processor operators and computer programmers to businesses with temporarily heavy workloads.\nc. Assume that Bon Temps has a beta coefficient of 1.2, that the risk-free rate (the yield on T-bonds) is 3%, and that the required rate of return on the market is 8%. What is Bon Temps’s required rate of return?\nd. Assume that Bon Temps is a constant growth company whose last dividend (D_0, which was paid yesterday) was $2.00 and whose dividend is expected to grow indefinitely at a 4% rate.\n  1. What is the firm’s expected dividend stream over the next 3 years?\n  2. What is its current stock price?\n  3. What is the stock’s expected value 1 year from now?\n  4. What are the expected dividend yield, capital gains yield, and total return during the first year?\ng. Now assume that Bon Temps’s dividend is expected to grow 30% the first year, 20% the second year, 10% the third year, and return to its long-run constant growth rate of 4%. What is the stock’s value under these conditions? What are its expected dividend and capital gains yields in Year 1? Year 4?\nh. Suppose Bon Temps is expected to experience zero growth during the first 3 years and then resume its steady-state growth of 4% in the fourth year. What would be its value then? What would be its expected dividend and capital gains yields in Year 1? In Year 4?\ni. Finally, assume that Bon Temps’s earnings and dividends are expected to decline at a constant rate of 4% per year, that is, g = -4%. Why would anyone be willing to buy such a stock, and at what price should it sell? What would be its dividend and capital gains yields in each year?',
       parts: [
         { id: 'stk_p9_a', label: '9-23c: Bon Temps CAPM required return r_s', unit: '%', expected: 9.00, tolerance: 0.05, decimals: 2 },
         { id: 'stk_p9_b', label: '9-23d: Constant 4% growth price P_0', unit: '$', expected: 41.60, tolerance: 0.08, decimals: 2 },
@@ -913,48 +880,85 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: '9-23h: P_3 = D_3(1.04)/(r_s−0.04); 9-23i: P_0 = D_0(1−0.04)/(r_s+0.04)',
       solutionSteps: [
         {
-          label: 'Parts a–d (9-23c, d, g): CAPM, Constant Growth & 3-Stage Supernormal',
-          detail: 'r_s = 3% + 1.2(5%) = 9.00%. Constant 4%: 2.08/0.05 = $41.60. 3-stage: D=[2.60, 3.12, 3.432], P_3 = 3.432(1.04)/0.05 = $71.3856 → P_0 = $62.78 (DY_1 = 2.60/62.78 = 4.14%).',
-          formulaLatex: 'P_{0,d} = \\$41.60, \\quad P_{0,g} = \\$62.78',
+          label: '9-23c: Bon Temps CAPM Required Return r_s',
+          detail: 'Using r_RF = 3%, r_M = 8%, and beta = 1.2: market risk premium RP_M = 8% - 3% = 5%. Then r_s = 3% + 1.2(5%) = 3% + 6% = 9.00%.',
+          formulaLatex: 'r_s = r_{RF} + (r_M - r_{RF})b = 3.0\\% + (8.0\\% - 3.0\\%)(1.2) = 9.00\\%',
+          result: '9.00%',
         },
         {
-          label: 'Parts e–g (9-23h & i): Delayed Constant Growth & Declining Firm',
-          detail: '9-23h: P_3 = 2.08/0.05 = $41.60 → P_0 = 2/1.09 + 2/1.09^2 + 43.60/1.09^3 = $37.19 (DY_1 = 2/37.19 = 5.38% → CGY_1 = 9% − 5.38% = 3.62%). 9-23i: 1.92/0.13 = $14.77.',
-          formulaLatex: 'P_{0,h} = \\$37.19, \\quad CGY_{1,h} = 3.62\\%, \\quad P_{0,i} = \\$14.77',
+          label: '9-23d: Constant 4% Growth Stock Price P_0',
+          detail: 'With D_0 = $2.00 and g = 4%, compute D_1 = $2.00(1.04) = $2.08. Divide by (r_s - g) = 0.09 - 0.04 = 0.05: $2.08 / 0.05 = $41.60.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$2.00(1.04)}{0.09 - 0.04} = \\frac{\\$2.08}{0.05} = \\$41.60',
+          result: '$41.60',
+        },
+        {
+          label: '9-23g(1): 3-Stage Supernormal Growth Price P_0',
+          detail: 'Project dividends: D_1 = $2.00(1.30) = $2.60, D_2 = $2.60(1.20) = $3.12, D_3 = $3.12(1.10) = $3.432. Horizon Price at Year 3: D_4 = $3.432(1.04) = $3.56928 → P_3 = $3.56928 / (0.09 - 0.04) = $71.3856. Discount at 9%: 2.60/1.09 ($2.3853) + 3.12/1.09^2 ($2.6260) + (3.432 + 71.3856)/1.09^3 ($2.6501 + $55.1228 = $57.7729) = $62.7843 ≈ $62.78.',
+          formulaLatex: '\\hat{P}_0 = \\frac{2.60}{1.09} + \\frac{3.12}{1.09^2} + \\frac{3.432 + 71.3856}{1.09^3} = 2.3853 + 2.6260 + 57.7729 = \\$62.78',
+          result: '$62.78',
+        },
+        {
+          label: '9-23g(2): Year-1 Dividend Yield Under Supernormal Growth',
+          detail: 'Divide Year-1 dividend D_1 = $2.60 by intrinsic price P_0 = $62.7843: $2.60 / $62.7843 = 0.041412 = 4.14%.',
+          formulaLatex: '\\text{DY}_1 = \\frac{D_1}{\\hat{P}_0} = \\frac{\\$2.60}{\\$62.7843} = 4.14\\%',
+          result: '4.14%',
+        },
+        {
+          label: '9-23h(1): Zero Growth Years 1–3 Then 4% Growth Price P_0',
+          detail: 'During Years 1–3 with 0% growth: D_1 = D_2 = D_3 = $2.00. Constant 4% resumes in Year 4, so D_4 = $2.00(1.04) = $2.08 and P_3 = $2.08 / (0.09 - 0.04) = $41.60. Discount at 9%: 2.00/1.09 ($1.8349) + 2.00/1.09^2 ($1.6834) + (2.00 + 41.60)/1.09^3 ($1.5444 + $32.1228 = $33.6671) = $37.1854 ≈ $37.19.',
+          formulaLatex: '\\hat{P}_0 = \\frac{2.00}{1.09} + \\frac{2.00}{1.09^2} + \\frac{2.00 + 41.60}{1.09^3} = 1.8349 + 1.6834 + 33.6671 = \\$37.19',
+          result: '$37.19',
+        },
+        {
+          label: '9-23h(2): Year-1 Capital Gains Yield Under Delayed 4% Growth',
+          detail: 'First compute Year-1 Dividend Yield: DY_1 = D_1 / P_0 = $2.00 / $37.1854 = 5.3785% ≈ 5.38%. Subtract from total required return r_s = 9.00%: CGY_1 = 9.00% - 5.3785% = 3.6215% ≈ 3.62%.',
+          formulaLatex: '\\text{CGY}_1 = r_s - \\frac{D_1}{\\hat{P}_0} = 9.00\\% - \\frac{\\$2.00}{\\$37.1854} = 9.00\\% - 5.38\\% = 3.62\\%',
+          result: '3.62%',
+        },
+        {
+          label: '9-23i: Declining −4% Constant Growth Stock Price P_0',
+          detail: 'Compute D_1 = D_0(1 + g) = $2.00(1 - 0.04) = $1.92. Denominator = r_s - g = 0.09 - (-0.04) = 0.13. Divide $1.92 / 0.13 = $14.7692 ≈ $14.77.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_0(1 + g)}{r_s - g} = \\frac{\\$2.00(1 - 0.04)}{0.09 - (-0.04)} = \\frac{\\$1.92}{0.13} = \\$14.77',
+          result: '$14.77',
         },
       ],
     },
     {
-      id: 'stk_p10',
-      title: 'Bon Temps Corporate FCF Expansion & Extended 5-Year Taussig Supernormal DDM',
-      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Case 9-23(j) & Problem 9-22(b)',
+      id: 'stk_p10_ddm',
+      title: 'Problem 9-22(b) · Extended 5-Year Taussig Supernormal DDM',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problem 9-22(b)',
       difficulty: 'Challenge',
-      marks: 18,
+      marks: 12,
       prompt:
-        'Part A (9-23j Bon Temps FCF): Bon Temps halts dividends and projects FCFs of -$5M (Yr 1), $10M (Yr 2), and $20M (Yr 3), followed by 5% constant growth. WACC = 7.0%, Nonoperating Assets = $5M, Debt + Preferred = $40M, and 10M common shares. Find (1) Horizon Value HV_3 ($M), (2) Value of Operations V_op ($M), and (3) share price P_0 ($).\nPart B (9-22b Taussig Extended): Rework Taussig (D_0 = $1.60, r_s = 10%) assuming 20% supernormal growth lasts 5 YEARS (instead of 2 yrs) before slowing to 6% forever. Compute (1) Horizon Price P_5 ($), (2) intrinsic price P_0 ($), (3) Year-1 Dividend Yield (%), and (4) Year-1 Capital Gains Yield (%).',
+        '9-22(b) TAUSSIG 5-YEAR SUPERNORMAL GROWTH: Rework Problem 9-18 parts a and b (Taussig Technologies Corporation: D_0 = $1.60, r_s = 10%, g_n = 6%), assuming that TTC’s period of 20% supernormal growth is to last for 5 years rather than 2 years. Calculate the horizon price P_5, stock price today P_0, Year-1 dividend yield, and Year-1 capital gains yield.',
       parts: [
-        { id: 'stk_p10_a', label: '9-23j: Bon Temps HV_3 ($M)', unit: '$M', expected: 1050.00, tolerance: 2, decimals: 2 },
-        { id: 'stk_p10_b', label: '9-23j: Bon Temps Value of Operations ($M)', unit: '$M', expected: 877.50, tolerance: 2, decimals: 2 },
-        { id: 'stk_p10_c', label: '9-23j: Bon Temps stock price P_0', unit: '$', expected: 84.25, tolerance: 0.25, decimals: 2 },
         { id: 'stk_p10_d', label: '9-22b: Extended 5-yr Taussig P_5', unit: '$', expected: 105.50, tolerance: 0.25, decimals: 2 },
         { id: 'stk_p10_e', label: '9-22b: Extended 5-yr Taussig P_0', unit: '$', expected: 75.98, tolerance: 0.2, decimals: 2 },
         { id: 'stk_p10_f', label: '9-22b: Year-1 Capital Gains Yield', unit: '%', expected: 7.47, tolerance: 0.08, decimals: 2 },
       ],
       hints: [
-        '9-23j: HV_3 = 20(1.05)/(0.07 − 0.05) = $1,050M! Remember to ADD +$5M nonoperating assets and SUBTRACT -$40M debt before dividing by 10M shares.',
-        '9-22b: D_1..D_5 = [1.9200, 2.3040, 2.7648, 3.3178, 3.9813] → P_5 = 3.9813(1.06)/(0.10 − 0.06) = $105.50.',
+        'D_1..D_5 = [1.9200, 2.3040, 2.7648, 3.3178, 3.9813] → P_5 = 3.9813(1.06)/(0.10 − 0.06) = $105.50.',
+        'DY_1 = D_1 / P_0 = 1.92 / 75.98 = 2.53% → CGY_1 = 10% − 2.53% = 7.47%.',
       ],
-      manualFormula: 'V_op = Σ FCF_t/(1+WACC)^t + HV_T/(1+WACC)^T; DY_1 + CGY_1 = r_s',
+      manualFormula: 'P_5 = D_5(1+g_n)/(r_s − g_n); DY_1 + CGY_1 = r_s',
       solutionSteps: [
         {
-          label: 'Part A (9-23j): Bon Temps Negative-FCF Expansion Valuation',
-          detail: 'HV_3 = $1,050M. V_op = −5/1.07 + 10/1.07^2 + 1,070/1.07^3 = −4.673 + 8.734 + 873.440 = $877.50M. Equity = 877.50 + 5 − 40 = $842.50M ÷ 10M = $84.25.',
-          formulaLatex: 'V_{op} = \\$877.50\\text{M}, \\quad P_0 = \\$84.25',
+          label: '9-22b(1): Extended 5-Year Taussig Horizon Price P_5',
+          detail: 'Compound D_0 = $1.60 at 20% for 5 years: D_1 = $1.9200, D_2 = $2.3040, D_3 = $2.7648, D_4 = $3.3178, D_5 = $1.60(1.20)^5 = $3.9813. Grow D_5 by constant g_n = 6% for D_6 = $3.9813(1.06) = $4.2202, then divide by (r_s - g_n) = 0.10 - 0.06 = 0.04: $4.2202 / 0.04 = $105.5048 ≈ $105.50.',
+          formulaLatex: '\\hat{P}_5 = \\frac{D_5(1 + g_n)}{r_s - g_n} = \\frac{\\$3.9813(1.06)}{0.10 - 0.06} = \\frac{\\$4.2202}{0.04} = \\$105.50',
+          result: '$105.50',
         },
         {
-          label: 'Part B (9-22b): Taussig 5-Year Supernormal Growth',
-          detail: 'D_5 = 1.60(1.20)^5 = $3.9813 → P_5 = 3.9813(1.06)/0.04 = $105.50. P_0 = PV(D_1..D_5 @ 10%) + 105.50/1.10^5 = $75.98. DY_1 = 1.92/75.98 = 2.53% → CGY_1 = 10% − 2.53% = 7.47%.',
-          formulaLatex: 'P_5 = \\$105.50, \\quad P_0 = \\$75.98, \\quad CGY_1 = 7.47\\%',
+          label: '9-22b(2): Extended 5-Year Taussig Stock Price Today P_0',
+          detail: 'Discount D_1..D_5 at 10%: 1.92/1.10 ($1.7455) + 2.304/1.10^2 ($1.9041) + 2.7648/1.10^3 ($2.0772) + 3.3178/1.10^4 ($2.2661) + 3.9813/1.10^5 ($2.4721) = $10.4650 PV of dividends. Add PV(P_5) = $105.5048 / 1.10^5 = $65.5102. Total P_0 = $10.4650 + $65.5102 = $75.9751 ≈ $75.98.',
+          formulaLatex: '\\hat{P}_0 = \\sum_{t=1}^{5} \\frac{D_t}{1.10^t} + \\frac{\\hat{P}_5}{1.10^5} = 10.4650 + 65.5102 = \\$75.98',
+          result: '$75.98',
+        },
+        {
+          label: '9-22b(3): Year-1 Capital Gains Yield',
+          detail: 'Compute Year-1 Dividend Yield: DY_1 = D_1 / P_0 = $1.92 / $75.9751 = 2.5271% ≈ 2.53%. Since DY_1 + CGY_1 = r_s = 10.00%, subtract DY_1 from 10.00%: CGY_1 = 10.00% - 2.5271% = 7.4729% ≈ 7.47%.',
+          formulaLatex: '\\text{CGY}_1 = r_s - \\frac{D_1}{\\hat{P}_0} = 10.00\\% - \\frac{\\$1.92}{\\$75.9751} = 10.00\\% - 2.53\\% = 7.47\\%',
+          result: '7.47%',
         },
       ],
     },
@@ -965,7 +969,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Part A (9A-1): Given r_RF = 7% and r_M = 11%, Stock C (b = 0.4) sells at $25.00 with D_1 = $1.50 and g = 4%. Find (1) Stock C’s equilibrium required return r_C (%) and (2) equilibrium price P_eq ($) toward which trading drives Stock C.\nPart B (9A-2 Upton): Initially r_RF = 6%, r_M = 10%, b = 1.5, D_1 = $2.25, g = 5%. Compute P_0 ($) under (1) base case, (2) Fed cut lowers r_RF = 5% & r_M = 9%, (3) lower risk aversion drops r_M = 8% (r_RF = 5%), and (4) new management lifts g = 6%, lowers b = 1.3, and sets D_1 = $2.27 (keep r_RF = 5%, r_M = 8%).\nPart C (9A-3 Chance Chemical): Initially b = 1.2, g = 6%, r_M = 9%, r_RF = 6%, D_0 = $2.00. Expanding consumer goods drops g to 4%. What maximum new beta b* would keep P_new ≥ P_old?',
+        '9A-1 RATES OF RETURN AND EQUILIBRIUM: Stock C’s beta coefficient is b_C = 0.4, and Stock D’s is b_D = -0.5. (Stock D’s beta is negative, indicating that its return rises when returns on most other stocks fall. There are very few negative beta stocks, although collection agency stocks are sometimes cited as an example.)\na. If the risk-free rate is 7% and the required rate of return on an average stock is 11%, what are the required rates of return on Stocks C and D?\nb. For Stock C, suppose the current price, P_0, is $25.00; the next expected dividend, D_1 is $1.50; and the stock’s expected constant growth rate is 4%. Is the stock in equilibrium? Explain and describe what will happen if the stock is not in equilibrium.\n\n9A-2 EQUILIBRIUM STOCK PRICE: The risk-free rate of return, r_RF, is 6%; the required rate of return on the market, r_M, is 10%, and Upton Company’s stock has a beta coefficient of 1.5.\na. If the dividend expected during the coming year, D_1, is $2.25 and if g = a constant 5%, at what price should Upton’s stock sell?\nb. Now suppose the Federal Reserve Board increases the money supply, causing the risk-free rate to drop to 5% and r_M to fall to 9%. What would happen to Upton’s price?\nc. In addition to the change in part b, suppose investors’ risk aversion declines and this, combined with the decline in r_RF, causes r_M to fall to 8%. Now what is Upton’s price?\nd. Suppose Upton has a change in management. The new group institutes policies that increase the expected constant growth rate from 5% to 6%. Also, the new management smoothes out fluctuations in sales and profits, causing beta to decline from 1.5 to 1.3. Assume that r_RF and r_M are equal to the values in part c. After all these changes, what is its new equilibrium price? (Note: D_1 is now $2.27.)\n\n9A-3 BETA COEFFICIENTS: Suppose Chance Chemical Company’s management conducted a study and concluded that if it expands its consumer products division (which is less risky than its primary business, industrial chemicals), its beta will decline from 1.2 to 0.9. However, consumer products have a somewhat lower profit margin, and this would cause its constant growth rate in earnings and dividends to fall from 6% to 4%. The following also apply: r_M = 9%, r_RF = 6%, and D_0 = $2.00.\na. Should management expand the consumer products division? Explain.\nb. Assume all the facts given except the change in the beta coefficient. How low would the beta have to fall to cause the expansion to be a good one? (Hint: Set P̂_0 under the new policy equal to P̂_0 under the old one, and find the new beta that will produce this equality.)',
       parts: [
         { id: 'stk_p11_a', label: '9A-1: Stock C required return r_C', unit: '%', expected: 8.60, tolerance: 0.05, decimals: 2 },
         { id: 'stk_p11_b', label: '9A-1: Stock C equilibrium price P_eq', unit: '$', expected: 32.61, tolerance: 0.1, decimals: 2 },
@@ -981,14 +985,40 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: 'r_s = r_RF + (r_M − r_RF)b; P_0 = D_1 / (r_s − g)',
       solutionSteps: [
         {
-          label: 'Parts A & B (9A-1 & 9A-2): Equilibrium Restoration & Multi-Shock Pricing',
-          detail: '9A-1: r_C = 7+4(0.4) = 8.60%, expected return = 1.50/25 + 4% = 10% > 8.6% → price bids up to 1.50/(0.086−0.04) = $32.61. 9A-2: (a) $32.14, (b) $37.50, (c) $50.00, (d) $78.28 (App. B exact match).',
-          formulaLatex: 'P_{9A\\text{-}1} = \\$32.61, \\quad P_{9A\\text{-}2} = \\$32.14 \\rightarrow \\$50.00 \\rightarrow \\$78.28',
+          label: '9A-1(a): Stock C CAPM Required Return r_C',
+          detail: 'Market risk premium = r_M - r_RF = 11% - 7% = 4%. Multiply by beta b_C = 0.4 and add r_RF = 7%: r_C = 7% + 0.4(4%) = 7% + 1.6% = 8.60%. (For reference, Stock D with b_D = -0.5 has r_D = 7% - 0.5(4%) = 5.00%.)',
+          formulaLatex: 'r_C = r_{RF} + (r_M - r_{RF})b_C = 7.0\\% + (11.0\\% - 7.0\\%)(0.4) = 8.60\\%',
+          result: '8.60%',
         },
         {
-          label: 'Part C (9A-3): Indifference Beta Algebraic Solve',
-          detail: 'Old r_s = 6+1.2(3) = 9.6% → P_old = 2.12/0.036 = $58.8889. At b=0.9, g=4%, P_new = 2.08/0.047 = $44.26 (reject!). Indifference: 2.08/(0.02 + 0.03 b*) = 58.8889 → b* = 0.511.',
-          formulaLatex: 'b^* = \\frac{(2.08 / 58.8889) - 0.02}{0.03} = 0.511',
+          label: '9A-1(b): Stock C Equilibrium Price P_eq',
+          detail: 'At current price $25.00, expected return r_hat_C = $1.50/$25.00 + 4% = 6% + 4% = 10.00% > r_C = 8.60%, so Stock C is undervalued and investors bid the price up until r_hat_C = 8.60%. Compute P_eq = D_1 / (r_C - g) = $1.50 / (0.086 - 0.04) = $1.50 / 0.046 = $32.6087 ≈ $32.61.',
+          formulaLatex: 'P_{\\text{eq}} = \\frac{D_1}{r_C - g} = \\frac{\\$1.50}{0.086 - 0.04} = \\frac{\\$1.50}{0.046} = \\$32.61',
+          result: '$32.61',
+        },
+        {
+          label: '9A-2(a): Upton Initial Equilibrium Stock Price',
+          detail: 'With r_RF = 6%, r_M = 10%, b = 1.5: r_s = 6% + 1.5(10% - 6%) = 6% + 6% = 12.0%. Divide D_1 = $2.25 by (r_s - g) = 0.12 - 0.05 = 0.07: $2.25 / 0.07 = $32.1429 ≈ $32.14.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{\\$2.25}{[0.06 + 1.5(0.10 - 0.06)] - 0.05} = \\frac{\\$2.25}{0.12 - 0.05} = \\$32.14',
+          result: '$32.14',
+        },
+        {
+          label: '9A-2(c): Upton Price After Fed Cut & Risk-Aversion Drop (9A-2b → 9A-2c)',
+          detail: 'In 9A-2b, r_RF = 5%, r_M = 9% gives r_s = 5% + 1.5(4%) = 11% → P = $2.25/(0.11 - 0.05) = $37.50. In 9A-2c, r_M drops further to 8%, compressing RP_M to 8% - 5% = 3%: r_s = 5% + 1.5(3%) = 9.50%. Divide $2.25 / (0.095 - 0.05) = $2.25 / 0.045 = $50.00.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{\\$2.25}{[0.05 + 1.5(0.08 - 0.05)] - 0.05} = \\frac{\\$2.25}{0.095 - 0.05} = \\frac{\\$2.25}{0.045} = \\$50.00',
+          result: '$50.00',
+        },
+        {
+          label: '9A-2(d): Upton Price After Management Overhaul',
+          detail: 'Under new management, beta drops to 1.3 (so r_s = 5% + 1.3(3%) = 8.90%), growth rises to g = 6%, and D_1 = $2.27. Divide $2.27 by (0.089 - 0.06) = 0.029: $2.27 / 0.029 = $78.2759 ≈ $78.28.',
+          formulaLatex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{\\$2.27}{[0.05 + 1.3(0.08 - 0.05)] - 0.06} = \\frac{\\$2.27}{0.089 - 0.06} = \\frac{\\$2.27}{0.029} = \\$78.28',
+          result: '$78.28',
+        },
+        {
+          label: '9A-3(b): Indifference Beta b* for Chance Chemical Expansion',
+          detail: 'Old policy (b = 1.2, g = 6%): r_s = 6% + 1.2(9% - 6%) = 9.60%, D_1 = $2.00(1.06) = $2.12 → P_old = $2.12 / (0.096 - 0.06) = $2.12 / 0.036 = $58.8889. Under expansion (g = 4%, D_1 = $2.08, b = 0.9), r_s = 8.7% → P_new = $2.08/0.047 = $44.26 (reject). Set P_new(b*) = $58.8889: $2.08 / ([0.06 + 0.03 b*] - 0.04) = 58.8889 → 0.02 + 0.03 b* = 2.08 / 58.8889 = 0.035321 → b* = (0.035321 - 0.02) / 0.03 = 0.5107 ≈ 0.511.',
+          formulaLatex: '\\frac{2.08}{0.06 + 0.03b^* - 0.04} = 58.8889 \\implies b^* = \\frac{(2.08 / 58.8889) - 0.02}{0.03} = \\frac{0.015321}{0.03} = 0.511',
+          result: '0.511',
         },
       ],
     },
@@ -999,7 +1029,7 @@ export const stocksValuationData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 15,
       prompt:
-        'Part A (9-13 Justus Corp.): Justus expects D_1 = $2.25, has beta = 0.9, r_RF = 4.9%, RP_M = 5.0%, and sells at P_0 = $46.00 in equilibrium. Compute (1) CAPM required return r_s (%), (2) implied constant growth g (%), and (3) expected stock price in 3 years P_3 ($).\nPart B (9-21c/e/f WME): WME (D_0 = $1.75) grows 15%/yr for 5 yrs then 5% forever at r_s = 12% (P_0 = $39.44). Compute (1) 2019 Year-1 Dividend Yield (%) & Capital Gains Yield (%), (2) steady-state 2024 Dividend Yield (%), and (3) revised P_0 ($) if 5-yr growth slows to 12%, long-run g drops to 4%, and required return rises to r_s = 14%.',
+        '9-13 CONSTANT GROWTH: You are considering an investment in Justus Corporation’s stock, which is expected to pay a dividend of $2.25 a share at the end of the year (D_1 = $2.25) and has a beta of 0.9. The risk-free rate is 4.9%, and the market risk premium is 5%. Justus currently sells for $46.00 a share, and its dividend is expected to grow at some constant rate, g. Assuming the market is in equilibrium, what does the market believe will be the stock price at the end of 3 years? (That is, what is P_3?)\n\n9-21 NONCONSTANT GROWTH (Parts c, e & f — Wayne-Martin Electric Inc., D_0 = $1.75, 15% for 5 yrs then 5%, r_s = 12%, P_0 = $39.44):\nc. Calculate the expected dividend yield (D_1/P_0), capital gains yield, and total return (dividend yield plus capital gains yield) expected for 2019. (Assume that P̂_0 = P_0 and recognize that the capital gains yield is equal to the total return minus the dividend yield.) Then calculate these same three yields for 2024.\ne. Suppose your boss tells you she believes that WME’s annual growth rate will be only 12% during the next 5 years and that the firm’s long-run growth rate will be only 4%. Without doing any calculations, what general effect would these growth rate changes have on the price of WME’s stock?\nf. Suppose your boss also tells you that she regards WME as being quite risky and that she believes the required rate of return should be 14%, not 12%. Without doing any calculations, determine how the higher required rate of return would affect the price of the stock, the capital gains yield, and the dividend yield. Again, assume that the long-run growth rate is 4%. (Also calculate the revised intrinsic price P_0 under the 12% / 4% / 14% assumptions.)',
       parts: [
         { id: 'stk_p12_a', label: '9-13: Justus CAPM required return r_s', unit: '%', expected: 9.40, tolerance: 0.05, decimals: 2 },
         { id: 'stk_p12_b', label: '9-13: Justus implied constant growth g', unit: '%', expected: 4.51, tolerance: 0.05, decimals: 2 },
@@ -1015,14 +1045,40 @@ export const stocksValuationData: ModuleSectionContent = {
       manualFormula: 'g = r_s − D_1/P_0; P_3 = P_0(1+g)^3; Steady DY = r_s − g_L',
       solutionSteps: [
         {
-          label: 'Part A (9-13): Back-Solving Equilibrium g & Projecting P_3',
-          detail: 'r_s = 4.9 + 0.9(5.0) = 9.40%. g = 9.40% − 4.891% = 4.51%. P_3 = 46.00 × (1.045087)^3 = $52.51.',
-          formulaLatex: 'g = 4.51\\%, \\quad \\hat{P}_3 = \\$46.00(1.0451)^3 = \\$52.51',
+          label: '9-13(a): Justus CAPM Required Return r_s',
+          detail: 'Apply CAPM with r_RF = 4.9%, RP_M = 5.0%, and beta = 0.9: r_s = 4.9% + 0.9(5.0%) = 4.9% + 4.5% = 9.40%.',
+          formulaLatex: 'r_s = r_{RF} + b(RP_M) = 4.9\\% + 0.9(5.0\\%) = 9.40\\%',
+          result: '9.40%',
         },
         {
-          label: 'Part B (9-21c/e/f): Yield Convergence & Sensitivity Re-Pricing',
-          detail: '2019 DY = 2.0125/39.44 = 5.10% (CGY = 6.90%); 2024 DY = 12% − 5% = 7.00% (CGY = 5.00%). Under 12%/4%/14%: D_1..D_5 = [1.96, 2.1952, 2.4586, 2.7537, 3.0841], P_5 = 3.0841(1.04)/0.10 = $32.075 → P_0 = $24.96.',
-          formulaLatex: 'DY_{2019} = 5.10\\% \\rightarrow DY_{2024} = 7.00\\%, \\quad P_{0,\\text{new}} = \\$24.96',
+          label: '9-13(b): Justus Implied Constant Growth Rate g',
+          detail: 'In equilibrium, r_s = D_1 / P_0 + g. Compute Dividend Yield = $2.25 / $46.00 = 0.048913 (4.8913%). Subtract from r_s = 9.40%: g = 9.40% - 4.8913% = 4.5087% ≈ 4.51%.',
+          formulaLatex: 'g = r_s - \\frac{D_1}{P_0} = 9.40\\% - \\frac{\\$2.25}{\\$46.00} = 9.40\\% - 4.8913\\% = 4.5087\\% \\approx 4.51\\%',
+          result: '4.51%',
+        },
+        {
+          label: '9-13(c): Justus Expected Stock Price at Year 3, P_3',
+          detail: 'Grow current equilibrium price P_0 = $46.00 at implied constant growth g = 4.5087% for 3 years: $46.00 × (1.045087)^3 = $46.00 × 1.141451 = $52.5067 ≈ $52.51.',
+          formulaLatex: '\\hat{P}_3 = P_0(1 + g)^3 = \\$46.00(1.045087)^3 = \\$52.5067 \\approx \\$52.51',
+          result: '$52.51',
+        },
+        {
+          label: '9-21c(1): WME 2019 (Year-1) Dividend Yield',
+          detail: 'From Problem 9-21, D_1 = $1.75(1.15) = $2.0125 and baseline P_0 = $39.4378 (≈ $39.44). Divide D_1 by P_0: $2.0125 / $39.4378 = 5.1030% ≈ 5.10% (leaving CGY_1 = 12.00% - 5.10% = 6.90%).',
+          formulaLatex: '\\text{DY}_{2019} = \\frac{D_1}{\\hat{P}_0} = \\frac{\\$2.0125}{\\$39.4378} = 5.10\\%',
+          result: '5.10%',
+        },
+        {
+          label: '9-21c(2): WME 2024 (Year-6) Steady-State Dividend Yield',
+          detail: 'By 2024 (Year 6), WME enters permanent constant growth at g_L = 5.00%, so Capital Gains Yield equals g_L = 5.00% and total return r_s = 12.00%. Therefore, steady-state Dividend Yield = r_s - g_L = 12.00% - 5.00% = 7.00%.',
+          formulaLatex: '\\text{DY}_{2024} = r_s - g_L = 12.00\\% - 5.00\\% = 7.00\\%',
+          result: '7.00%',
+        },
+        {
+          label: '9-21f: Revised WME Intrinsic Price P_0 Under 12% / 4% / 14% Assumptions',
+          detail: 'Lower growth (12% for 5 yrs, 4% long-run) and higher risk (r_s = 14%) reduce P_0 and CGY while raising DY. Project revised dividends: D_1 = $1.75(1.12) = $1.9600, D_2 = $2.1952, D_3 = $2.4586, D_4 = $2.7537, D_5 = $3.0841. Horizon Price P_5 = $3.0841(1.04) / (0.14 - 0.04) = $3.2075 / 0.10 = $32.0746. Discount at 14%: PV(D_1..D_5) = 1.7193 + 1.6891 + 1.6595 + 1.6304 + 1.6018 = $8.3001; PV(P_5) = $32.0746 / 1.14^5 = $16.6586. Total P_0 = $8.3001 + $16.6586 = $24.9587 ≈ $24.96.',
+          formulaLatex: '\\hat{P}_{0,\\text{new}} = \\sum_{t=1}^{5} \\frac{D_t}{1.14^t} + \\frac{\\hat{P}_{5,\\text{new}}}{1.14^5} = 8.3001 + \\frac{32.0746}{1.14^5} = 8.3001 + 16.6586 = \\$24.96',
+          result: '$24.96',
         },
       ],
     },

@@ -3,19 +3,19 @@ import type { ModuleSectionContent } from '../../types';
 export const fcfTcjaData: ModuleSectionContent = {
   id: 'fcf-tcja',
   overview:
-    'Tax Law, Free Cash Flow, Financial Ratios & MACRS (Brigham & Houston 15e · Chapters 3, 4 & Appendix 12A) bridges accounting statements to corporate valuation and capital budgeting cash flows. Master 15e’s progressive corporate/individual tax brackets, 70% dividend exclusion, 2-year/20-year NOL carryback/carryforward rules, Excess Cash vs. Notes Payable rules in NOWC & FCF, Chapter 4’s Sales/Inventories turnover & DuPont identity, and MACRS 3-year/5-year depreciation shields.',
+    'Corporate Tax, NOWC, FCF & Financial Ratios (Brigham & Houston 15e · Chapters 3 & 4 Foundations) belongs right after TVM because it supplies the essential inputs used throughout Valuation and WACC: the marginal corporate tax rate T (for r_d(1 − T)), why Accounts Payable & Accruals are excluded from WACC weights, NOPAT & Free Cash Flow (for Corporate Valuation in Module 6), and DuPont ROE & EV/EBITDA multiples. (Project MACRS & Replacement Capital Budgeting follow after WACC in Module 7.)',
   learningGoals: [
     'Compute corporate and personal tax liabilities, marginal rates, and average tax rates using 15e progressive tax brackets (Tables 3.6 & 3.8).',
     'Apply 15e corporate tax rules: 100% debt interest deductibility, 70% dividend-received exclusion (12% effective tax at T = 40%), and 2-year carryback / 20-year carryforward Net Operating Losses.',
     'Calculate Net Operating Working Capital (excluding Notes Payable and explicitly marked Excess Cash), NOPAT, Free Cash Flow (Eq. 3.3), ROIC, EVA, and MVA.',
-    'Solve Chapter 4 ratio and DuPont problems (including 15e’s Inventory Turnover = Sales / Inventories) and Appendix 12A MACRS depreciation tax shields & After-Tax Salvage Value.',
+    'Solve Chapter 4 ratio, EV/EBITDA, and DuPont ROE problems (including 15e’s Inventory Turnover = Sales / Inventories convention).',
   ],
   analogy: {
     title: 'Profit on Paper vs. Spendable Cash in the Register (With IRS Rules Attached)',
-    headline: 'A growing firm can report booming accounting Net Income while bleeding cash—and tax rules shape every dollar.',
+    headline: 'Before pricing stocks or computing WACC, you must separate accounting profit from Free Cash Flow—and know the tax & working-capital rules.',
     paragraphs: [
-      'Your uncle’s pizza shop makes $75,000 in accounting profit, yet spends $50,000 renovating the ovens and $10,000 stocking more mozzarella. Only $15,000 of Free Cash Flow actually remains for investors! Conversely, fast-expanding startups intentionally generate NEGATIVE FCF while building factories whose Return on Invested Capital (ROIC) beats WACC.',
-      'Under Brigham & Houston 15e’s pre-2018 tax regime, Aunt & Uncle’s corporate taxes climb through progressive brackets up to a 35% federal cap (~40% combined federal + state), debt interest is 100% deductible, 70% of intercorporate dividends are excluded, losses carry back 2 years for an immediate IRS refund, and MACRS accelerates equipment tax deductions without subtracting salvage value.',
+      'Your uncle’s pizza shop makes $75,000 in accounting profit, yet spends $50,000 renovating the ovens and $10,000 stocking more mozzarella. Only $15,000 of Free Cash Flow actually remains for investors! Conversely, fast-expanding startups intentionally generate NEGATIVE FCF while building factories whose Return on Invested Capital (ROIC) beats cost of capital.',
+      'Under Brigham & Houston 15e’s tax rules, corporate taxes climb through progressive brackets (~40% combined federal + state), debt interest is 100% deductible (unlocking r_d(1 − T) in Module 5 WACC), 70% of intercorporate dividends are excluded, and spontaneous Accounts Payable & Accruals drop out of NOWC—explaining why they are never included in WACC!',
     ],
     takeaway:
       'ALWAYS anchor to three 15e rules: (1) Combined Marginal Tax T = 40% (100% interest deductible; 70% dividend exclusion = 12% eff tax), (2) Exclude Notes Payable (and labeled Excess Cash) from NOWC, and (3) Chapter 4 defines Inventory Turnover = Sales / Inventories!',
@@ -29,20 +29,20 @@ export const fcfTcjaData: ModuleSectionContent = {
     {
       label: 'ROIC & EVA Spread Twin (Ch 3 · Eq. 3.4 to 3.6)',
       latex: '\\text{EVA} = (\\text{ROIC} - \\text{WACC}) \\times \\text{Total Capital}, \\qquad \\text{MVA} = (\\text{Shares}\\times P_0) - \\text{Book Equity}',
-      note: 'Same as NOPAT − (Capital × WACC), since NOPAT = ROIC × Capital',
+      note: 'Same as NOPAT − (Capital × WACC); here cost of capital % is given (derived in Mod 5)!',
     },
     {
       label: 'DuPont Identity & 15e Inventory Turnover (Ch 4)',
       latex: '\\text{ROE} = \\underbrace{\\frac{\\text{NI}}{\\text{Sales}}}_{\\text{PM}} \\times \\underbrace{\\frac{\\text{Sales}}{\\text{Assets}}}_{\\text{TAT}} \\times \\underbrace{\\frac{\\text{Assets}}{\\text{Equity}}}_{\\text{EM}}, \\qquad \\text{Inv TO} = \\frac{\\text{Sales}}{\\text{Inventories}}',
-      note: 'Notice Sales and Assets cancel into NI / Equity = ROA × EM!',
+      note: 'Notice Sales and Assets cancel into NI / Equity = ROA × EM! Feeds Mod 4/5 g = ROE × b',
     },
     {
-      label: 'MACRS Depreciation & Unified Disposal Tax (App. 12A)',
-      latex: '\\text{Basis} = \\text{Cost} + \\text{Install}, \\qquad \\text{AT Salvage} = SV - T(SV - BV_{\\text{rem}})',
-      note: 'One formula handles both gains (SV > BV, tax paid) and losses (SV < BV, tax refund)!',
+      label: 'Enterprise Value Multiple (Ch 4 · Edelman & TripleJ)',
+      latex: '\\text{EV} = \\text{MV Equity} + \\text{Total Debt} - \\text{Cash}, \\qquad \\text{EV/EBITDA} = \\frac{\\text{EV}}{\\text{EBITDA}}',
+      note: 'Reused directly in Module 6 Corporate Valuation to solve share price from EV!',
     },
   ],
-  mentalModelTitle: '15e Bridge Framework Across Ch 3, Ch 4 & App. 12A',
+  mentalModelTitle: '15e Ch 3–4 Foundations Bridge (Tax, NOWC, FCF & Ratios)',
   mentalModelPoints: [
     {
       title: '1. Progressive Corporate Taxes, 70% Exclusion & 2-Yr / 20-Yr NOL (Table 3.8)',
@@ -50,14 +50,14 @@ export const fcfTcjaData: ModuleSectionContent = {
         '15e uses progressive federal brackets starting at 15% (to $50k), 25%, 34%, 39% ($100k–$335k bubble), 34%, 35%, 38% ($15M–$18.33M), and 35% above $18.333M (~40% with state taxes). Corporations receive 100% interest deductibility, exclude 70% of dividends received (12% effective tax at T = 40%), and carry operating losses back 2 years / forward 20 years.',
     },
     {
-      title: '2. Cash & Notes Payable in NOWC + The CapEx / ΔNFA Cancellation',
+      title: '2. Cash & Notes Payable in NOWC + Why AP & Accruals Stay Out of WACC',
       detail:
         'In NOWC = Op CA - (AP + Accruals), NEVER subtract Short-Term Notes Payable (it is investor-supplied debt!). For Cash: Allied & Powell Panther (3-17) treat all cash as operating ("no excess cash"), whereas Arlington (3-14) treats cash as "excess cash" and excludes it. In FCF = OCF - Gross CapEx - ΔNOWC, because Gross CapEx = ΔNFA + Depr, Depreciation cancels cleanly into NOPAT - ΔNFA - ΔNOWC!',
     },
     {
-      title: '3. Chapter 4 Ratio Conventions & MACRS Half-Year Basis',
+      title: '3. Chapter 4 Ratio Conventions, DuPont ROE & EV/EBITDA',
       detail:
-        'Check two classic exam pitfalls: (a) 15e Chapter 4 computes Inventory Turnover = Sales / Inventories (confirming Problem 4-22 & Allied 4.9x), NOT COGS / Inventories; and (b) MACRS multiplies [33%, 45%, 15%, 7%] against FULL Cost + Installation without deducting Salvage Value, creating a non-zero Year-3 Book Value = 7% × Basis.',
+        '15e Chapter 4 defines Inventory Turnover = Sales / Inventories (confirming Problem 4-22 & Allied 4.9x), NOT COGS / Inventories. Mastering DuPont ROE and EV/EBITDA here directly unlocks Sustainable Growth g = ROE × (1 − Payout) in Modules 4–5 and Enterprise Multiples in Module 6.',
     },
   ],
   conceptSections: [
@@ -84,7 +84,7 @@ export const fcfTcjaData: ModuleSectionContent = {
         title: 'Married Joint Progressive Tax Calculation (Problem 3-8 · Britton Couple)',
         sourceRef: 'Brigham & Houston 15e · Table 3.6 & Problem 3-8 (App. B Verified)',
         scenario:
-          'Susan and Stan Britton file jointly with $375,000 taxable income. Under Table 3.6, income from $233,350 to $416,700 pays a base tax of $52,222.50 plus 33% of any excess over $233,350. Find total tax liability, marginal rate, and average rate.',
+          'Susan and Stan Britton are a married couple who file a joint income tax return, where the tax rates are based on the tax tables presented in the chapter. Assume that their taxable income this year was $375,000. Under Table 3.6, income from $233,350 to $416,700 pays a base tax of $52,222.50 plus 33% on the excess over $233,350. (a) What is their federal tax liability? (b) What is their marginal tax rate? (c) What is their average tax rate?',
         steps: [
           {
             label: 'Step 1: Compute Base Tax Plus 33% on Income Above $233,350',
@@ -139,14 +139,28 @@ export const fcfTcjaData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A: Progressive Corporate $100k–$335k Bubble Bracket',
-              detail: 'Tax = $22,250 + 0.39($100,000) = $61,250. Average rate = $61,250 / $200,000 = 30.625% (~30.63%), lower than its 39% marginal bracket!',
-              formulaLatex: '\\text{Tax} = \\$61,250, \\qquad \\text{Avg Rate} = 30.63\\%',
+              label: 'Part A1: Corporate Federal Tax on $200,000 (Table 3.8 Bracket)',
+              detail: 'The $100,000–$335,000 bracket pays $22,250 base tax plus 39% on income above $100,000. Excess = $200,000 − $100,000 = $100,000 → 0.39 × $100,000 = $39,000. Add base tax.',
+              formulaLatex: '\\text{Tax} = \\$22,250 + 0.39(\\$200,000 - \\$100,000) = \\$22,250 + \\$39,000 = \\$61,250',
+              result: '$61,250',
             },
             {
-              label: 'Part B: Britton Joint Tax Return',
-              detail: '$52,222.50 + 0.33(141,650) = $98,967 → avg = 98,967 / 375,000 = 26.39%.',
-              formulaLatex: '\\text{Tax} = \\$98,967, \\qquad \\text{Avg Rate} = 26.39\\%',
+              label: 'Part A2: Corporate Average Tax Rate (%)',
+              detail: 'Divide total corporate tax ($61,250) by total taxable income ($200,000) = 0.30625 = 30.63% (lower than the 39% marginal bracket rate).',
+              formulaLatex: 'T_{\\text{avg}} = \\frac{\\$61,250}{\\$200,000} = 30.625\\% \\approx 30.63\\%',
+              result: '30.63%',
+            },
+            {
+              label: 'Part B1: Brittons’ Federal Tax Liability (Table 3.6)',
+              detail: 'Excess above $233,350 = $375,000 − $233,350 = $141,650. Marginal tax = 0.33 × $141,650 = $46,744.50. Add base tax $52,222.50.',
+              formulaLatex: '\\text{Tax} = \\$52,222.50 + 0.33(\\$375,000 - \\$233,350) = \\$52,222.50 + \\$46,744.50 = \\$98,967',
+              result: '$98,967',
+            },
+            {
+              label: 'Part B2: Brittons’ Average Tax Rate (%)',
+              detail: 'Divide total tax ($98,967) by taxable income ($375,000) = 0.263912 = 26.39%.',
+              formulaLatex: 'T_{\\text{avg}} = \\frac{\\$98,967}{\\$375,000} = 26.39\\%',
+              result: '26.39%',
             },
           ],
         },
@@ -155,7 +169,7 @@ export const fcfTcjaData: ModuleSectionContent = {
     {
       id: 'tcja-c2',
       number: '02',
-      title: '70% Dividend Exclusion & 2-Yr Carryback / 20-Yr Carryforward NOL (Sec. 3-5)',
+      title: '70% Dividend Exclusion & 2-Yr Carryback / 20-Yr Carryforward Net Operating Loss (NOL) (Sec. 3-5)',
       subtitle: 'Preventing triple taxation on corporate stock holdings and recovering tax refunds.',
       intuition: [
         'When Corporation A owns <20% of Corporation B’s common or preferred stock, 15e Sec. 3-5 specifies that **70% of dividends received is EXCLUDED from taxable income**—only the remaining 30% is taxed! At a 40% combined corporate tax rate, dividends received face an effective tax rate of only (0.30)(40%) = **12%**, letting firms keep 88 cents on the dollar vs. 60 cents on bond interest!',
@@ -229,14 +243,22 @@ export const fcfTcjaData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A: 40% Bond Tax vs. 12% Dividend Tax',
-              detail: 'Interest AT = $25k(0.60) = $15,000. Dividend AT = $25k(1 - 0.30×0.40) = $25k(0.88) = $22,000.',
-              formulaLatex: '\\$15,000 + \\$22,000 = \\$37,000',
+              label: 'Part A: Combined After-Tax Bond Interest + Corporate Dividend Income',
+              detail: 'Bond interest has 0% exclusion → taxed at full 40%: $25,000 × (1 − 0.40) = $15,000. Intercorporate dividends exclude 70% (30% taxable) → effective tax = 0.30 × 40% = 12%: $25,000 × (1 − 0.12) = $22,000. Sum both after-tax amounts.',
+              formulaLatex: '\\text{AT Total} = \\$25,000(0.60) + \\$25,000(0.88) = \\$15,000 + \\$22,000 = \\$37,000',
+              result: '$37,000',
             },
             {
-              label: 'Part B: 2-Year Carryback Refund & Carryforward Balance',
-              detail: 'Offset $2M (Yr -2) + $3M (Yr -1) = $5M of loss → cash refund = 0.40 × $5M = $2.0M. Unused loss = $7M - $5M = $2.0M (valid up to 20 years forward!).',
-              formulaLatex: '\\text{Refund} = \\$2.0\\text{M}, \\qquad \\text{Carryforward} = \\$2.0\\text{M}',
+              label: 'Part B1: Immediate 2-Year NOL Carryback Cash Refund ($M)',
+              detail: 'Under 15e’s 2-year carryback rule, carry the −$7.0M Net Operating Loss (NOL) back against Year −2 ($2.0M) and Year −1 ($3.0M) = $5.0M total prior taxable income. At T = 40%, IRS refunds 40% × $5.0M.',
+              formulaLatex: '\\text{Refund} = 0.40 \\times (\\$2.0\\text{M} + \\$3.0\\text{M}) = 0.40 \\times \\$5.0\\text{M} = \\$2.00\\text{M}',
+              result: '$2.00M',
+            },
+            {
+              label: 'Part B2: Remaining NOL Carried Forward ($M)',
+              detail: 'Subtract the $5.0M absorbed by the 2-year carryback from the $7.0M loss → $2.0M carries forward up to 20 years.',
+              formulaLatex: '\\text{Carryforward} = \\$7.0\\text{M} - \\$5.0\\text{M} = \\$2.00\\text{M}',
+              result: '$2.00M',
             },
           ],
         },
@@ -245,7 +267,7 @@ export const fcfTcjaData: ModuleSectionContent = {
     {
       id: 'tcja-c3',
       number: '03',
-      title: 'NOWC, GAAP NWC & Operating vs. Excess Cash Rule (Ch 3 Eq. 3.1)',
+      title: 'Net Operating Working Capital (NOWC), GAAP NWC & Operating vs. Excess Cash Rule (Ch 3 Eq. 3.1)',
       subtitle: 'Separating free spontaneous credit (AP & Accruals) from Notes Payable and excess cash.',
       intuition: [
         'Net Operating Working Capital (NOWC = Operating Current Assets - Operating Current Liabilities) differs from accounting Net Working Capital (NWC = CA - CL) in TWO places that decide exam points: (1) Notes Payable (interest-bearing bank loans) is EXCLUDED from Operating Current Liabilities—only Accounts Payable and Accruals count! (2) Check the Cash line wording!',
@@ -265,7 +287,7 @@ export const fcfTcjaData: ModuleSectionContent = {
         title: 'NOWC vs. GAAP NWC (Ch 3 ST-2 · Rattner Robotics)',
         sourceRef: 'Brigham & Houston 15e · Ch 3 ST-2 (App. A Verified)',
         scenario:
-          'Rattner Robotics reports $14M operating current assets (no excess cash), $3M accounts payable, $1M accruals, and $2M notes payable. Compute NOWC vs. GAAP NWC.',
+          'Last year Rattner Robotics had $5 million in operating income (EBIT). Its depreciation expense was $1 million, its interest expense was $1 million, and its corporate tax rate was 40%. At year-end, it had $14 million in operating current assets, $3 million in accounts payable, $1 million in accruals, $2 million in notes payable, and $15 million in net plant and equipment. Assume Rattner has no excess cash and no preferred stock. Find (b) its net operating working capital (NOWC) and (c) its net working capital (NWC).',
         steps: [
           {
             label: 'Step 1: Compute NOWC (Exclude $2M Notes Payable)',
@@ -307,7 +329,20 @@ export const fcfTcjaData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 7,
           prompt:
-            'Arlington Corp. assumes ALL cash is excess cash:\n• 2017: Cash = $14,000, AR = $30,000, Inv = $27,000; AP = $9,000, Accr = $6,000, Notes = $5,050.\n• 2018: Cash = $15,000, AR = $35,000, Inv = $33,320; AP = $10,100, Accr = $8,000, Notes = $7,000.\nCompute (a) 2017 NOWC ($), (b) 2018 NOWC ($), and (c) change in NOWC ΔNOWC ($).',
+            'Problem 3-14(a) (Free Cash Flow): Arlington Corporation’s financial statements (in millions of dollars, or $ exact if unscaled) are provided below. What was net operating working capital (NOWC) for 2017 and 2018, and the change ΔNOWC? Assume that all cash is excess cash; i.e., this cash is not needed for operating purposes.',
+          givenTable: {
+            headers: ['Account', '2018', '2017'],
+            rows: [
+              ['Cash and equivalents', '$15,000', '$14,000'],
+              ['Accounts receivable', '$35,000', '$30,000'],
+              ['Inventories', '$33,320', '$27,000'],
+              ['Total current assets', '$83,320', '$71,000'],
+              ['Net plant and equipment', '$48,000', '$46,000'],
+              ['Accounts payable', '$10,100', '$9,000'],
+              ['Accruals', '$8,000', '$6,000'],
+              ['Notes payable', '$7,000', '$5,050'],
+            ],
+          },
           parts: [
             { id: 'nowc17', label: 'a. Arlington 2017 NOWC ($)', unit: '$', expected: 42000, tolerance: 10, decimals: 0 },
             { id: 'nowc18', label: 'b. Arlington 2018 NOWC ($)', unit: '$', expected: 50220, tolerance: 10, decimals: 0 },
@@ -319,14 +354,22 @@ export const fcfTcjaData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'a & b. Exclude Both Excess Cash and Notes Payable',
-              detail: '2017: (30,000 + 27,000) - (9,000 + 6,000) = $42,000. 2018: (35,000 + 33,320) - (10,100 + 8,000) = 68,320 - 18,100 = $50,220.',
-              formulaLatex: '\\text{NOWC}_{2017} = \\$42,000, \\qquad \\text{NOWC}_{2018} = \\$50,220',
+              label: 'Part a: Arlington 2017 Net Operating Working Capital (NOWC)',
+              detail: 'Exclude both Excess Cash ($14,000) and Notes Payable ($5,050). Operating CA = AR ($30,000) + Inventories ($27,000) = $57,000. Operating CL = AP ($9,000) + Accruals ($6,000) = $15,000.',
+              formulaLatex: '\\text{NOWC}_{2017} = (\\$30,000 + \\$27,000) - (\\$9,000 + \\$6,000) = \\$57,000 - \\$15,000 = \\$42,000',
+              result: '$42,000',
             },
             {
-              label: 'c. Change in NOWC',
-              detail: '$50,220 - $42,000 = +$8,220 increase in working capital tied up in operations.',
+              label: 'Part b: Arlington 2018 Net Operating Working Capital (NOWC)',
+              detail: 'Exclude Excess Cash ($15,000) and Notes Payable ($7,000). Operating CA = $35,000 + $33,320 = $68,320. Operating CL = $10,100 + $8,000 = $18,100.',
+              formulaLatex: '\\text{NOWC}_{2018} = (\\$35,000 + \\$33,320) - (\\$10,100 + \\$8,000) = \\$68,320 - \\$18,100 = \\$50,220',
+              result: '$50,220',
+            },
+            {
+              label: 'Part c: Change in NOWC (ΔNOWC)',
+              detail: 'Subtract 2017 NOWC ($42,000) from 2018 NOWC ($50,220).',
               formulaLatex: '\\Delta\\text{NOWC} = \\$50,220 - \\$42,000 = \\$8,220',
+              result: '$8,220',
             },
           ],
         },
@@ -335,17 +378,20 @@ export const fcfTcjaData: ModuleSectionContent = {
     {
       id: 'tcja-c4',
       number: '04',
-      title: 'NOPAT, Free Cash Flow (Eq. 3.3), ROIC, EVA & MVA (Sec. 3-4)',
+      title: 'NOPAT, Free Cash Flow (FCF, Eq. 3.3), ROIC, EVA & MVA (Sec. 3-4)',
       subtitle: 'Measuring true cash generation and economic value created above WACC.',
       intuition: [
         'Free Cash Flow (FCF) measures after-tax operating cash remaining AFTER funding necessary net fixed assets and NOWC: FCF = EBIT(1 - T) - ΔTotal Net Operating Capital = EBIT(1 - T) - ΔNOWC - ΔNet Fixed Assets. Notice Depreciation cancels out when using ΔNFA because Gross CapEx = ΔNFA + Depr!',
-        'Economic Value Added (EVA) checks single-year economic profit after charging WACC on Total Invested Capital: EVA = EBIT(1 - T) - Capital × WACC. Market Value Added (MVA) measures cumulative stock market wealth above contributed book equity: MVA = (Shares × P_0) - Book Equity.',
+        'Economic Value Added (EVA) checks single-year economic profit after charging investors’ required after-tax cost of capital (WACC, derived in Module 5; given directly as a % in Ch 3 problems) on Total Invested Capital: EVA = EBIT(1 - T) - Capital × WACC. Market Value Added (MVA) measures cumulative stock market wealth above contributed book equity: MVA = (Shares × P_0) - Book Equity.',
       ],
       formulaLatex: '\\text{FCF} = \\text{EBIT}(1 - T) - (\\Delta\\text{NOWC} + \\Delta\\text{NFA}), \\qquad \\text{EVA} = \\text{EBIT}(1 - T) - (\\text{Capital})(\\text{WACC})',
       formulaNote: 'Brigham & Houston 15e Equations 3.2–3.6 (NOPAT, FCF, ROIC, EVA & MVA)',
       symbolLegend: [
         { symbol: 'NOPAT', meaning: 'Net Operating Profit After Taxes = EBIT(1 - T)' },
-        { symbol: 'ΔNFA + ΔNOWC', meaning: 'Net new investment in fixed and working operating capital' },
+        { symbol: 'FCF', meaning: 'Free Cash Flow = Cash available to all investors after taxes & net capital investment' },
+        { symbol: 'EVA', meaning: 'Economic Value Added = NOPAT − (Invested Capital × WACC)' },
+        { symbol: 'MVA', meaning: 'Market Value Added = Market Cap − Book Common Equity' },
+        { symbol: 'ΔNFA + ΔNOWC', meaning: 'Net new investment in Net Fixed Assets and Net Operating Working Capital' },
       ],
       deepExplanation: [
         'While Net Income mixes in interest deductions and noncash depreciation, FCF isolates the exact pre-financing operating cash flow available to repay debt, pay dividends, buy back stock, or acquire marketable securities.',
@@ -355,7 +401,7 @@ export const fcfTcjaData: ModuleSectionContent = {
         title: 'Operating Cash Flow, FCF, EVA & MVA (Ch 3 ST-2 · Rattner Robotics)',
         sourceRef: 'Brigham & Houston 15e · Ch 3 ST-2 (App. A Verified)',
         scenario:
-          'Rattner had EBIT = $5M, Depr = $1M, Interest = $1M, T = 40%, constant NOWC = $10M, Net Fixed Assets rising from $12M to $15M, Ending Equity = $17.4M (500k shares @ $52), Total Invested Capital = $25M, and WACC = 9%. Find FCF, MVA, and EVA.',
+          'Continuing Ch 3 ST-2 (Rattner Robotics): Rattner had $12 million in net plant and equipment the prior year, and its net operating working capital has remained constant over time ($10M). It had 500,000 common shares ($5M common stock), prior retained earnings of $11.2M, net income of $2.4M, and paid dividends of $1.2M (Ending Common Equity = $17.4M; Total Invested Capital = $25M). If the stock price at year-end is $52 and after-tax cost of capital is 9%, what are (d) FCF, (f) MVA, and (g) EVA?',
         steps: [
           {
             label: 'Step 1: Net Income vs. Free Cash Flow (Eq. 3.3)',
@@ -397,7 +443,7 @@ export const fcfTcjaData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 9,
           prompt:
-            'Part A (3-7 Barton): EBIT = $3,500,000, T = 36%, Total Invested Capital = $20,000,000, WACC = 8%. Compute Barton’s EVA ($).\nPart B (3-14 Arlington): Continuing Arlington (ΔNOWC = $8,220): EBIT = $44,000, T = 40%, Net Plant & Equip rose from $46,000 to $48,000, Notes Payable = $7,000, Long-Term Bonds = $20,000, Book Common Equity = $86,220 (4,000 shares @ $25.00), WACC = 10%. Find (b1) 2018 FCF ($), (b2) 2018 EVA ($), and (b3) Year-end MVA ($).',
+            'Problem 3-7 (EVA): Barton Industries has operating income for the year of $3,500,000 and a 36% tax rate. Its total invested capital is $20,000,000 and its after-tax percentage cost of capital is 8%. What is the firm’s EVA?\n\nProblem 3-14(b, d, e) (Arlington Corporation): Continuing Problem 3-14 (from section 03 above, where ΔNOWC = $8,220), Arlington’s 2018 Income Statement reports EBIT = $44,000 (Sales $210,000, Operating costs excl. D&A $160,000, D&A $6,000), Interest = $5,350, Taxes (40%) = $15,460, Net income = $23,190; Balance Sheet shows Notes payable = $7,000, Long-term bonds = $20,000, Common equity = $86,220 (4,000 shares), and Net plant & equipment rose from $46,000 to $48,000. Assume its after-tax cost of capital is 10% and stock price at December 31, 2018 was $25. What was Arlington’s (b) 2018 free cash flow, (d) 2018 EVA, and (e) year-end 2018 MVA?',
           parts: [
             { id: 'barton_eva', label: 'A. Barton Industries EVA ($)', unit: '$', expected: 640000, tolerance: 50, decimals: 0 },
             { id: 'arl_fcf', label: 'B1. Arlington 2018 FCF ($)', unit: '$', expected: 16180, tolerance: 10, decimals: 0 },
@@ -410,14 +456,28 @@ export const fcfTcjaData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A (3-7): Barton Industries EVA',
-              detail: 'NOPAT = $3.5M(0.64) = $2,240,000; Capital charge = $20M(0.08) = $1,600,000.',
-              formulaLatex: '\\text{EVA}_{\\text{Barton}} = \\$2,240,000 - \\$1,600,000 = \\$640,000',
+              label: 'Part A (3-7): Barton Industries Economic Value Added (EVA)',
+              detail: 'Compute NOPAT = EBIT × (1 − T) = $3,500,000 × (1 − 0.36) = $2,240,000. Compute capital charge = $20,000,000 × 8% = $1,600,000. Subtract capital charge from NOPAT.',
+              formulaLatex: '\\text{EVA} = \\$3,500,000(0.64) - \\$20,000,000(0.08) = \\$2,240,000 - \\$1,600,000 = \\$640,000',
+              result: '$640,000',
             },
             {
-              label: 'Part B (3-14): Arlington FCF, EVA & MVA',
-              detail: 'FCF = 44,000(0.6) - 8,220 - 2,000 = 26,400 - 10,220 = $16,180. Invested Capital = 7,000+20,000+86,220 = $113,220 → EVA = 26,400 - 11,322 = $15,078. MVA = 4,000($25) - $86,220 = $13,780.',
-              formulaLatex: '\\text{FCF} = \\$16,180, \\quad \\text{EVA} = \\$15,078, \\quad \\text{MVA} = \\$13,780',
+              label: 'Part B1 (3-14b): Arlington 2018 Free Cash Flow (FCF)',
+              detail: 'Compute NOPAT = $44,000 × (1 − 0.40) = $26,400. Net Fixed Assets increased by ΔNFA = $48,000 − $46,000 = $2,000, and ΔNOWC = $8,220. Subtract ΔNOWC + ΔNFA = $10,220 from NOPAT.',
+              formulaLatex: '\\text{FCF} = \\$44,000(0.60) - (\\$8,220 + \\$2,000) = \\$26,400 - \\$10,220 = \\$16,180',
+              result: '$16,180',
+            },
+            {
+              label: 'Part B2 (3-14d): Arlington 2018 Economic Value Added (EVA)',
+              detail: 'Total Invested Capital = Notes Payable ($7,000) + Long-Term Bonds ($20,000) + Common Equity ($86,220) = $113,220. Capital charge at 10% = $11,322. Subtract from NOPAT ($26,400).',
+              formulaLatex: '\\text{EVA} = \\$26,400 - (\\$113,220 \\times 0.10) = \\$26,400 - \\$11,322 = \\$15,078',
+              result: '$15,078',
+            },
+            {
+              label: 'Part B3 (3-14e): Arlington Year-End 2018 Market Value Added (MVA)',
+              detail: 'Market Value of Equity = 4,000 shares × $25/share = $100,000. Subtract Book Common Equity ($86,220).',
+              formulaLatex: '\\text{MVA} = (4,000 \\times \\$25) - \\$86,220 = \\$100,000 - \\$86,220 = \\$13,780',
+              result: '$13,780',
             },
           ],
         },
@@ -426,27 +486,27 @@ export const fcfTcjaData: ModuleSectionContent = {
     {
       id: 'tcja-c5',
       number: '05',
-      title: '15e Financial Ratios (Sales/Inv), DuPont & MACRS Depreciation (Ch 4 & App. 12A)',
-      subtitle: 'Chapter 4 turnover conventions, DuPont ROE decomposition, and MACRS vs. Straight-Line.',
+      title: '15e Financial Ratios (Sales/Inv), DuPont ROE & EV/EBITDA Multiples (Ch 4)',
+      subtitle: 'Chapter 4 turnover conventions, DuPont ROE decomposition, and Enterprise Value multiples.',
       intuition: [
-        'Pay special attention to 15e Chapter 4’s textbook formula for **Inventory Turnover = Sales / Inventories** (e.g., Allied: $3,000 / $615 = 4.9x, and Problem 4-22: Inv = Sales / 5.0 = $90,000)—it uses **Sales**, NOT Cost of Goods Sold! Also master **DuPont ROE = (NI / Sales) × (Sales / TA) × (TA / Equity)** and **EV / EBITDA = (Equity MV + Total Debt - Cash) / EBITDA**.',
-        'In **Appendix 12A**, MACRS accelerates tax deductions (3-yr: 33%, 45%, 15%, 7%; 5-yr: 20%, 32%, 19%, 12%, 11%, 6%) over FULL Cost + Installation **without subtracting salvage value**. Faster Year 1–2 depreciation boosts PV of Depreciation Tax Shields over Straight-Line (Problem 12-6). When sold early at Year N, Remaining Book Value stays positive, so After-Tax Salvage = SV - T(SV - Remaining BV)!',
+        'Pay special attention to 15e Chapter 4’s textbook formula for **Inventory Turnover = Sales / Inventories** (e.g., Allied: $3,000 / $615 = 4.9x, and Problem 4-22: Inv = Sales / 5.0 = $90,000)—it uses **Sales**, NOT Cost of Goods Sold!',
+        'Master **DuPont ROE = (NI / Sales) × (Sales / TA) × (TA / Equity)** (which feeds sustainable dividend growth g = ROE × b in Modules 4 & 5) and **EV / EBITDA = (Equity MV + Total Debt - Cash) / EBITDA** (which directly powers Enterprise Valuation in Module 6!).',
       ],
-      formulaLatex: '\\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inventories}}, \\qquad \\text{AT Salv} = SV - T(SV - BV_{\\text{rem}})',
-      formulaNote: 'Brigham & Houston 15e Chapter 4 Ratios, DuPont Eq. 4.1 & Appendix 12A MACRS',
+      formulaLatex: '\\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inventories}}, \\qquad \\text{ROE} = \\text{PM} \\times \\text{TAT} \\times \\text{EM}, \\qquad \\text{EV} = \\text{MV}_{\\text{Eq}} + \\text{Debt} - \\text{Cash}',
+      formulaNote: 'Brigham & Houston 15e Chapter 4 Ratios, DuPont Eq. 4.1 & EV/EBITDA',
       symbolLegend: [
         { symbol: 'Inv TO', meaning: 'Sales divided by Inventories (15e Chapter 4 textbook ratio)' },
-        { symbol: 'BV_rem', meaning: 'Undepreciated MACRS basis remaining at disposal (e.g., 7% after Yr 3 of 3-yr MACRS)' },
+        { symbol: 'PM × TAT × EM', meaning: 'Profit Margin × Total Assets Turnover × Equity Multiplier = ROE' },
       ],
       deepExplanation: [
         'Breaking ROE into Profit Margin × Total Assets Turnover × Equity Multiplier reveals whether strong shareholder returns stem from operational profitability, efficient asset velocity, or financial leverage.',
-        'Under MACRS, half-year convention spreads a 3-year asset across 4 tax years [33%, 45%, 15%, 7%]. If a project ends at Year 3, the final 7% remains on the tax books—reducing taxable gain (or creating a tax-loss credit) on terminal salvage value.',
+        'Enterprise Value (EV) sums Market Cap + Total Debt and subtracts Cash & Equivalents—measuring what an acquirer pays to buy the operating business debt-free.',
       ],
       walkthrough: {
         title: 'DuPont & Enterprise Value Multiples (Problems 4-3 & 4-4 · Henderson & Edelman)',
         sourceRef: 'Brigham & Houston 15e · Problems 4-3 & 4-4 (App. B Verified)',
         scenario:
-          'Henderson Hardware (4-3) has 6% Profit Margin, 11% ROA, and 23% ROE—find TAT & Equity Multiplier. Edelman Engines (4-4) has $100M cash, $1B Notes Payable, $10.2B LT Debt, $5.1B Book Equity, 300M shares @ $20, and EBITDA = $1.368B—find M/B & EV/EBITDA.',
+          'Problem 4-3 (DuPont Analysis): Henderson’s Hardware has an ROA of 11%, a 6% profit margin, and an ROE of 23%. What is its total assets turnover? What is its equity multiplier?\n\nProblem 4-4 (Market/Book and EV/EBITDA Ratios): Edelman Engines has $17 billion in total assets—of which cash and equivalents total $100 million. Its balance sheet shows $1.7 billion in current liabilities—of which the notes payable balance totals $1 billion. The firm also has $10.2 billion in long-term debt and $5.1 billion in common equity. It has 300 million shares of common stock outstanding, and its stock price is $20 per share. The firm’s EBITDA totals $1.368 billion. Assume the firm’s debt is priced at par, so the market value of its debt equals its book value. What are Edelman’s market/book and its EV/EBITDA ratios?',
         steps: [
           {
             label: 'Step 1: Henderson DuPont Ratios (4-3)',
@@ -462,52 +522,53 @@ export const fcfTcjaData: ModuleSectionContent = {
         finalAnswer: 'Henderson: TAT = 1.83x, EM = 2.09x · Edelman: M/B = 1.18, EV/EBITDA = 12.50x',
       },
       commonMistake: {
-        trap: 'Using COGS/Inventories instead of Sales/Inventories in Ch 4 problems, or subtracting Salvage Value from MACRS depreciable basis',
-        whyWrong: 'In Problem 4-22, dividing COGS by 5x yields the wrong Inventory and Cash lines; under MACRS, 3-yr percentages already sum to 100% of Cost + Installation!',
-        howToAvoid: 'Write Inv TO = Sales / Inv (15e Ch 4) and MACRS Basis = Cost + Installation (NEVER minus Salvage)!',
+        trap: 'Using COGS/Inventories instead of Sales/Inventories in Ch 4 problems, or omitting Notes Payable from Total Debt in EV',
+        whyWrong: 'In Problem 4-22, dividing COGS by 5x yields the wrong Inventory and Cash lines; in Problem 4-4, Total Debt includes BOTH Notes Payable ($1.0B) and Long-Term Debt ($10.2B)!',
+        howToAvoid: 'Write Inv TO = Sales / Inv (15e Ch 4) and Total Debt = Notes Payable + Long-Term Debt!',
       },
       practice: {
         mcq: {
           id: 'tcja_c5_mcq',
           question:
-            'In 15e Chapter 4 & Appendix 12A, which statement about Inventory Turnover and MACRS Depreciable Basis is 100% accurate?',
+            'In 15e Chapter 4, which statement about Inventory Turnover and the DuPont ROE equation is 100% accurate?',
           options: [
-            '15e defines Inventory Turnover = Sales / Inventories (not COGS), and MACRS sets Depreciable Basis = Cost + Installation without subtracting Salvage Value',
-            '15e uses COGS / Inventories, and MACRS subtracts expected Salvage Value before multiplying by [33%, 45%, 15%, 7%]',
-            'MACRS applies equal 25% straight-line depreciation every year across Years 1–4',
-            'DuPont ROE adds Debt/Equity to ROA rather than multiplying by Equity Multiplier',
+            '15e defines Inventory Turnover = Sales / Inventories (not COGS), and DuPont ROE = Profit Margin × Total Assets Turnover × Equity Multiplier',
+            '15e defines Inventory Turnover = COGS / Inventories, and DuPont ROE adds Equity Multiplier to ROA',
+            'EV / EBITDA ignores short-term Notes Payable and adds Cash to Total Debt',
+            'Return on Assets (ROA) equals Profit Margin divided by Total Assets Turnover',
           ],
           correctIndex: 0,
           explanation:
-            '15e Chapter 4 explicitly uses Sales / Inventories (confirming Allied 4.9x & Problem 4-22) and App. 12A uses full Cost + Installation under MACRS tables.',
+            '15e Chapter 4 explicitly uses Sales / Inventories (confirming Allied 4.9x & Problem 4-22) and decomposes ROE into PM × TAT × EM.',
         },
         numerical: {
           id: 'tcja_c5_num',
-          title: 'Problems 4-8, 4-14 & 12-6 · DuPont ROE & MACRS PV Advantage',
-          sourceRef: '15e Problems 4-8, 4-14 & 12-6 (App. B Verified)',
-          difficulty: 'Challenge',
-          marks: 10,
+          title: 'Problems 4-8 & 4-14 · DuPont ROE & Capital-Structure Net Income',
+          sourceRef: '15e Problems 4-8 & 4-14 (App. B Verified)',
+          difficulty: 'Exam Level',
+          marks: 8,
           prompt:
-            'Part A (4-8 Precious Metal): Sales = $17M, ROE = 17%, TAT = 3.2x, Common Equity = 50% of Total Assets. Find Net Income ($).\nPart B (4-14 Pacific Packaging): Sales = $17M, TAT = 2.1x, Debt/Capital = 40% (Assets = Total Capital, no preferred), Interest = $561k, EBIT = $1,258k, T = 35%. Find ROE (%).\nPart C (12-6 MACRS vs SL): $800,000 equipment using 3-yr MACRS [33%, 45%, 15%, 7%] vs. 4-yr Straight-Line ($200k/yr) at T = 35% and WACC = 8%. Compute the PV tax-shield advantage of MACRS ($).',
+            'Problem 4-8 (DuPont and Net Income): Precious Metal Mining has $17 million in sales, its ROE is 17%, and its total assets turnover is 3.2×. Common equity on the firm’s balance sheet is 50% of its total assets. What is its net income?\n\nProblem 4-14 (Return on Equity): Pacific Packaging’s ROE last year was only 5%, but its management has developed a new operating plan that calls for a debt-to-capital ratio of 40%, which will result in annual interest charges of $561,000. The firm has no plans to use preferred stock and total assets equal total invested capital. Management projects an EBIT of $1,258,000 on sales of $17,000,000, and it expects to have a total assets turnover ratio of 2.1. Under these conditions, the tax rate will be 35%. If the changes are made, what will be the company’s return on equity?',
           parts: [
             { id: 'pm_ni', label: 'A. Precious Metal Net Income ($)', unit: '$', expected: 451562.5, tolerance: 50, decimals: 2 },
             { id: 'pac_roe', label: 'B. Pacific Packaging ROE (%)', unit: '%', expected: 9.33, tolerance: 0.05, decimals: 2 },
-            { id: 'macrs_adv', label: 'C. PV tax-shield advantage of MACRS ($)', unit: '$', expected: 9478.91, tolerance: 25, decimals: 2 },
           ],
           hints: [
             '4-8: Assets = $17M / 3.2 = $5.3125M → Equity = 0.50 × Assets = $2.65625M → NI = 0.17 × Equity.',
-            '12-6: Yearly MACRS depr = [$264k, $360k, $120k, $56k] vs SL $200k → ΔDepr = [+64k, +160k, -80k, -144k] × 0.35 → discount at 8%!',
+            '4-14: Assets = Capital = 17M/2.1 = $8,095,238 → Equity = 0.60 × Capital = $4,857,143; NI = (1,258k - 561k)(0.65).',
           ],
           solutionSteps: [
             {
-              label: 'Parts A & B (4-8 & 4-14): Balance-Sheet & DuPont Back-Solve',
-              detail: '4-8: TA = $5,312,500, Eq = $2,656,250 → NI = 0.17 × $2,656,250 = $451,562.50. 4-14: Assets = Capital = 17M/2.1 = $8,095,238 → Eq = 0.60 × Capital = $4,857,143; NI = (1,258k - 561k)(0.65) = $453,050 → ROE = 9.33%.',
-              formulaLatex: '\\text{NI}_{4\\text{-}8} = \\$451,562.50, \\qquad \\text{ROE}_{4\\text{-}14} = 9.33\\%',
+              label: 'Part A (4-8): Precious Metal Mining Net Income ($)',
+              detail: 'Find Total Assets = Sales / Total Assets Turnover = $17,000,000 / 3.2 = $5,312,500. Common Equity is 50% of Total Assets = 0.50 × $5,312,500 = $2,656,250. Multiply Common Equity by ROE (17%) to get Net Income.',
+              formulaLatex: '\\text{Equity} = 0.50\\left(\\frac{\\$17,000,000}{3.2}\\right) = \\$2,656,250 \\implies \\text{NI} = 0.17(\\$2,656,250) = \\$451,562.50',
+              result: '$451,562.50',
             },
             {
-              label: 'Part C (12-6): Accelerated MACRS Tax-Shield Advantage at 8%',
-              detail: 'ΔTaxShield = [+$22,400, +$56,000, -$28,000, -$50,400]. Discount at 8%: 20,740.74 + 48,010.97 - 22,227.30 - 37,045.50 = $9,478.91.',
-              formulaLatex: '\\text{NPV}(\\Delta\\text{Shield}) = \\$9,478.91',
+              label: 'Part B (4-14): Pacific Packaging New Return on Equity (ROE %)',
+              detail: 'Total Assets = Invested Capital = Sales / TAT = $17,000,000 / 2.1 = $8,095,238.10. With 40% debt and 60% equity, Common Equity = 0.60 × $8,095,238.10 = $4,857,142.86. Compute Net Income = (EBIT − Interest)(1 − T) = ($1,258,000 − $561,000)(1 − 0.35) = $697,000(0.65) = $453,050. Divide NI by Common Equity.',
+              formulaLatex: '\\text{ROE} = \\frac{(\\$1,258,000 - \\$561,000)(1 - 0.35)}{0.60(\\$17,000,000 / 2.1)} = \\frac{\\$453,050}{\\$4,857,143} = 9.33\\%',
+              result: '9.33%',
             },
           ],
         },
@@ -515,7 +576,7 @@ export const fcfTcjaData: ModuleSectionContent = {
     },
   ],
   comparisonTable: {
-    title: 'Brigham & Houston 15e Tax, FCF & Ratio Rules Summary',
+    title: 'Brigham & Houston 15e Ch 3–4 Tax, FCF & Ratio Rules Summary',
     headers: ['Concept', '15e Standard Rule', 'Classic Exam Trap'],
     rows: [
       {
@@ -535,8 +596,8 @@ export const fcfTcjaData: ModuleSectionContent = {
         columns: ['Sales / Inventories (4.9x Allied, 5x Prob 4-22)', 'Using COGS / Inventories instead of Sales'],
       },
       {
-        feature: 'App. 12A MACRS Basis',
-        columns: ['Cost + Installation × [33%, 45%, 15%, 7%]', 'Subtracting Salvage Value from MACRS basis!'],
+        feature: 'EV / EBITDA Total Debt',
+        columns: ['MV Equity + Notes + LT Debt − Cash', 'Forgetting short-term Notes Payable in Total Debt'],
       },
     ],
   },
@@ -553,13 +614,13 @@ export const fcfTcjaData: ModuleSectionContent = {
     },
     {
       id: 'tcja-trap-nol-100',
-      title: 'Trap #2: Misapplying the 70% Dividend Exclusion or Subtracting Salvage From MACRS Basis',
+      title: 'Trap #2: Misapplying the 70% Dividend Exclusion or Using COGS in Inventory Turnover',
       summary:
-        'Using 40% tax on dividend income received, OR deducting expected salvage value before computing 3-year MACRS depreciation.',
+        'Using 40% tax on dividend income received, OR dividing COGS by Inventories instead of Sales / Inventories in Ch 4.',
       whyItFails:
-        'Corporations exclude 70% of dividends (<20% stake → only 12% eff tax at T = 40%), and MACRS ALWAYS depreciates 100% of Cost + Installation (creating remaining BV at termination).',
+        'Corporations exclude 70% of dividends (<20% stake → only 12% eff tax at T = 40%), and 15e Ch 4 defines Inventory Turnover as Sales / Inventories.',
       fixSummary:
-        'AT Div = Div × (1 - 0.30T); MACRS Basis = Cost + Install; AT Salvage = SV - T(SV - Remaining BV).',
+        'AT Div = Div × (1 - 0.30T); Inv TO (15e Ch 4) = Sales / Inventories.',
     },
   ],
   examples: [
@@ -572,14 +633,28 @@ export const fcfTcjaData: ModuleSectionContent = {
       givenData: ['EBIT=$5M, Depr=$1M, Int=$1M, T=40%', 'NOWC constant, ΔNFA = +$3M', '500k sh @ $52, WACC = 9%'],
       steps: [
         {
-          label: 'Step 1: Net Income, NOWC vs NWC & Free Cash Flow',
-          detail: 'NI = ($5M - $1M)(0.6) = $2.40M. NOWC = 14 - (3 + 1) = $10M; NWC = 14 - 6 = $8M. FCF = 5(0.6) - 3 - 0 = $0.',
-          formulaLatex: '\\text{NI} = \\$2.40\\text{M}, \\quad \\text{NOWC} = \\$10\\text{M}, \\quad \\text{FCF} = \\$0',
+          label: 'Step 1: Net Income (NI)',
+          detail: 'Subtract Interest ($1.0M) from EBIT ($5.0M) to get Earnings Before Taxes (EBT) = $4.0M. Multiply by (1 − T) = 0.60.',
+          formulaLatex: '\\text{NI} = (\\$5.0\\text{M} - \\$1.0\\text{M})(1 - 0.40) = \\$2.40\\text{M}',
+          result: '$2.40M',
         },
         {
-          label: 'Step 2: Statement of Equity, MVA & EVA',
-          detail: 'Ending RE = $11.2M + $2.4M - $1.2M = $12.4M → Ending Book Equity = $5.0M + $12.4M = $17.4M. MVA = $26.0M - $17.4M = $8.60M. Total Invested Capital = $10M + $15M = $25.0M → EVA = $3.00M - $25M(0.09) = $0.75M.',
-          formulaLatex: '\\text{MVA} = \\$8.60\\text{M}, \\qquad \\text{EVA} = \\$0.75\\text{M}',
+          label: 'Step 2: Net Operating Working Capital (NOWC) vs. GAAP NWC',
+          detail: 'Exclude $2.0M Notes Payable from NOWC: Operating CA ($14.0M) − (AP $3.0M + Accruals $1.0M) = $10.0M. GAAP NWC includes Notes Payable: $14.0M − $6.0M = $8.0M.',
+          formulaLatex: '\\text{NOWC} = \\$14.0\\text{M} - (\\$3.0\\text{M} + \\$1.0\\text{M}) = \\$10.0\\text{M}',
+          result: 'NOWC = $10.0M',
+        },
+        {
+          label: 'Step 3: Free Cash Flow (FCF)',
+          detail: 'NOPAT = EBIT(1 − T) = $5.0M(0.60) = $3.0M. Net Fixed Assets grew by ΔNFA = $15.0M − $12.0M = $3.0M and ΔNOWC = $0. Subtract $3.0M capital investment from $3.0M NOPAT.',
+          formulaLatex: '\\text{FCF} = \\$3.0\\text{M} - (\\$0 + \\$3.0\\text{M}) = \\$0',
+          result: '$0',
+        },
+        {
+          label: 'Step 4: Ending Equity, Market Value Added (MVA) & Economic Value Added (EVA)',
+          detail: 'Ending RE = $11.2M + $2.4M − $1.2M = $12.4M → Book Equity = $5.0M + $12.4M = $17.4M. MVA = (500k × $52) − $17.4M = $26.0M − $17.4M = $8.60M. Total Invested Capital = NOWC ($10M) + NFA ($15M) = $25.0M → EVA = $3.0M − $25.0M(0.09) = $0.75M.',
+          formulaLatex: '\\text{MVA} = \\$8.60\\text{M}, \\qquad \\text{EVA} = \\$3.00\\text{M} - \\$2.25\\text{M} = \\$0.75\\text{M}',
+          result: 'MVA = $8.60M · EVA = $0.75M',
         },
       ],
       finalAnswer: 'NI=$2.4M · NOWC=$10M · FCF=$0 · MVA=$8.6M · EVA=$0.75M',
@@ -593,7 +668,24 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 9,
       prompt:
-        'Powell Panther assumes NO excess cash:\n• 2017: Cash $10M, AR $150M, Inv $200M, Net Plant $250M; AP $90M, Accr $60M, Notes $51.5M.\n• 2018: Cash $12M, AR $180M, Inv $180M, Net Plant $300M; AP $108M, Accr $72M, Notes $67M. 2018 EBIT = $150M, T = 40%.\nCompute (a) 2017 NOWC ($M), (b) 2018 NOWC ($M), (c) 2018 NOPAT ($M), and (d) 2018 Free Cash Flow ($M).',
+        'Problem 3-17 (Free Cash Flow): Financial information for Powell Panther Corporation is shown in the tables below.\na. What was net operating working capital for 2017 and 2018? Assume the firm has no excess cash.\nPlus calculate 2018 NOPAT and (b) 2018 free cash flow (in $ millions).',
+      givenTable: {
+        headers: ['Line Item', '2018', '2017'],
+        rows: [
+          ['Sales', '$1,200.0', '$1,000.0'],
+          ['Operating costs excl. depreciation & amortization', '$1,020.0', '$850.0'],
+          ['EBITDA', '$180.0', '$150.0'],
+          ['Depreciation & amortization', '$30.0', '$25.0'],
+          ['EBIT', '$150.0', '$125.0'],
+          ['Cash and equivalents', '$12.0', '$10.0'],
+          ['Accounts receivable', '$180.0', '$150.0'],
+          ['Inventories', '$180.0', '$200.0'],
+          ['Net plant and equipment', '$300.0', '$250.0'],
+          ['Accounts payable', '$108.0', '$90.0'],
+          ['Accruals', '$72.0', '$60.0'],
+          ['Notes payable', '$67.0', '$51.5'],
+        ],
+      },
       parts: [
         { id: 'pp_17', label: 'a. Powell Panther 2017 NOWC ($M)', unit: '$', expected: 210.0, tolerance: 0.5, decimals: 1 },
         { id: 'pp_18', label: 'b. Powell Panther 2018 NOWC ($M)', unit: '$', expected: 192.0, tolerance: 0.5, decimals: 1 },
@@ -606,14 +698,28 @@ export const fcfTcjaData: ModuleSectionContent = {
       ],
       solutionSteps: [
         {
-          label: 'a & b. 2017 & 2018 NOWC (Operating Cash Included)',
-          detail: '2017: (10+150+200) - (90+60) = 360 - 150 = $210M. 2018: (12+180+180) - (108+72) = 372 - 180 = $192M.',
-          formulaLatex: '\\text{NOWC}_{17} = \\$210\\text{M}, \\quad \\text{NOWC}_{18} = \\$192\\text{M} \\;\\; (\\Delta = -\\$18\\text{M})',
+          label: 'Part a: Powell Panther 2017 NOWC (Operating Cash Included)',
+          detail: 'Because there is "no excess cash", include Cash ($10.0M) in Operating Current Assets: $10.0M + $150.0M + $200.0M = $360.0M. Exclude Notes Payable ($51.5M) from Operating Current Liabilities: AP ($90.0M) + Accruals ($60.0M) = $150.0M.',
+          formulaLatex: '\\text{NOWC}_{2017} = (10.0 + 150.0 + 200.0) - (90.0 + 60.0) = 360.0 - 150.0 = \\$210.0\\text{M}',
+          result: '$210.0M',
         },
         {
-          label: 'c & d. NOPAT & Free Cash Flow',
-          detail: 'NOPAT = $150M(0.60) = $90M. ΔOpCapital = -$18M + ($300M - $250M) = +$32M.',
-          formulaLatex: '\\text{FCF}_{18} = \\$90\\text{M} - \\$32\\text{M} = \\$58.0\\text{M}',
+          label: 'Part b: Powell Panther 2018 NOWC (Operating Cash Included)',
+          detail: 'Operating CA = Cash ($12.0M) + AR ($180.0M) + Inv ($180.0M) = $372.0M. Exclude Notes Payable ($67.0M): Operating CL = AP ($108.0M) + Accruals ($72.0M) = $180.0M.',
+          formulaLatex: '\\text{NOWC}_{2018} = (12.0 + 180.0 + 180.0) - (108.0 + 72.0) = 372.0 - 180.0 = \\$192.0\\text{M}',
+          result: '$192.0M',
+        },
+        {
+          label: 'Part c: Powell Panther 2018 NOPAT (T = 40%)',
+          detail: 'Multiply 2018 EBIT ($150.0M) by (1 − T) = (1 − 0.40) = 0.60.',
+          formulaLatex: '\\text{NOPAT}_{2018} = \\$150.0\\text{M}(1 - 0.40) = \\$90.0\\text{M}',
+          result: '$90.0M',
+        },
+        {
+          label: 'Part d: Powell Panther 2018 Free Cash Flow (FCF)',
+          detail: 'Compute ΔNOWC = $192.0M − $210.0M = −$18.0M (cash freed up!) and ΔNFA = $300.0M − $250.0M = +$50.0M. Net Operating Capital change = −$18.0M + $50.0M = +$32.0M. Subtract from NOPAT ($90.0M).',
+          formulaLatex: '\\text{FCF}_{2018} = \\$90.0\\text{M} - (-\\$18.0\\text{M} + \\$50.0\\text{M}) = \\$90.0\\text{M} - \\$32.0\\text{M} = \\$58.0\\text{M}',
+          result: '$58.0M',
         },
       ],
     },
@@ -624,7 +730,7 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 11,
       prompt:
-        'Part A (4-ST3 Kaiser, $M): Cash = $100M, Fixed Assets = $283.5M, Sales = $1,000M, NI = $50M, CL = $105.5M (Notes $20M), Current Ratio = 3.0x, DSO = 40.55 days (365-day), ROE = 12.0%. Find (a1) AR ($M), (a2) ROA (%), and (a3) Long-Term Debt ($M).\nPart B (4-22, $): Total Assets = $300,000, TAT = 1.5x, DSO = 36.5d, Inventory Turnover (Sales/Inv) = 5.0x, Current Ratio = 2.0x. Find (b1) Inventories ($) and (b2) Cash ($).',
+        'Ch 4 ST-3 (Ratio Analysis): The following data apply to A.L. Kaiser & Company (millions of dollars): Cash and equivalents = $100.00, Fixed assets = $283.50, Sales = $1,000.00, Net income = $50.00, Current liabilities = $105.50, Notes payable to bank = $20.00, Current ratio = 3.00×, DSO (365-day year) = 40.55 days, ROE = 12.00%. Kaiser has no preferred stock—only common equity, current liabilities, and long-term debt. Find Kaiser’s (1) accounts receivable ($M), (4) ROA (%), and (7) long-term debt ($M).\n\nProblem 4-22 (Balance Sheet Analysis): Complete the balance sheet and sales information using the following financial data: Total assets = $300,000, Total assets turnover = 1.5×, Days sales outstanding (365-day year) = 36.5 days, Inventory turnover ratio = 5×, Fixed assets turnover = 3.0×, Current ratio = 2.0×, Gross profit margin = 25%. Enter Inventories ($) and Cash ($).',
       parts: [
         { id: 'k_ar', label: 'A1. Kaiser Accounts Receivable ($M)', unit: '$', expected: 111.1, tolerance: 0.3, decimals: 1 },
         { id: 'k_roa', label: 'A2. Kaiser ROA (%)', unit: '%', expected: 8.33, tolerance: 0.05, decimals: 2 },
@@ -638,45 +744,34 @@ export const fcfTcjaData: ModuleSectionContent = {
       ],
       solutionSteps: [
         {
-          label: 'Part A (4-ST3): Unpack Kaiser’s Ratios',
-          detail: 'AR = 40.55×1000/365 = $111.1M. CA = 3(105.5) = $316.5M → TA = $600M → ROA = 50/600 = 8.33%. Equity = 50/0.12 = $416.67M → LT Debt = 600 - 105.5 - 416.67 = $77.83M.',
-          formulaLatex: 'AR = \\$111.1\\text{M}, \\quad ROA = 8.33\\%, \\quad \\text{LT Debt} = \\$77.83\\text{M}',
+          label: 'Part A1 (ST-3): Kaiser Accounts Receivable ($M)',
+          detail: 'Apply DSO = AR / (Sales / 365) → AR = DSO × (Sales / 365) = 40.55 × ($1,000.0M / 365) = 40.55 × 2.739726 = $111.1M.',
+          formulaLatex: '\\text{AR} = 40.55 \\times \\frac{\\$1,000.0\\text{M}}{365} = \\$111.1\\text{M}',
+          result: '$111.1M',
         },
         {
-          label: 'Part B (4-22): Back-Solve Sales/Inv & Residual Cash',
-          detail: 'Sales = $450,000 → AR = $45,000; Inv = $450k/5 = $90,000; Fixed Assets = $450k/3 = $150,000. Cash = $300,000 - $45,000 - $90,000 - $150,000 = $15,000.',
-          formulaLatex: '\\text{Inv} = \\$90,000, \\qquad \\text{Cash} = \\$15,000',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p3',
-      title: 'Ch 12 ST-2 · 3-Year MACRS Printer Cartridge Project & After-Tax Salvage NPV',
-      sourceRef: '15e Ch 12 ST-2 (App. A Verified)',
-      difficulty: 'Challenge',
-      marks: 11,
-      prompt:
-        'A 3-year printer cartridge project costs $55,000 plus $10,000 installation ($65,000 depreciable basis). Current assets rise by $5,000 and payables by $3,000 at t = 0 (recovered at t = 3). Annual sales = 4,000 units @ $50 ($200,000), variable costs = 70% of sales, fixed costs (excl. depr) = $30,000/yr. Equipment uses 3-year MACRS [33%, 45%, 15%, 7%] and sells at t = 3 for $10,000. Marginal tax rate = 40%, WACC = 11%.\nCompute (a) Year-0 net outlay |CF_0| ($), (b) Year-2 operating cash flow CF_2 ($), (c) terminal After-Tax Salvage Value only ($), and (d) full Project NPV ($).',
-      parts: [
-        { id: 'st2_cf0', label: 'a. Year-0 initial outlay magnitude |CF_0| ($)', unit: '$', expected: 67000, tolerance: 10, decimals: 0 },
-        { id: 'st2_cf2', label: 'b. Year-2 operating cash flow CF_2 ($)', unit: '$', expected: 29700, tolerance: 25, decimals: 0 },
-        { id: 'st2_atsv', label: 'c. After-tax salvage value at Year 3 ($)', unit: '$', expected: 7820, tolerance: 15, decimals: 0 },
-        { id: 'st2_npv', label: 'd. Project NPV at 11% WACC ($)', unit: '$', expected: 4244.52, tolerance: 25, decimals: 2 },
-      ],
-      hints: [
-        'CF_0 = -($65,000 equip+install + $2,000 ΔNOWC) = -$67,000. Do NOT subtract $10k salvage from the $65k MACRS basis!',
-        'EBITDA = 200k(0.30) - 30k = $30,000/yr → OCF_t = $30k(0.60) + 0.40(Depr_t) = $18,000 + 0.40(Depr_t). Remaining BV_3 = 65k × 7% = $4,550!',
-      ],
-      solutionSteps: [
-        {
-          label: 'a & b. Outlay & Annual MACRS Cash Flows',
-          detail: 'CF_0 = -$67,000. MACRS Depr = [$21,450; $29,250; $9,750]. OCF_t = $18,000 + 0.40(Depr_t) → CF_1 = $26,580, CF_2 = $29,700, OCF_3 = $21,900.',
-          formulaLatex: 'CF_0 = -\\$67,000, \\quad CF_1 = \\$26,580, \\quad CF_2 = \\$29,700',
+          label: 'Part A2 (ST-3): Kaiser Return on Assets (ROA %)',
+          detail: 'Current Assets = Current Ratio × Current Liabilities = 3.00 × $105.50M = $316.50M. Total Assets = Current Assets ($316.50M) + Fixed Assets ($283.50M) = $600.00M. Divide Net Income ($50.00M) by Total Assets.',
+          formulaLatex: '\\text{TA} = 3.00(105.50) + 283.50 = \\$600.0\\text{M} \\implies \\text{ROA} = \\frac{\\$50.00\\text{M}}{\\$600.0\\text{M}} = 8.33\\%',
+          result: '8.33%',
         },
         {
-          label: 'c & d. Terminal After-Tax Salvage, NOWC Recovery & NPV',
-          detail: 'Remaining BV_3 = 7% × $65,000 = $4,550. AT Salvage = $10,000 - 0.40($10,000 - $4,550) = $7,820. Add +$2,000 NOWC recovery → Total CF_3 = 21,900 + 7,820 + 2,000 = $31,720.',
-          formulaLatex: '\\text{NPV} = -67,000 + \\frac{26,580}{1.11} + \\frac{29,700}{1.11^2} + \\frac{31,720}{1.11^3} = \\$4,244.52 \\;\\;(\\approx \\$4,245)',
+          label: 'Part A3 (ST-3): Kaiser Long-Term Debt ($M)',
+          detail: 'Common Equity = Net Income / ROE = $50.00M / 0.12 = $416.67M. Total Assets ($600.00M) = Current Liabilities ($105.50M) + Long-Term Debt + Common Equity ($416.67M). Subtract CL and Equity from TA.',
+          formulaLatex: '\\text{LT Debt} = \\$600.00\\text{M} - \\$105.50\\text{M} - \\$416.67\\text{M} = \\$77.83\\text{M}',
+          result: '$77.83M',
+        },
+        {
+          label: 'Part B1 (4-22): Inventories Using 15e Convention (Sales / Inventories)',
+          detail: 'First find Sales = TAT × Total Assets = 1.5 × $300,000 = $450,000. Under Brigham & Houston 15e Chapter 4, Inventory Turnover = Sales / Inventories = 5×.',
+          formulaLatex: '\\text{Sales} = 1.5(\\$300,000) = \\$450,000 \\implies \\text{Inv} = \\frac{\\$450,000}{5} = \\$90,000',
+          result: '$90,000',
+        },
+        {
+          label: 'Part B2 (4-22): Residual Cash Balance ($)',
+          detail: 'Fixed Assets = Sales / FA Turnover = $450,000 / 3.0 = $150,000. Accounts Receivable = DSO × (Sales / 365) = 36.5 × ($450,000 / 365) = $45,000. Total Assets ($300,000) = Cash + AR ($45,000) + Inv ($90,000) + FA ($150,000).',
+          formulaLatex: '\\text{Cash} = \\$300,000 - \\$45,000 - \\$90,000 - \\$150,000 = \\$15,000',
+          result: '$15,000',
         },
       ],
     },
@@ -687,7 +782,7 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 15,
       prompt:
-        '3-2: Byron Books has NI = $13M, EBIT = $20.8M, and T = 35%. Find Interest expense ($M).\n3-3: Patterson Corp. has EBITDA = $7.5M, NI = $2.1M, Interest = $2.0M, and T = 30%. Find Depreciation & Amortization ($M).\n3-5: Harper Co. has Common Equity = $900M, stock price = $80/sh, and MVA = $50M. Find common shares outstanding (millions).\n3-6: Masterson has $34M combined paid-in capital + retained earnings and 2M shares trading at $28. Find Market Value Added ($).\n3-10: Electronics World grew Retained Earnings from $95.5M (2017) to $144.7M (2018) while paying $22.4M dividends. Find 2018 Net Income ($M).',
+        'Problem 3-2 (Income Statement): Byron Books Inc. recently reported $13 million of net income. Its EBIT was $20.8 million, and its tax rate was 35%. What was its interest expense?\n\nProblem 3-3 (Income Statement): Patterson Brothers recently reported an EBITDA of $7.5 million and net income of $2.1 million. It had $2.0 million of interest expense, and its corporate tax rate was 30%. What was its charge for depreciation and amortization?\n\nProblem 3-5 (MVA): Harper Industries has $900 million of common equity on its balance sheet, its stock price is $80 per share, and its market value added (MVA) is $50 million. How many common shares are currently outstanding?\n\nProblem 3-6 (MVA): Over the years, Masterson Corporation’s stockholders have provided $34,000,000 of capital when they purchased new issues of stock and allowed management to retain some of the firm’s earnings. The firm now has 2,000,000 shares of common stock outstanding, and the shares sell at a price of $28 per share. How much value has Masterson’s management added to stockholder wealth over the years, that is, what is Masterson’s MVA?\n\nProblem 3-10 (Statement of Stockholders’ Equity): Electronics World Inc. paid out $22.4 million in total common dividends and reported $144.7 million of retained earnings at year-end. The prior year’s retained earnings were $95.5 million. What was the net income? Assume that all dividends declared were actually paid.',
       parts: [
         { id: 'tcja_p4_a', label: '3-2: Byron interest expense ($M)', unit: '$M', expected: 0.80, tolerance: 0.02, decimals: 2 },
         { id: 'tcja_p4_b', label: '3-3: Patterson D&A expense ($M)', unit: '$M', expected: 2.50, tolerance: 0.02, decimals: 2 },
@@ -702,14 +797,34 @@ export const fcfTcjaData: ModuleSectionContent = {
       manualFormula: 'EBT = NI / (1−T); MVA = Shares×Price − Book Equity; ΔRE = NI − Div',
       solutionSteps: [
         {
-          label: '3-2 & 3-3: Top-Down / Bottom-Up Income Statement Solve',
-          detail: '3-2: EBT = 13/0.65 = $20.0M → Int = 20.8 − 20.0 = $0.80M. 3-3: EBT = 2.1/0.70 = $3.0M → EBIT = 3.0 + 2.0 = $5.0M → D&A = 7.5 − 5.0 = $2.50M.',
-          formulaLatex: '\\text{Int}_{3\\text{-}2} = \\$0.80\\text{M}, \\quad \\text{D\\&A}_{3\\text{-}3} = \\$2.50\\text{M}',
+          label: 'Part 3-2: Byron Books Interest Expense ($M)',
+          detail: 'Work upward from Net Income ($13M) at T = 35%: EBT = NI / (1 − T) = $13M / 0.65 = $20.0M. Since EBT = EBIT − Interest, Interest = $20.8M − $20.0M.',
+          formulaLatex: '\\text{EBT} = \\frac{\\$13.0\\text{M}}{1 - 0.35} = \\$20.0\\text{M} \\implies \\text{Int} = \\$20.8\\text{M} - \\$20.0\\text{M} = \\$0.80\\text{M}',
+          result: '$0.80M',
         },
         {
-          label: '3-5, 3-6 & 3-10: Equity Bridge & Retained Earnings',
-          detail: '3-5: MV Equity = 900 + 50 = $950M ÷ $80 = 11.875M sh. 3-6: (2M×28) − 34M = $22,000,000. 3-10: NI = (144.7 − 95.5) + 22.4 = $71.60M.',
-          formulaLatex: '\\text{Shares} = 11.875\\text{M}, \\quad \\text{MVA} = \\$22\\text{M}, \\quad \\text{NI} = \\$71.60\\text{M}',
+          label: 'Part 3-3: Patterson Brothers Depreciation & Amortization ($M)',
+          detail: 'Work upward from Net Income ($2.1M) at T = 30%: EBT = $2.1M / (1 − 0.30) = $3.0M. Add Interest ($2.0M) to get EBIT = $3.0M + $2.0M = $5.0M. Subtract EBIT from EBITDA ($7.5M).',
+          formulaLatex: '\\text{EBIT} = \\frac{\\$2.1\\text{M}}{0.70} + \\$2.0\\text{M} = \\$5.0\\text{M} \\implies \\text{D\\&A} = \\$7.5\\text{M} - \\$5.0\\text{M} = \\$2.50\\text{M}',
+          result: '$2.50M',
+        },
+        {
+          label: 'Part 3-5: Harper Common Shares Outstanding (M)',
+          detail: 'Market Value of Equity = Book Equity ($900M) + MVA ($50M) = $950M. Divide Market Cap ($950M) by share price ($80).',
+          formulaLatex: '\\text{Shares} = \\frac{\\$900\\text{M} + \\$50\\text{M}}{\\$80} = \\frac{\\$950\\text{M}}{\\$80} = 11.875\\text{M} \\approx 11.88\\text{M}',
+          result: '11.88 M sh',
+        },
+        {
+          label: 'Part 3-6: Masterson Market Value Added (MVA $)',
+          detail: 'Market Cap = 2,000,000 shares × $28/share = $56,000,000. Subtract total equity capital provided by shareholders ($34,000,000).',
+          formulaLatex: '\\text{MVA} = (2,000,000 \\times \\$28) - \\$34,000,000 = \\$56,000,000 - \\$34,000,000 = \\$22,000,000',
+          result: '$22,000,000',
+        },
+        {
+          label: 'Part 3-10: Electronics World Net Income ($M)',
+          detail: 'Apply Ending RE = Beginning RE + Net Income − Dividends → NI = (Ending RE − Beginning RE) + Dividends = ($144.7M − $95.5M) + $22.4M = $49.2M + $22.4M.',
+          formulaLatex: '\\text{NI} = (\\$144.7\\text{M} - \\$95.5\\text{M}) + \\$22.4\\text{M} = \\$71.60\\text{M}',
+          result: '$71.60M',
         },
       ],
     },
@@ -720,7 +835,7 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 14,
       prompt:
-        'Part A (3-15): Edmonds Industries forecasts operating costs (excl. D&A) at 55% of sales, D&A = $1.2M, Interest = $500k, and T = 40%. If both D&A and Interest increase by 6%, what level of Sales ($) produces Net Income = $2,100,000?\n\nPart B (3-16): Davidson Corp. reported 2018 Net Income = $372M, Common Dividends = $146M, Ending 2018 Retained Earnings = $1,600M, and Cash & equivalents = $15M on its balance sheet. What was Beginning 2017 Retained Earnings ($M), and how much total cash did Davidson hold at year-end ($M)?',
+        'Problem 3-15 (Income Statement): Edmonds Industries is forecasting Sales = $10,000,000, Operating costs excl. D&A = $5,500,000, EBITDA = $4,500,000, D&A = $1,200,000, EBIT = $3,300,000, Interest = $500,000, Taxes (40%) = $1,120,000, and Net income = $1,680,000. The CEO would like to see higher sales and a forecasted net income of $2,100,000. Assume that operating costs (excluding depreciation and amortization) are 55% of sales and that depreciation and amortization and interest expenses will increase by 6%. The tax rate, which is 40%, will remain the same. What level of sales would generate $2,100,000 in net income?\n\nProblem 3-16 (Financial Statements): Davidson Corporation’s Dec 31, 2018 balance sheet shows Cash and equivalents = $15M, Retained earnings = $1,600M, Common stock (100M shares) = $260M, and Total current liabilities = $620M; its 2018 Income Statement shows Net income = $372M and Common dividends paid = $146M (no common stock was issued during 2018). Find Beginning (2017) Retained Earnings ($M) and (c) at the present time, how large a check could be written without it bouncing ($M)?',
       parts: [
         { id: 'tcja_p5_a', label: '3-15: Required Sales ($) for $2.1M NI', unit: '$', expected: 11782222, tolerance: 500, decimals: 0 },
         { id: 'tcja_p5_b', label: '3-16a: Beginning 2017 Retained Earnings ($M)', unit: '$M', expected: 1374, tolerance: 1, decimals: 0 },
@@ -733,14 +848,22 @@ export const fcfTcjaData: ModuleSectionContent = {
       manualFormula: '0.45·Sales = EBT_target + D&A_new + Int_new; Beg RE = End RE − NI + Div',
       solutionSteps: [
         {
-          label: 'Part A (3-15): Target Sales Calculation',
-          detail: 'EBT = 2,100,000/0.60 = $3,500,000. Add D&A ($1,272,000) and Int ($530,000) → EBITDA = $5,302,000 = 0.45 × Sales → Sales = $11,782,222.',
-          formulaLatex: '\\text{Sales} = \\frac{\\$3,500,000 + \\$1,272,000 + \\$530,000}{0.45} = \\$11,782,222',
+          label: 'Part 3-15: Required Sales for $2,100,000 Net Income',
+          detail: '1) Target EBT = $2,100,000 / (1 − 0.40) = $3,500,000. 2) Escalate D&A and Interest by 6%: New D&A = $1,200,000(1.06) = $1,272,000; New Interest = $500,000(1.06) = $530,000. 3) Required EBITDA = EBT + D&A + Int = $3,500,000 + $1,272,000 + $530,000 = $5,302,000. 4) Since operating costs = 55% of Sales, EBITDA = 45% of Sales → divide $5,302,000 by 0.45.',
+          formulaLatex: '\\text{Sales} = \\frac{\\$3,500,000 + \\$1,272,000 + \\$530,000}{1 - 0.55} = \\frac{\\$5,302,000}{0.45} = \\$11,782,222',
+          result: '$11,782,222',
         },
         {
-          label: 'Part B (3-16): Davidson Retained Earnings & Cash Trap',
-          detail: 'Beg RE = 1,600 − (372 − 146) = $1,374M. Actual cash on hand = $15M (Retained Earnings is a historical accounting balance, not cash!).',
-          formulaLatex: 'RE_{2017} = \\$1,600 - \\$226 = \\$1,374\\text{M}',
+          label: 'Part 3-16a: Beginning 2017 Retained Earnings ($M)',
+          detail: 'Use Ending RE = Beginning RE + Net Income − Dividends → Beginning RE = $1,600M − ($372M − $146M) = $1,600M − $226M.',
+          formulaLatex: 'RE_{2017} = \\$1,600\\text{M} - (\\$372\\text{M} - \\$146\\text{M}) = \\$1,374\\text{M}',
+          result: '$1,374M',
+        },
+        {
+          label: 'Part 3-16c: Maximum Check That Can Be Written Without Bouncing ($M)',
+          detail: 'Checks clear against actual Cash & Equivalents ($15M), NOT Retained Earnings ($1,600M is an accumulated accounting equity balance already invested in assets).',
+          formulaLatex: '\\text{Cash Available} = \\$15\\text{M}',
+          result: '$15M',
         },
       ],
     },
@@ -751,28 +874,42 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 14,
       prompt:
-        '4-5: A stock has EPS = $2.40, BVPS = $21.84, and Market/Book ratio = 2.73x. Find its P/E ratio.\n4-6: A firm has Net Profit Margin = 3.0%, Equity Multiplier = 1.9, Sales = $150M, and Total Assets = $60M. Use DuPont to calculate ROE.\n4-7: Baker Co. has NI = $24,000, Interest = $5,000, T = 40%, Notes Payable = $27,000, Long-Term Debt = $75,000, and Common Equity = $250,000 (no excess cash). Compute Baker’s ROE and ROIC.',
+        'Problem 4-5 (Price/Earnings Ratio): A company has an EPS of $2.40, a book value per share of $21.84, and a market/book ratio of 2.7×. What is its P/E ratio?\n\nProblem 4-6 (DuPont and ROE): A firm has a profit margin of 3% and an equity multiplier of 1.9. Its sales are $150 million, and it has total assets of $60 million. What is its ROE?\n\nProblem 4-7 (ROE and ROIC): Baker Industries’s net income is $24,000, its interest expense is $5,000, and its tax rate is 40%. Its notes payable equals $27,000, long-term debt equals $75,000, and common equity equals $250,000. The firm finances with only debt and common equity, so it has no preferred stock. What are the firm’s ROE and ROIC?',
       parts: [
-        { id: 'tcja_p6_a', label: '4-5: Price/Earnings (P/E) ratio', unit: 'x', expected: 24.84, tolerance: 0.05, decimals: 2 },
+        { id: 'tcja_p6_a', label: '4-5: Price/Earnings (P/E) ratio', unit: 'x', expected: 24.57, tolerance: 0.05, decimals: 2 },
         { id: 'tcja_p6_b', label: '4-6: DuPont ROE (%)', unit: '%', expected: 14.25, tolerance: 0.05, decimals: 2 },
         { id: 'tcja_p6_c', label: '4-7: Baker ROE (%)', unit: '%', expected: 9.60, tolerance: 0.05, decimals: 2 },
         { id: 'tcja_p6_d', label: '4-7: Baker ROIC (%)', unit: '%', expected: 7.67, tolerance: 0.05, decimals: 2 },
       ],
       hints: [
-        '4-5: Stock Price P_0 = (M/B) × BVPS = 2.73 × $21.84 = $59.6232 → divide by EPS = $2.40.',
+        '4-5: Stock Price P_0 = (M/B) × BVPS = 2.7 × $21.84 = $58.968 → divide by EPS = $2.40.',
         '4-7: EBIT = NI/(1−T) + Int = 24,000/0.60 + 5,000 = $45,000 → NOPAT = 45,000(0.60) = $27,000. Invested Capital = 27k + 75k + 250k = $352,000.',
       ],
       manualFormula: 'ROE = PM × (Sales/Assets) × EM; ROIC = EBIT(1−T) / (Debt + Equity)',
       solutionSteps: [
         {
-          label: '4-5 & 4-6: Market Multiples & DuPont Identity',
-          detail: '4-5: P_0 = 2.73(21.84) = $59.6232 → P/E = 59.6232/2.40 = 24.84x. 4-6: TATO = 150/60 = 2.5 → ROE = 3.0% × 2.5 × 1.9 = 14.25%.',
-          formulaLatex: '\\text{P/E} = 24.84\\times, \\quad \\text{ROE} = 14.25\\%',
+          label: 'Part 4-5: Price-to-Earnings (P/E) Ratio',
+          detail: 'Find share price P_0 = (Market/Book) × BVPS = 2.7 × $21.84 = $58.968. Divide P_0 by EPS ($2.40).',
+          formulaLatex: '\\text{P/E} = \\frac{2.7 \\times \\$21.84}{\\$2.40} = \\frac{\\$58.968}{\\$2.40} = 24.57\\times',
+          result: '24.57x',
         },
         {
-          label: '4-7: ROE vs. Unlevered ROIC',
-          detail: 'ROE = 24k/250k = 9.60%. EBIT = 40k + 5k = $45k → NOPAT = $27k ÷ ($27k+$75k+$250k = $352k) = 7.67%.',
-          formulaLatex: '\\text{ROIC} = \\frac{\\$27,000}{\\$352,000} = 7.67\\%',
+          label: 'Part 4-6: DuPont Return on Equity (ROE %)',
+          detail: 'Compute Total Assets Turnover (TAT) = Sales / Total Assets = $150M / $60M = 2.50×. Multiply Profit Margin (3%) × TAT (2.50) × Equity Multiplier (1.90).',
+          formulaLatex: '\\text{ROE} = 3.0\\% \\times \\frac{150}{60} \\times 1.9 = 3.0\\% \\times 2.50 \\times 1.90 = 14.25\\%',
+          result: '14.25%',
+        },
+        {
+          label: 'Part 4-7 (a): Baker Industries ROE (%)',
+          detail: 'Divide Net Income ($24,000) by Common Equity ($250,000).',
+          formulaLatex: '\\text{ROE} = \\frac{\\$24,000}{\\$250,000} = 9.60\\%',
+          result: '9.60%',
+        },
+        {
+          label: 'Part 4-7 (b): Baker Industries ROIC (%)',
+          detail: '1) Work up to EBIT: EBT = $24,000 / (1 − 0.40) = $40,000 → EBIT = $40,000 + $5,000 = $45,000 → NOPAT = $45,000(0.60) = $27,000. 2) Total Invested Capital = Notes Payable ($27,000) + Long-Term Debt ($75,000) + Common Equity ($250,000) = $352,000. Divide NOPAT by Total Invested Capital.',
+          formulaLatex: '\\text{ROIC} = \\frac{\\$27,000}{\\$27,000 + \\$75,000 + \\$250,000} = \\frac{\\$27,000}{\\$352,000} = 7.67\\%',
+          result: '7.67%',
         },
       ],
     },
@@ -783,7 +920,16 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        '4-9: Broward has NI = $615k, ROA = 10%, Interest = $202,950, Accounts Payable = $950k, T = 30%, and remaining capital funded 40% Debt / 60% Equity. Find Broward’s BEP, ROE, and ROIC.\n4-10: Book Equity = $6.5B, P/E = 9, 180M shares, M/B = 2.0, Debt = $7B, Cash = $250M, EBITDA = $2.0B. Find Stock Price P_0 and EV/EBITDA.\n4-15: Lloyd Inc. has Sales = $200k, NI = $15k, Cash = $10k, AR = $50k, Inv = $150k (CA = $210k), CL = $50k, Common Equity = $200k. Inventory is cut until Current Ratio hits 2.5x, and freed cash repurchases equity at book value. Find the increase in ROE (% pts) and the new Quick Ratio.',
+        'Problem 4-9 (BEP, ROE, and ROIC): Broward Manufacturing recently reported Net income = $615,000, ROA = 10%, Interest expense = $202,950, and Accounts payable and accruals = $950,000. Broward’s tax rate is 30%, it finances with only debt and common equity (no preferred stock), 40% of total invested capital is debt, and 60% is common equity. Calculate its BEP (%) and ROE (%).\n\nProblem 4-10 (M/B, Share Price, and EV/EBITDA): Stockholders’ equity = $6.5 billion, P/E = 9, common shares outstanding = 180 million, M/B = 2.0, market value of total debt = $7 billion, cash and equivalents = $250 million, and EBITDA = $2 billion. What is the stock price per share and EV/EBITDA?\n\nProblem 4-15 (ROE and Quick Ratio): Lloyd Inc. has sales of $200,000, net income of $15,000, and the balance sheet below. The new owner thinks inventories are excessive and can be lowered until the current ratio equals 2.5× without affecting sales or net income. If inventories are sold and not replaced, and the funds generated are used to reduce common equity (repurchased at book value), by how much will ROE increase (% pts) and what will the new quick ratio be?',
+      givenTable: {
+        headers: ['Assets', 'Amount', 'Liabilities & Equity', 'Amount'],
+        rows: [
+          ['Cash', '$10,000', 'Accounts payable', '$30,000'],
+          ['Receivables', '$50,000', 'Notes payable to bank', '$20,000'],
+          ['Inventories', '$150,000', 'Long-term debt', '$50,000'],
+          ['Net fixed assets', '$90,000', 'Common equity', '$200,000'],
+        ],
+      },
       parts: [
         { id: 'tcja_p7_a', label: '4-9: Broward BEP (%)', unit: '%', expected: 17.59, tolerance: 0.08, decimals: 2 },
         { id: 'tcja_p7_b', label: '4-9: Broward ROE (%)', unit: '%', expected: 19.71, tolerance: 0.08, decimals: 2 },
@@ -800,148 +946,79 @@ export const fcfTcjaData: ModuleSectionContent = {
       manualFormula: 'EV = MV_Eq + Debt − Cash; New Equity = Old Equity − ΔInv',
       solutionSteps: [
         {
-          label: '4-9 & 4-10: Capital Ratios & Enterprise Value',
-          detail: '4-9: EBIT = 615k/0.7 + 202.95k = $1,081.52k → BEP = 1,081.52/6,150 = 17.59%; ROE = 615k/3,120k = 19.71%. 4-10: P_0 = $13B/180M = $72.22; EV/EBITDA = $19.75B/$2B = 9.875x ≈ 9.88x.',
-          formulaLatex: '\\text{BEP} = 17.59\\%, \\quad P_0 = \\$72.22, \\quad \\text{EV/EBITDA} = 9.88\\times',
+          label: 'Part 4-9a: Broward Basic Earning Power (BEP %)',
+          detail: 'Total Assets = Net Income / ROA = $615,000 / 0.10 = $6,150,000. Find EBIT: EBT = $615,000 / (1 − 0.30) = $878,571.43 → EBIT = $878,571.43 + $202,950 = $1,081,521.43. Divide EBIT by Total Assets.',
+          formulaLatex: '\\text{BEP} = \\frac{\\$1,081,521.43}{\\$6,150,000} = 17.59\\%',
+          result: '17.59%',
         },
         {
-          label: '4-15: Lloyd Inventory Cut & Stock Buyback',
-          detail: 'Old ROE = 15/200 = 7.50%. Target CA = 2.5(50) = $125k (Inv drops $85k to $65k). New Eq = 200−85 = $115k → New ROE = 15/115 = 13.04% (+5.54% pts). Quick = (10+50)/50 = 1.20x.',
-          formulaLatex: '\\Delta \\text{ROE} = 13.04\\% - 7.50\\% = +5.54\\%\\text{ pts}, \\quad \\text{Quick} = 1.20\\times',
+          label: 'Part 4-9b: Broward Return on Equity (ROE %)',
+          detail: 'Total Invested Capital = Total Assets ($6,150,000) − Spontaneous AP & Accruals ($950,000) = $5,200,000. Common Equity is 60% of Invested Capital = 0.60 × $5,200,000 = $3,120,000. Divide NI ($615,000) by Equity.',
+          formulaLatex: '\\text{ROE} = \\frac{\\$615,000}{0.60(\\$6,150,000 - \\$950,000)} = \\frac{\\$615,000}{\\$3,120,000} = 19.71\\%',
+          result: '19.71%',
+        },
+        {
+          label: 'Part 4-10a: Intrinsic/Market Share Price (P_0)',
+          detail: 'Market Cap = M/B × Book Equity = 2.0 × $6.5B = $13.0B. Divide $13,000M by 180M common shares.',
+          formulaLatex: 'P_0 = \\frac{2.0 \\times \\$6,500\\text{M}}{180\\text{M}} = \\frac{\\$13,000\\text{M}}{180\\text{M}} = \\$72.22',
+          result: '$72.22',
+        },
+        {
+          label: 'Part 4-10b: EV / EBITDA Multiple',
+          detail: 'Enterprise Value (EV) = Market Cap ($13.0B) + Total Debt ($7.0B) − Cash ($0.25B) = $19.75B. Divide EV by EBITDA ($2.0B).',
+          formulaLatex: '\\text{EV/EBITDA} = \\frac{\\$13.0\\text{B} + \\$7.0\\text{B} - \\$0.25\\text{B}}{\\$2.0\\text{B}} = \\frac{\\$19.75\\text{B}}{\\$2.0\\text{B}} = 9.875\\times \\approx 9.88\\times',
+          result: '9.88x',
+        },
+        {
+          label: 'Part 4-15a: Lloyd Change in ROE (% pts) After Inventory Cut & Buyback',
+          detail: 'Old ROE = $15,000 / $200,000 = 7.50%. Current Liabilities = AP ($30k) + Notes ($20k) = $50,000. Target Current Assets for 2.5× Current Ratio = 2.5 × $50,000 = $125,000 (down from $210,000 → cash freed by cutting Inventory = $85,000). Use $85,000 to repurchase equity: New Equity = $200,000 − $85,000 = $115,000 → New ROE = $15,000 / $115,000 = 13.04%. Difference = 13.04% − 7.50%.',
+          formulaLatex: '\\Delta\\text{ROE} = 13.04\\% - 7.50\\% = +5.54\\%\\text{ pts}',
+          result: '+5.54% pts',
+        },
+        {
+          label: 'Part 4-15b: Lloyd New Quick Ratio',
+          detail: 'Inventory dropped by $85,000 (from $150,000 to $65,000), while Cash ($10k), AR ($50k), and CL ($50k) are unchanged. Quick Ratio = (Cash + AR) / CL = ($10,000 + $50,000) / $50,000.',
+          formulaLatex: '\\text{Quick Ratio} = \\frac{\\$10,000 + \\$50,000}{\\$50,000} = 1.20\\times',
+          result: '1.20x',
         },
       ],
     },
     {
       id: 'tcja_p8',
-      title: 'Project Initial Investment Outlay (Ch. 12) & Working Capital (Ch. 3)',
-      sourceRef: 'Brigham & Houston 15e, Problems 12-1 & 3-1',
+      title: 'Problem 3-1 · Dallas & Associates Balance Sheet Debt & NOWC',
+      sourceRef: 'Brigham & Houston 15e, Ch. 3 · Problem 3-1',
       difficulty: 'Core',
-      marks: 14,
+      marks: 9,
       prompt:
-        'Part A (12-1): Tannen Industries buys equipment for $18.0M, invests an extra $2.0M in NOWC, expensed $20k in R&D last year, and will occupy an owned building that could otherwise be sold for $1.0M after taxes & commissions (T = 40%). What is the project’s total incremental Year-0 cash outlay ($M)?\n\nPart B (3-1): Dallas & Associates has Total Assets = $2.5M, Net Fixed Assets = $2.0M, zero excess cash, Notes Payable = $150k, Long-Term Debt = $750k, Common Equity = $1.5M, and no preferred stock. Find Total Debt, Accounts Payable + Accruals, and Net Operating Working Capital (NOWC).',
+        'Problem 3-1 (Balance Sheet): The assets of Dallas & Associates consist entirely of current assets and net plant and equipment, and the firm has no excess cash. The firm has total assets of $2.5 million and net plant and equipment equals $2 million. It has notes payable of $150,000, long-term debt of $750,000, and total common equity of $1.5 million. The firm does have accounts payable and accruals on its balance sheet, and no preferred stock. Find (a) total debt ($), (e) accounts payable and accruals ($), and (g) net operating working capital ($).',
       parts: [
-        { id: 'tcja_p8_a', label: '12-1: Total initial project outlay ($M)', unit: '$M', expected: 21.00, tolerance: 0.05, decimals: 2 },
-        { id: 'tcja_p8_b', label: '3-1: Dallas Total Debt ($)', unit: '$', expected: 900000, tolerance: 500, decimals: 0 },
-        { id: 'tcja_p8_c', label: '3-1: Accounts Payable + Accruals ($)', unit: '$', expected: 100000, tolerance: 500, decimals: 0 },
-        { id: 'tcja_p8_d', label: '3-1: Net Operating Working Capital ($)', unit: '$', expected: 400000, tolerance: 500, decimals: 0 },
+        { id: 'tcja_p8_b', label: '3-1a: Dallas Total Debt ($)', unit: '$', expected: 900000, tolerance: 500, decimals: 0 },
+        { id: 'tcja_p8_c', label: '3-1e: Accounts Payable + Accruals ($)', unit: '$', expected: 100000, tolerance: 500, decimals: 0 },
+        { id: 'tcja_p8_d', label: '3-1g: Net Operating Working Capital ($)', unit: '$', expected: 400000, tolerance: 500, decimals: 0 },
       ],
       hints: [
-        '12-1: Sunk R&D ($20k) is EXCLUDED, but the $1.0M after-tax building opportunity cost MUST be included: $18M + $2M + $1M.',
-        '3-1: Current Assets = $2.5M − $2.0M = $500k. Total Debt = Notes Payable + LT Debt. Remaining liabilities (AP + Accruals) = $2.5M − $900k − $1.5M.',
+        'Current Assets = $2.5M − $2.0M = $500k. Total Debt = Notes Payable + LT Debt.',
+        'Remaining liabilities (AP + Accruals) = $2.5M − $900k − $1.5M.',
       ],
-      manualFormula: 'CF_0 = Equip + ΔNOWC + OppCost (ignore sunk costs); NOWC = OpCA − (AP + Accruals)',
+      manualFormula: 'Total Debt = Notes + LT Debt; NOWC = OpCA − (AP + Accruals)',
       solutionSteps: [
         {
-          label: 'Part A (12-1): Relevant Initial Outlay Rules',
-          detail: 'Equip ($18M) + ΔNOWC ($2M) + After-tax building opportunity cost ($1M) = $21.00M. Last year’s $20k R&D is a sunk cost and ignored.',
-          formulaLatex: '\\text{Outlay}_0 = \\$18\\text{M} + \\$2\\text{M} + \\$1\\text{M} = \\$21.00\\text{M}',
+          label: 'Part 3-1a: Dallas Total Debt ($)',
+          detail: 'Total Debt sums interest-bearing short-term Notes Payable ($150,000) and Long-Term Debt ($750,000).',
+          formulaLatex: '\\text{Total Debt} = \\$150,000 + \\$750,000 = \\$900,000',
+          result: '$900,000',
         },
         {
-          label: 'Part B (3-1): Balance Sheet Debt & NOWC',
-          detail: 'Total Debt = 150k + 750k = $900,000. AP + Accruals = 2.5M − 0.9M − 1.5M = $100,000. NOWC = OpCA ($500k) − OpCL ($100k) = $400,000.',
-          formulaLatex: '\\text{NOWC} = \\$500\\text{k} - \\$100\\text{k} = \\$400,000',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p9',
-      title: 'Allied Food Products Lemon Juice Integrated Case (Base vs. 5% Inflation)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Integrated Case 12-23(a–h)',
-      difficulty: 'Challenge',
-      marks: 20,
-      prompt:
-        'Allied Food Products evaluates a 4-year lemon juice project (numbers in $ thousands):\n• Equipment = $200k + $40k shipping/install ($240k 3-yr MACRS basis: 33%, 45%, 15%, 7%).\n• Inventory rises $25k and AP rises $5k at t = 0 (recovered at t = 4). Year-4 Salvage = $25k.\n• Base case (no inflation): 100k units @ $2.00 ($200k revenue), cash costs = 60% of sales, T = 40%, WACC = 10%.\n• Inflation case (Table IC 12.2): Revenues & costs inflate 5%/yr (e.g., Year-1 sales = $210k, Year-4 = $243.1k), yielding Project FCFs [$82.1k, $96.1k, $70.0k, $100.1k].\nCompute (a) Initial outlay magnitude |CF_0| ($k), (b) Base Year-2 operating CF ($k), (c) Base NPV @ 10% ($k), (d) Base IRR (%), (e) 5%-Inflation NPV ($k), and (f) 5%-Inflation MIRR (%).',
-      parts: [
-        { id: 'tcja_p9_a', label: '12-23a: Total Year-0 outlay |CF_0| ($k)', unit: '$', expected: 260.0, tolerance: 0.5, decimals: 1 },
-        { id: 'tcja_p9_b', label: '12-23a: Base Year-2 operating CF ($k)', unit: '$', expected: 91.2, tolerance: 0.3, decimals: 1 },
-        { id: 'tcja_p9_c', label: '12-23c: Base-case NPV @ 10% ($k)', unit: '$', expected: -4.03, tolerance: 0.25, decimals: 2 },
-        { id: 'tcja_p9_d', label: '12-23c: Base-case IRR (%)', unit: '%', expected: 9.28, tolerance: 0.15, decimals: 2 },
-        { id: 'tcja_p9_e', label: '12-23h: 5%-Inflation NPV ($k)', unit: '$', expected: 15.02, tolerance: 0.3, decimals: 2 },
-        { id: 'tcja_p9_f', label: '12-23h: 5%-Inflation MIRR (%)', unit: '%', expected: 11.56, tolerance: 0.15, decimals: 2 },
-      ],
-      hints: [
-        'Base case: MACRS Depr = [79.2, 108.0, 36.0, 16.8] ($k) → Base EBITDA = $80k → OCF_t = 80(0.6) + 0.4(Depr_t) = [79.68, 91.20, 62.40, 54.72]. At t=4 add ATSV (25×0.6 = $15k) + NOWC ($20k) = $89.72k!',
-        'Notice why Base NPV is negative (-$4.03k) while Inflation NPV is positive (+$15.02k): nominal WACC 10% ALREADY builds in 5% inflation, so uninflated revenues created a mismatch trap!',
-      ],
-      manualFormula: 'OCF_t = EBITDA(1−T) + T·Depr_t; Match nominal WACC with nominal (inflated) CFs!',
-      solutionSteps: [
-        {
-          label: 'a–d. Base Case (Unadjusted Revenues vs. Nominal 10% WACC)',
-          detail: 'CF_0 = −$260k. Base CFs = [−260, 79.68, 91.20, 62.40, 89.72] → NPV = −$4.03k, IRR = 9.28% (wrongly rejects!).',
-          formulaLatex: '\\text{Base NPV} = -\\$4.03\\text{k}, \\quad \\text{IRR} = 9.28\\%',
+          label: 'Part 3-1e: Accounts Payable + Accruals ($)',
+          detail: 'Total Liabilities & Equity equals Total Assets ($2,500,000). Subtract Total Debt ($900,000) and Common Equity ($1,500,000) to get spontaneous AP + Accruals.',
+          formulaLatex: '\\text{AP + Accruals} = \\$2,500,000 - \\$900,000 - \\$1,500,000 = \\$100,000',
+          result: '$100,000',
         },
         {
-          label: 'e–f. Table IC 12.2 Consistent Inflation Model (5%/yr)',
-          detail: 'Inflating sales & cash costs 5%/yr gives FCFs [82.1, 96.1, 70.0, 100.1] → NPV = +$15.02k ($15.0k), IRR = 12.60%, MIRR = 11.56% (11.6% — ACCEPT!).',
-          formulaLatex: '\\text{Inflated NPV} = +\\$15.02\\text{k}, \\quad \\text{MIRR} = 11.56\\%',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p10',
-      title: 'Replacement Capital Budgeting: Straight-Line Old vs. MACRS New',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problems 12-20 & 12-10 (App. B Verified)',
-      difficulty: 'Challenge',
-      marks: 20,
-      prompt:
-        'Part A (12-20 Darlington Equipment): Old machine bought 5 yrs ago for $85k (10-yr SL, $8,500/yr depr, current BV = $42,500) can be sold TODAY for $55,000 (or for $15,000 at Year 5 if kept). New machine costs $170,000, cuts cash costs $40,000/yr for 5 yrs, has $0 Year-5 salvage, and uses 3-yr MACRS [33%, 45%, 15%, 7%]. T = 40%, WACC = 9%. Compute (1) Year-0 net outlay magnitude |CF_0| ($), (2) incremental Year-1 CF ($), (3) incremental Year-5 CF ($), and (4) Replacement NPV ($).\nPart B (12-10 Dauten Toy): Old machine (BV = $2,100, sells today $2,500, Yr-6 SV $500, SL $350/yr) is replaced by $8,000 5-yr MACRS machine [20%, 32%, 19%, 12%, 11%, 6%] (Yr-6 SV $800, ΔSales +$1,000/yr, cost savings +$1,500/yr, ΔNOWC = $1,500, T = 40%, WACC = 11%). Find (1) Year-0 outlay magnitude |CF_0| ($) and (2) Replacement NPV ($).',
-      parts: [
-        { id: 'tcja_p10_a', label: '12-20a: Darlington Year-0 outlay |CF_0| ($)', unit: '$', expected: 120000, tolerance: 50, decimals: 0 },
-        { id: 'tcja_p10_b', label: '12-20b: Darlington incremental Year-1 CF ($)', unit: '$', expected: 43040, tolerance: 50, decimals: 0 },
-        { id: 'tcja_p10_c', label: '12-20b: Darlington incremental Year-5 CF ($)', unit: '$', expected: 11600, tolerance: 50, decimals: 0 },
-        { id: 'tcja_p10_d', label: '12-20c: Darlington Replacement NPV ($)', unit: '$', expected: 11868.37, tolerance: 35, decimals: 2 },
-        { id: 'tcja_p10_e', label: '12-10: Dauten Year-0 outlay |CF_0| ($)', unit: '$', expected: 7160, tolerance: 15, decimals: 0 },
-        { id: 'tcja_p10_f', label: '12-10: Dauten Replacement NPV @ 11% ($)', unit: '$', expected: 1908.47, tolerance: 15, decimals: 2 },
-      ],
-      hints: [
-        '12-20 Year 0: −170,000 + 55,000 − 0.40(55,000 − 42,500) = −$120,000! Year 1..5: ΔDepr = New_MACRS − $8,500; Year 5 ALSO loses old machine’s after-tax salvage −$15,000(0.6) = −$9,000!',
-        '12-10 Year 0: −8,000 − 1,500(NOWC) + 2,500 − 0.40(2,500 − 2,100) = −$7,160.',
-      ],
-      manualFormula: 'ΔCF_t = ΔSavings(1−T) + T(Depr_new − Depr_old); Subtract forgone old AT salvage at end!',
-      solutionSteps: [
-        {
-          label: 'Part A (12-20): Darlington Replacement Schedule',
-          detail: 'CF_0 = −$120,000. ΔDepr = [47,600; 68,000; 17,000; 3,400; −8,500]. OCF = $24,000 + 0.40(ΔDepr) = [43,040; 51,200; 30,800; 25,360; 20,600]. Less old Yr-5 AT salvage ($9,000) → CF_5 = $11,600. NPV(9%) = $11,868.37 (App. B exact!).',
-          formulaLatex: 'CF_{1..5} = [43,040,\\, 51,200,\\, 30,800,\\, 25,360,\\, 11,600] \\implies \\text{NPV} = \\$11,868.37',
-        },
-        {
-          label: 'Part B (12-10): Dauten Toy Replacement',
-          detail: 'CF_0 = −$7,160. ΔEBITDA = +$2,500/yr; incremental CFs = [2,000; 2,384; 1,968; 1,744; 1,712; 3,232] → NPV(11%) = $1,908.47 (App. B exact!).',
-          formulaLatex: '\\text{NPV}_{12\\text{-}10} = \\$1,908.47',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p11',
-      title: 'Scenario NPV Risk Analysis (12-19) & Tax-Loss Replacement (12-21 Bigbee)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problems 12-19 & 12-21',
-      difficulty: 'Challenge',
-      marks: 20,
-      prompt:
-        'Part A (12-19 Holmes Manufacturing): A $250k machine (3-yr MACRS: 33%, 45%, 15%, 7%) saves $90k/yr pre-tax over a 5-yr operating life, needs $25k NOWC, sells at t = 5 for $23k, T = 40%, WACC = 10%. Scenarios: Worst (p=0.35: $72k sav, $18k SV, $30k NOWC), Base (p=0.35: $90k, $23k, $25k), Best (p=0.30: $108k, $28k, $20k). Compute (1) Base NPV ($), (2) Base IRR (%), (3) Scenario Expected NPV ($), and (4) Scenario SD σ_NPV ($).\nPart B (12-21 Bigbee Bottling): Old machine (BV = $600k, sells TODAY at a loss for $265k, $0 Yr-5 SV, SL $120k/yr) is replaced by $1,175k 5-yr MACRS machine [20%, 32%, 19%, 12%, 11%, 6%] (Yr-5 SV $145k, savings $255k/yr, T = 35%, WACC = 12%). Find (1) Year-0 net outlay |CF_0| ($) and (2) Replacement NPV ($).',
-      parts: [
-        { id: 'tcja_p11_a', label: '12-19a: Holmes Base-case NPV @ 10% ($)', unit: '$', expected: 37035.13, tolerance: 50, decimals: 2 },
-        { id: 'tcja_p11_b', label: '12-19a: Holmes Base-case IRR (%)', unit: '%', expected: 15.30, tolerance: 0.15, decimals: 2 },
-        { id: 'tcja_p11_c', label: '12-19c: Holmes Expected NPV E[NPV] ($)', unit: '$', expected: 34800.20, tolerance: 75, decimals: 2 },
-        { id: 'tcja_p11_d', label: '12-19c: Holmes Scenario SD σ_NPV ($)', unit: '$', expected: 35967.84, tolerance: 100, decimals: 2 },
-        { id: 'tcja_p11_e', label: '12-21a: Bigbee Year-0 outlay |CF_0| ($)', unit: '$', expected: 792750, tolerance: 100, decimals: 0 },
-        { id: 'tcja_p11_f', label: '12-21d: Bigbee Replacement NPV @ 12% ($)', unit: '$', expected: 11819.03, tolerance: 75, decimals: 2 },
-      ],
-      hints: [
-        '12-19c: Worst NPV = −$7,663.52, Base = +$37,035.13, Best = +$81,733.79 → weight by [0.35, 0.35, 0.30]!',
-        '12-21a: Selling old machine at $265k below $600k BV creates a $335k tax loss → tax refund +0.35($335k) = +$117,250! CF_0 = −1,175,000 + 265,000 + 117,250 = −$792,750!',
-      ],
-      manualFormula: 'Tax Shield on Loss = T(BV − Sale); E[NPV] = Σ P_i NPV_i',
-      solutionSteps: [
-        {
-          label: 'Part A (12-19): Base MACRS & Multi-Variable Scenario Risk',
-          detail: 'Base CFs = [−275k, 87k, 99k, 69k, 61k, 92.8k] → NPV = $37,035.13, IRR = 15.30%. Scenarios: Worst −$7,663.52 (0.35), Base $37,035.13 (0.35), Best $81,733.79 (0.30) → E[NPV] = $34,800.20, σ = $35,967.84.',
-          formulaLatex: 'E[\\text{NPV}] = \\$34,800.20, \\qquad \\sigma_{\\text{NPV}} = \\$35,967.84',
-        },
-        {
-          label: 'Part B (12-21): Tax-Loss Credit & Replacement NPV',
-          detail: 'CF_0 = −$792,750. Incremental OCFs = [206,000; 255,350; 201,887.5; 173,100; 169,037.5] + Yr-5 AT SV ($118,925) → Total CF_5 = $287,912.50. NPV(12%) = $11,819.03.',
-          formulaLatex: 'CF_0 = -\\$792,750 \\implies \\text{NPV}_{12\\%} = \\$11,819.03',
+          label: 'Part 3-1g: Net Operating Working Capital (NOWC $)',
+          detail: 'Operating Current Assets = Total Assets ($2,500,000) − Net Plant ($2,000,000) = $500,000 (all cash is operating). Subtract spontaneous AP + Accruals ($100,000), excluding Notes Payable.',
+          formulaLatex: '\\text{NOWC} = \\$500,000 - \\$100,000 = \\$400,000',
+          result: '$400,000',
         },
       ],
     },
@@ -952,7 +1029,21 @@ export const fcfTcjaData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Part A (3-19 Laiho Industries, $ thousands): 2017/2018 balance sheets: Cash [89,725 → 102,850], AR [85,527 → 103,365], Inv [34,982 → 38,444], Net FA [42,436 → 67,165]; AP [23,109 → 30,761], Accruals [22,656 → 30,477], Notes [14,217 → 16,717], LT Debt [63,914 → 76,264], Common Equity [128,774 → 157,605] (no excess cash, 10M shares @ $22). 2018 Sales = $455,150k, EBITDA = 15% of Sales, Depr = 11% of 2018 Net FA, Interest = $8,575k, T = 40%, WACC = 10.5%. Compute (1) 2018 Net Income ($k), (2) 2018 FCF ($k), (3) 2018 EVA ($k), and (4) 2018 MVA ($k).\nPart B (4-24 DuPont): Net sales = $795M, NI = $27M, EBIT = $49.5M, Total Assets = $450M, Equity = $315M, Notes = $29M, LT Debt = $50M, T = 40%. Compute (1) DuPont ROE (%) and (2) ROIC (%).',
+        'Problem 3-19 (Comprehensive): Laiho Industries’s 2017 and 2018 balance sheets (in $ thousands) are shown in the table below. Sales for 2018 were $455,150,000, EBITDA was 15% of sales, D&A was 11% of 2018 net fixed assets, interest was $8,575,000, corporate tax rate = 40%, after-tax cost of capital = 10.5%, stock price = $22/share, 10 million shares outstanding, and assume no excess cash. Find 2018 (a) Net Income ($k), (c) Free Cash Flow ($k), (e) EVA ($k), and (f) MVA ($k).\n\nProblem 4-24 (DuPont Analysis): From the firm’s Dec 31, 2018 statements ($M): Net sales = $795.0M, Net income = $27.0M, EBIT = $49.5M, Total assets = $450.0M, Total stockholders’ equity = $315.0M, Notes payable = $29.0M, Long-term debt = $50.0M, and T = 40%. Compute (b) DuPont ROE (%) and (a) Return on Invested Capital (ROIC %).',
+      givenTable: {
+        headers: ['Account', '2018 ($k)', '2017 ($k)'],
+        rows: [
+          ['Cash', '$102,850', '$89,725'],
+          ['Accounts receivable', '$103,365', '$85,527'],
+          ['Inventories', '$38,444', '$34,982'],
+          ['Net fixed assets', '$67,165', '$42,436'],
+          ['Accounts payable', '$30,761', '$23,109'],
+          ['Accruals', '$30,477', '$22,656'],
+          ['Notes payable', '$16,717', '$14,217'],
+          ['Long-term debt', '$76,264', '$63,914'],
+          ['Total common equity', '$157,605', '$128,774'],
+        ],
+      },
       parts: [
         { id: 'tcja_p12_a', label: '3-19a: Laiho 2018 Net Income ($k)', unit: '$', expected: 31385.61, tolerance: 50, decimals: 2 },
         { id: 'tcja_p12_b', label: '3-19c: Laiho 2018 Free Cash Flow ($k)', unit: '$', expected: -7150.39, tolerance: 50, decimals: 2 },
@@ -968,14 +1059,40 @@ export const fcfTcjaData: ModuleSectionContent = {
       manualFormula: 'FCF = EBIT(1−T) − ΔNOWC − ΔNFA; ROIC = EBIT(1−T)/(Notes + LTD + Equity)',
       solutionSteps: [
         {
-          label: 'Part A (3-19): Laiho Income, FCF, EVA & MVA',
-          detail: 'NI = (60,884.35 − 8,575)(0.6) = $31,385.61k. NOPAT = $36,530.61k − (18,952 + 24,729) = −$7,150.39k FCF. EVA = 36,530.61 − 250,586(0.105) = $10,219.08k. MVA = $220,000k − $157,605k = $62,395k.',
-          formulaLatex: '\\text{FCF} = -\\$7,150.39\\text{k}, \\quad \\text{EVA} = \\$10,219.08\\text{k}, \\quad \\text{MVA} = \\$62,395\\text{k}',
+          label: 'Part 3-19a: Laiho 2018 Net Income ($k)',
+          detail: 'EBITDA = 15% × $455,150k = $68,272.50k. D&A = 11% × $67,165k = $7,388.15k → EBIT = $68,272.50k − $7,388.15k = $60,884.35k. Subtract Interest ($8,575k) → EBT = $52,309.35k. Multiply by (1 − 0.40) = 0.60.',
+          formulaLatex: '\\text{NI} = (\\$60,884.35\\text{k} - \\$8,575\\text{k})(0.60) = \\$52,309.35\\text{k}(0.60) = \\$31,385.61\\text{k}',
+          result: '$31,385.61k',
         },
         {
-          label: 'Part B (4-24): DuPont ROE vs. ROIC',
-          detail: 'PM = 27/795 = 3.40%, TATO = 795/450 = 1.77x, EM = 450/315 = 1.4286x → ROE = 8.57% (text rounded 8.6%). ROIC = 49.5(0.6)/(29+50+315) = 29.7/394 = 7.54% (App. B exact!).',
-          formulaLatex: '\\text{ROE} = 8.57\\%, \\qquad \\text{ROIC} = 7.54\\%',
+          label: 'Part 3-19c: Laiho 2018 Free Cash Flow ($k)',
+          detail: 'NOPAT = EBIT(1 − T) = $60,884.35k(0.60) = $36,530.61k. With no excess cash, NOWC_17 = (89,725+85,527+34,982) − (23,109+22,656) = $164,469k; NOWC_18 = (102,850+103,365+38,444) − (30,761+30,477) = $183,421k → ΔNOWC = +$18,952k. ΔNFA = $67,165k − $42,436k = +$24,729k. Subtract ΔNOWC + ΔNFA ($43,681k) from NOPAT.',
+          formulaLatex: '\\text{FCF} = \\$36,530.61\\text{k} - (\\$18,952\\text{k} + \\$24,729\\text{k}) = -\\$7,150.39\\text{k}',
+          result: '-$7,150.39k',
+        },
+        {
+          label: 'Part 3-19e: Laiho 2018 Economic Value Added (EVA $k)',
+          detail: 'Total Invested Capital = Notes ($16,717k) + LT Debt ($76,264k) + Equity ($157,605k) = $250,586k. Capital charge = $250,586k × 10.5% = $26,311.53k. Subtract from NOPAT ($36,530.61k).',
+          formulaLatex: '\\text{EVA} = \\$36,530.61\\text{k} - \\$250,586\\text{k}(0.105) = \\$36,530.61\\text{k} - \\$26,311.53\\text{k} = \\$10,219.08\\text{k}',
+          result: '$10,219.08k',
+        },
+        {
+          label: 'Part 3-19f: Laiho 2018 Market Value Added (MVA $k)',
+          detail: 'Market Value of Equity = 10,000k shares × $22 = $220,000k. Subtract 2018 Book Equity ($157,605k).',
+          formulaLatex: '\\text{MVA} = \\$220,000\\text{k} - \\$157,605\\text{k} = \\$62,395\\text{k}',
+          result: '$62,395k',
+        },
+        {
+          label: 'Part 4-24b: DuPont Return on Equity (ROE %)',
+          detail: 'Profit Margin = $27.0M / $795.0M = 3.3962%; TAT = $795.0M / $450.0M = 1.7667×; EM = $450.0M / $315.0M = 1.4286×. Multiply PM × TAT × EM (= 27.0 / 315.0).',
+          formulaLatex: '\\text{ROE} = 3.3962\\% \\times 1.7667 \\times 1.4286 = \\frac{\\$27.0\\text{M}}{\\$315.0\\text{M}} = 8.57\\%',
+          result: '8.57%',
+        },
+        {
+          label: 'Part 4-24a: Return on Invested Capital (ROIC %)',
+          detail: 'Compute NOPAT = EBIT(1 − T) = $49.5M(0.60) = $29.7M. Total Invested Capital = Notes ($29.0M) + LT Debt ($50.0M) + Equity ($315.0M) = $394.0M. Divide NOPAT by Total Invested Capital.',
+          formulaLatex: '\\text{ROIC} = \\frac{\\$49.5\\text{M}(0.60)}{\\$29.0\\text{M} + \\$50.0\\text{M} + \\$315.0\\text{M}} = \\frac{\\$29.7\\text{M}}{\\$394.0\\text{M}} = 7.54\\%',
+          result: '7.54%',
         },
       ],
     },

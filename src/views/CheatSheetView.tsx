@@ -1,4 +1,5 @@
-import { BookOpen, BookOpenCheck, Link2, Table2 } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Link2, Printer, Table2 } from 'lucide-react';
+import { GlossaryText } from '../components/GlossaryText';
 import { MathBlock } from '../components/MathBlock';
 import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import {
@@ -10,11 +11,12 @@ import { getModuleAccent } from '../data/themeAccents';
 
 const CHEAT_MODULE_IDS = [
   'tvm',
+  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
+  'corporate-valuation',
   'capital-budgeting',
-  'fcf-tcja',
 ] as const;
 
 interface CheatSheetViewProps {
@@ -23,20 +25,29 @@ interface CheatSheetViewProps {
 
 export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
   return (
-    <div className="w-full min-w-0 space-y-8 pb-16">
-      <div className="rounded-xl border border-teal-200/80 dark:border-teal-500/25 border-t-4 border-t-teal-500 bg-white dark:bg-[#111520] p-5 sm:p-7 space-y-2.5">
-        <div className="flex items-center gap-2 text-teal-700 dark:text-teal-400 text-xs font-mono font-semibold uppercase tracking-wider">
-          <BookOpen className="w-4 h-4" />
-          Complete Appendix C Equations &amp; Manual Formula Playbook
+    <div className="max-w-5xl mx-auto min-w-0 space-y-8 pb-16">
+      <div className="rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] p-6 sm:p-7 flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-2.5 max-w-3xl">
+          <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-semibold uppercase tracking-wider">
+            <BookOpen className="w-4 h-4" />
+            Appendix C Equations &amp; Manual Formula Guide
+          </div>
+          <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+            Formula Sheet &amp; Manual Solving Guide
+          </h2>
+          <p className="text-[15.5px] text-[#44403C] dark:text-[#B4BAC8] leading-[1.75]">
+            Complete equations from <strong className="text-[#1C1917] dark:text-[#EAEDF3]">Brigham &amp; Houston 15e</strong> Appendix C with manual paper-solving methods.
+          </p>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-100">
-          Last-Night Manual Formula Sheet &amp; Solving Tricks
-        </h2>
-        <p className="text-base text-slate-600 dark:text-zinc-300 max-w-4xl leading-[1.75]">
-          Taken from <strong className="text-slate-900 dark:text-zinc-100">Brigham &amp; Houston 15e</strong> Appendix C: review every verified equation plus how to solve rates, periods, bond YTMs, and IRRs completely by hand without any financial calculator. Click{' '}
-          <strong className="text-emerald-700 dark:text-emerald-300">Open in Formula Lab</strong>{' '}
-          on any chapter card to open its full Formula Lab chapter page!
-        </p>
+
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FBF9F5] hover:bg-[#EFECE4] dark:bg-[#13161E] dark:hover:bg-[#1F2430] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-semibold text-[#1C1917] dark:text-[#EAEDF3] cursor-pointer shrink-0"
+        >
+          <Printer className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <span>Print / Save PDF</span>
+        </button>
       </div>
 
       {/* Interrelated Formula Twins — Easy Memory Map (e.g. +N ↔ -N) */}
@@ -109,7 +120,7 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
                     {row.manualMethod}
                   </td>
                   <td className="px-4 py-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">
-                    {row.trapToWatch}
+                    <GlossaryText text={row.trapToWatch} />
                   </td>
                 </tr>
               ))}

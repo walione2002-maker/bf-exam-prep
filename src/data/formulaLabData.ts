@@ -1,4 +1,4 @@
-export type FormulaLabPageNumber = 1 | 2 | 3 | 4 | 5;
+export type FormulaLabPageNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export interface FormulaItem {
   id: string;
@@ -16,7 +16,14 @@ export interface FormulaGroup {
 
 export interface FormulaLabChapterPage {
   pageNumber: FormulaLabPageNumber;
-  moduleId: 'tvm' | 'risk-return' | 'stocks-valuation' | 'cost-of-capital' | 'capital-budgeting';
+  moduleId:
+    | 'tvm'
+    | 'fcf-tcja'
+    | 'risk-return'
+    | 'stocks-valuation'
+    | 'cost-of-capital'
+    | 'corporate-valuation'
+    | 'capital-budgeting';
   shortTab: string;
   chapterTitle: string;
   chapterBadge: string;
@@ -189,10 +196,88 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
   },
   {
     pageNumber: 2,
+    moduleId: 'fcf-tcja',
+    shortTab: '2. Tax, NOWC & Ratios',
+    chapterTitle: 'Module 2: Corporate Tax, NOWC, FCF & Financial Ratios',
+    chapterBadge: 'Roadmap Step 2 · Brigham & Houston 15e Ch 3–4',
+    summary:
+      'Brigham & Houston 15e Chapters 3–4 Foundations: Progressive tax brackets (Tables 3.6 & 3.8), 70% dividend exclusion, 2-yr/20-yr NOLs, Net Operating Working Capital (excluding Notes Payable & Excess Cash), NOPAT, FCF, ROIC, EVA/MVA, 15e Sales/Inventories turnover, DuPont ROE & EV/EBITDA.',
+    groups: [
+      {
+        groupTitle: 'A. Corporate Taxes, Dividend Exclusion & NOL Rules (Ch 3)',
+        items: [
+          {
+            id: 'fl-tcja-tax',
+            title: 'Progressive Tax Brackets, 70% Dividend Exclusion & NOL Rule',
+            tag: '15e Sec. 3-5 / Tables 3.6 & 3.8',
+            latex:
+              '\\begin{gathered} \\text{Tax} = \\text{Base Tax} + T_{\\text{marg}}(\\text{Income} - \\text{Bracket Floor}), \\qquad T_{\\text{avg}} = \\frac{\\text{Total Tax}}{\\text{Taxable Income}} \\\\[6pt] \\text{AT Div}_{\\text{corp}} = \\text{Div}(1 - 0.30T) \\quad (\\text{12\\% eff @ } T=40\\%), \\qquad \\text{NOL} = \\text{2-Yr Back / 20-Yr Fwd} \\end{gathered}',
+            variables: [
+              { symbol: 'T_marg', meaning: 'Marginal tax rate on next dollar (~40% combined Fed+State in Allied); used in WACC r_d(1−T)' },
+              { symbol: '0.30T', meaning: '70% of intercorporate dividends excluded (<20% stake) → only 30% taxed' },
+            ],
+            examRule:
+              'Use MARGINAL tax rate T for WACC and capital budgeting decisions; interest paid is 100% deductible while dividends paid give zero tax shield.',
+          },
+        ],
+      },
+      {
+        groupTitle: 'B. NOWC, Free Cash Flow (FCF), ROIC, EVA & MVA (Ch 3)',
+        items: [
+          {
+            id: 'fl-tcja-nowc-fcf',
+            title: 'NOWC, NOPAT & Free Cash Flow (Eq. 3.1–3.3)',
+            tag: '15e Eq. 3.1–3.3',
+            latex:
+              '\\begin{gathered} \\text{NOWC} = \\text{Operating CA} - (\\text{AP} + \\text{Accruals}) \\\\[6pt] \\text{FCF} = \\text{EBIT}(1 - T) - (\\Delta\\text{NOWC} + \\Delta\\text{NFA}) = [\\text{EBIT}(1 - T) + \\text{Depr}] - [\\text{CapEx} + \\Delta\\text{NOWC}] \\end{gathered}',
+            variables: [
+              { symbol: 'AP + Accruals', meaning: 'Spontaneous non-interest liabilities (exclude Notes Payable!)' },
+              { symbol: 'Excess Cash', meaning: 'Exclude Cash if marked "excess" (Arlington); include if operating (Powell Panther)' },
+            ],
+            examRule:
+              'Never subtract Notes Payable in NOWC (and never put AP/Accruals inside WACC!). In FCF, Gross CapEx = ΔNFA + Depr so Depreciation cancels cleanly.',
+          },
+          {
+            id: 'fl-tcja-roic-eva',
+            title: 'ROIC, Economic Value Added (EVA) & Market Value Added (MVA)',
+            tag: '15e Eq. 3.4–3.6',
+            latex:
+              '\\text{ROIC} = \\frac{\\text{EBIT}(1 - T)}{\\text{Total Invested Capital}}, \\quad \\text{EVA} = (\\text{ROIC} - \\text{WACC})\\times\\text{Capital}, \\quad \\text{MVA} = (\\text{Sh}\\times P_0) - \\text{Book Eq}',
+            variables: [
+              { symbol: 'Total Capital', meaning: 'Notes Payable + Long-Term Debt + Preferred + Common Equity (matches NOWC + NFA)' },
+              { symbol: 'WACC', meaning: 'Given directly as a % in Ch 3 problems; derived from components in Step 5' },
+            ],
+            examRule:
+              'EVA = NOPAT − (Total Capital × WACC). Positive accounting Net Income can still yield negative EVA if ROIC < WACC.',
+          },
+        ],
+      },
+      {
+        groupTitle: 'C. Chapter 4 Ratios, DuPont Identity & Enterprise Value',
+        items: [
+          {
+            id: 'fl-tcja-dupont',
+            title: '15e Inventory Turnover, DuPont ROE & EV/EBITDA',
+            tag: '15e Ch 4 / Eq. 4.1',
+            latex:
+              '\\begin{gathered} \\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inventories}}, \\qquad \\text{ROE} = \\frac{\\text{NI}}{\\text{Sales}} \\times \\frac{\\text{Sales}}{\\text{TA}} \\times \\frac{\\text{TA}}{\\text{Equity}} = \\text{ROA} \\times \\text{EM} \\\\[6pt] \\text{EV} = \\text{MV Equity} + \\text{Notes Payable} + \\text{LT Debt} - \\text{Cash} \\end{gathered}',
+            variables: [
+              { symbol: 'Inv TO', meaning: '15e explicitly uses Sales / Inventories (NOT COGS / Inventories!)' },
+              { symbol: 'EV/EBITDA', meaning: 'Used in Step 6 Corporate Valuation (TripleJ) to recover equity value' },
+            ],
+            examRule:
+              'Always include Notes Payable inside Total Debt when computing EV, and divide Sales (not COGS) by Inventories in Ch 4 problems.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    pageNumber: 3,
     moduleId: 'risk-return',
-    shortTab: '2. Risk & CAPM',
-    chapterTitle: 'Chapter 8: Risk & Rates of Return',
-    chapterBadge: 'Whiteboard Ch 8 · Brigham & Houston 15e Ch 8 (+ Ch 2-7)',
+    shortTab: '3. Risk & CAPM',
+    chapterTitle: 'Module 3: Risk & Rates of Return (CAPM)',
+    chapterBadge: 'Roadmap Step 3 · Brigham & Houston 15e Ch 8 (+ Ch 2-7)',
     summary:
       'Brigham & Houston 15e Chapter 8 Appendix C equations: discrete state probability distributions, historical sample SD (N − 1), Coefficient of Variation, Sharpe Ratio, Portfolio Return & Diversification, Beta & Portfolio Beta, CAPM / SML Shifts, EMH (Ch 2-7) & Fama-French Critique (Sec 8-5).',
     groups: [
@@ -307,13 +392,13 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
     ],
   },
   {
-    pageNumber: 3,
+    pageNumber: 4,
     moduleId: 'stocks-valuation',
-    shortTab: '3. Stocks & FCF',
-    chapterTitle: 'Chapter 9: Stocks & Their Valuation',
-    chapterBadge: 'Whiteboard Ch 9 · Brigham & Houston 15e Ch 9',
+    shortTab: '4. Stocks (DDM & Pref)',
+    chapterTitle: 'Module 4: Equity Valuation — Dividends & Preferred Stock',
+    chapterBadge: 'Roadmap Step 4 · Brigham & Houston 15e Ch 9 (DDM & Pref)',
     summary:
-      'Brigham & Houston 15e Chapter 9 Appendix C equations: DDM, Gordon Constant Growth (Eq. 9.2), Dividend + Capital Gains Yield (Eq. 9.3), Retention Growth (Eq. 9.4), Zero-Growth, Nonconstant Horizon P_N (Eq. 9.6), Corporate Valuation Model V_op (Eq. 9.7–9.9), EV/EBITDA, EVA, and Preferred Stock (Eq. 9.10).',
+      'Brigham & Houston 15e Chapter 9 Equity-Level Equations (No WACC required!): General DDM, Gordon Constant Growth (Eq. 9.2), Dividend + Capital Gains Yield (Eq. 9.3), Retention Growth (Eq. 9.4), Nonconstant Horizon P_N (Eq. 9.6), and Perpetual Preferred Stock (Eq. 9.10). Directly unlocks r_p and DCF r_s for Module 5 WACC!',
     groups: [
       {
         groupTitle: 'A. Dividend Discount Models (Constant, Zero-Growth & Yields)',
@@ -327,11 +412,11 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
             variables: [
               { symbol: 'D_0', meaning: 'Most recent dividend JUST paid (multiply by 1 + g to get D_1!)' },
               { symbol: 'D_1', meaning: 'Expected dividend at end of Year 1 (use directly!)' },
-              { symbol: 'r_s', meaning: 'Minimum acceptable (required) rate of return from CAPM' },
+              { symbol: 'r_s', meaning: 'Required rate of return from CAPM (Module 3)' },
               { symbol: 'g', meaning: 'Constant expected annual growth rate (must satisfy g < r_s)' },
             ],
             examRule:
-              'Audit D_0 ("just paid") vs. D_1 ("expected next year") immediately. Notice Gordon P_0 = D_1/(r_s − g) IS literally Ch 5 Growing Perpetuity PMT_1/(I − g)—and solving the same equation for r_s gives Ch 10 DCF Equity Cost!',
+              'Audit D_0 ("just paid") vs. D_1 ("expected next year") immediately. Solving the same equation for r_s gives Module 5 DCF Equity Cost!',
           },
           {
             id: 'fl-stk-yields',
@@ -376,62 +461,18 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
               { symbol: 'V_p, r_p', meaning: 'Value and required return of preferred stock (15e uses subscript p)' },
             ],
             examRule:
-              'Preferred Stock V_p = D_p / r_p is simply Gordon Growth with g = 0 (and identical to Ch 5 Perpetuity!). For quarterly preferred (Prob 9-9): Nominal = 4D_q/V_p and EAR = (1 + D_q/V_p)^4 − 1.',
-          },
-        ],
-      },
-      {
-        groupTitle: 'C. Corporate Valuation Model (FCF), EV/EBITDA & EVA Equity',
-        items: [
-          {
-            id: 'fl-stk-fcf-vop',
-            title: 'Market Value of Operations (V_op) & Horizon Value',
-            tag: '15e Sec. 9-7 / App. C',
-            latex:
-              '\\begin{gathered} V_{\\text{Company\'s Operations}} = \\sum_{t=1}^N \\frac{FCF_t}{(1 + \\text{WACC})^t} + \\frac{HV_N}{(1 + \\text{WACC})^N} \\\\[6pt] HV_N = \\frac{FCF_{N+1}}{\\text{WACC} - g_{FCF}} = \\frac{FCF_N(1 + g_{FCF})}{\\text{WACC} - g_{FCF}} \\end{gathered}',
-            variables: [
-              { symbol: 'FCF_t', meaning: 'Free cash flow available to all investors (= [EBIT(1−T)+Depr] − [CapEx+ΔNOWC])' },
-              { symbol: 'WACC', meaning: 'Weighted average cost of capital (discount FCFs at WACC, NEVER r_s!)' },
-            ],
-            examRule:
-              'Horizon Value HV_N sits AT date N alongside FCF_N. Works smoothly even for zero-dividend high-growth firms!',
-          },
-          {
-            id: 'fl-stk-equity-bridge',
-            title: 'Total Firm Value to Intrinsic Stock Price Bridge',
-            tag: '15e Sec. 9-7 / App. C',
-            latex:
-              '\\begin{gathered} \\text{Market Value of Company} = V_{\\text{Operations}} + \\text{Non-Operating Assets} \\\\[6pt] \\hat{P}_0 = \\frac{\\text{Market Value of Company} - \\text{Debt} - \\text{Preferred Stock}}{\\text{Shares Outstanding}} \\end{gathered}',
-            variables: [
-              { symbol: 'Non-Op Assets', meaning: 'Cash / marketable securities / short-term investments above operating needs' },
-              { symbol: 'Debt + Pref', meaning: 'Market value of all debt & preferred claims subtracted before dividing by shares' },
-            ],
-            examRule:
-              'Never divide V_op directly by shares when Non-Operating Assets, Debt, or Preferred exist! Add Non-Op Assets and subtract Debt & Preferred first.',
-          },
-          {
-            id: 'fl-stk-drivers',
-            title: 'Alternative Multiples: P/E, EV/EBITDA & EVA Equity Value',
-            tag: '15e Sec. 9-8 & Ch 4',
-            latex:
-              '\\begin{gathered} \\text{EV} = \\text{MV Equity} + \\text{MV Debt} - \\text{Cash} \\qquad P_0 \\approx (\\text{Peer P/E}) \\times EPS \\\\[6pt] \\text{MV Equity} = \\text{Book Value of Equity} + \\text{PV(Future EVAs)} \\end{gathered}',
-            variables: [
-              { symbol: 'EV/EBITDA', meaning: 'Firm-wide multiple used to value firms or divisions (see Allied & TripleJ Sec. 9-8)' },
-              { symbol: 'EVA Link', meaning: 'Equivalently, Value = Book Capital + PV of all future EVAs (= Equity(ROE − r_s))' },
-            ],
-            examRule:
-              'To extract stock price from Enterprise Value (App. C): MV Equity = EV − MV Debt + Cash & Equivalents, then divide by Shares!',
+              'Preferred Stock V_p = D_p / r_p is simply Gordon Growth with g = 0 (and identical to Step 1 Perpetuity!). For quarterly preferred (Prob 9-9): Nominal = 4D_q/V_p and EAR = (1 + D_q/V_p)^4 − 1.',
           },
         ],
       },
     ],
   },
   {
-    pageNumber: 4,
+    pageNumber: 5,
     moduleId: 'cost-of-capital',
-    shortTab: '4. WACC',
-    chapterTitle: 'Chapter 10: The Cost of Capital (WACC)',
-    chapterBadge: 'Whiteboard Ch 10 · Brigham & Houston 15e Ch 10',
+    shortTab: '5. WACC',
+    chapterTitle: 'Module 5: The Cost of Capital (WACC)',
+    chapterBadge: 'Roadmap Step 5 · Brigham & Houston 15e Ch 10',
     summary:
       'Brigham & Houston 15e Chapter 10 Appendix C equations: Target weights (w_d, w_p, w_c excluding AP & accruals), marginal after-tax cost of debt r_d(1 − T) with manual YTM, preferred stock r_p = D_p/P_p, 3 methods for retained earnings r_s, new external equity r_e with flotation F, RE Breakpoint, and Divisional Risk Adjustment.',
     groups: [
@@ -534,13 +575,68 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
     ],
   },
   {
-    pageNumber: 5,
-    moduleId: 'capital-budgeting',
-    shortTab: '5. Cap Budgeting',
-    chapterTitle: 'Chapter 11: The Basics of Capital Budgeting',
-    chapterBadge: 'Whiteboard Ch 11 · Brigham & Houston 15e Ch 11 (+ Sec. 12-7)',
+    pageNumber: 6,
+    moduleId: 'corporate-valuation',
+    shortTab: '6. Corporate FCF & EV',
+    chapterTitle: 'Module 6: Corporate (FCF) Valuation & Enterprise Multiples',
+    chapterBadge: 'Roadmap Step 6 · Brigham & Houston 15e Ch 9 Sec. 9-7',
     summary:
-      'Brigham & Houston 15e Chapter 11 Appendix C equations covering all 5 core evaluation metrics (NPV, IRR with manual interpolation, MIRR, Regular Payback, Discounted Payback), Multiple IRRs (Project M), NPV profiles & Crossover Rate (Projects S & L = 11.975%), plus Ch 12 Sec. 12-7 Unequal-Life Replacement Chain & EAA.',
+      'Placed right AFTER Cost of Capital (Module 5) so WACC is already mastered! Combines Free Cash Flow (Module 2) with WACC (Module 5) to value operations (V_op), execute the Entity-to-Equity Bridge, and apply EV/EBITDA multiples.',
+    groups: [
+      {
+        groupTitle: 'A. Corporate Valuation Model (FCF at WACC) & Entity Bridge',
+        items: [
+          {
+            id: 'fl-stk-fcf-vop',
+            title: 'Market Value of Operations (V_op) & Horizon Value',
+            tag: '15e Sec. 9-7 / App. C',
+            latex:
+              '\\begin{gathered} V_{\\text{Company\'s Operations}} = \\sum_{t=1}^N \\frac{FCF_t}{(1 + \\text{WACC})^t} + \\frac{HV_N}{(1 + \\text{WACC})^N} \\\\[6pt] HV_N = \\frac{FCF_{N+1}}{\\text{WACC} - g_{FCF}} = \\frac{FCF_N(1 + g_{FCF})}{\\text{WACC} - g_{FCF}} \\end{gathered}',
+            variables: [
+              { symbol: 'FCF_t', meaning: 'Free cash flow from Module 2 (= [EBIT(1−T)+Depr] − [CapEx+ΔNOWC])' },
+              { symbol: 'WACC', meaning: 'Weighted average cost of capital from Module 5 (NEVER discount FCF at r_s!)' },
+            ],
+            examRule:
+              'Horizon Value HV_N sits AT date N alongside FCF_N. Works smoothly even for zero-dividend high-growth firms!',
+          },
+          {
+            id: 'fl-stk-equity-bridge',
+            title: 'Total Firm Value to Intrinsic Stock Price Bridge',
+            tag: '15e Sec. 9-7 / App. C',
+            latex:
+              '\\begin{gathered} \\text{Market Value of Company} = V_{\\text{Operations}} + \\text{Non-Operating Assets} \\\\[6pt] \\hat{P}_0 = \\frac{\\text{Market Value of Company} - \\text{Debt} - \\text{Preferred Stock}}{\\text{Shares Outstanding}} \\end{gathered}',
+            variables: [
+              { symbol: 'Non-Op Assets', meaning: 'Cash / marketable securities / short-term investments above operating needs' },
+              { symbol: 'Debt + Pref', meaning: 'Market value of all debt & preferred claims subtracted before dividing by shares' },
+            ],
+            examRule:
+              'Never divide V_op directly by shares when Non-Operating Assets, Debt, or Preferred exist! Add Non-Op Assets and subtract Debt & Preferred first.',
+          },
+          {
+            id: 'fl-stk-drivers',
+            title: 'Alternative Multiples: P/E, EV/EBITDA & EVA Equity Value',
+            tag: '15e Sec. 9-7 & Ch 4',
+            latex:
+              '\\begin{gathered} \\text{EV} = \\text{MV Equity} + \\text{MV Debt} - \\text{Cash} \\qquad P_0 \\approx (\\text{Peer P/E}) \\times EPS \\\\[6pt] \\text{MV Equity} = \\text{Book Value of Equity} + \\text{PV(Future EVAs)} \\end{gathered}',
+            variables: [
+              { symbol: 'EV/EBITDA', meaning: 'Firm-wide multiple used to value firms or divisions (TripleJ Sec. 9-7)' },
+              { symbol: 'EVA Link', meaning: 'Value = Book Capital + PV of all future EVAs' },
+            ],
+            examRule:
+              'To extract stock price from Enterprise Value (App. C): MV Equity = EV − MV Debt + Cash & Equivalents, then divide by Shares!',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    pageNumber: 7,
+    moduleId: 'capital-budgeting',
+    shortTab: '7. Cap Budgeting & MACRS',
+    chapterTitle: 'Module 7: Capital Budgeting, EAA & MACRS Project Cash Flows',
+    chapterBadge: 'Roadmap Step 7 · Brigham & Houston 15e Ch 11, 12-7 & App. 12A',
+    summary:
+      'Brigham & Houston 15e Chapter 11 & 12 equations: all 5 core evaluation metrics (NPV, IRR with manual interpolation, MIRR, Regular Payback, Discounted Payback), Multiple IRRs, Crossover Rate, Sec. 12-7 Replacement Chain & EAA, plus App. 12A MACRS depreciation & Replacement Cash Flows.',
     groups: [
       {
         groupTitle: 'A. Primary Wealth Criterion: Net Present Value (NPV)',
@@ -634,6 +730,24 @@ export const FORMULA_LAB_CHAPTERS: FormulaLabChapterPage[] = [
             ],
             examRule:
               'Never memorize a separate EAA formula: just divide NPV by PVIFA(r, N) (exact Ch 5 Loan PMT!). If replacement cost inflates (Prob 12-15), use explicit Replacement Chain.',
+          },
+        ],
+      },
+      {
+        groupTitle: 'D. Project Cash Flows, App. 12A MACRS & Replacement Analysis (Ch 12)',
+        items: [
+          {
+            id: 'fl-cb-macrs',
+            title: 'Initial Outlay, Operating CF (Tax Shield) & MACRS Salvage Tax',
+            tag: '15e Ch 12 & App. 12A',
+            latex:
+              '\\begin{gathered} \\text{Basis} = \\text{Cost} + \\text{Install} \\quad (\\text{3-Yr: } 33\\%,45\\%,15\\%,7\\% \\;\\;|\\;\\; \\text{5-Yr: } 20\\%,32\\%,19\\%,12\\%,11\\%,6\\%) \\\\[6pt] \\text{OCF}_t = \\text{EBITDA}(1 - T) + T(\\text{Depr}_t), \\qquad \\text{AT Salv} = SV - T(SV - BV_{\\text{rem}}) \\end{gathered}',
+            variables: [
+              { symbol: 'Sunk vs Opp', meaning: 'Ignore sunk past R&D; include building after-tax opportunity cost & ΔNOWC' },
+              { symbol: 'BV_rem', meaning: 'Undepreciated MACRS basis at disposal (e.g. 7% after Yr 3 of 3-yr MACRS)' },
+            ],
+            examRule:
+              'NEVER subtract expected salvage value from the MACRS depreciable basis! Recover ΔNOWC in the final year, and in replacement problems subtract the forgone old after-tax salvage.',
           },
         ],
       },

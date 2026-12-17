@@ -100,10 +100,10 @@ export const tvmData: ModuleSectionContent = {
         'Quick Rule-of-72 sanity check on exams: Doubling Years ≈ 72 / I(%). At 4% annual interest (Problem 5-4), Rule of 72 estimates 72 / 4 = 18 years; the exact logarithmic formula gives ln(2) / ln(1.04) = 17.67 years.',
       ],
       walkthrough: {
-        title: 'Future Value & Finding Required Retirement Rate (Prob 5-1 & 5-3)',
+        title: 'Future Value & Finding the Required Interest Rate (Prob 5-1 & 5-3)',
         sourceRef: 'Brigham & Houston 15e · Problems 5-1 & 5-3',
         scenario:
-          'Part (a): You deposit $2,000 in a bank paying 6% annually for 5 years. Part (b): Your parents retire in 19 years with $350,000 saved today and need $800,000 at retirement without adding more money. Find both.',
+          '5-1 FUTURE VALUE: If you deposit $2,000 in a bank account that pays 6% interest annually, how much will be in your account after 5 years?\n5-3 FINDING THE REQUIRED INTEREST RATE: Your parents will retire in 19 years. They currently have $350,000 saved, and they think they will need $800,000 at retirement. What annual interest rate must they earn to reach their goal, assuming they don’t save any additional funds?',
         steps: [
           {
             label: 'Step 1 (Prob 5-1): Compound $2,000 forward 5 years at 6%',
@@ -146,7 +146,7 @@ export const tvmData: ModuleSectionContent = {
           difficulty: 'Core',
           marks: 6,
           prompt:
-            'Part A (5-2): What is the present value ($) of a security paying $29,000 in 20 years if equal-risk securities pay 5% annually?\nPart B (5-4): How many years will it take money deposited today at 4% annual interest to double?',
+            '5-2 PRESENT VALUE: What is the present value of a security that will pay $29,000 in 20 years if securities of equal risk pay 5% annually?\n\n5-4 TIME FOR A LUMP SUM TO DOUBLE: If you deposit money today in an account that pays 4% annual interest, how long will it take to double your money?',
           parts: [
             { id: 'pv20', label: 'A. Present value of $29,000 in 20 yrs @ 5% ($)', unit: '$', expected: 10929.80, tolerance: 1.0, decimals: 2 },
             { id: 'n2', label: 'B. Years to double at 4% annual rate (yrs)', unit: 'yrs', expected: 17.67, tolerance: 0.05, decimals: 2 },
@@ -194,9 +194,9 @@ export const tvmData: ModuleSectionContent = {
         'Similarly, when solving for a BEGINNING-of-period deposit PMT to reach an FV goal, solve Ordinary PMT = Goal / FVIFA first, then DIVIDE by (1 + I) because each earlier deposit earns one extra period of interest.',
       ],
       walkthrough: {
-        title: 'Ordinary vs. Annuity Due Future Value (Prob 5-6)',
+        title: 'Future Value: Annuity Versus Annuity Due (Prob 5-6)',
         sourceRef: 'Brigham & Houston 15e · Problem 5-6 (App. B Verified)',
-        scenario: 'What is the future value of a 5%, 5-year ordinary annuity that pays $800 each year? What if it were an annuity due (payments at the start of each year)?',
+        scenario: '5-6 FUTURE VALUE: ANNUITY VERSUS ANNUITY DUE: What’s the future value of a 5%, 5-year ordinary annuity that pays $800 each year? If this was an annuity due, what would its future value be?',
         steps: [
           {
             label: 'Step 1: Compute 5-Year Ordinary Annuity FV at 5%',
@@ -239,7 +239,7 @@ export const tvmData: ModuleSectionContent = {
           difficulty: 'Core',
           marks: 7,
           prompt:
-            'Part A (5-14a & d): Compute the future value of $500 per year for 8 years at 14% as (a1) an ordinary annuity ($) and (a2) an annuity due ($).\nPart B (5-31): Starting next year (t = 1), you need $5,000/yr for 4 years at 6%. Compute (b1) the lump sum your uncle must deposit today ($), and (b2) the balance remaining immediately after the first Year-1 withdrawal ($).',
+            '5-14 FUTURE VALUE OF AN ANNUITY: Find the future values of these ordinary annuities. Compounding occurs once a year.\na. $500 per year for 8 years at 14%\nd. Rework part a assuming it is an annuity due.\n\n5-31 REQUIRED LUMP SUM PAYMENT: Starting next year, you will need $5,000 annually for 4 years to complete your education. (One year from today you will withdraw the first $5,000.) Your uncle deposits an amount today in a bank paying 6% annual interest, which will provide the needed $5,000 payments.\na. How large must the deposit be?\nb. How much will be in the account immediately after you make the first withdrawal?',
           parts: [
             { id: 'fvord', label: 'A1. Ordinary annuity FV ($)', unit: '$', expected: 6616.38, tolerance: 1.0, decimals: 2 },
             { id: 'fvdue', label: 'A2. Annuity due FV ($)', unit: '$', expected: 7542.67, tolerance: 1.0, decimals: 2 },
@@ -252,14 +252,28 @@ export const tvmData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A (5-14): Ordinary vs. Due 8-Year FV at 14%',
-              detail: '500 × [(1.14^8 - 1)/0.14] = $6,616.38. Multiply by 1.14 → $7,542.67 (Appendix B exact match).',
-              formulaLatex: 'FVA_{\\text{ord}} = \\$6,616.38, \\quad FVA_{\\text{due}} = \\$7,542.67',
+              label: 'Part A1 (5-14a): Ordinary Annuity Future Value (8 yrs @ 14%)',
+              detail: 'Compute the 8-year ordinary annuity factor at 14%: FVIFA(14%, 8) = [(1.14)^8 − 1] / 0.14 = (2.852586 − 1) / 0.14 = 13.23276. Multiply by $500.',
+              formulaLatex: 'FVA_{\\text{ord}} = \\$500\\left[\\frac{(1.14)^8 - 1}{0.14}\\right] = \\$500(13.23276) = \\$6,616.38',
+              result: '$6,616.38',
             },
             {
-              label: 'Part B (5-31): Deposit Today & Balance After Yr 1',
-              detail: 'PV_0 = 5,000 × 3.4651056 = $17,325.53. After Yr-1 6% growth & $5,000 payout: $17,325.53(1.06) - $5,000 = $13,365.06.',
-              formulaLatex: 'PV_0 = \\$17,325.53, \\quad \\text{Bal}_1 = \\$13,365.06',
+              label: 'Part A2 (5-14d): Annuity Due Future Value (8 yrs @ 14%)',
+              detail: 'Each payment occurs at the start of the year and earns one extra year of 14% interest. Multiply Ordinary FV by (1 + 0.14) = 1.14.',
+              formulaLatex: 'FVA_{\\text{due}} = \\$6,616.3802 \\times 1.14 = \\$7,542.67',
+              result: '$7,542.67',
+            },
+            {
+              label: 'Part B1 (5-31a): Required Uncle Deposit Today (t = 0)',
+              detail: 'Four end-of-year $5,000 withdrawals at 6% form an ordinary annuity. Compute PVIFA(6%, 4) = [1 − (1.06)^−4] / 0.06 = (1 − 0.792094) / 0.06 = 3.465106.',
+              formulaLatex: 'PV_0 = \\$5,000\\left[\\frac{1 - (1.06)^{-4}}{0.06}\\right] = \\$5,000(3.465106) = \\$17,325.53',
+              result: '$17,325.53',
+            },
+            {
+              label: 'Part B2 (5-31b): Balance Immediately After First Withdrawal (t = 1)',
+              detail: 'The $17,325.53 deposit earns 6% interest during Year 1 ($17,325.53 × 1.06 = $18,365.06) BEFORE you withdraw $5,000 at t = 1.',
+              formulaLatex: '\\text{Bal}_1 = \\$17,325.53(1.06) - \\$5,000 = \\$18,365.06 - \\$5,000 = \\$13,365.06',
+              result: '$13,365.06',
             },
           ],
         },
@@ -287,10 +301,10 @@ export const tvmData: ModuleSectionContent = {
         'If a perpetuity begins at a later date (e.g., first payment at t = 4), remember that PMT / I places the lump value at t = 3 (one period BEFORE the first payment). Discount that value back by (1 + I)^3 to bring it to t = 0!',
       ],
       walkthrough: {
-        title: 'Rate-Shock Perpetuity & Uneven Stream Ranking (Prob 5-16 & 5-18)',
+        title: 'Present Value of a Perpetuity & Uneven Cash Flow Stream (Prob 5-16 & 5-18)',
         sourceRef: 'Brigham & Houston 15e · Problems 5-16 & 5-18 (App. B Verified)',
         scenario:
-          'Part A (5-16): Find PV of a $600 perpetuity at 5%, then at 10%. Part B (5-18): At 5%, compare uneven Stream A [0, 150, 450, 450, 450, 250] vs. Stream B [0, 250, 450, 450, 450, 150].',
+          '5-16 PRESENT VALUE OF A PERPETUITY: What is the present value of a $600 perpetuity if the interest rate is 5%? If interest rates doubled to 10%, what would its present value be?\n\n5-18 UNEVEN CASH FLOW STREAM:\na. Find the present values of the following cash flow streams at a 5% discount rate: Stream A = [$0 at 0, $150 at 1, $450 at 2, $450 at 3, $450 at 4, $250 at 5]; Stream B = [$0 at 0, $250 at 1, $450 at 2, $450 at 3, $450 at 4, $150 at 5].\nb. What are the PVs of the streams at a 0% discount rate?',
         steps: [
           {
             label: 'Step 1 (5-16): Divide $600 by Each Rate',
@@ -332,7 +346,7 @@ export const tvmData: ModuleSectionContent = {
           difficulty: 'Core',
           marks: 6,
           prompt:
-            'Part A (5-16): Compute the PV ($) of a $600 annual perpetuity at 5% and at 10%.\nPart B (5-7): An investment pays $150 at the end of Years 1, 2, and 3, $250 at Year 4, $300 at Year 5, and $500 at Year 6. At 11% annual interest, compute its (b1) Present Value ($) and (b2) Future Value at Year 6 ($).',
+            '5-16 PRESENT VALUE OF A PERPETUITY: What is the present value of a $600 perpetuity if the interest rate is 5%? If interest rates doubled to 10%, what would its present value be?\n\n5-7 PRESENT AND FUTURE VALUES OF A CASH FLOW STREAM: An investment will pay $150 at the end of each of the next 3 years, $250 at the end of Year 4, $300 at the end of Year 5, and $500 at the end of Year 6. If other investments of equal risk earn 11% annually, what is its present value? Its future value?',
           parts: [
             { id: 'perp5', label: 'A1. $600 Perpetuity PV at 5% ($)', unit: '$', expected: 12000, tolerance: 5, decimals: 0 },
             { id: 'perp10', label: 'A2. $600 Perpetuity PV at 10% ($)', unit: '$', expected: 6000, tolerance: 5, decimals: 0 },
@@ -345,14 +359,28 @@ export const tvmData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A (5-16): Level Perpetuities',
-              detail: '$600 / 0.05 = $12,000; doubling I to 10% halves PV to $6,000.',
-              formulaLatex: 'PV_{5\\%} = \\$12,000, \\quad PV_{10\\%} = \\$6,000',
+              label: 'Part A1 (5-16): $600 Perpetuity Present Value at 5%',
+              detail: 'Apply the level perpetuity formula PV = PMT / I with PMT = $600 and I = 0.05.',
+              formulaLatex: 'PV_{5\\%} = \\frac{\\$600}{0.05} = \\$12,000',
+              result: '$12,000',
             },
             {
-              label: 'Part B (5-7): Discounting & Compounding Uneven Stream',
-              detail: 'PV = 150/1.11 + 150/1.11^2 + 150/1.11^3 + 250/1.11^4 + 300/1.11^5 + 500/1.11^6 = $976.60. Multiply by 1.11^6 = $1,826.64.',
-              formulaLatex: 'PV = \\$976.60, \\quad FV_6 = \\$976.60(1.11)^6 = \\$1,826.64',
+              label: 'Part A2 (5-16): $600 Perpetuity Present Value at 10%',
+              detail: 'Doubling the discount rate from 5% to 10% doubles the denominator and cuts the perpetuity PV in half.',
+              formulaLatex: 'PV_{10\\%} = \\frac{\\$600}{0.10} = \\$6,000',
+              result: '$6,000',
+            },
+            {
+              label: 'Part B1 (5-7): Present Value of Uneven Cash Flow Stream at 11%',
+              detail: 'Discount each cash flow separately: 150/1.11 = $135.14; 150/1.11^2 = $121.74; 150/1.11^3 = $109.68; 250/1.11^4 = $164.68; 300/1.11^5 = $178.04; 500/1.11^6 = $267.32. Sum all six PVs.',
+              formulaLatex: 'PV = \\frac{150}{1.11} + \\frac{150}{1.11^2} + \\frac{150}{1.11^3} + \\frac{250}{1.11^4} + \\frac{300}{1.11^5} + \\frac{500}{1.11^6} = \\$976.60',
+              result: '$976.60',
+            },
+            {
+              label: 'Part B2 (5-7): Future Value at Year 6 (11%)',
+              detail: 'Compound the total Present Value ($976.5978) forward 6 years using (1.11)^6 = 1.870415.',
+              formulaLatex: 'FV_6 = \\$976.5978 \\times (1.11)^6 = \\$976.5978 \\times 1.870415 = \\$1,826.64',
+              result: '$1,826.64',
             },
           ],
         },
@@ -381,9 +409,9 @@ export const tvmData: ModuleSectionContent = {
         'Why is the fair monthly APR (11.73%) LOWER than 12.38%? Because monthly compounding pushes a 11.73% APR up to 12.38% EFF% automatically. Whenever M > 1 and rates are positive, I_PER < I_NOM (APR) < EFF% holds universally.',
       ],
       walkthrough: {
-        title: 'Matching Effective Annual Rates Across Banks (Ch 5 ST-4)',
+        title: 'Effective Annual Rates Across Banks (Ch 5 ST-4)',
         sourceRef: 'Brigham & Houston 15e · Chapter 5 ST-4 (App. A Verified)',
-        scenario: 'Bank A offers loans at 8% nominal (APR) compounded quarterly. Bank B collects interest monthly. What nominal APR must Bank B set to charge the exact same EFF%?',
+        scenario: 'ST-4 EFFECTIVE ANNUAL RATES: Bank A offers loans at an 8% nominal rate (its APR) but requires that interest be paid quarterly; that is, it uses quarterly compounding. Bank B wants to charge the same effective rate on its loans, but it wants to collect interest on a monthly basis, that is, to use monthly compounding. What nominal rate must Bank B set?',
         steps: [
           {
             label: 'Step 1: Compute Bank A’s Effective Annual Rate (M = 4)',
@@ -426,7 +454,7 @@ export const tvmData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 7,
           prompt:
-            'Part A (5-28): You borrow from a bank at 9% nominal monthly (EFF% = 9.3807%) and want to charge your credit customers an EFF% that is 3.00 percentage points higher (= 12.3807%) billed monthly. What nominal APR (%) should you quote customers?\nPart B (5-24): Compute the PV ($) of $500 due in 5 years at a 12% nominal rate compounded (b1) semiannually and (b2) quarterly.',
+            '5-28 NOMINAL INTEREST RATE AND EXTENDING CREDIT: As a jewelry store manager, you want to offer credit, with interest on outstanding balances paid monthly. To carry receivables, you must borrow funds from your bank at a nominal 9%, monthly compounding. To offset your overhead, you want to charge your customers an EAR (or EFF%) that is 3% more than the bank is charging you. What APR rate should you charge your customers?\n\n5-24 PRESENT VALUE FOR VARIOUS DISCOUNTING PERIODS: Find the present value of $500 due in the future under each of these conditions:\na. 12% nominal rate, semiannual compounding, discounted back 5 years\nb. 12% nominal rate, quarterly compounding, discounted back 5 years',
           parts: [
             { id: 'apr28', label: 'A. Customer monthly APR to quote (%)', unit: '%', expected: 11.73, tolerance: 0.04, decimals: 2 },
             { id: 'pvsemi', label: 'B1. PV at 12% semiannual, 5 yrs ($)', unit: '$', expected: 279.20, tolerance: 0.5, decimals: 2 },
@@ -438,14 +466,22 @@ export const tvmData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'Part A (5-28): Customer APR From Target EFF%',
-              detail: '12 × (1.123807^(1/12) - 1) = 11.729% ≈ 11.73% (Appendix B exact match).',
-              formulaLatex: 'I_{\\text{NOM}} = 12\\left[(1.123807)^{1/12}-1\\right] = 11.73\\%',
+              label: 'Part A (5-28): Customer Monthly APR From Target EFF%',
+              detail: 'First find bank EFF% = (1 + 0.09/12)^12 − 1 = (1.0075)^12 − 1 = 9.38069%. Add 3.00% overhead spread → target EFF% = 12.38069%. Invert with M = 12: 12 × [(1.1238069)^(1/12) − 1] = 12 × 0.009774 = 11.73%.',
+              formulaLatex: '\\text{EFF}_{\\text{target}} = 0.093807 + 0.03 = 12.3807\\% \\implies I_{\\text{NOM}} = 12\\left[(1.123807)^{1/12}-1\\right] = 11.73\\%',
+              result: '11.73%',
             },
             {
-              label: 'Part B (5-24): Discounting Under Subannual Frequencies',
-              detail: '500 / 1.06^10 = $279.20; 500 / 1.03^20 = $276.84 (more frequent compounding produces a smaller PV!).',
-              formulaLatex: 'PV_{\\text{semi}} = \\$279.20, \\quad PV_{\\text{qtr}} = \\$276.84',
+              label: 'Part B1 (5-24a): PV at 12% Semiannual Compounding (5 Years)',
+              detail: 'Convert to semiannual periods: N = 5 × 2 = 10 periods and I_PER = 12% / 2 = 6%. Discount $500 by (1.06)^10 = 1.790848.',
+              formulaLatex: 'PV_{\\text{semi}} = \\frac{\\$500}{(1.06)^{10}} = \\frac{\\$500}{1.790848} = \\$279.20',
+              result: '$279.20',
+            },
+            {
+              label: 'Part B2 (5-24b): PV at 12% Quarterly Compounding (5 Years)',
+              detail: 'Convert to quarterly periods: N = 5 × 4 = 20 periods and I_PER = 12% / 4 = 3%. Discount $500 by (1.03)^20 = 1.806111.',
+              formulaLatex: 'PV_{\\text{qtr}} = \\frac{\\$500}{(1.03)^{20}} = \\frac{\\$500}{1.806111} = \\$276.84',
+              result: '$276.84',
             },
           ],
         },
@@ -469,13 +505,13 @@ export const tvmData: ModuleSectionContent = {
         { symbol: 'Prin_t', meaning: 'Principal paydown component (= PMT − Int_t; increases every period)' },
       ],
       deepExplanation: [
-        'Look at Problem 5-35 (Seller Take-Back Balloon Note): suppose you borrow $126,000 amortized on a 30-year schedule at 5% ($6,810.48/yr — affordable!), YET the loan includes a 3-year balloon requiring full payoff at the end of Year 3. What is the ending Year-3 loan balance? Simply compute the PV of the remaining 27 payments: $6,810.48 × PVIFA(5%, 27) = $99,726.35 (plus the Year-3 regular payment = $106,536.83 balloon!).',
+        'Look at Problem 5-35 (Seller Take-Back Balloon Note): suppose you borrow $126,000 amortized on a 30-year schedule at 5% ($8,196.48/yr — affordable!), YET the loan includes a 3-year balloon requiring full payoff at the end of Year 3. What is the ending Year-3 loan balance? Simply compute the PV of the remaining 27 payments: $8,196.48 × PVIFA(5%, 27) = $120,021.34 (plus the Year-3 regular payment = $128,217.83 total due!).',
         'For IRS Form 1040 Schedule B questions like Problem 5-22 (10-year semiannual $10,000 mortgage at 10% APR), convert FIRST to N = 20 half-years and I_PER = 5%: Payment = $802.43 every 6 months. Payment 1 interest = $500.00 (principal $302.43 → balance $9,697.57). Payment 2 interest = 5% × $9,697.57 = $484.88 → Total Year-1 interest reported = $984.88!',
       ],
       walkthrough: {
-        title: '10-Year Semiannual Mortgage Year-1 Amortization (Prob 5-22)',
+        title: 'Loan Amortization (Prob 5-22)',
         sourceRef: 'Brigham & Houston 15e · Problem 5-22 (App. B Verified)',
-        scenario: 'Jan takes a $10,000 10-year mortgage at 10% nominal APR paid semiannually (20 payments). Compute each semiannual payment, the interest/principal split on Payments 1 & 2, and total Year-1 interest.',
+        scenario: '5-22 LOAN AMORTIZATION: Jan sold her house on December 31 and took a $10,000 mortgage as part of the payment. The 10-year mortgage has a 10% nominal interest rate, but it calls for semiannual payments beginning next June 30. Next year Jan must report on Schedule B of her IRS Form 1040 the amount of interest that was included in the two payments she received during the year.\na. What is the dollar amount of each payment Jan receives?\nb. How much interest was included in the first payment? How much repayment of principal was included? How do these values change for the second payment?\nc. How much interest must Jan report on Schedule B for the first year? Will her interest income be the same next year?\nd. If the payments are constant, why does the amount of interest income change over time?',
         steps: [
           {
             label: 'Step 1: Solve Semiannual Payment (N = 20, I_PER = 5%)',
@@ -517,7 +553,7 @@ export const tvmData: ModuleSectionContent = {
           difficulty: 'Exam Level',
           marks: 6,
           prompt:
-            'You borrow $19,000 to be repaid in 3 equal end-of-year installments at 8% compounded annually.\nCompute (a) the required annual payment ($), (b) the percentage (%) of Payment 1 that represents interest, and (c) the percentage (%) of Payment 2 that represents interest.',
+            '5-34 AMORTIZATION SCHEDULE:\na. Set up an amortization schedule for a $19,000 loan to be repaid in equal installments at the end of each of the next 3 years. The interest rate is 8% compounded annually.\nb. What percentage of the payment represents interest and what percentage represents principal for each of the 3 years? Why do these percentages change over time?',
           parts: [
             { id: 'pmt34', label: 'a. Required annual loan payment ($)', unit: '$', expected: 7372.64, tolerance: 0.5, decimals: 2 },
             { id: 'int1pct', label: 'b. Year-1 interest share of payment (%)', unit: '%', expected: 20.62, tolerance: 0.08, decimals: 2 },
@@ -529,14 +565,22 @@ export const tvmData: ModuleSectionContent = {
           ],
           solutionSteps: [
             {
-              label: 'a–b. Payment & Year-1 Interest Percentage',
-              detail: 'PMT = $7,372.64. Int_1 = 0.08($19,000) = $1,520.00 → $1,520 / $7,372.64 = 20.62%.',
-              formulaLatex: '\\text{Int}_1\\% = \\frac{\\$1,520.00}{\\$7,372.64} = 20.62\\%',
+              label: 'Part a (5-34a): Annual Amortized Loan Payment',
+              detail: 'Compute PVIFA(8%, 3) = [1 − (1.08)^−3] / 0.08 = (1 − 0.793832) / 0.08 = 2.577097. Divide $19,000 by 2.577097.',
+              formulaLatex: 'PMT = \\frac{\\$19,000}{2.577097} = \\$7,372.64',
+              result: '$7,372.64',
             },
             {
-              label: 'c. Year-2 Balance & Interest Percentage',
-              detail: 'EndBal_1 = 19,000 - (7,372.64 - 1,520) = $13,147.36 → Int_2 = 0.08($13,147.36) = $1,051.79 → 1,051.79 / 7,372.64 = 14.27%.',
-              formulaLatex: '\\text{Int}_2\\% = \\frac{\\$1,051.79}{\\$7,372.64} = 14.27\\%',
+              label: 'Part b (5-34b): Year-1 Interest Share of Payment (%)',
+              detail: 'Year-1 Interest = 8% × $19,000 = $1,520.00. Divide $1,520.00 by $7,372.64 = 20.6168% ≈ 20.62% (Principal share = $5,852.64 / $7,372.64 = 79.38%).',
+              formulaLatex: '\\text{Int}_1 = 0.08(\\$19,000) = \\$1,520.00 \\implies \\frac{\\$1,520.00}{\\$7,372.64} = 20.62\\%',
+              result: '20.62%',
+            },
+            {
+              label: 'Part c (5-34b): Year-2 Interest Share of Payment (%)',
+              detail: 'Year-1 Principal repaid = $7,372.64 − $1,520.00 = $5,852.64 → Year-1 Ending Balance = $19,000 − $5,852.64 = $13,147.36. Year-2 Interest = 8% × $13,147.36 = $1,051.79 → $1,051.79 / $7,372.64 = 14.27%.',
+              formulaLatex: '\\text{Int}_2 = 0.08(\\$13,147.36) = \\$1,051.79 \\implies \\frac{\\$1,051.79}{\\$7,372.64} = 14.27\\%',
+              result: '14.27%',
             },
           ],
         },
@@ -564,9 +608,9 @@ export const tvmData: ModuleSectionContent = {
         'Her existing $10,000 account compounds 5 years to t = 5: $10,000(1.09)^5 = $15,386.24. The remaining shortfall at t = 5 is $61,631.26 - $15,386.24 = $46,245.02. Because the father makes 6 equal deposits at t = 0, 1, 2, 3, 4, 5 ending ON t = 5, simply divide $46,245.02 by FVIFA(9%, 6) = 7.5233345 → $6,146.88 ≈ $6,147/yr (Appendix B exact match!).',
       ],
       walkthrough: {
-        title: 'Growing House Down-Payment Fund (Prob 5-33)',
+        title: 'FV of Uneven Cash Flow (Prob 5-33)',
         sourceRef: 'Brigham & Houston 15e · Problem 5-33',
-        scenario: 'You save $9,000 at the end of Year 1, and increase annual savings by 5% per year in Years 2 and 3. You earn 8% annually. How much down payment do you have at Year 3?',
+        scenario: '5-33 FV OF UNEVEN CASH FLOW: You want to buy a house within 3 years, and you are currently saving for the down payment. You plan to save $9,000 at the end of the first year, and you anticipate that your annual savings will increase by 5% annually thereafter. Your expected annual return is 8%. How much will you have for a down payment at the end of Year 3?',
         steps: [
           {
             label: 'Step 1: List the 3 Growing Deposits at Years 1, 2 & 3',
@@ -608,7 +652,7 @@ export const tvmData: ModuleSectionContent = {
           difficulty: 'Challenge',
           marks: 8,
           prompt:
-            'A daughter enters college in 5 years (at t = 5) for 4 years, paying tuition at the START of each college year (t = 5, 6, 7, 8). Current annual college cost is $12,000, inflating at 6% per year. The savings account earns 9% annually and currently holds $10,000. Her father makes 6 equal deposits at t = 0, 1, 2, 3, 4, and 5.\nCompute (a) total PV of all 4 college bills evaluated ON enrollment day t = 5 ($), and (b) each of the 6 required annual deposits ($).',
+            '5-40 REQUIRED ANNUITY PAYMENTS: A father is now planning a savings program to put his daughter through college. She is 13, plans to enroll at the university in 5 years, and should graduate 4 years later. Currently, the annual cost (for everything—food, clothing, tuition, books, transportation, and so forth) is $12,000, but these costs are expected to increase by 6% annually. The college requires total payment at the start of the year. She now has $10,000 in a college savings account that pays 9% annually. Her father will make six equal annual deposits into her account; the first deposit today and the sixth on the day she starts college. How large must each of the six payments be? (Hint: Calculate the cost (inflated at 6%) for each year of college and find the total present value of those costs, discounted at 9%, as of the day she enters college. Then find the compounded value of her initial $10,000 on that same day. The difference between the PV of costs and the amount that would be in the savings account must be made up by the father’s deposits, so find the six equal payments that will compound to the required amount.)',
           parts: [
             { id: 'pvcol', label: 'a. PV of 4 college bills on t = 5 ($)', unit: '$', expected: 61631.26, tolerance: 20.0, decimals: 2 },
             { id: 'pmtcol', label: 'b. Required equal deposit (t = 0..5) ($)', unit: '$', expected: 6146.88, tolerance: 5.0, decimals: 2 },
@@ -700,19 +744,34 @@ export const tvmData: ModuleSectionContent = {
       givenData: ['PV = $1,000', 'I_NOM = 8%', 'Horizon = 3 years'],
       steps: [
         {
-          label: 'Parts a & b: Annual vs. Quarterly Compounding',
-          detail: 'Annual: 1,000(1.08)^3 = $1,259.71. Quarterly (M=4, N=12, I=2%): 1,000(1.02)^12 = $1,268.24.',
-          formulaLatex: 'FV_{a} = \\$1,259.71, \\qquad FV_{b} = \\$1,268.24',
+          label: 'Part (a): Annual Compounding ($1,000, 3 Yrs @ 8%)',
+          detail: 'Set N = 3 and I = 8%. Multiply $1,000 by (1.08)^3 = 1.259712.',
+          formulaLatex: 'FV_a = \\$1,000(1.08)^3 = \\$1,259.71',
+          result: '$1,259.71',
         },
         {
-          label: 'Parts c & d: $333.333 Ordinary vs. Due 3-Year Annuity FV',
-          detail: 'Ord: 333.333 × [(1.08^3 - 1)/0.08] = $1,082.13. Due: $1,082.13 × 1.08 = $1,168.70.',
-          formulaLatex: 'FVA_{\\text{ord}} = \\$1,082.13, \\qquad FVA_{\\text{due}} = \\$1,168.70',
+          label: 'Part (b): Quarterly Compounding ($1,000, 3 Yrs @ 8% APR)',
+          detail: 'Convert to quarterly periods: M = 4, N_total = 3 × 4 = 12 quarters, and periodic rate I_PER = 8% / 4 = 2%. Multiply $1,000 by (1.02)^12 = 1.268242.',
+          formulaLatex: 'FV_b = \\$1,000\\left(1 + \\frac{0.08}{4}\\right)^{3 \\times 4} = \\$1,000(1.02)^{12} = \\$1,268.24',
+          result: '$1,268.24',
         },
         {
-          label: 'Part e: Solve PMT to Reach $1,259.71 in 3 Years @ 8%',
-          detail: 'Divide $1,259.71 by FVIFA(8%, 3) = 3.2464 → $388.03/yr.',
+          label: 'Part (c): 3-Year Ordinary Annuity FV ($333.333/yr @ 8%)',
+          detail: 'Payments occur at year-end (t = 1, 2, 3). Compute FVIFA(8%, 3) = [(1.08)^3 − 1] / 0.08 = 3.2464 and multiply by $333.3333.',
+          formulaLatex: 'FVA_{\\text{ord}} = \\$333.3333\\left[\\frac{(1.08)^3 - 1}{0.08}\\right] = \\$333.3333(3.2464) = \\$1,082.13',
+          result: '$1,082.13',
+        },
+        {
+          label: 'Part (d): 3-Year Annuity Due FV ($333.333/yr @ 8%)',
+          detail: 'Payments occur at year-start (t = 0, 1, 2), earning one extra year of 8% interest. Multiply Ordinary FV by (1 + 0.08) = 1.08.',
+          formulaLatex: 'FVA_{\\text{due}} = \\$1,082.133 \\times 1.08 = \\$1,168.70',
+          result: '$1,168.70',
+        },
+        {
+          label: 'Part (e): Solve End-of-Year PMT to Reach $1,259.71 in 3 Yrs @ 8%',
+          detail: 'Divide the $1,259.71 target by the 3-year ordinary annuity factor FVIFA(8%, 3) = 3.2464.',
           formulaLatex: 'PMT = \\frac{\\$1,259.71}{3.2464} = \\$388.03',
+          result: '$388.03',
         },
       ],
       finalAnswer: '(a) $1,259.71 · (b) $1,268.24 · (c) $1,082.13 · (d) $1,168.70 · (e) $388.03',
@@ -726,9 +785,16 @@ export const tvmData: ModuleSectionContent = {
       givenData: ['Rate = 8%', 'Goal = $1,000 at t = 4', 'Father Lump Sum = $750 at t = 1'],
       steps: [
         {
-          label: 'Step 1: Compare Values at the SAME Date (t = 1 or t = 4)',
-          detail: 'Never compare $735.03 at t = 0 with $750 at t = 1! Compound $750 for 3 yrs: 750(1.08)^3 = $944.78 < $1,000 (or shift $735.03 to t = 1: $735.03 × 1.08 = $793.83 > $750).',
+          label: 'Step 1: Find the Value of Your Own Plan at t = 0 and t = 1',
+          detail: 'Present Value at t = 0 to reach $1,000 at t = 4 is $1,000 / (1.08)^4 = $735.03 (which equals the PV of four $221.92 deposits). Compound $735.03 one year forward to t = 1: $735.03 × 1.08 = $793.83.',
+          formulaLatex: 'PV_0 = \\frac{\\$1,000}{(1.08)^4} = \\$735.03 \\implies V_{t=1} = \\$735.03(1.08) = \\$793.83',
+          result: '$793.83 at t = 1',
+        },
+        {
+          label: 'Step 2: Compare Both Offers on the SAME Timeline Date (t = 1 or t = 4)',
+          detail: 'Never compare $735.03 (at t = 0) with $750 (at t = 1)! At t = 1, the 4-payment stream is worth $793.83 > $750.00. Equivalently at t = 4, $750 compounds only 3 years to $750(1.08)^3 = $944.78 < $1,000.',
           formulaLatex: 'FV_4(\\$750_{t=1}) = \\$750(1.08)^3 = \\$944.78 < \\$1,000',
+          result: 'Choose 4 × $221.92',
         },
       ],
       finalAnswer: 'Take the 4 payments of $221.92 (worth $793.83 at t = 1 vs. $750)',
@@ -742,7 +808,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 8,
       prompt:
-        'You buy a car and a bank lends you $40,000 fully amortized over 5 years (60 months) at an 8.0% nominal APR compounded monthly.\nCompute (a) monthly loan payment ($), (b) loan Effective Annual Rate EFF% (%), (c) Month-1 interest payment ($), and (d) remaining loan balance right after Month 1 ($).',
+        '5-8 LOAN AMORTIZATION AND EAR: You want to buy a car, and a local bank will lend you $40,000. The loan will be fully amortized over 5 years (60 months), and the nominal interest rate will be 8% with interest paid monthly. What will be the monthly loan payment? What will be the loan’s EAR?\n\n(Also verify the Month-1 amortization breakdown: Month-1 interest portion and ending loan balance after Month 1.)',
       parts: [
         { id: 'pmt', label: 'a. Monthly loan payment ($)', unit: '$', expected: 811.06, tolerance: 0.25, decimals: 2 },
         { id: 'ear', label: 'b. Loan EFF% / EAR (%)', unit: '%', expected: 8.30, tolerance: 0.04, decimals: 2 },
@@ -756,14 +822,28 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'PMT = 40,000 / [(1 - (1 + 0.08/12)^(-60)) / (0.08/12)] = $811.06',
       solutionSteps: [
         {
-          label: 'a–b. Monthly Loan Payment & EFF%',
-          detail: 'PVIFA(0.6667%, 60) = 49.318433 → PMT = 40,000 / 49.318433 = $811.06. EFF% = (1 + 0.08/12)^12 - 1 = 8.30% (App. B exact match).',
-          formulaLatex: 'PMT = \\$811.06, \\qquad \\text{EFF\\%} = 8.30\\%',
+          label: 'Part a: Monthly Loan Payment ($40,000, 60 mos @ 8% APR)',
+          detail: 'Convert to monthly periodic inputs: I_PER = 8% / 12 = 0.00666667 (0.6667%/mo) and N = 5 × 12 = 60 months. Compute PVIFA(0.6667%, 60) = [1 − (1.0066667)^−60] / 0.0066667 = 49.318433. Divide $40,000 by 49.318433.',
+          formulaLatex: 'PMT = \\frac{\\$40,000}{49.318433} = \\$811.06',
+          result: '$811.06',
         },
         {
-          label: 'c–d. Month-1 Amortization Row',
-          detail: 'Int_1 = 40,000(0.08/12) = $266.67. Prin_1 = 811.06 - 266.67 = $544.39 → EndBal_1 = 40,000 - 544.39 = $39,455.61.',
-          formulaLatex: '\\text{Int}_1 = \\$266.67, \\qquad \\text{EndBal}_1 = \\$39,455.61',
+          label: 'Part b: Effective Annual Rate (EFF% / EAR)',
+          detail: 'Apply EFF% = (1 + I_NOM/M)^M − 1 with I_NOM = 0.08 and M = 12: (1 + 0.08/12)^12 − 1 = (1.0066667)^12 − 1 = 0.083000 = 8.30%.',
+          formulaLatex: '\\text{EFF\\%} = \\left(1 + \\frac{0.08}{12}\\right)^{12} - 1 = 8.30\\%',
+          result: '8.30%',
+        },
+        {
+          label: 'Part c: Month-1 Interest Portion',
+          detail: 'Multiply the beginning Month-1 balance ($40,000) by the monthly periodic rate I_PER = 0.08 / 12.',
+          formulaLatex: '\\text{Int}_1 = \\$40,000 \\times \\frac{0.08}{12} = \\$266.67',
+          result: '$266.67',
+        },
+        {
+          label: 'Part d: Ending Loan Balance After Month 1',
+          detail: 'Month-1 principal repayment = PMT − Int_1 = $811.06 − $266.67 = $544.39. Subtract principal repaid from $40,000.',
+          formulaLatex: '\\text{EndBal}_1 = \\$40,000 - (\\$811.06 - \\$266.67) = \\$40,000 - \\$544.39 = \\$39,455.61',
+          result: '$39,455.61',
         },
       ],
     },
@@ -774,28 +854,55 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 10,
       prompt:
-        'You need $1,000 in 4 years (on Jan 1, 2022) at an 8% annual rate.\nSolve: (a) Lump sum required today ($); (b) Equal end-of-year deposits for 4 years ($); (d) If you only have $750 at Year 1 (3 years left), what annual rate must you earn to hit $1,000 (%); (f) If your father gives $400 at Year 1 AND you make 6 semiannual deposits (Jul 2019–Jan 2022) at 8% compounded semiannually, how large is each deposit ($); and (g) what is that account’s EFF% (%)?',
+        'ST-3 TIME VALUE OF MONEY: It is now January 1, 2018, and you will need $1,000 on January 1, 2022, in 4 years. Your bank compounds interest at an 8% annual rate.\na. How much must you deposit today to have a balance of $1,000 on January 1, 2022?\nb. If you want to make four equal payments on each January 1 from 2019 through 2022 to accumulate the $1,000, how large must each payment be? (Note that the payments begin a year from today.)\nc. If your father offers to make the payments calculated in part b ($221.92) or to give you $750 on January 1, 2019 (a year from today), which would you choose? Explain.\nd. If you have only $750 on January 1, 2019, what interest rate, compounded annually for 3 years, must you earn to have $1,000 on January 1, 2022?\ne. Suppose you can deposit only $200 each January 1 from 2019 through 2022 (4 years). What interest rate, with annual compounding, must you earn to end up with $1,000 on January 1, 2022?\nf. Your father offers to give you $400 on January 1, 2019. You will then make six additional equal payments each 6 months from July 2019 through January 2022. If your bank pays 8% compounded semiannually, how large must each payment be for you to end up with $1,000 on January 1, 2022?\ng. What is the EAR, or EFF%, earned on the bank account in part f? What is the APR earned on the account?',
       parts: [
         { id: 'pv_a', label: 'a. Lump sum today ($)', unit: '$', expected: 735.03, tolerance: 0.5, decimals: 2 },
         { id: 'pmt_b', label: 'b. 4 end-of-year deposits ($)', unit: '$', expected: 221.92, tolerance: 0.5, decimals: 2 },
         { id: 'rate_d', label: 'd. Annual rate to grow $750 → $1,000 in 3 yrs (%)', unit: '%', expected: 10.06, tolerance: 0.05, decimals: 2 },
+        { id: 'rate_e', label: 'e. Annual rate for four $200 deposits to reach $1,000 (%)', unit: '%', expected: 15.09, tolerance: 0.1, decimals: 2 },
         { id: 'pmt_f', label: 'f. Each of 6 semiannual deposits ($)', unit: '$', expected: 74.46, tolerance: 0.5, decimals: 2 },
-        { id: 'eff_g', label: 'g. Semiannual account EFF% (%)', unit: '%', expected: 8.16, tolerance: 0.03, decimals: 2 },
+        { id: 'eff_g', label: 'g. Semiannual account EFF% / EAR (%)', unit: '%', expected: 8.16, tolerance: 0.03, decimals: 2 },
       ],
       hints: [
-        'For part d: (1,000 / 750)^(1/3) - 1.',
+        'For part d: (1,000 / 750)^(1/3) - 1 = 10.0642%. For part e: solve 200 × [(1+I)^4 - 1]/I = 1,000 by bracketing 15% (FV = $998.70) and 15.1%.',
         'For part f: $400 compounds 6 half-years at 4% to $400(1.04)^6 = $506.13 → gap = $493.87 → divide by FVIFA(4%, 6) = 6.632975.',
       ],
       solutionSteps: [
         {
-          label: 'a, b & d. Single Deposit, 4-Year Annuity & Implied Rate',
-          detail: 'PV = 1,000/1.08^4 = $735.03; PMT = 1,000 / [(1.08^4 - 1)/0.08] = $221.92; I = (1,000/750)^(1/3) - 1 = 10.06%.',
-          formulaLatex: 'PV = \\$735.03, \\quad PMT = \\$221.92, \\quad I = 10.06\\%',
+          label: 'Part a: Lump-Sum Deposit Needed Today (1/1/2018)',
+          detail: 'Discount the $1,000 goal due on 1/1/2022 back 4 years at 8%: (1.08)^4 = 1.360489.',
+          formulaLatex: 'PV = \\frac{\\$1,000}{(1.08)^4} = \\frac{\\$1,000}{1.360489} = \\$735.03',
+          result: '$735.03',
         },
         {
-          label: 'f & g. Semiannual Gap Top-Up & EFF%',
-          detail: '400(1.04)^6 = $506.13; gap $493.87 / 6.632975 = $74.46; EFF% = 1.04^2 - 1 = 8.16% (App. A exact match).',
-          formulaLatex: 'PMT_{\\text{semi}} = \\$74.46, \\quad \\text{EFF\\%} = 8.16\\%',
+          label: 'Part b: Four Equal End-of-Year Deposits (1/1/2019–1/1/2022)',
+          detail: 'Compute FVIFA(8%, 4) = [(1.08)^4 − 1] / 0.08 = 0.360489 / 0.08 = 4.506112. Divide $1,000 by 4.506112. (Part c check: $750 at 1/1/19 grows 3 yrs to $750(1.08)^3 = $944.78 < $1,000, so take the four $221.92 deposits.)',
+          formulaLatex: 'PMT = \\frac{\\$1,000}{4.506112} = \\$221.92',
+          result: '$221.92',
+        },
+        {
+          label: 'Part d: Required Annual Rate to Grow $750 → $1,000 in 3 Years',
+          detail: 'Set 750(1 + I)^3 = 1,000 → (1 + I)^3 = 1.333333 → take the cube root (power 1/3) and subtract 1.',
+          formulaLatex: 'I = \\left(\\frac{1,000}{750}\\right)^{1/3} - 1 = (1.333333)^{0.33333} - 1 = 10.06\\%',
+          result: '10.06%',
+        },
+        {
+          label: 'Part e: Required Annual Rate for Four $200 Deposits to Reach $1,000',
+          detail: 'Target FVIFA(I, 4) = $1,000 / $200 = 5.0000. Test 15%: [(1.15)^4 − 1]/0.15 = 4.993375 (FV = $998.68). Test 16%: [(1.16)^4 − 1]/0.16 = 5.066496 (FV = $1,013.30). Linear interpolation gives 15% + (5.0000 − 4.9934)/(5.0665 − 4.9934) × 1% = 15.09%.',
+          formulaLatex: '\\text{FVIFA}(I, 4) = \\frac{1,000}{200} = 5.0000 \\implies I = 15.09\\%',
+          result: '15.09%',
+        },
+        {
+          label: 'Part f: Six Semiannual Deposits to Top Up $400 Gift',
+          detail: 'Use periodic rate I_PER = 8%/2 = 4% for 6 half-years. Father’s $400 at 1/1/19 compounds 6 periods to $400(1.04)^6 = $506.1276. Remaining gap = $1,000 − $506.1276 = $493.8724. Divide by FVIFA(4%, 6) = [(1.04)^6 − 1]/0.04 = 6.632975.',
+          formulaLatex: 'PMT_{\\text{semi}} = \\frac{\\$1,000 - \\$400(1.04)^6}{6.632975} = \\frac{\\$493.8724}{6.632975} = \\$74.46',
+          result: '$74.46',
+        },
+        {
+          label: 'Part g: Semiannual Account EFF% / EAR (and APR = 8%)',
+          detail: 'Apply EFF% = (1 + 0.08/2)^2 − 1 = (1.04)^2 − 1 = 1.0816 − 1 = 8.16%.',
+          formulaLatex: '\\text{EFF\\%} = (1.04)^2 - 1 = 8.16\\%',
+          result: '8.16%',
         },
       ],
     },
@@ -806,7 +913,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 10,
       prompt:
-        'Part A (5-36a): You deposit $1,000 every 6 months starting 6 months from today for 5 deposits (Periods 1..5), then make NO further deposits until Year 3 (Period 6). At 6% nominal semiannual, what is the Year-3 balance ($)?\nPart B (5-36b): To have $4,000 in 1 year (Quarter 4) by making TWO equal quarterly deposits at Quarters 1 and 2 at 6% nominal quarterly, how large is each deposit ($)?\nPart C (5-39): Your father is 50 and retires at 60 (10 yrs). He needs a 25-year annuity starting ON retirement day (t = 10..34) paying the Year-10 equivalent of $50,000 in today’s dollars given 4% inflation (remain fixed after t = 10). He already has $90,000 saved and earns 8% annually. How much must he save at end of each next 10 years ($)?',
+        '5-36 NONANNUAL COMPOUNDING:\na. You plan to make five deposits of $1,000 each, one every 6 months, with the first payment being made in 6 months. You will then make no more deposits. If the bank pays 6% nominal interest, compounded semiannually, how much will be in your account after 3 years?\nb. One year from today you must make a payment of $4,000. To prepare for this payment, you plan to make two equal quarterly deposits (at the end of Quarters 1 and 2) in a bank that pays 6% nominal interest compounded quarterly. How large must each of the two payments be?\n\n5-39 REQUIRED ANNUITY PAYMENTS: Your father is 50 years old and will retire in 10 years. He expects to live for 25 years after he retires, until he is 85. He wants a fixed retirement income that has the same purchasing power at the time he retires as $50,000 has today. (The real value of his retirement income will decline annually after he retires.) His retirement income will begin the day he retires, 10 years from today, at which time he will receive 24 additional annual payments. Annual inflation is expected to be 4%. He currently has $90,000 saved, and he expects to earn 8% annually on his savings. How much must he save during each of the next 10 years (end-of-year deposits) to meet his retirement goal?',
       parts: [
         { id: 'fv36a', label: 'A. Account balance at Year 3 (5-36a) ($)', unit: '$', expected: 5468.41, tolerance: 2.0, decimals: 2 },
         { id: 'pmt36b', label: 'B. Quarterly deposit at Q1 & Q2 (5-36b) ($)', unit: '$', expected: 1926.87, tolerance: 1.0, decimals: 2 },
@@ -819,14 +926,22 @@ export const tvmData: ModuleSectionContent = {
       ],
       solutionSteps: [
         {
-          label: 'Parts A & B (5-36a/b): Delayed Semiannual & Quarterly Deposits',
-          detail: '5-36a: 1,000 × FVIFA(3%, 5) × 1.03 = $5,468.41. 5-36b: (4,000 / 1.015^2) / 2.015 = $1,926.87 (App. B exact match).',
-          formulaLatex: '5\\text{-}36a = \\$5,468.41, \\quad 5\\text{-}36b = \\$1,926.87',
+          label: 'Part A (5-36a): Delayed Semiannual Deposits Balance at Year 3',
+          detail: 'Use I_PER = 6%/2 = 3% per half-year. Five deposits at Periods 1–5 give FVA at Period 5 = $1,000 × [(1.03)^5 − 1] / 0.03 = $1,000 × 5.309136 = $5,309.14. Because no deposit occurs at Period 6, compound $5,309.136 one more half-year at 3%.',
+          formulaLatex: 'FV_6 = \\$5,309.136 \\times 1.03 = \\$5,468.41',
+          result: '$5,468.41',
         },
         {
-          label: 'Part C (5-39): Inflation-Adjusted 25-Yr Retirement Plan',
-          detail: 'First payment at age 60 = 50,000(1.04)^10 = $74,012.21. Nest egg at age 60 (Annuity Due!) = 74,012.21 × PVIFA(8%, 25) × 1.08 = $853,268.93. Less FV of $90,000 = $194,303.25 leaves $658,965.68 ÷ 14.48656 = $45,488.06/yr.',
-          formulaLatex: 'PMT = \\frac{\\$853,268.93 - \\$194,303.25}{14.48656} = \\$45,488.06',
+          label: 'Part B (5-36b): Two Quarterly Deposits at Q1 & Q2 for $4,000 at Q4',
+          detail: 'Use I_PER = 6%/4 = 1.5% per quarter. First discount the $4,000 due at Q4 back 2 quarters to Q2: $4,000 / (1.015)^2 = $3,882.371. Then divide by FVIFA(1.5%, 2) = 1.015 + 1 = 2.015.',
+          formulaLatex: 'PMT = \\frac{\\$4,000 / (1.015)^2}{2.015} = \\frac{\\$3,882.371}{2.015} = \\$1,926.87',
+          result: '$1,926.87',
+        },
+        {
+          label: 'Part C (5-39): Inflation-Adjusted 25-Yr Retirement Savings Plan',
+          detail: '1) First retirement check at age 60 (t = 10) = $50,000(1.04)^10 = $74,012.21. 2) Because payments start AT age 60 (25 payments total → Annuity Due!), nest egg needed at age 60 = $74,012.21 × PVIFA(8%, 25) × 1.08 = $74,012.21 × 10.674776 × 1.08 = $853,268.93. 3) Subtract existing $90k compounded 10 yrs: $90,000(1.08)^10 = $194,303.25 → shortfall = $658,965.68. 4) Divide by FVIFA(8%, 10) = 14.486562.',
+          formulaLatex: 'PMT = \\frac{\\$853,268.93 - \\$194,303.25}{14.486562} = \\frac{\\$658,965.68}{14.486562} = \\$45,488.06',
+          result: '$45,488.06',
         },
       ],
     },
@@ -837,7 +952,15 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 18,
       prompt:
-        'Part A (5-19): Starting at age 26, you deposit $8,000 per year (end of year) into an account earning 10% annually. Find your balance at age 65 (39 deposits) and at age 70 (44 deposits), plus the equal end-of-year annual withdrawal you could take over 20 years starting at 65, or over 15 years starting at 70.\n\nPart B (5-20): At a 7% discount rate, an NFL star compares three guaranteed 4-year end-of-year contracts: Contract 1 pays $3.0M/yr in Yrs 1–4; Contract 2 pays $2.0M, $3.0M, $4.5M, $5.5M in Yrs 1–4; Contract 3 pays $7.0M in Yr 1 and $1.0M/yr in Yrs 2–4. Compute the Present Value of the highest-PV option (Contract 2).',
+        '5-19 FUTURE VALUE OF AN ANNUITY: Your client is 26 years old. She wants to begin saving for retirement, with the first payment to come one year from now. She can save $8,000 per year, and you advise her to invest it in the stock market, which you expect to provide an average return of 10% in the future.\na. If she follows your advice, how much money will she have at 65?\nb. How much will she have at 70?\nc. She expects to live for 20 years if she retires at 65 and for 15 years if she retires at 70. If her investments continue to earn the same rate, how much will she be able to withdraw at the end of each year after retirement at each retirement age?\n\n5-20 PV OF A CASH FLOW STREAM: A rookie quarterback is negotiating his first NFL contract. His opportunity cost is 7%. He has been offered three possible 4-year contracts. Payments are guaranteed, and they would be made at the end of each year. Terms of each contract are shown in the table below. As his adviser, which contract would you recommend that he accept?',
+      givenTable: {
+        headers: ['Contract', 'Year 1', 'Year 2', 'Year 3', 'Year 4'],
+        rows: [
+          ['Contract 1', '$3,000,000', '$3,000,000', '$3,000,000', '$3,000,000'],
+          ['Contract 2', '$2,000,000', '$3,000,000', '$4,500,000', '$5,500,000'],
+          ['Contract 3', '$7,000,000', '$1,000,000', '$1,000,000', '$1,000,000'],
+        ],
+      },
       parts: [
         { id: 'tvm_p4_a', label: '5-19: Balance at age 65 (39 yrs)', unit: '$', expected: 3211582.22, tolerance: 250, decimals: 2 },
         { id: 'tvm_p4_b', label: '5-19: Balance at age 70 (44 yrs)', unit: '$', expected: 5221126.09, tolerance: 350, decimals: 2 },
@@ -852,14 +975,34 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'FVA = PMT × [(1+r)^N − 1]/r; PV = Σ CF_t / (1+r)^t',
       solutionSteps: [
         {
-          label: 'Part A (5-19): Nest Egg Accumulation & Drawdown',
-          detail: 'FV_39 = 8,000 × 401.44778 = $3,211,582.22; FV_44 = 8,000 × 652.64076 = $5,221,126.09. Withdrawals: 3,211,582.22 / PVIFA(10%, 20) = $377,231.24; 5,221,126.09 / PVIFA(10%, 15) = $686,441.17.',
-          formulaLatex: 'FV_{39} = \\$3,211,582.22, \\quad PMT_{20} = \\$377,231.24',
+          label: 'Part a (5-19a): Retirement Balance at Age 65 (N = 39 Years @ 10%)',
+          detail: 'From age 26 to 65 is N = 39 end-of-year deposits of $8,000. Compute FVIFA(10%, 39) = [(1.10)^39 − 1] / 0.10 = (41.144778 − 1) / 0.10 = 401.44778.',
+          formulaLatex: 'FV_{39} = \\$8,000 \\times 401.44778 = \\$3,211,582.22',
+          result: '$3,211,582.22',
         },
         {
-          label: 'Part B (5-20): NFL Contract PV @ 7%',
-          detail: 'Contract 2 = 2,000,000/1.07 + 3,000,000/1.07^2 + 4,500,000/1.07^3 + 5,500,000/1.07^4 = $12,358,739.18 (beats Contract 1 = $10,161,633.77).',
-          formulaLatex: 'PV_{\\text{C2}} = \\$12,358,739.18',
+          label: 'Part b (5-19b): Retirement Balance at Age 70 (N = 44 Years @ 10%)',
+          detail: 'Continuing 5 more years to age 70 gives N = 44 deposits. Compute FVIFA(10%, 44) = [(1.10)^44 − 1] / 0.10 = 652.64076.',
+          formulaLatex: 'FV_{44} = \\$8,000 \\times 652.64076 = \\$5,221,126.09',
+          result: '$5,221,126.09',
+        },
+        {
+          label: 'Part c1 (5-19c): Annual 20-Year Withdrawal Starting at Age 65',
+          detail: 'Divide the $3,211,582.22 nest egg by PVIFA(10%, 20) = [1 − (1.10)^−20] / 0.10 = 8.513564.',
+          formulaLatex: 'PMT_{20} = \\frac{\\$3,211,582.22}{8.513564} = \\$377,231.24',
+          result: '$377,231.24',
+        },
+        {
+          label: 'Part c2 (5-19c): Annual 15-Year Withdrawal Starting at Age 70',
+          detail: 'Divide the $5,221,126.09 nest egg by PVIFA(10%, 15) = [1 − (1.10)^−15] / 0.10 = 7.606080.',
+          formulaLatex: 'PMT_{15} = \\frac{\\$5,221,126.09}{7.606080} = \\$686,441.17',
+          result: '$686,441.17',
+        },
+        {
+          label: 'Part d (5-20): NFL Contract 2 Present Value at 7%',
+          detail: 'Discount Contract 2 uneven cash flows term-by-term: 2,000,000/1.07 = $1,869,158.88; 3,000,000/1.07^2 = $2,620,316.19; 4,500,000/1.07^3 = $3,673,340.44; 5,500,000/1.07^4 = $4,195,923.67. Sum = $12,358,739.18 (beats Contract 1 = $10,161,633.77 and Contract 3 = $9,137,802.21).',
+          formulaLatex: 'PV_{\\text{C2}} = \\frac{2\\text{M}}{1.07} + \\frac{3\\text{M}}{1.07^2} + \\frac{4.5\\text{M}}{1.07^3} + \\frac{5.5\\text{M}}{1.07^4} = \\$12,358,739.18',
+          result: '$12,358,739.18',
         },
       ],
     },
@@ -870,7 +1013,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Core',
       marks: 14,
       prompt:
-        'Part A (5-25): Find the 5-year future value at 12% nominal APR of: (1) $400 deposited every 6 months (semiannually), and (2) $200 deposited every quarter.\n\nPart B (5-26): You can afford $350/month and put $4,000 cash down on a car. With a 12% nominal APR monthly auto loan (1.0%/month), what is the maximum car price you can afford with (1) a 48-month loan, and (2) a 60-month loan?',
+        '5-25 FUTURE VALUE OF AN ANNUITY: Find the future values of the following ordinary annuities:\na. FV of $400 paid each 6 months for 5 years at a nominal rate of 12% compounded semiannually\nb. FV of $200 paid each 3 months for 5 years at a nominal rate of 12% compounded quarterly\nc. These annuities receive the same amount of cash during the 5-year period and earn interest at the same nominal rate, yet the annuity in part b ends up larger than the one in part a. Why does this occur?\n\n5-26 PV AND LOAN ELIGIBILITY: You have saved $4,000 for a down payment on a new car. The largest monthly payment you can afford is $350. The loan will have a 12% APR based on end-of-month payments. What is the most expensive car you can afford if you finance it for 48 months? For 60 months?',
       parts: [
         { id: 'tvm_p5_a', label: '5-25: FV of $400 semiannual (5 yrs)', unit: '$', expected: 5272.32, tolerance: 2, decimals: 2 },
         { id: 'tvm_p5_b', label: '5-25: FV of $200 quarterly (5 yrs)', unit: '$', expected: 5374.07, tolerance: 2, decimals: 2 },
@@ -884,14 +1027,28 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'Max Price = Down + PMT × [1 − (1 + r/12)^(−N)] / (r/12)',
       solutionSteps: [
         {
-          label: 'Part A (5-25): Semiannual vs. Quarterly FV',
-          detail: 'Semi: 400 × [(1.06^10 - 1)/0.06] = $5,272.32. Qtr: 200 × [(1.03^20 - 1)/0.03] = $5,374.07.',
-          formulaLatex: 'FV_{\\text{semi}} = \\$5,272.32, \\quad FV_{\\text{qtr}} = \\$5,374.07',
+          label: 'Part a (5-25a): $400 Semiannual Ordinary Annuity FV (5 Yrs @ 12%)',
+          detail: 'Set I_PER = 12% / 2 = 6% and N = 5 × 2 = 10 periods. Compute FVIFA(6%, 10) = [(1.06)^10 − 1] / 0.06 = 13.180795.',
+          formulaLatex: 'FV_{\\text{semi}} = \\$400 \\times 13.180795 = \\$5,272.32',
+          result: '$5,272.32',
         },
         {
-          label: 'Part B (5-26): Maximum Car Price',
-          detail: '48 mo: 4,000 + 350 × 37.97396 = $17,290.89. 60 mo: 4,000 + 350 × 44.95504 = $19,734.26.',
-          formulaLatex: 'P_{48} = \\$17,290.89, \\quad P_{60} = \\$19,734.26',
+          label: 'Part b (5-25b): $200 Quarterly Ordinary Annuity FV (5 Yrs @ 12%)',
+          detail: 'Set I_PER = 12% / 4 = 3% and N = 5 × 4 = 20 periods. Compute FVIFA(3%, 20) = [(1.03)^20 − 1] / 0.03 = 26.870374.',
+          formulaLatex: 'FV_{\\text{qtr}} = \\$200 \\times 26.870374 = \\$5,374.07',
+          result: '$5,374.07',
+        },
+        {
+          label: 'Part c (5-26): Max Car Price With 48-Month Loan + $4,000 Down',
+          detail: 'Use monthly rate I_PER = 12%/12 = 1% and N = 48 months. PVIFA(1%, 48) = [1 − (1.01)^−48] / 0.01 = 37.973959 → Loan PV = $350 × 37.973959 = $13,290.89. Add $4,000 down payment.',
+          formulaLatex: '\\text{Max Price}_{48} = \\$4,000 + \\$350(37.973959) = \\$4,000 + \\$13,290.89 = \\$17,290.89',
+          result: '$17,290.89',
+        },
+        {
+          label: 'Part d (5-26): Max Car Price With 60-Month Loan + $4,000 Down',
+          detail: 'With N = 60 months at 1%/month: PVIFA(1%, 60) = [1 − (1.01)^−60] / 0.01 = 44.955038 → Loan PV = $350 × 44.955038 = $15,734.26. Add $4,000 down payment.',
+          formulaLatex: '\\text{Max Price}_{60} = \\$4,000 + \\$350(44.955038) = \\$4,000 + \\$15,734.26 = \\$19,734.26',
+          result: '$19,734.26',
         },
       ],
     },
@@ -902,7 +1059,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 16,
       prompt:
-        'Part A (5-21): A lottery winner chooses among: $62M lump sum today, 10 end-of-year payments of $9.5M (ordinary annuity), or 30 end-of-year payments of $5.6M (ordinary annuity). At a 7% discount rate, find the PV of the 10-year and 30-year annuity options.\n\nPart B (5-27): Bank B pays 1.75% APR compounded daily (365-day year). Compute Bank B’s Effective Annual Rate (EFF%).\n\nPart C (5-29): A bank loans money at 9% nominal APR compounded daily on a 360-day year. What is the effective 90-day borrowing rate?',
+        '5-21 EVALUATING LUMP SUMS AND ANNUITIES: Kristina just won the lottery, and she must choose among three award options. She can elect to receive a lump sum today of $62 million, to receive 10 end-of-year payments of $9.5 million, or to receive 30 end-of-year payments of $5.6 million.\na. If she thinks she can earn 7% annually, which should she choose?\nb. If she expects to earn 8% annually, which is the best choice?\nc. If she expects to earn 9% annually, which option would you recommend?\nd. Explain how interest rates influence her choice.\n\n5-27 EFFECTIVE VERSUS NOMINAL INTEREST RATES: Bank A pays 2% interest compounded annually on deposits, while Bank B pays 1.75% compounded daily.\na. Based on the EAR (or EFF%), which bank should you use?\nb. Could your choice of banks be influenced by the fact that you might want to withdraw your funds during the year as opposed to at the end of the year? Assume that your funds must be left on deposit during an entire compounding period in order to receive any interest.\n\n5-29 BUILDING CREDIT COST INTO PRICES: Your firm sells for cash only, but it is thinking of offering credit, allowing customers 90 days to pay. Customers understand the time value of money, so they would all wait and pay on the 90th day. To carry these receivables, you would have to borrow funds from your bank at a nominal 9%, daily compounding based on a 360-day year. You want to increase your base prices by exactly enough to offset your bank interest cost. To the closest whole percentage point, by how much should you raise your product prices?',
       parts: [
         { id: 'tvm_p6_a', label: '5-21: PV of $9.5M × 10 yrs (Ordinary @ 7%)', unit: '$', expected: 66724024.64, tolerance: 500, decimals: 2 },
         { id: 'tvm_p6_b', label: '5-21: PV of $5.6M × 30 yrs (Ordinary @ 7%)', unit: '$', expected: 69490630.63, tolerance: 500, decimals: 2 },
@@ -916,14 +1073,28 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'PVA = PMT × [1 − (1+r)^(−N)]/r; r_90d = (1 + 0.09/360)^90 − 1',
       solutionSteps: [
         {
-          label: 'Part A (5-21): Ordinary Annuity Lottery Options',
-          detail: '10-yr: 9.5M × PVIFA(7%,10) = $66,724,024.64. 30-yr: 5.6M × PVIFA(7%,30) = $69,490,630.63 (best!).',
-          formulaLatex: 'PV_{30} = \\$69,490,630.63 > PV_{10} > \\$62\\text{M}',
+          label: 'Part a (5-21): Present Value of $9.5M × 10 Years Ordinary Annuity at 7%',
+          detail: 'Compute PVIFA(7%, 10) = [1 − (1.07)^−10] / 0.07 = 7.0235815. Multiply by $9,500,000.',
+          formulaLatex: 'PV_{10} = \\$9,500,000 \\times 7.0235815 = \\$66,724,024.64',
+          result: '$66,724,024.64',
         },
         {
-          label: 'Parts B & C (5-27 & 5-29): Daily EFF% and 90-Day Rate',
-          detail: '5-27: (1 + 0.0175/365)^365 − 1 = 1.7654%. 5-29: (1 + 0.09/360)^90 − 1 = 2.2752% ≈ 2.28%.',
-          formulaLatex: '\\text{EFF}_{B} = 1.7654\\%, \\quad r_{90\\text{d}} = 2.28\\%',
+          label: 'Part b (5-21): Present Value of $5.6M × 30 Years Ordinary Annuity at 7%',
+          detail: 'Compute PVIFA(7%, 30) = [1 − (1.07)^−30] / 0.07 = 12.4090412. Multiply by $5,600,000 (beats both $62M lump sum and $66.72M 10-yr option at 7%).',
+          formulaLatex: 'PV_{30} = \\$5,600,000 \\times 12.4090412 = \\$69,490,630.63',
+          result: '$69,490,630.63',
+        },
+        {
+          label: 'Part c (5-27): Bank B Daily Compounding Effective Annual Rate (EFF%)',
+          detail: 'Apply EFF% = (1 + I_NOM / 365)^365 − 1 with I_NOM = 0.0175: (1 + 0.0175/365)^365 − 1 = (1.000047945)^365 − 1 = 1.7654% (still less than Bank A’s 2.00% annual!).',
+          formulaLatex: '\\text{EFF\\%}_B = \\left(1 + \\frac{0.0175}{365}\\right)^{365} - 1 = 1.7654\\%',
+          result: '1.7654%',
+        },
+        {
+          label: 'Part d (5-29): 90-Day Credit Price Increase (%)',
+          detail: 'Daily rate (360-day year) = 0.09 / 360 = 0.00025. Compound 90 days: (1.00025)^90 − 1 = 1.022752 − 1 = 2.2752% ≈ 2.28% (2% rounded to nearest whole percentage point).',
+          formulaLatex: 'r_{90\\text{d}} = \\left(1 + \\frac{0.09}{360}\\right)^{90} - 1 = (1.00025)^{90} - 1 = 2.28\\%',
+          result: '2.28%',
         },
       ],
     },
@@ -934,7 +1105,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Part A (5-30): At age 25, twins Allison and Leslie each start with $10,000 and add $5,000/yr at the end of every year. Allison earns 8%; Leslie earns 13%. Find the exact age when each reaches $1,000,000, and how much Allison must deposit each year (starting with the same $10,000 at 25) to reach $1,000,000 at the same age as Leslie.\n\nPart B (5-32): You need $10,000 exactly 6 years from today. You will deposit $1,500 at the end of Years 1 through 5 in an account paying 5%. How much must you deposit at Year 6 to hit $10,000?',
+        '5-30 REACHING A FINANCIAL GOAL: Allison and Leslie, who are twins, just received $10,000 each for their 25th birthday. They both have aspirations to become millionaires. Each plans to make a $5,000 annual contribution to her “early retirement fund” on her birthday, beginning a year from today. Allison opened an account with the Safety First Bond Fund, a mutual fund that invests in high-quality bonds whose investors have earned 8% per year in the past. Leslie invested in the New Issue Bio-Tech Fund, which invests in small, newly issued bio-tech stocks and whose investors have earned an average of 13% per year in the fund’s relatively short history.\na. If the two women’s funds earn the same returns in the future as in the past, how old will each be when she becomes a millionaire?\nb. How large would Allison’s annual contributions have to be for her to become a millionaire at the same age as Leslie, assuming their expected returns are realized?\nc. Is it rational or irrational for Allison to invest in the bond fund rather than in stocks?\n\n5-32 REACHING A FINANCIAL GOAL: Six years from today you need $10,000. You plan to deposit $1,500 annually, with the first payment to be made a year from today, in an account that pays a 5% effective annual rate. Your last deposit, which will occur at the end of Year 6, will be for less than $1,500 if less is needed to reach $10,000. How large will your last payment be?',
       parts: [
         { id: 'tvm_p7_a', label: '5-30: Allison age at $1,000,000', unit: 'yrs', expected: 59.89, tolerance: 0.05, decimals: 2 },
         { id: 'tvm_p7_b', label: '5-30: Leslie age at $1,000,000', unit: 'yrs', expected: 50.08, tolerance: 0.05, decimals: 2 },
@@ -948,14 +1119,28 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'N = ln((FV·r + PMT)/(PV·r + PMT)) / ln(1+r); Deposit_6 = 10,000 − FV_5(1.05)',
       solutionSteps: [
         {
-          label: 'Part A (5-30): Log-Solve for Years & Required PMT',
-          detail: 'Allison: (1.08)^N = (1M×0.08 + 5,000)/(10k×0.08 + 5,000) = 85,000/5,800 → N = 34.89 → age 59.89. Leslie: N = 25.08 → age 50.08. To match at N = 25.08, Allison FV of $10k = 10k(1.08)^25.08 = $68,895 → remaining $931,105 ÷ FVIFA(8%, 25.08) = $12,649.64.',
-          formulaLatex: '\\text{Age}_A = 59.89, \\quad \\text{Age}_L = 50.08, \\quad \\text{PMT}_A = \\$12,649.64',
+          label: 'Part a (5-30a): Allison Age at $1,000,000 (8% Return)',
+          detail: 'Use TVM log formula: (1 + r)^N = (FV·r + PMT) / (PV·r + PMT) = (1,000,000×0.08 + 5,000) / (10,000×0.08 + 5,000) = 85,000 / 5,800 = 14.655172. Take natural logs: N = ln(14.655172) / ln(1.08) = 2.68479 / 0.076961 = 34.89 years. Add starting age 25 → 25 + 34.89 = 59.89 years old.',
+          formulaLatex: 'N_A = \\frac{\\ln(85,000 / 5,800)}{\\ln(1.08)} = 34.89\\text{ yrs} \\implies \\text{Age} = 25 + 34.89 = 59.89',
+          result: '59.89 yrs',
         },
         {
-          label: 'Part B (5-32): Six-Year Target Final Deposit',
-          detail: 'FV at Yr 5 = 1,500 × FVIFA(5%, 5) = $8,288.45. Grown 1 more year to Yr 6: 8,288.45 × 1.05 = $8,702.87. Deposit_6 = 10,000 − 8,702.87 = $1,297.13.',
-          formulaLatex: '\\text{Deposit}_6 = \\$10,000 - \\$8,702.87 = \\$1,297.13',
+          label: 'Part b (5-30a): Leslie Age at $1,000,000 (13% Return)',
+          detail: 'Compute (1.13)^N = (1,000,000×0.13 + 5,000) / (10,000×0.13 + 5,000) = 135,000 / 6,300 = 21.428571. Take natural logs: N = ln(21.428571) / ln(1.13) = 3.06472 / 0.122218 = 25.08 years. Add starting age 25 → 25 + 25.08 = 50.08 years old.',
+          formulaLatex: 'N_L = \\frac{\\ln(135,000 / 6,300)}{\\ln(1.13)} = 25.08\\text{ yrs} \\implies \\text{Age} = 25 + 25.08 = 50.08',
+          result: '50.08 yrs',
+        },
+        {
+          label: 'Part c (5-30b): Allison Annual PMT to Reach $1M at Age 50.08 (N = 25.0759)',
+          detail: 'At 8% over N = 25.0759 yrs, Allison’s initial $10,000 grows to $10,000(1.08)^25.0759 = $68,895.00, leaving $1,000,000 − $68,895 = $931,105.00 to fund via annuity deposits. Divide by FVIFA(8%, 25.0759) = [(1.08)^25.0759 − 1]/0.08 = 73.6187.',
+          formulaLatex: 'PMT_A = \\frac{\\$1,000,000 - \\$10,000(1.08)^{25.0759}}{[(1.08)^{25.0759} - 1]/0.08} = \\frac{\\$931,105}{73.6187} = \\$12,649.64',
+          result: '$12,649.64',
+        },
+        {
+          label: 'Part d (5-32): Required Year-6 Final Deposit for $10,000 Goal',
+          detail: 'First 5 deposits of $1,500 (t = 1..5) accumulate at t = 5 to $1,500 × FVIFA(5%, 5) = $1,500 × 5.525631 = $8,288.45. Compound that balance 1 more year to t = 6 at 5%: $8,288.447 × 1.05 = $8,702.87. Subtract from $10,000.',
+          formulaLatex: '\\text{Deposit}_6 = \\$10,000 - \\$8,288.45(1.05) = \\$10,000 - \\$8,702.87 = \\$1,297.13',
+          result: '$1,297.13',
         },
       ],
     },
@@ -966,29 +1151,56 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 15,
       prompt:
-        'Part A (5-35): You finance $126,000 at 5% annual interest (end-of-year annual payments). Find the annual payment under (a) a 3-year amortization, and (b) a 30-year amortization. If written as a 30-year loan with a 3-year balloon, find the total Year-3 balloon payment (Year-3 regular payment + ending remaining balance).\n\nPart B (5-37): You buy an iPhone for $372.71 on a credit card charging 18% nominal APR (1.5%/month). Compute exact months to pay off at $10/month vs. $35/month.',
+        '5-35 AMORTIZATION SCHEDULE WITH A BALLOON PAYMENT: You want to buy a house that costs $140,000. You have $14,000 for a down payment, but your credit is such that mortgage companies will not lend you the required $126,000. However, the realtor persuades the seller to take a $126,000 mortgage (called a seller take-back mortgage) at a rate of 5%, provided the loan is paid off in full in 3 years. You expect to inherit $140,000 in 3 years, but right now all you have is $14,000, and you can afford to make payments of no more than $22,000 per year given your salary. (The loan would call for monthly payments, but assume end-of-year annual payments to simplify things.)\na. If the loan was amortized over 3 years, how large would each annual payment be? Could you afford those payments?\nb. If the loan was amortized over 30 years, what would each payment be? Could you afford those payments?\nc. To satisfy the seller, the 30-year mortgage loan would be written as a balloon note, which means that at the end of the third year, you would have to make the regular payment plus the remaining balance on the loan. What would the loan balance be at the end of Year 3, and what would the balloon payment be?\n\n5-37 PAYING OFF CREDIT CARDS: Simon recently received a credit card with an 18% nominal interest rate. With the card, he purchased an Apple iPhone 7 for $372.71. The minimum payment on the card is only $10 per month.\na. If Simon makes the minimum monthly payment and makes no other charges, how many months will it be before he pays off the card? Round to the nearest month.\nb. If Simon makes monthly payments of $35, how many months will it be before he pays off the debt? Round to the nearest month.\nc. How much more in total payments will Simon make under the $10-a-month plan than under the $35-a-month plan? Make sure you use three decimal places for N.',
       parts: [
         { id: 'tvm_p8_a', label: '5-35a: 3-year amortized annual PMT', unit: '$', expected: 46268.28, tolerance: 10, decimals: 2 },
         { id: 'tvm_p8_b', label: '5-35b: 30-year amortized annual PMT', unit: '$', expected: 8196.48, tolerance: 5, decimals: 2 },
-        { id: 'tvm_p8_c', label: '5-35c: Total Year-3 payment (PMT + remaining balance)', unit: '$', expected: 128217.83, tolerance: 25, decimals: 2 },
-        { id: 'tvm_p8_d', label: '5-37a: Months to pay off at $10/mo', unit: 'mos', expected: 55.00, tolerance: 0.2, decimals: 2 },
-        { id: 'tvm_p8_e', label: '5-37b: Months to pay off at $35/mo', unit: 'mos', expected: 11.69, tolerance: 0.2, decimals: 2 },
+        { id: 'tvm_p8_c', label: '5-35c: Total Year-3 balloon payment (PMT + ending balance)', unit: '$', expected: 128217.83, tolerance: 25, decimals: 2 },
+        { id: 'tvm_p8_d', label: '5-37a: Months to pay off at $10/mo (rounded)', unit: 'mos', expected: 55, tolerance: 0.4, decimals: 0 },
+        { id: 'tvm_p8_e', label: '5-37b: Months to pay off at $35/mo (rounded)', unit: 'mos', expected: 12, tolerance: 0.4, decimals: 0 },
+        { id: 'tvm_p8_f', label: '5-37c: Extra total payments ($10 vs. $35 plan)', unit: '$', expected: 140.88, tolerance: 0.5, decimals: 2 },
       ],
       hints: [
         '5-35c: After 3 payments on the 30-year schedule, ending balance is $120,021.34; add $8,196.48 Year-3 payment = $128,217.83.',
-        '5-37: Monthly rate r = 0.18 / 12 = 1.5%. N = −ln(1 − PV·r / PMT) / ln(1 + r).',
+        '5-37: Monthly rate r = 0.18 / 12 = 1.5%. N = −ln(1 − PV·r / PMT) / ln(1 + r). Keep 3 decimals for part c: N_10 = 54.999 and N_35 = 11.689.',
       ],
       manualFormula: 'Bal_3 = PMT_30 × PVIFA(5%, 27); N = −ln(1 − PV·r/PMT) / ln(1+r)',
       solutionSteps: [
         {
-          label: 'Part A (5-35): 3-Yr vs. 30-Yr Balloon Mortgage',
-          detail: 'PMT_3 = 126,000 / PVIFA(5%,3) = $46,268.28. PMT_30 = 126,000 / PVIFA(5%,30) = $8,196.48. Balance after Year 3 = 8,196.48 × PVIFA(5%, 27) = $120,021.34, so total due at t=3 is 120,021.34 + 8,196.48 = $128,217.83.',
-          formulaLatex: '\\text{Total Year 3 Balloon} = \\$120,021.34 + \\$8,196.48 = \\$128,217.83',
+          label: 'Part 5-35a: 3-Year Amortized Annual Payment ($126,000 @ 5%)',
+          detail: 'Compute PVIFA(5%, 3) = [1 − (1.05)^−3] / 0.05 = 2.723248. Divide $126,000 by 2.723248 (> $22,000 max budget, so unaffordable).',
+          formulaLatex: 'PMT_3 = \\frac{\\$126,000}{2.723248} = \\$46,268.28',
+          result: '$46,268.28',
         },
         {
-          label: 'Part B (5-37): Months to Pay Off Credit Card @ 1.5%/mo',
-          detail: 'At $10: −ln(1 − 372.71×0.015/10)/ln(1.015) = 54.999 ≈ 55 months. At $35: −ln(1 − 5.59065/35)/ln(1.015) = 11.69 ≈ 12 months.',
-          formulaLatex: 'N_{10} = 55.00\\text{ mos}, \\quad N_{35} = 11.69\\text{ mos}',
+          label: 'Part 5-35b: 30-Year Amortized Annual Payment ($126,000 @ 5%)',
+          detail: 'Compute PVIFA(5%, 30) = [1 − (1.05)^−30] / 0.05 = 15.372451. Divide $126,000 by 15.372451 (≤ $22,000 max budget, so affordable).',
+          formulaLatex: 'PMT_{30} = \\frac{\\$126,000}{15.372451} = \\$8,196.48',
+          result: '$8,196.48',
+        },
+        {
+          label: 'Part 5-35c: Total Year-3 Balloon Payment (Regular PMT + Ending Balance)',
+          detail: 'After paying 3 of 30 payments, 27 payments remain. Unpaid balance at end of Year 3 = $8,196.48 × PVIFA(5%, 27) = $8,196.48 × 14.64303 = $120,021.34. Add the regular Year-3 payment ($8,196.48) due at t = 3.',
+          formulaLatex: '\\text{Balloon}_3 = \\$8,196.48 + \\$8,196.48\\text{PVIFA}(5\\%, 27) = \\$8,196.48 + \\$120,021.34 = \\$128,217.83',
+          result: '$128,217.83',
+        },
+        {
+          label: 'Part 5-37a: Months to Pay Off $372.71 at $10/Month (18% APR)',
+          detail: 'Monthly rate r = 18% / 12 = 1.5% (0.015). Solve N = −ln(1 − PV·r / PMT) / ln(1 + r) = −ln(1 − 372.71×0.015 / 10) / ln(1.015) = −ln(0.440935) / 0.0148886 = 54.999 months ≈ 55 months.',
+          formulaLatex: 'N_{10} = \\frac{-\\ln(1 - 372.71(0.015)/10)}{\\ln(1.015)} = 54.999 \\approx 55\\text{ mos}',
+          result: '55 mos',
+        },
+        {
+          label: 'Part 5-37b: Months to Pay Off $372.71 at $35/Month (18% APR)',
+          detail: 'With PMT = $35/mo and r = 0.015: N = −ln(1 − 372.71×0.015 / 35) / ln(1.015) = −ln(0.840267) / 0.0148886 = 11.689 months ≈ 12 months.',
+          formulaLatex: 'N_{35} = \\frac{-\\ln(1 - 372.71(0.015)/35)}{\\ln(1.015)} = 11.689 \\approx 12\\text{ mos}',
+          result: '12 mos',
+        },
+        {
+          label: 'Part 5-37c: Extra Total Payments ($10 Plan vs. $35 Plan)',
+          detail: 'Multiply exact 3-decimal N by each monthly payment: $10 plan pays 54.999 × $10 = $549.99; $35 plan pays 11.689 × $35 = $409.115. Subtract: $549.99 − $409.115 = $140.88.',
+          formulaLatex: '\\Delta\\text{Paid} = (54.999 \\times \\$10) - (11.689 \\times \\$35) = \\$549.99 - \\$409.115 = \\$140.88',
+          result: '$140.88',
         },
       ],
     },
@@ -999,7 +1211,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Today is December 31, 2017 (t = 0). A plaintiff won a lawsuit over a January 2016 accident. Scheduled 2016 annual salary was $36,000 (assumed received Dec 31, 2016) and would have grown 3% per year across 5 working years total (Dec 31, 2016 through Dec 31, 2020 — 2 past/current years plus 3 future working years after age 62). She is also awarded $300,000 for pain & suffering and $60,000 for legal expenses valued as of Dec 31, 2017. All amounts are adjusted at 8% annual compound interest to the single check payment date on December 31, 2018 (t = +1). Compute (a) Dec 31, 2018 value of all 5 lost wages ($), (b) Dec 31, 2018 value of pain + legal damages ($), and (c) total settlement check on Dec 31, 2018 ($).',
+        '5-38 PV AND A LAWSUIT SETTLEMENT: It is now December 31, 2017 (t = 0), and a jury just found in favor of a woman who sued the city for injuries sustained in a January 2016 accident. She requested recovery of lost wages plus $300,000 for pain and suffering plus $60,000 for legal expenses. Her doctor testified that she has been unable to work since the accident and that she will not be able to work in the future. She is now 62, and the jury decided that she would have worked for another 3 years. She was scheduled to have earned $36,000 in 2016. (To simplify this problem, assume that the entire annual salary amount would have been received on December 31, 2016.) Her employer testified that she probably would have received raises of 3% per year. The actual payment for the jury award will be made on December 31, 2018. The judge stipulated that all dollar amounts are to be adjusted to a present value basis on December 31, 2018, using an 8% annual interest rate and using compound, not simple, interest. Furthermore, he stipulated that the pain and suffering and legal expenses should be based on a December 31, 2017, date. How large a check must the city write on December 31, 2018?',
       parts: [
         { id: 'tvm_p9_a', label: '5-38: Dec 31, 2018 value of 5 yrs lost wages', unit: '$', expected: 191391.36, tolerance: 50, decimals: 2 },
         { id: 'tvm_p9_b', label: '5-38: Dec 31, 2018 value of pain & legal ($360k)', unit: '$', expected: 388800.00, tolerance: 10, decimals: 2 },
@@ -1012,14 +1224,22 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'Check_{2018} = Σ W_t (1.08)^{2018−t} + ($300k + $60k)(1.08)',
       solutionSteps: [
         {
-          label: 'Step 1: Escalate 5 Years of Lost Wages & Align to Dec 31, 2018 at 8%',
-          detail: '2016: 36,000(1.08)^2 = $41,990.40; 2017: 37,080(1.08) = $40,046.40; 2018: $38,192.40; 2019: 39,338.17/1.08 = $36,424.23; 2020: 40,518.32/1.08^2 = $34,737.93 → Sum = $191,391.36.',
-          formulaLatex: 'PV_{2018}(\\text{Wages}) = \\$191,391.36',
+          label: 'Part a: Dec 31, 2018 Value of All 5 Years of Lost Wages (2016–2020)',
+          detail: 'Grow $36,000 salary by 3%/yr: 2016 = $36,000; 2017 = $37,080; 2018 = $38,192.40; 2019 = $39,338.17; 2020 = $40,518.32. Shift EVERY year to the Dec 31, 2018 payout date at 8%: 36,000(1.08)^2 = $41,990.40; 37,080(1.08)^1 = $40,046.40; 38,192.40(1.08)^0 = $38,192.40; 39,338.17/(1.08)^1 = $36,424.23; 40,518.32/(1.08)^2 = $34,737.93. Sum all 5 terms.',
+          formulaLatex: 'PV_{2018}(\\text{Wages}) = 41,990.40 + 40,046.40 + 38,192.40 + 36,424.23 + 34,737.93 = \\$191,391.36',
+          result: '$191,391.36',
         },
         {
-          label: 'Step 2: Compound Pain/Legal Award 1 Year & Total Check',
-          detail: '($300,000 + $60,000) × 1.08 = $388,800.00. Total Check = $191,391.36 + $388,800.00 = $580,191.36 (App. B: $580,191).',
-          formulaLatex: '\\text{Total Check} = \\$191,391.36 + \\$388,800.00 = \\$580,191',
+          label: 'Part b: Dec 31, 2018 Value of Pain/Suffering + Legal Fees ($360k @ 12/31/17)',
+          detail: 'Because pain ($300,000) and legal ($60,000) are valued on Dec 31, 2017, compound $360,000 forward 1 year at 8% to the Dec 31, 2018 payment date.',
+          formulaLatex: 'FV_{2018}(\\text{Pain + Legal}) = (\\$300,000 + \\$60,000)(1.08) = \\$388,800.00',
+          result: '$388,800.00',
+        },
+        {
+          label: 'Part c: Total Jury Award Check Written on Dec 31, 2018',
+          detail: 'Add the Dec 31, 2018 value of lost wages ($191,391.36) and the compounded pain/legal award ($388,800.00).',
+          formulaLatex: '\\text{Total Check} = \\$191,391.36 + \\$388,800.00 = \\$580,191.36',
+          result: '$580,191.36',
         },
       ],
     },
@@ -1030,31 +1250,57 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Part A (5-41f/g): An ordinary annuity pays $1,000/yr for 5 years at 15%. Compute (1) Annuity Due PV ($) and (2) Annuity Due FV ($).\nPart B (5-41i): A 10-year, $1,000 loan at 8% requires equal annual payments. Compute the Annuity Due annual payment ($).\nPart C (5-41k): Bank D pays 6% nominal APR compounded monthly and Bank E pays 6% compounded daily (365 days). Compute (1) Bank E’s 2-year FV on $5,000 ($), and (2) required BEGINNING-of-month deposit to Bank D (12 monthly deposits starting today) to reach $5,000 at Year 1 ($).\nPart D (5-41l): You borrow $15,000 at 8% annual interest amortized over 4 equal end-of-year installments. Compute Year-2 Interest paid ($).',
+        '5-41 TIME VALUE OF MONEY (Comprehensive/Spreadsheet Problem — Parts f, g, i, k, l): Answer the following questions:\nf. Find the PV of an ordinary annuity that pays $1,000 each of the next 5 years if the interest rate is 15%. What is the annuity’s FV?\ng. How will the PV and FV of the annuity in part f change if it is an annuity due?\ni. What will the annual payments be for an ordinary annuity for 10 years with a PV of $1,000 if the interest rate is 8%? What will the payments be if this is an annuity due?\nk. Five banks offer nominal rates of 6% on deposits, but A pays interest annually, B pays semiannually, C pays quarterly, D pays monthly, and E pays daily.\n  1. What effective annual rate does each bank pay? If you deposit $5,000 in each bank today, how much will you have in each bank at the end of 1 year? 2 years?\n  3. Suppose you don’t have the $5,000 but need it at the end of 1 year. You plan to make a series of deposits—annually for A, semiannually for B, quarterly for C, monthly for D, and daily for E—with payments beginning today. How large must the payments be to each bank?\nl. Suppose you borrow $15,000. The loan’s annual interest rate is 8%, and it requires four equal end-of-year payments. Set up an amortization schedule that shows the annual payments, interest payments, principal repayments, and beginning and ending loan balances. (Report Year-2 Interest below.)',
       parts: [
         { id: 'tvm_p10_a', label: '5-41g: 5-yr $1,000 @ 15% Annuity Due PV', unit: '$', expected: 3854.98, tolerance: 2, decimals: 2 },
         { id: 'tvm_p10_b', label: '5-41g: 5-yr $1,000 @ 15% Annuity Due FV', unit: '$', expected: 7753.74, tolerance: 3, decimals: 2 },
         { id: 'tvm_p10_c', label: '5-41i: 10-yr $1,000 @ 8% Annuity Due PMT', unit: '$', expected: 137.99, tolerance: 0.25, decimals: 2 },
         { id: 'tvm_p10_d', label: '5-41k: Bank E (6% daily) 2-yr FV of $5,000', unit: '$', expected: 5637.43, tolerance: 2, decimals: 2 },
         { id: 'tvm_p10_e', label: '5-41k3: Bank D monthly due deposit for $5,000', unit: '$', expected: 403.32, tolerance: 0.5, decimals: 2 },
-        { id: 'tvm_p10_f', label: '5-41l: $15,000 4-yr @ 8% Year-2 Interest', unit: '$', expected: 933.78, tolerance: 1, decimals: 2 },
+        { id: 'tvm_p10_f', label: '5-41l: $15,000 4-yr @ 8% Year-2 Interest', unit: '$', expected: 933.70, tolerance: 0.5, decimals: 2 },
       ],
       hints: [
         '5-41g: Multiply ordinary PVIFA(15%,5) = 3.35216 and FVIFA(15%,5) = 6.74238 by 1.15. For 5-41i due PMT, divide ordinary PMT ($149.03) by 1.08.',
         '5-41k3: r_mo = 0.06/12 = 0.5%, N = 12 → FVIFA_due = [(1.005^12 − 1)/0.005] × 1.005 = 12.3972 → 5,000 / 12.3972.',
-        '5-41l: PMT = 15,000 / PVIFA(8%, 4) = $4,528.81 → Yr-1 Int = $1,200 → Yr-1 End Bal = $11,671.19 → Yr-2 Int = 0.08 × 11,671.19.',
+        '5-41l: PMT = 15,000 / PVIFA(8%, 4) = $4,528.81 → Yr-1 Int = $1,200 → Yr-1 End Bal = $11,671.19 → Yr-2 Int = 0.08 × 11,671.19 = $933.70.',
       ],
       manualFormula: 'PMT_due = Goal / [FVIFA(r,N)(1+r)]; Int_2 = r × (PV − (PMT − r·PV))',
       solutionSteps: [
         {
-          label: 'Parts A & B (5-41g & i): Annuity Due Factors',
-          detail: 'PV_due = 1,000(3.352155)(1.15) = $3,854.98; FV_due = 1,000(6.742381)(1.15) = $7,753.74. 10-yr due PMT = (1,000/6.710081)/1.08 = $137.99.',
-          formulaLatex: 'PVA_{\\text{due}} = \\$3,854.98, \\quad FVA_{\\text{due}} = \\$7,753.74, \\quad PMT_{\\text{due}} = \\$137.99',
+          label: 'Part 5-41g1: 5-Year $1,000 Annuity Due PV at 15%',
+          detail: 'First compute Ordinary PV: $1,000 × PVIFA(15%, 5) = $1,000 × [1 − (1.15)^−5]/0.15 = $3,352.155. Multiply by (1 + 0.15) = 1.15 for Annuity Due.',
+          formulaLatex: 'PVA_{\\text{due}} = \\$3,352.155 \\times 1.15 = \\$3,854.98',
+          result: '$3,854.98',
         },
         {
-          label: 'Parts C & D (5-41k & l): Daily FV, Monthly Due Savings & Loan Year-2 Int',
-          detail: 'Bank E: 5,000(1 + 0.06/365)^730 = $5,637.43. Bank D: 5,000 / [FVIFA(0.5%,12)×1.005] = $403.32. Loan: PMT = $4,528.81, EndBal_1 = $11,671.19 → Int_2 = $933.78.',
-          formulaLatex: 'PMT_D = \\$403.32, \\quad \\text{Int}_2 = \\$933.78',
+          label: 'Part 5-41g2: 5-Year $1,000 Annuity Due FV at 15%',
+          detail: 'First compute Ordinary FV: $1,000 × FVIFA(15%, 5) = $1,000 × [(1.15)^5 − 1]/0.15 = $6,742.381. Multiply by (1 + 0.15) = 1.15 for Annuity Due.',
+          formulaLatex: 'FVA_{\\text{due}} = \\$6,742.381 \\times 1.15 = \\$7,753.74',
+          result: '$7,753.74',
+        },
+        {
+          label: 'Part 5-41i: 10-Year $1,000 Annuity Due Payment at 8%',
+          detail: 'Compute PVIFA(8%, 10) = [1 − (1.08)^−10]/0.08 = 6.710081 → Ordinary PMT = $1,000 / 6.710081 = $149.03. Because Annuity Due payments occur one period earlier, divide Ordinary PMT by (1.08).',
+          formulaLatex: 'PMT_{\\text{due}} = \\frac{\\$1,000}{6.710081 \\times 1.08} = \\frac{\\$149.029}{1.08} = \\$137.99',
+          result: '$137.99',
+        },
+        {
+          label: 'Part 5-41k: Bank E (6% Daily Compounding) 2-Year FV of $5,000',
+          detail: 'Daily rate = 0.06 / 365 = 0.000164384 over N = 2 × 365 = 730 days.',
+          formulaLatex: 'FV_2 = \\$5,000\\left(1 + \\frac{0.06}{365}\\right)^{730} = \\$5,637.43',
+          result: '$5,637.43',
+        },
+        {
+          label: 'Part 5-41k3: Bank D (6% Monthly) Annuity Due Deposit for $5,000 in 1 Yr',
+          detail: 'Monthly rate = 0.06 / 12 = 0.005 (0.5%) over 12 months. Compute FVIFA_due = [((1.005)^12 − 1)/0.005] × 1.005 = 12.335562 × 1.005 = 12.39724. Divide $5,000 by 12.39724.',
+          formulaLatex: 'PMT_D = \\frac{\\$5,000}{12.335562 \\times 1.005} = \\frac{\\$5,000}{12.39724} = \\$403.32',
+          result: '$403.32',
+        },
+        {
+          label: 'Part 5-41l: $15,000 4-Year @ 8% Loan — Year-2 Interest',
+          detail: 'Annual PMT = $15,000 / PVIFA(8%, 4) = $15,000 / 3.312127 = $4,528.81. Year-1 Int = 8%($15,000) = $1,200.00 → Year-1 Prin = $4,528.81 − $1,200 = $3,328.81 → Year-1 End Bal = $15,000 − $3,328.81 = $11,671.19. Multiply Year-1 End Bal by 8% for Year-2 Interest.',
+          formulaLatex: '\\text{Int}_2 = 0.08 \\times \\$11,671.19 = \\$933.70',
+          result: '$933.70',
         },
       ],
     },
@@ -1065,7 +1311,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Part A (5-42h First National Bank): A 20-year-old invests $1,825 at the end of every year at 8% until age 65 (45 yrs); a 40-year-old invests $1,825/yr at 8% for 25 yrs. Find (1) 20-yr-old’s balance at age 65 ($) and (2) annual deposit the 40-yr-old needs to match the 20-yr-old’s age-65 nest egg ($).\nPart B (5-42l): An account pays 4% nominal APR compounded semiannually (2% per 6 months) and receives $100 at the end of Years 1, 2, and 3 (Periods 2, 4, and 6). Find its Year-3 FV ($) and Today PV ($).\nPart C (5-5 & 5-17): (1) Starting with $33,556.25 and adding $5,000/yr at 12%, how many years to hit $220,000? (2) A $230,000 loan charges $20,430.31/yr for 30 years — what is the annual interest rate (%)?',
+        '5-42 TIME VALUE OF MONEY ANALYSIS (Integrated Case: First National Bank — Parts h & l):\nh. A 20-year-old student wants to save $5 a day for her retirement. Every day she places $5 in a drawer. At the end of each year, she invests the accumulated savings ($1,825) in a brokerage account with an expected annual return of 8%.\n  1. If she keeps saving in this manner, how much will she have accumulated at age 65?\n  2. If a 40-year-old investor began saving in this manner, how much would he have at age 65?\n  3. How much would the 40-year-old investor have to save each year to accumulate the same amount at 65 as the 20-year-old investor?\nl. 1. What is the value at the end of Year 3 of the following cash flow stream if interest is 4% compounded semiannually? (Hint: You can use the EAR and treat the cash flows as an ordinary annuity or use the periodic rate and compound the cash flows individually.) [Periods 0, 2, 4, 6: $0, $100, $100, $100]\n  2. What is the PV?\n  3. What would be wrong with your answer to parts (1) and (2) if you used the nominal rate, 4%, rather than the EAR or the periodic rate, I_Nom/2 = 4%/2 = 2%, to solve the problems?\n\n5-5 TIME TO REACH A FINANCIAL GOAL: You have $33,556.25 in a brokerage account, and you plan to deposit an additional $5,000 at the end of every future year until your account totals $220,000. You expect to earn 12% annually on the account. How many years will it take to reach your goal?\n\n5-17 EFFECTIVE INTEREST RATE: You borrow $230,000; the annual loan payments are $20,430.31 for 30 years. What interest rate are you being charged?',
       parts: [
         { id: 'tvm_p11_a', label: '5-42h1: 20-yr-old balance at age 65 (45 yrs)', unit: '$', expected: 705372.75, tolerance: 50, decimals: 2 },
         { id: 'tvm_p11_b', label: '5-42h3: 40-yr-old annual deposit to tie', unit: '$', expected: 9648.64, tolerance: 5, decimals: 2 },
@@ -1081,14 +1327,40 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'EAR = 1.02^2 − 1 = 4.04%; N = ln[(FV·r+PMT)/(PV·r+PMT)]/ln(1+r)',
       solutionSteps: [
         {
-          label: 'Parts A & B (5-42h & l): Early Start & Frequency Alignment',
-          detail: '5-42h: FV_45 = 1,825 × FVIFA(8%,45) = $705,372.75. Required 25-yr PMT = 705,372.75 / 73.10594 = $9,648.64. 5-42l: EAR = 4.04% → FV = 100×FVIFA(4.04%,3) = $312.28; PV = 100×PVIFA(4.04%,3) = $277.30.',
-          formulaLatex: 'FV_{45} = \\$705,372.75, \\quad PMT_{25} = \\$9,648.64, \\quad FV_{42l} = \\$312.28',
+          label: 'Part 5-42h1: 20-Year-Old Balance at Age 65 (N = 45 Years @ 8%)',
+          detail: 'She invests $1,825/yr at year-end from age 20 to 65 (45 years). Compute FVIFA(8%, 45) = [(1.08)^45 − 1] / 0.08 = (31.920449 − 1) / 0.08 = 386.50562.',
+          formulaLatex: 'FV_{45} = \\$1,825 \\times 386.50562 = \\$705,372.75',
+          result: '$705,372.75',
         },
         {
-          label: 'Parts C (5-5 & 5-17): Exact Log Horizon & Annuity Rate Check',
-          detail: '5-5: N = ln(31,400/9,026.75)/ln(1.12) = 11.00 yrs. 5-17: Check PVIFA(8%, 30) = 11.25778 → 230,000 / 11.25778 = $20,430.31 → rate = 8.00%.',
-          formulaLatex: 'N_{5\\text{-}5} = 11.00\\text{ yrs}, \\quad I_{5\\text{-}17} = 8.00\\%',
+          label: 'Part 5-42h3: 40-Year-Old Annual Deposit to Tie ($705,372.75 in 25 Yrs)',
+          detail: 'From age 40 to 65 is N = 25 years. Compute FVIFA(8%, 25) = [(1.08)^25 − 1] / 0.08 = 73.105940. Divide $705,372.75 by 73.105940.',
+          formulaLatex: 'PMT_{25} = \\frac{\\$705,372.75}{73.105940} = \\$9,648.64',
+          result: '$9,648.64',
+        },
+        {
+          label: 'Part 5-42l1: Year-3 FV of Annual $100 Stream (4% Semiannual)',
+          detail: 'Cash flows occur at the end of Years 1, 2, and 3 (Periods 2, 4, and 6). Convert 4% semiannual to EAR = (1.02)^2 − 1 = 4.04% (or compound at 2% per half-year: 100(1.02)^4 + 100(1.02)^2 + 100 = 108.2432 + 104.0400 + 100).',
+          formulaLatex: 'FV_3 = \\$100\\left[\\frac{(1.0404)^3 - 1}{0.0404}\\right] = \\$312.28',
+          result: '$312.28',
+        },
+        {
+          label: 'Part 5-42l2: Today’s PV of Annual $100 Stream (4% Semiannual)',
+          detail: 'Discount the Year-3 FV ($312.2832) back 3 years at EAR = 4.04% (or 6 half-years at 2%): $312.2832 / (1.02)^6 = $312.2832 / 1.126162 = $277.30.',
+          formulaLatex: 'PV_0 = \\frac{\\$312.2832}{(1.02)^6} = \\$277.30',
+          result: '$277.30',
+        },
+        {
+          label: 'Part 5-5: Years to Reach $220,000 Goal (@ 12%, PV = $33,556.25, PMT = $5,000)',
+          detail: 'Use TVM log formula: (1.12)^N = (FV·r + PMT) / (PV·r + PMT) = (220,000×0.12 + 5,000) / (33,556.25×0.12 + 5,000) = 31,400 / 9,026.75 = 3.478550. Take natural logs: ln(3.478550) / ln(1.12) = 1.246615 / 0.113329 = 11.00 years.',
+          formulaLatex: 'N = \\frac{\\ln(31,400 / 9,026.75)}{\\ln(1.12)} = 11.00\\text{ yrs}',
+          result: '11.00 yrs',
+        },
+        {
+          label: 'Part 5-17: Effective Annual Loan Rate ($230k, 30 Yrs, PMT = $20,430.31)',
+          detail: 'Target PVIFA(I, 30) = $230,000 / $20,430.31 = 11.257783. Test I = 8%: [1 − (1.08)^−30] / 0.08 = (1 − 0.099377) / 0.08 = 11.257783 exact match!',
+          formulaLatex: '\\text{PVIFA}(I, 30) = \\frac{230,000}{20,430.31} = 11.25778 \\implies I = 8.00\\%',
+          result: '8.00%',
         },
       ],
     },
@@ -1099,7 +1371,7 @@ export const tvmData: ModuleSectionContent = {
       difficulty: 'Exam Level',
       marks: 15,
       prompt:
-        'Part A (5-12c/d): (1) Borrow $65,000 and repay a single $98,319 lump sum in 14 years — find annual rate (%). (2) Borrow $15,000 and repay $4,058.60/yr for 5 years — find annual rate (%).\nPart B (5-22c): Jan holds a $10,000, 10-yr, 10% nominal semiannual mortgage (PMT = $802.43 every 6 mos). Compute total Year-1 Schedule B interest received across BOTH Payments 1 & 2 ($).\nPart C (5-34): Amortize $19,000 over 3 equal annual payments at 8%. Compute (1) annual PMT ($), (2) Year-2 Interest share of PMT (%), and (3) Year-3 Principal share of PMT (%).',
+        '5-12 EFFECTIVE RATE OF INTEREST (Parts c & d): Find the interest rates earned on each of the following:\nc. You borrow $65,000 and promise to pay back $98,319 at the end of 14 years.\nd. You borrow $15,000 and promise to make payments of $4,058.60 at the end of each year for 5 years.\n\n5-22 LOAN AMORTIZATION: Jan sold her house on December 31 and took a $10,000 mortgage as part of the payment. The 10-year mortgage has a 10% nominal interest rate, but it calls for semiannual payments beginning next June 30. Next year Jan must report on Schedule B of her IRS Form 1040 the amount of interest that was included in the two payments she received during the year.\na. What is the dollar amount of each payment Jan receives?\nb. How much interest was included in the first payment? How much repayment of principal was included? How do these values change for the second payment?\nc. How much interest must Jan report on Schedule B for the first year? Will her interest income be the same next year?\nd. If the payments are constant, why does the amount of interest income change over time?\n\n5-34 AMORTIZATION SCHEDULE:\na. Set up an amortization schedule for a $19,000 loan to be repaid in equal installments at the end of each of the next 3 years. The interest rate is 8% compounded annually.\nb. What percentage of the payment represents interest and what percentage represents principal for each of the 3 years? Why do these percentages change over time?',
       parts: [
         { id: 'tvm_p12_a', label: '5-12c: Implied 14-yr lump-sum rate', unit: '%', expected: 3.00, tolerance: 0.05, decimals: 2 },
         { id: 'tvm_p12_b', label: '5-12d: Implied 5-yr annuity loan rate', unit: '%', expected: 11.00, tolerance: 0.1, decimals: 2 },
@@ -1115,14 +1387,40 @@ export const tvmData: ModuleSectionContent = {
       manualFormula: 'Int_t / PMT + Princ_t / PMT = 100%; PVIFA(11%, 5) = 3.6959',
       solutionSteps: [
         {
-          label: 'Parts A & B (5-12 & 5-22c): Rate Solving & Year-1 Semiannual Interest',
-          detail: '5-12c: (98,319/65,000)^(1/14)−1 = 3.00%. 5-12d: PVIFA(11%,5) = 3.6959 → 11.00%. 5-22c: Int_1 ($500.00) + Int_2 ($484.88) = $984.88.',
-          formulaLatex: 'r_{12c} = 3.00\\%, \\quad r_{12d} = 11.00\\%, \\quad \\text{Int}_{\\text{Yr1}} = \\$984.88',
+          label: 'Part 5-12c: Implied 14-Year Lump-Sum Interest Rate ($65k → $98,319)',
+          detail: 'Apply I = (FV / PV)^(1/N) − 1 with FV = $98,319, PV = $65,000, and N = 14: (98,319 / 65,000)^(1/14) − 1 = (1.5126)^(0.071429) − 1 = 3.00%.',
+          formulaLatex: 'I = \\left(\\frac{98,319}{65,000}\\right)^{1/14} - 1 = 3.00\\%',
+          result: '3.00%',
         },
         {
-          label: 'Part C (5-34): Amortization Percentage Schedule',
-          detail: 'PMT = 19,000/PVIFA(8%,3) = $7,372.64. Yr 1: Int=$1,520, Princ=$5,852.64, EndBal=$13,147.36. Yr 2: Int=$1,051.79 (14.27%), Princ=$6,320.85 (85.73%), EndBal=$6,826.52. Yr 3: Int=$546.12 (7.41%), Princ=$6,826.52 (92.59%).',
-          formulaLatex: '\\text{Int}_2\\% = 14.27\\%, \\qquad \\text{Princ}_3\\% = 92.59\\%',
+          label: 'Part 5-12d: Implied 5-Year Annuity Loan Rate ($15k, PMT = $4,058.60)',
+          detail: 'Target PVIFA(I, 5) = $15,000 / $4,058.60 = 3.695856. Test 10%: 3.790787 (too high); test 11%: [1 − (1.11)^−5]/0.11 = 3.695897 → 11.00% exact!',
+          formulaLatex: '\\text{PVIFA}(I, 5) = \\frac{15,000}{4,058.60} = 3.6959 \\implies I = 11.00\\%',
+          result: '11.00%',
+        },
+        {
+          label: 'Part 5-22c: Year-1 Schedule B Total Interest (Semiannual $10k @ 10% APR)',
+          detail: 'Convert to N = 20 half-years, I_PER = 5%. PMT = $10,000 / PVIFA(5%, 20) = $10,000 / 12.46221 = $802.43. Payment 1: Int_1 = 5%($10,000) = $500.00; Prin_1 = $302.43; Bal_1 = $9,697.57. Payment 2: Int_2 = 5%($9,697.57) = $484.88. Sum Int_1 + Int_2.',
+          formulaLatex: '\\text{Int}_{\\text{Yr1}} = \\$500.00 + \\$484.88 = \\$984.88',
+          result: '$984.88',
+        },
+        {
+          label: 'Part 5-34a: 3-Year $19,000 @ 8% Annual Loan Payment',
+          detail: 'Compute PVIFA(8%, 3) = [1 − (1.08)^−3] / 0.08 = 2.577097. Divide $19,000 by 2.577097.',
+          formulaLatex: 'PMT = \\frac{\\$19,000}{2.577097} = \\$7,372.64',
+          result: '$7,372.64',
+        },
+        {
+          label: 'Part 5-34b (Yr 2): Year-2 Interest % of Payment',
+          detail: 'Yr 1: Int_1 = 0.08($19,000) = $1,520.00 → Prin_1 = $7,372.64 − $1,520 = $5,852.64 → EndBal_1 = $13,147.36. Yr 2: Int_2 = 0.08($13,147.36) = $1,051.79 → $1,051.79 / $7,372.64 = 14.27%.',
+          formulaLatex: '\\text{Int}_2\\% = \\frac{\\$1,051.79}{\\$7,372.64} = 14.27\\%',
+          result: '14.27%',
+        },
+        {
+          label: 'Part 5-34b (Yr 3): Year-3 Principal % of Payment',
+          detail: 'Yr 2 Prin = $7,372.64 − $1,051.79 = $6,320.85 → EndBal_2 = $13,147.36 − $6,320.85 = $6,826.52. Yr 3 Int = 0.08($6,826.52) = $546.12 → Prin_3 = $6,826.52 → $6,826.52 / $7,372.64 = 92.59%.',
+          formulaLatex: '\\text{Princ}_3\\% = \\frac{\\$6,826.52}{\\$7,372.64} = 92.59\\%',
+          result: '92.59%',
         },
       ],
     },

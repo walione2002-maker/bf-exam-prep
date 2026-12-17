@@ -1,56 +1,107 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  BookMarked,
   BookOpen,
   BookOpenCheck,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
+  Columns2,
+  Compass,
+  Eye,
+  FileText,
   Layers,
+  Lightbulb,
+  Rows3,
   Sigma,
   Table2,
 } from 'lucide-react';
 import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import { ConceptPracticeBox } from '../components/ConceptPracticeBox';
+import { GlossaryText, KeyTermsDefinitionsBox } from '../components/GlossaryText';
 import { MathBlock } from '../components/MathBlock';
 import { NumericalPracticeCard } from '../components/NumericalPracticeCard';
-import { CapitalBudgetingVisualizer } from '../components/visualizers/CapitalBudgetingVisualizer';
-import { RiskCapmSmlVisualizer } from '../components/visualizers/RiskCapmSmlVisualizer';
-import { StockValuationVisualizer } from '../components/visualizers/StockValuationVisualizer';
-import { TvmTimelineVisualizer } from '../components/visualizers/TvmTimelineVisualizer';
-import { WaccCapitalVisualizer } from '../components/visualizers/WaccCapitalVisualizer';
 import { MODULES_META } from '../data/navigation';
-import { getModuleAccent } from '../data/themeAccents';
 import { useProgress } from '../hooks/useProgress';
-import type { ModuleSectionContent } from '../types';
+import type { ModuleId, ModuleSectionContent } from '../types';
+
+const TvmTimelineVisualizer = lazy(() =>
+  import('../components/visualizers/TvmTimelineVisualizer').then((m) => ({
+    default: m.TvmTimelineVisualizer,
+  }))
+);
+const RiskCapmSmlVisualizer = lazy(() =>
+  import('../components/visualizers/RiskCapmSmlVisualizer').then((m) => ({
+    default: m.RiskCapmSmlVisualizer,
+  }))
+);
+const StockValuationVisualizer = lazy(() =>
+  import('../components/visualizers/StockValuationVisualizer').then((m) => ({
+    default: m.StockValuationVisualizer,
+  }))
+);
+const WaccCapitalVisualizer = lazy(() =>
+  import('../components/visualizers/WaccCapitalVisualizer').then((m) => ({
+    default: m.WaccCapitalVisualizer,
+  }))
+);
+const CapitalBudgetingVisualizer = lazy(() =>
+  import('../components/visualizers/CapitalBudgetingVisualizer').then((m) => ({
+    default: m.CapitalBudgetingVisualizer,
+  }))
+);
 
 interface LessonModuleViewProps {
   content: ModuleSectionContent;
   onOpenFormulaLab: (page?: FormulaLabPageNumber) => void;
+  onNavigateModule: (id: ModuleId, sectionId?: string) => void;
 }
 
 const MODULE_PAGE_MAP: Partial<Record<string, FormulaLabPageNumber>> = {
   tvm: 1,
-  'risk-return': 2,
-  'stocks-valuation': 3,
-  'cost-of-capital': 4,
-  'capital-budgeting': 5,
+  'fcf-tcja': 2,
+  'risk-return': 3,
+  'stocks-valuation': 4,
+  'cost-of-capital': 5,
+  'corporate-valuation': 6,
+  'capital-budgeting': 7,
 };
+
+const LESSON_ORDER: ModuleId[] = [
+  'tvm',
+  'fcf-tcja',
+  'risk-return',
+  'stocks-valuation',
+  'cost-of-capital',
+  'corporate-valuation',
+  'capital-budgeting',
+];
 
 export function LessonModuleView({
   content,
   onOpenFormulaLab,
+  onNavigateModule,
 }: LessonModuleViewProps) {
   const { progress, toggleLessonComplete, recordTaskPass } = useProgress();
+  const [showChapterGuide, setShowChapterGuide] = useState(true);
+  const [showFormulaSheet, setShowFormulaSheet] = useState(true);
+  const [topicViewMode, setTopicViewMode] = useState<'all' | 'focus'>('all');
+  const [focusedTopicIndex, setFocusedTopicIndex] = useState(0);
   const [showSimulator, setShowSimulator] = useState(false);
   const [showCapstones, setShowCapstones] = useState(true);
-  const [filtersByModule, setFiltersByModule] = useState<
-    Record<string, 'All' | 'Challenge' | 'Exam Level' | 'Core'>
-  >({});
-  const difficultyFilter = filtersByModule[content.id] ?? 'All';
-  const [openWalkthroughs, setOpenWalkthroughs] = useState<Record<string, boolean>>({});
+  const [eocLayout, setEocLayout] = useState<'single' | 'grid'>('single');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'unsolved' | 'mastered'>('all');
+  const [difficultyFilter, setDifficultyFilter] = useState<
+    'All' | 'Challenge' | 'Exam Level' | 'Core'
+  >('All');
+  const [collapsedWalkthroughs, setCollapsedWalkthroughs] = useState<Record<string, boolean>>({});
 
   const meta = MODULES_META.find((m) => m.id === content.id);
-  const accent = getModuleAccent(content.id);
   const isCompleted = progress.completedLessons.includes(content.id);
   const concepts = content.conceptSections ?? [];
   const hasSimulator =
@@ -68,246 +119,632 @@ export function LessonModuleView({
   };
 
   const toggleWalkthrough = (conceptId: string) => {
-    setOpenWalkthroughs((prev) => ({ ...prev, [conceptId]: !prev[conceptId] }));
+    setCollapsedWalkthroughs((prev) => ({ ...prev, [conceptId]: !prev[conceptId] }));
   };
 
   const solvedBookCount = content.practiceProblems.filter(
     (p) => (progress.passedTasks[p.id] ?? 0) >= 70
   ).length;
 
+  const solvedConceptCount = concepts.reduce((acc, c) => {
+    const solvedList = progress.solvedConceptChecks ?? [];
+    return (
+      acc +
+      (solvedList.includes(c.practice.mcq.id) ? 1 : 0) +
+      (solvedList.includes(c.practice.numerical.id) ? 1 : 0)
+    );
+  }, 0);
+
+  const safeFocusIndex = Math.min(focusedTopicIndex, Math.max(0, concepts.length - 1));
+  const visibleConcepts =
+    topicViewMode === 'focus' && concepts.length > 0
+      ? [concepts[safeFocusIndex]]
+      : concepts;
+
+  const filteredProblems = content.practiceProblems.filter((prob) => {
+    const diffMatch = difficultyFilter === 'All' || prob.difficulty === difficultyFilter;
+    if (!diffMatch) return false;
+    const score = progress.passedTasks[prob.id] ?? 0;
+    if (statusFilter === 'unsolved') return score < 100;
+    if (statusFilter === 'mastered') return score >= 100;
+    return true;
+  });
+
+  const currentOrderIdx = LESSON_ORDER.indexOf(content.id);
+  const prevModuleId = currentOrderIdx > 0 ? LESSON_ORDER[currentOrderIdx - 1] : null;
+  const nextModuleId =
+    currentOrderIdx >= 0 && currentOrderIdx < LESSON_ORDER.length - 1
+      ? LESSON_ORDER[currentOrderIdx + 1]
+      : null;
+  const prevMeta = prevModuleId ? MODULES_META.find((m) => m.id === prevModuleId) : null;
+  const nextMeta = nextModuleId ? MODULES_META.find((m) => m.id === nextModuleId) : null;
+
   return (
-    <div className="w-full min-w-0 space-y-10 pb-20">
-      {/* Compact Formulas + Practice Chapter Header */}
-      <header className="grid grid-cols-1 xl:grid-cols-12 gap-6 pb-7 border-b border-slate-200/80 dark:border-zinc-800/80 items-start">
-        <div className="xl:col-span-8 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className={`inline-flex items-center px-2.5 py-1 rounded-md border text-xs font-mono font-semibold ${accent.badgeBg} ${accent.badgeText}`}>
-              Brigham &amp; Houston 15e ·{' '}
-              {meta?.whiteboardRef && meta.whiteboardRef !== meta.chapterRef
-                ? `${meta.whiteboardRef} · ${meta.chapterRef}`
-                : meta?.chapterRef}
-            </span>
+    <div className="max-w-4xl mx-auto min-w-0 space-y-10 pb-24">
+      {/* CHAPTER HEADER */}
+      <header className="space-y-5 pb-7 border-b border-[#E6E1D6] dark:border-[#262B38]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center px-3 py-1 rounded-lg bg-[#EFECE4] dark:bg-[#1E2330] border border-[#E6E1D6] dark:border-[#2D3343] text-xs font-mono font-medium text-[#57534E] dark:text-[#A1A7B5]">
+            Brigham &amp; Houston 15e · {meta?.chapterRef}
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenFormulaLab(MODULE_PAGE_MAP[content.id])}
+              className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-indigo-300 dark:hover:border-indigo-500/40 cursor-pointer"
+            >
+              <BookOpenCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span>Formula Lab</span>
+            </button>
+
             <button
               type="button"
               onClick={() => toggleLessonComplete(content.id)}
-              className={`min-h-[36px] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer shrink-0 ${
+              className={`min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 isCompleted
-                  ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40'
-                  : 'bg-white dark:bg-[#111114] text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
+                  ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40'
+                  : 'bg-white dark:bg-[#181C25] text-[#44403C] dark:text-[#C8CDD8] border-[#E6E1D6] dark:border-[#282E3D] hover:border-emerald-400'
               }`}
             >
               <CheckCircle2
                 className={`w-4 h-4 ${
-                  isCompleted ? 'text-emerald-500' : 'text-slate-400 dark:text-zinc-500'
+                  isCompleted ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#78716C]'
                 }`}
               />
               <span>{isCompleted ? 'Chapter Mastered' : 'Mark Chapter Done'}</span>
             </button>
           </div>
+        </div>
 
-          <h2 className="text-2xl sm:text-3xl xl:text-4xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
-            {meta?.number}. {meta?.title}
+        <div className="space-y-2.5">
+          <h2 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1C1917] dark:text-[#EAEDF3] tracking-tight leading-[1.2]">
+            Chapter {meta?.number}: {meta?.title}
           </h2>
-
-          {/* Quick Jump Index: Formulas, Drills, and Book Problems */}
-          <nav aria-label="Chapter quick navigation" className="pt-1 space-y-2">
-            <div className="text-xs font-medium text-slate-500 dark:text-zinc-400">
-              Formulas &amp; Brigham &amp; Houston 15e Check-Answer Drills ({concepts.length} concept drills · {content.practiceProblems.length} textbook problems):
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => scrollToSection('chapter-formulas')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-xs font-semibold text-indigo-700 dark:text-indigo-300 cursor-pointer"
-              >
-                <Sigma className="w-3.5 h-3.5" />
-                <span>Chapter Formulas ({content.keyFormulas.length})</span>
-              </button>
-              {concepts.map((c) => {
-                const mcqOk = (progress.solvedConceptChecks ?? []).includes(c.practice.mcq.id);
-                const numOk = (progress.solvedConceptChecks ?? []).includes(
-                  c.practice.numerical.id
-                );
-                const bothDone = mcqOk && numOk;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => scrollToSection(c.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 ${accent.cardBorderHover} text-xs font-medium text-slate-700 dark:text-zinc-300 transition-all cursor-pointer`}
-                  >
-                    <span className={`font-mono text-[11px] font-bold ${accent.badgeText}`}>
-                      {c.number}
-                    </span>
-                    <span>{c.title}</span>
-                    {bothDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => scrollToSection('chapter-eoc-workbook')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Book EOC Problems ({content.practiceProblems.length})</span>
-              </button>
-            </div>
-          </nav>
+          <p className="text-[16px] text-[#44403C] dark:text-[#B4BAC8] leading-[1.75] max-w-[72ch]">
+            {content.overview}
+          </p>
         </div>
 
-        {/* Compact Formula & Practice Stats Card */}
-        <div className="xl:col-span-4 rounded-xl bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 border-t-4 border-t-emerald-500 p-4 sm:p-5 space-y-3">
-          <div className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-            Practice-Only Mode · 15e Book
-          </div>
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-lg bg-slate-50 dark:bg-[#0B0E17] border border-slate-200/70 dark:border-zinc-800 p-2.5">
-              <div className="text-lg font-mono font-bold text-indigo-600 dark:text-indigo-400">
-                {content.keyFormulas.length}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-zinc-400">Formulas</div>
-            </div>
-            <div className="rounded-lg bg-slate-50 dark:bg-[#0B0E17] border border-slate-200/70 dark:border-zinc-800 p-2.5">
-              <div className="text-lg font-mono font-bold text-sky-600 dark:text-sky-400">
-                {concepts.length * 2}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-zinc-400">Quick Drills</div>
-            </div>
-            <div className="rounded-lg bg-slate-50 dark:bg-[#0B0E17] border border-slate-200/70 dark:border-zinc-800 p-2.5">
-              <div className="text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                {solvedBookCount}/{content.practiceProblems.length}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-zinc-400">Book EOC</div>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => scrollToSection('chapter-eoc-workbook')}
-              className="flex-1 min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors cursor-pointer"
-            >
-              Jump to Book Problems
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenFormulaLab(MODULE_PAGE_MAP[content.id])}
-              className="min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-[#0B0E17] text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:border-indigo-400 cursor-pointer"
-            >
-              <BookOpenCheck className="w-3.5 h-3.5 text-indigo-500" /> Formula Lab
-            </button>
-          </div>
+        {/* Calm Progress & Prerequisite Strip */}
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534E] dark:text-[#9CA3B2]">
+          <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] font-mono tabular-nums">
+            Topics: <strong className="text-[#1C1917] dark:text-[#EAEDF3]">{concepts.length}</strong> · Drills Done:{' '}
+            <strong className="text-[#1C1917] dark:text-[#EAEDF3]">
+              {solvedConceptCount}/{concepts.length * 2}
+            </strong>
+          </span>
+          <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] font-mono tabular-nums">
+            Book EOC Done:{' '}
+            <strong className="text-[#1C1917] dark:text-[#EAEDF3]">
+              {solvedBookCount}/{content.practiceProblems.length}
+            </strong>
+          </span>
+          {meta?.requires && (
+            <span className="px-2.5 py-1 rounded-md bg-[#FBF9F5] dark:bg-[#14171F] border border-[#E6E1D6] dark:border-[#282E3D]">
+              <strong>Requires:</strong> {meta.requires}
+            </span>
+          )}
         </div>
+
+        {/* Clean Jump Navigation */}
+        <nav aria-label="Chapter quick navigation" className="pt-1 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToSection('chapter-start-guide')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-xs font-semibold text-amber-900 dark:text-amber-200 cursor-pointer"
+          >
+            <BookMarked className="w-3.5 h-3.5" />
+            <span>Chapter Explanation &amp; Book Sample</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setShowFormulaSheet(true);
+              setTimeout(() => scrollToSection('chapter-formulas'), 20);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-indigo-300 cursor-pointer"
+          >
+            <Sigma className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+            <span>Formulas ({content.keyFormulas.length})</span>
+          </button>
+
+          {concepts.map((c, idx) => {
+            const mcqOk = (progress.solvedConceptChecks ?? []).includes(c.practice.mcq.id);
+            const numOk = (progress.solvedConceptChecks ?? []).includes(c.practice.numerical.id);
+            const bothDone = mcqOk && numOk;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => {
+                  if (topicViewMode === 'focus') {
+                    setFocusedTopicIndex(idx);
+                    setTimeout(() => scrollToSection('chapter-topics-bar'), 20);
+                  } else {
+                    scrollToSection(c.id);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-indigo-300 cursor-pointer"
+              >
+                <span className="font-mono text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                  {c.number}
+                </span>
+                <span>{c.title.split('(')[0].trim()}</span>
+                {bothDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => {
+              setShowCapstones(true);
+              setTimeout(() => scrollToSection('chapter-eoc-workbook'), 20);
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-xs font-semibold text-indigo-800 dark:text-indigo-200 cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Book Problems ({content.practiceProblems.length})</span>
+          </button>
+
+          {hasSimulator && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowSimulator(true);
+                setTimeout(() => scrollToSection('chapter-visualizer'), 40);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-xs font-medium text-[#44403C] dark:text-[#C8CDD8] hover:border-indigo-300 cursor-pointer"
+            >
+              <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span>Visual Lab</span>
+            </button>
+          )}
+        </nav>
       </header>
 
-      {/* Always-Visible Chapter Formula Sheet & Comparison Table */}
-      <section
-        id="chapter-formulas"
-        className="scroll-mt-20 rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 border-t-4 border-t-indigo-500 bg-white dark:bg-[#111520] p-5 sm:p-6 space-y-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Table2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100">
-              Chapter Formula Sheet
-            </h3>
-          </div>
-          <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400">
-            Manual algebra only · No financial calculator needed
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {content.keyFormulas.map((f, i) => (
-            <div
-              key={i}
-              className="p-3.5 rounded-lg bg-slate-50/90 dark:bg-[#0B0E17] border border-slate-200/80 dark:border-zinc-800 space-y-1.5"
-            >
-              <div className="flex flex-wrap justify-between gap-2 text-xs">
-                <span className="font-mono font-semibold text-indigo-700 dark:text-indigo-300">
-                  {f.label}
-                </span>
-                <span className="text-slate-500 dark:text-zinc-400">{f.note}</span>
-              </div>
-              <div className="overflow-x-auto">
-                <MathBlock latex={f.latex} display />
+      {/* START OF CHAPTER: EXPLANATION + EXACT BOOK SAMPLE PROBLEM & ANSWER */}
+      <section id="chapter-start-guide" className="scroll-mt-20 space-y-6">
+        {/* 1. Chapter Explanation */}
+        <div className="rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs">
+          <div className="px-6 py-4 bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Compass className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-indigo-700 dark:text-indigo-300 font-semibold">
+                  Start Here · Chapter Explanation
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+                  {content.analogy.title}
+                </h3>
               </div>
             </div>
-          ))}
+
+            <button
+              type="button"
+              onClick={() => setShowChapterGuide((v) => !v)}
+              className="text-xs font-medium text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>{showChapterGuide ? 'Hide' : 'Expand'}</span>
+              {showChapterGuide ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+          </div>
+
+          {showChapterGuide && (
+            <div className="p-6 space-y-6">
+              <div className="space-y-3 max-w-[74ch]">
+                <h4 className="text-[16px] font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                  {content.analogy.headline}
+                </h4>
+                {content.analogy.paragraphs.map((p, i) => (
+                  <p
+                    key={i}
+                    className="text-[15.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.75]"
+                  >
+                    <GlossaryText text={p} />
+                  </p>
+                ))}
+                <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/30 text-sm text-emerald-950 dark:text-emerald-200 leading-relaxed">
+                  <strong>Core Rule to Remember:</strong> <GlossaryText text={content.analogy.takeaway} />
+                </div>
+              </div>
+
+              {/* Core Chapter Mental Model Steps */}
+              <div className="space-y-3 pt-2 border-t border-[#EDE9DF] dark:border-[#242938]">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#57534E] dark:text-[#A1A7B5]">
+                  {content.mentalModelTitle}
+                </div>
+                <div className="space-y-3">
+                  {content.mentalModelPoints.map((pt, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
+                    >
+                      <div className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                        {pt.title}
+                      </div>
+                      <p className="text-[14.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                        {pt.detail}
+                      </p>
+                      {pt.formulaLatex && (
+                        <div className="pt-1 overflow-x-auto rounded-lg bg-white dark:bg-[#181C25] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                          <MathBlock latex={pt.formulaLatex} display />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Learning Goals */}
+              <div className="pt-2 border-t border-[#EDE9DF] dark:border-[#242938] space-y-2">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#57534E] dark:text-[#A1A7B5]">
+                  Chapter Learning Checklist
+                </div>
+                <ul className="grid grid-cols-1 gap-2 text-sm text-[#44403C] dark:text-[#C8CDD8]">
+                  {content.learningGoals.map((g, i) => (
+                    <li key={i} className="flex items-start gap-2.5 leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <GlossaryText text={g} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Chapter-Wide Key Terms & Abbreviations Definitions */}
+              <KeyTermsDefinitionsBox
+                title="Chapter Key Terms & Abbreviations (Full Forms)"
+                sourceText={[
+                  content.overview,
+                  content.analogy.headline,
+                  ...content.analogy.paragraphs,
+                  content.analogy.takeaway,
+                  ...content.learningGoals,
+                  ...content.mentalModelPoints.map((p) => `${p.title} ${p.detail}`),
+                ].join(' ')}
+              />
+            </div>
+          )}
         </div>
 
-        {content.comparisonTable && (
-          <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="bg-slate-50 dark:bg-[#0B0E17] border-b border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 font-mono text-xs">
-                  {content.comparisonTable.headers.map((h, i) => (
-                    <th key={i} className="px-4 py-2.5 font-semibold">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
-                {content.comparisonTable.rows.map((row, idx) => (
-                  <tr key={idx}>
-                    <td className="px-4 py-2.5 font-mono text-xs sm:text-sm font-medium text-slate-900 dark:text-zinc-100 whitespace-nowrap">
-                      {row.feature}
-                    </td>
-                    {row.columns.map((col, cIdx) => (
-                      <td
-                        key={cIdx}
-                        className="px-4 py-2.5 text-sm text-slate-600 dark:text-zinc-300"
+        {/* 2. EXACT CHAPTER SAMPLE QUESTION & ANSWER FROM THE BOOK */}
+        {content.examples.length > 0 && (
+          <div className="space-y-4">
+            {content.examples.map((ex, exIdx) => (
+              <div
+                key={ex.id}
+                className="rounded-2xl border border-amber-300/90 dark:border-amber-500/35 bg-[#FFFDF7] dark:bg-[#191712] overflow-hidden shadow-2xs"
+              >
+                <div className="px-6 py-4 bg-amber-50/90 dark:bg-[#221E15] border-b border-amber-200/80 dark:border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                      <BookMarked className="w-3.5 h-3.5" />
+                      <span>
+                        Chapter Sample Problem &amp; Answer {content.examples.length > 1 ? `#${exIdx + 1}` : ''} · As Is From Book (Reverse-Engineer This)
+                      </span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+                      {ex.title}
+                    </h3>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-md bg-white/90 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-[11px] font-mono font-medium text-amber-900 dark:text-amber-200">
+                    {ex.sourceRef}
+                  </span>
+                </div>
+
+                <div className="p-6 space-y-5">
+                  <div className="space-y-3">
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#78716C] dark:text-[#9CA3B2]">
+                      Exact Textbook Question
+                    </div>
+                    <p className="text-[15.5px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[76ch]">
+                      {ex.description}
+                    </p>
+                    {ex.givenData.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {ex.givenData.map((d, di) => (
+                          <span
+                            key={di}
+                            className="px-2.5 py-1 rounded-md bg-white dark:bg-[#14171F] border border-amber-200/80 dark:border-amber-500/25 text-xs font-mono text-[#44403C] dark:text-[#D9DEE8]"
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Step-by-Step Book Working */}
+                  <div className="space-y-3">
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
+                      Sample Book Working (Step-by-Step)
+                    </div>
+                    {ex.steps.map((st, si) => (
+                      <div
+                        key={si}
+                        className="p-4 rounded-xl bg-white dark:bg-[#151821] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
                       >
-                        {col}
-                      </td>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                            {st.label}
+                          </span>
+                          {st.result && (
+                            <span className="px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300">
+                              = {st.result}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[14.5px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.7] whitespace-pre-line">
+                          <GlossaryText text={st.detail} />
+                        </p>
+                        {st.formulaLatex && (
+                          <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                            <MathBlock latex={st.formulaLatex} display />
+                          </div>
+                        )}
+                      </div>
                     ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                  </div>
+
+                  {/* Exact Book Final Answer */}
+                  <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="text-sm font-mono font-bold text-emerald-900 dark:text-emerald-200">
+                      Exact Book Answer: {ex.finalAnswer}
+                    </div>
+                    {ex.manualFormula && (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-800 dark:text-emerald-300">
+                        <FileText className="w-3.5 h-3.5" />
+                        {ex.manualFormula}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </section>
 
-      {/* Per-Concept Formula + Immediate Check-Answer Practice (Theory Removed) */}
-      {concepts.map((concept) => {
-        const showExample = !!openWalkthroughs[concept.id];
+      {/* CHAPTER FORMULA SHEET & COMPARISON TABLE */}
+      <section
+        id="chapter-formulas"
+        className="scroll-mt-20 rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs"
+      >
+        <div className="px-6 py-4 bg-[#FBF9F5] dark:bg-[#14171F] flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E1D6] dark:border-[#282E3D]">
+          <button
+            type="button"
+            onClick={() => setShowFormulaSheet((v) => !v)}
+            aria-expanded={showFormulaSheet}
+            className="flex items-center gap-2 text-left cursor-pointer"
+          >
+            <Table2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <h3 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+              Chapter Formula Reference ({content.keyFormulas.length})
+            </h3>
+            {showFormulaSheet ? (
+              <ChevronUp className="w-4 h-4 text-[#78716C]" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-[#78716C]" />
+            )}
+          </button>
+          <span className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5]">
+            Manual algebra equations
+          </span>
+        </div>
+
+        {showFormulaSheet && (
+          <div className="p-6 space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {content.keyFormulas.map((f, i) => (
+                <div
+                  key={i}
+                  className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2"
+                >
+                  <div className="text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300">
+                    {f.label}
+                  </div>
+                  <div className="overflow-x-auto bg-white dark:bg-[#181C25] rounded-lg px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                    <MathBlock latex={f.latex} display />
+                  </div>
+                  <div className="text-xs text-[#57534E] dark:text-[#A1A7B5] leading-relaxed">
+                    {f.note}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {content.comparisonTable && (
+              <div className="overflow-x-auto rounded-xl border border-[#E6E1D6] dark:border-[#282E3D]">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5] font-mono text-xs">
+                      {content.comparisonTable.headers.map((h, i) => (
+                        <th key={i} className="px-4 py-3 font-semibold">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#EDE9DF] dark:divide-[#242938]">
+                    {content.comparisonTable.rows.map((row, idx) => (
+                      <tr key={idx}>
+                        <td className="px-4 py-3 font-mono text-xs sm:text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3] whitespace-nowrap">
+                          {row.feature}
+                        </td>
+                        {row.columns.map((col, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className="px-4 py-3 text-sm text-[#44403C] dark:text-[#C8CDD8]"
+                          >
+                            {col}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* TOPIC VIEW CONTROLS BAR */}
+      {concepts.length > 0 && (
+        <div
+          id="chapter-topics-bar"
+          className="scroll-mt-20 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D]"
+        >
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <span className="text-xs font-mono font-semibold text-[#57534E] dark:text-[#A1A7B5]">
+              Chapter Topics ({concepts.length}):
+            </span>
+            <div className="inline-flex items-center p-0.5 rounded-lg bg-[#EFECE4] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#282E3D]">
+              <button
+                type="button"
+                onClick={() => setTopicViewMode('all')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                  topicViewMode === 'all'
+                    ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                    : 'text-[#57534E] dark:text-[#9CA3B2]'
+                }`}
+              >
+                <Rows3 className="w-3.5 h-3.5" />
+                <span>All Topics</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTopicViewMode('focus')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                  topicViewMode === 'focus'
+                    ? 'bg-indigo-600 text-white shadow-2xs'
+                    : 'text-[#57534E] dark:text-[#9CA3B2]'
+                }`}
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>Focus 1 Topic</span>
+              </button>
+            </div>
+          </div>
+
+          {topicViewMode === 'focus' && (
+            <div className="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={safeFocusIndex === 0}
+                onClick={() => setFocusedTopicIndex((i) => Math.max(0, i - 1))}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#E6E1D6] dark:border-[#282E3D] bg-[#FBF9F5] dark:bg-[#13161E] text-xs font-medium text-[#1C1917] dark:text-[#EAEDF3] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                Prev
+              </button>
+              <span className="text-xs font-mono text-[#57534E] dark:text-[#A1A7B5] px-1 tabular-nums">
+                {safeFocusIndex + 1} / {concepts.length}
+              </span>
+              <button
+                type="button"
+                disabled={safeFocusIndex >= concepts.length - 1}
+                onClick={() =>
+                  setFocusedTopicIndex((i) => Math.min(concepts.length - 1, i + 1))
+                }
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-300 dark:border-indigo-500/40 bg-indigo-50 dark:bg-indigo-500/15 text-xs font-semibold text-indigo-800 dark:text-indigo-300 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              >
+                Next
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* EACH TOPIC: EXPLANATION → EXACT BOOK SAMPLE & ANSWER → PRACTICE QUESTIONS */}
+      {visibleConcepts.map((concept) => {
+        const isExampleCollapsed = !!collapsedWalkthroughs[concept.id];
+
         return (
           <article
             key={concept.id}
             id={concept.id}
-            className="scroll-mt-20 grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 pb-10 border-b border-slate-200/80 dark:border-zinc-800/80 items-start"
+            className="scroll-mt-20 space-y-6 pb-12 border-b border-[#E6E1D6] dark:border-[#262B38]"
           >
-            {/* LEFT 5 COLUMNS: Formula + Variable Key + Optional Solved Example */}
-            <div className="xl:col-span-5 space-y-4 min-w-0">
-              <div className="space-y-1">
-                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[11px] font-mono font-semibold ${accent.badgeBg} ${accent.badgeText}`}>
-                  Topic {concept.number}
-                </span>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
-                  {concept.title}
-                </h3>
+            {/* Topic Title Header */}
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-xs font-mono font-semibold text-indigo-800 dark:text-indigo-300">
+                Topic {concept.number}
+              </span>
+              <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#EAEDF3] tracking-tight">
+                {concept.title}
+              </h3>
+              <p className="text-[15px] text-[#57534E] dark:text-[#A1A7B5] leading-relaxed">
+                {concept.subtitle}
+              </p>
+            </div>
+
+            {/* 1. TOPIC EXPLANATION (All paragraphs visible, comfortable reading size) */}
+            <div className="rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] p-5 sm:p-6 space-y-5 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                <Lightbulb className="w-4 h-4" />
+                <span>Topic Explanation</span>
               </div>
 
+              <div className="space-y-3 max-w-[74ch]">
+                {concept.intuition.map((para, pi) => (
+                  <p
+                    key={`int_${pi}`}
+                    className="text-[15.5px] text-[#292524] dark:text-[#D9DEE8] leading-[1.75]"
+                  >
+                    <GlossaryText text={para} />
+                  </p>
+                ))}
+                {concept.deepExplanation && concept.deepExplanation.length > 0 && (
+                  <div className="pt-2 space-y-2.5">
+                    {concept.deepExplanation.map((para, di) => (
+                      <p
+                        key={`deep_${di}`}
+                        className="text-[15px] text-[#44403C] dark:text-[#C8CDD8] leading-[1.75] bg-[#FBF9F5] dark:bg-[#13161E] p-4 rounded-xl border border-[#E6E1D6] dark:border-[#282E3D]"
+                      >
+                        <GlossaryText text={para} />
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Topic Key Terms & Full Forms Box */}
+              <KeyTermsDefinitionsBox
+                title={`Topic ${concept.number} Terms & Full Forms`}
+                sourceText={[
+                  concept.title,
+                  concept.subtitle,
+                  ...concept.intuition,
+                  ...(concept.deepExplanation ?? []),
+                  concept.walkthrough.scenario,
+                  concept.practice.mcq.question,
+                  concept.practice.numerical.prompt,
+                ].join(' ')}
+              />
+
+              {/* Core Formula & Symbol Legend */}
               {concept.formulaLatex && (
-                <div className="rounded-xl bg-white dark:bg-[#111520] border border-indigo-200/80 dark:border-indigo-500/25 border-t-2 border-t-indigo-500 p-4 space-y-3">
+                <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-indigo-200/80 dark:border-indigo-500/25 p-4 space-y-3">
                   {concept.formulaNote && (
-                    <div className="text-xs font-medium text-indigo-700 dark:text-indigo-300">
+                    <div className="text-xs font-medium text-indigo-800 dark:text-indigo-300">
                       {concept.formulaNote}
                     </div>
                   )}
-                  <div className="overflow-x-auto py-1">
+                  <div className="overflow-x-auto bg-white dark:bg-[#181C25] rounded-lg px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
                     <MathBlock latex={concept.formulaLatex} display />
                   </div>
                   {concept.symbolLegend && concept.symbolLegend.length > 0 && (
-                    <div className="pt-2.5 border-t border-slate-100 dark:border-zinc-800/80 grid grid-cols-1 gap-y-1.5 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs pt-1">
                       {concept.symbolLegend.map((item, idx) => (
                         <div key={idx} className="flex items-baseline gap-2">
-                          <code className="font-mono font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
+                          <code className="font-mono font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
                             {item.symbol}
                           </code>
-                          <span className="text-slate-600 dark:text-zinc-400">
+                          <span className="text-[#57534E] dark:text-[#A1A7B5]">
                             {item.meaning}
                           </span>
                         </div>
@@ -317,191 +754,350 @@ export function LessonModuleView({
                 </div>
               )}
 
-              {/* Optional Toggleable Textbook Worked Example */}
-              <div className="rounded-xl bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => toggleWalkthrough(concept.id)}
-                  className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left text-xs sm:text-sm font-semibold text-sky-700 dark:text-sky-300 hover:bg-slate-50 dark:hover:bg-zinc-900/50 cursor-pointer"
-                >
-                  <span className="flex items-center gap-2 min-w-0 truncate">
-                    <BookOpen className="w-4 h-4 shrink-0" />
-                    <span className="truncate">
-                      {showExample ? 'Hide' : 'Show'} Solved Book Example ({concept.walkthrough.sourceRef})
-                    </span>
-                  </span>
-                  {showExample ? (
-                    <ChevronUp className="w-4 h-4 shrink-0 text-slate-400" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0 text-slate-400" />
-                  )}
-                </button>
-
-                {showExample && (
-                  <div className="px-4 pb-4 pt-2 border-t border-slate-200 dark:border-zinc-800 space-y-3">
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
-                      {concept.walkthrough.scenario}
-                    </p>
-                    <div className="space-y-2">
-                      {concept.walkthrough.steps.map((st, si) => (
-                        <div
-                          key={si}
-                          className="p-2.5 rounded-lg bg-slate-50/90 dark:bg-[#0B0E17] border border-slate-200/80 dark:border-zinc-800 space-y-1"
-                        >
-                          <div className="text-[11px] font-mono font-semibold text-sky-700 dark:text-sky-300">
-                            {st.label}
-                          </div>
-                          <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                            {st.detail}
-                          </p>
-                          {st.formulaLatex && (
-                            <div className="pt-1 overflow-x-auto text-xs">
-                              <MathBlock latex={st.formulaLatex} display />
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                    <div className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                      Answer: {concept.walkthrough.finalAnswer}
-                    </div>
+              {/* Common Mistake Warning */}
+              {concept.commonMistake && (
+                <div className="rounded-xl bg-amber-50/75 dark:bg-[#1D1A13] border border-amber-200 dark:border-amber-500/30 p-4 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    <span>Common Mistake to Avoid</span>
                   </div>
-                )}
-              </div>
+                  <p className="text-sm font-semibold text-amber-950 dark:text-amber-100 leading-snug">
+                    {concept.commonMistake.trap}
+                  </p>
+                  <p className="text-sm text-amber-900/90 dark:text-amber-200/85 leading-relaxed">
+                    <strong>How to do it right:</strong> {concept.commonMistake.howToAvoid}
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* RIGHT 7 COLUMNS: Immediate Check-Answer Question Practice */}
-            <div className="xl:col-span-7 min-w-0">
-              <ConceptPracticeBox
-                conceptTitle={concept.title}
-                practice={concept.practice}
-              />
+            {/* 2. EXACT BOOK SAMPLE PROBLEM & ANSWER FOR THIS TOPIC (OPEN BY DEFAULT) */}
+            <div className="rounded-2xl border border-amber-300/90 dark:border-amber-500/35 bg-[#FFFDF7] dark:bg-[#191712] overflow-hidden shadow-2xs">
+              <div className="px-5 sm:px-6 py-4 bg-amber-50/90 dark:bg-[#221E15] border-b border-amber-200/80 dark:border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+                <div className="space-y-0.5 min-w-0">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                    <BookMarked className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      Topic {concept.number} Book Sample &amp; Answer · Reverse-Engineer This
+                    </span>
+                  </div>
+                  <h4 className="text-base font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+                    {concept.walkthrough.title}
+                  </h4>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="px-2.5 py-1 rounded-md bg-white/90 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-[11px] font-mono text-amber-900 dark:text-amber-200">
+                    {concept.walkthrough.sourceRef}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => toggleWalkthrough(concept.id)}
+                    aria-expanded={!isExampleCollapsed}
+                    className="p-1.5 rounded-lg bg-white/80 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 cursor-pointer"
+                    title={isExampleCollapsed ? 'Expand book example' : 'Collapse book example'}
+                  >
+                    {isExampleCollapsed ? (
+                      <ChevronDown className="w-4 h-4" />
+                    ) : (
+                      <ChevronUp className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {!isExampleCollapsed && (
+                <div className="p-5 sm:p-6 space-y-4">
+                  <div>
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#78716C] dark:text-[#9CA3B2] mb-1.5">
+                      Question From Book
+                    </div>
+                    <p className="text-[15px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[74ch]">
+                      <GlossaryText text={concept.walkthrough.scenario} />
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
+                      Exact Step-by-Step Book Working
+                    </div>
+                    {concept.walkthrough.steps.map((st, si) => (
+                      <div
+                        key={si}
+                        className="p-3.5 rounded-xl bg-white dark:bg-[#151821] border border-[#E6E1D6] dark:border-[#282E3D] space-y-1.5"
+                      >
+                        <div className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                          {st.label}
+                        </div>
+                        <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                          <GlossaryText text={st.detail} />
+                        </p>
+                        {st.formulaLatex && (
+                          <div className="pt-1 overflow-x-auto rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                            <MathBlock latex={st.formulaLatex} display />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="text-sm font-mono font-bold text-emerald-900 dark:text-emerald-200">
+                      Sample Answer: {concept.walkthrough.finalAnswer}
+                    </div>
+                    {concept.walkthrough.manualFormula && (
+                      <span className="text-xs font-mono text-emerald-800 dark:text-emerald-300">
+                        {concept.walkthrough.manualFormula}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
+
+            {/* 3. TOPIC PRACTICE QUESTIONS (Solve | Know Answer | Show Working) */}
+            <ConceptPracticeBox
+              conceptTitle={concept.title}
+              practice={concept.practice}
+            />
           </article>
         );
       })}
 
-      {/* Book End-of-Chapter Practice Problems (Expanded 15e Workbook) */}
-      <section id="chapter-eoc-workbook" className="scroll-mt-20 space-y-4 pt-2">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-100 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-emerald-500" />
-              Brigham &amp; Houston 15e — Book Practice Problems ({content.practiceProblems.length})
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
-              Multi-part End-of-Chapter questions from the textbook with instant Check Answer, hints, and full step-by-step solutions.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowCapstones((v) => !v)}
-            className="text-xs font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 cursor-pointer"
-          >
-            {showCapstones ? 'Collapse All' : 'Show Problems'}
-          </button>
-        </div>
-
-        {showCapstones && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {(['All', 'Challenge', 'Exam Level', 'Core'] as const).map((tier) => {
-                const count =
-                  tier === 'All'
-                    ? content.practiceProblems.length
-                    : content.practiceProblems.filter((p) => p.difficulty === tier).length;
-                const active = difficultyFilter === tier;
-                return (
-                  <button
-                    key={tier}
-                    type="button"
-                    onClick={() =>
-                      setFiltersByModule((prev) => ({ ...prev, [content.id]: tier }))
-                    }
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                      active
-                        ? tier === 'Challenge'
-                          ? 'bg-rose-600 border-rose-600 text-white'
-                          : 'bg-slate-900 dark:bg-zinc-100 border-slate-900 dark:border-zinc-100 text-white dark:text-zinc-900'
-                        : 'bg-white dark:bg-[#111520] border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700'
-                    }`}
-                  >
-                    {tier === 'Challenge' ? 'Hard / Challenge' : tier} ({count})
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-              {content.practiceProblems
-                .filter(
-                  (prob) =>
-                    difficultyFilter === 'All' || prob.difficulty === difficultyFilter
-                )
-                .map((prob) => (
-                  <NumericalPracticeCard
-                    key={prob.id}
-                    {...prob}
-                    bestScore={progress.passedTasks[prob.id]}
-                    onPassScore={recordTaskPass}
-                  />
-                ))}
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Optional Interactive Visual Explorer */}
+      {/* INTERACTIVE VISUAL EXPLORER */}
       {hasSimulator && (
-        <section className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] overflow-hidden">
-          <div className="px-5 py-3.5 flex items-center justify-between gap-3">
+        <section
+          id="chapter-visualizer"
+          className="scroll-mt-20 rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs"
+        >
+          <div className="px-6 py-4 bg-[#FBF9F5] dark:bg-[#14171F] flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => setShowSimulator((v) => !v)}
+              aria-expanded={showSimulator}
               className="flex-1 flex items-center gap-2 text-left cursor-pointer"
             >
-              <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+              <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <span className="text-base font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
                 Interactive Visual Explorer
               </span>
-              <span className="text-xs text-slate-400 dark:text-zinc-500">
-                ({showSimulator ? 'Hide' : 'Experiment visually with sliders & curves'})
+              <span className="text-xs text-[#78716C] dark:text-[#8E95A5]">
+                ({showSimulator ? 'Hide' : 'Experiment with sliders & curves'})
               </span>
             </button>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenFormulaLab(MODULE_PAGE_MAP[content.id])}
-                className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
-              >
-                <BookOpenCheck className="w-3.5 h-3.5" /> Open Formula Lab
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowSimulator((v) => !v)}
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
-                aria-label="Toggle interactive simulator"
-              >
-                {showSimulator ? (
-                  <ChevronUp className="w-4 h-4" />
-                ) : (
-                  <ChevronDown className="w-4 h-4" />
-                )}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowSimulator((v) => !v)}
+              className="p-1 text-[#78716C] hover:text-[#1C1917] dark:hover:text-white cursor-pointer"
+              aria-label="Toggle interactive simulator"
+            >
+              {showSimulator ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
           </div>
 
           {showSimulator && (
-            <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-zinc-800">
-              {content.id === 'tvm' && <TvmTimelineVisualizer />}
-              {content.id === 'risk-return' && <RiskCapmSmlVisualizer />}
-              {content.id === 'stocks-valuation' && <StockValuationVisualizer />}
-              {content.id === 'cost-of-capital' && <WaccCapitalVisualizer />}
-              {content.id === 'capital-budgeting' && <CapitalBudgetingVisualizer />}
+            <div className="p-5 border-t border-[#E6E1D6] dark:border-[#282E3D]">
+              <Suspense
+                fallback={
+                  <div className="p-8 text-center text-xs font-mono text-[#78716C]">
+                    Loading interactive chart…
+                  </div>
+                }
+              >
+                {content.id === 'tvm' && <TvmTimelineVisualizer />}
+                {content.id === 'risk-return' && <RiskCapmSmlVisualizer />}
+                {content.id === 'stocks-valuation' && <StockValuationVisualizer />}
+                {content.id === 'cost-of-capital' && <WaccCapitalVisualizer />}
+                {content.id === 'capital-budgeting' && <CapitalBudgetingVisualizer />}
+              </Suspense>
             </div>
           )}
         </section>
       )}
+
+      {/* BOOK END-OF-CHAPTER PRACTICE PROBLEMS */}
+      <section id="chapter-eoc-workbook" className="scroll-mt-20 space-y-5 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#EAEDF3] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              Book End-of-Chapter Problems ({content.practiceProblems.length})
+            </h3>
+            <p className="text-sm text-[#57534E] dark:text-[#A1A7B5]">
+              Every question includes <strong className="text-[#1C1917] dark:text-[#EAEDF3]">Solve</strong>,{' '}
+              <strong className="text-[#1C1917] dark:text-[#EAEDF3]">Know Answer</strong>, and{' '}
+              <strong className="text-[#1C1917] dark:text-[#EAEDF3]">Show Working</strong> tabs.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="hidden xl:inline-flex items-center p-0.5 rounded-lg bg-[#EFECE4] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#282E3D]">
+              <button
+                type="button"
+                onClick={() => setEocLayout('single')}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer ${
+                  eocLayout === 'single'
+                    ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                    : 'text-[#57534E] dark:text-[#9CA3B2]'
+                }`}
+                title="Single column focused reading"
+              >
+                <Rows3 className="w-3.5 h-3.5" />
+                <span>1-Col</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setEocLayout('grid')}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer ${
+                  eocLayout === 'grid'
+                    ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                    : 'text-[#57534E] dark:text-[#9CA3B2]'
+                }`}
+                title="Two column side-by-side grid"
+              >
+                <Columns2 className="w-3.5 h-3.5" />
+                <span>2-Col</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowCapstones((v) => !v)}
+              className="text-xs font-medium text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white cursor-pointer px-2 py-1"
+            >
+              {showCapstones ? 'Collapse' : 'Show Problems'}
+            </button>
+          </div>
+        </div>
+
+        {showCapstones && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {/* Difficulty filter */}
+              <div className="flex flex-wrap items-center gap-2">
+                {(['All', 'Challenge', 'Exam Level', 'Core'] as const).map((tier) => {
+                  const count =
+                    tier === 'All'
+                      ? content.practiceProblems.length
+                      : content.practiceProblems.filter((p) => p.difficulty === tier).length;
+                  const active = difficultyFilter === tier;
+                  return (
+                    <button
+                      key={tier}
+                      type="button"
+                      onClick={() => setDifficultyFilter(tier)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-indigo-600 border-indigo-600 text-white'
+                          : 'bg-white dark:bg-[#181C25] border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5] hover:border-indigo-300'
+                      }`}
+                    >
+                      {tier === 'Challenge' ? 'Hard / Challenge' : tier} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Completion Status filter */}
+              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#EFECE4] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#282E3D] text-xs">
+                {(['all', 'unsolved', 'mastered'] as const).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setStatusFilter(st)}
+                    className={`px-2.5 py-1 rounded-md font-medium capitalize cursor-pointer ${
+                      statusFilter === st
+                        ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                        : 'text-[#57534E] dark:text-[#9CA3B2]'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredProblems.length === 0 ? (
+              <div className="p-8 rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] text-center text-sm text-[#57534E] dark:text-[#A1A7B5]">
+                No problems match the current filters.
+              </div>
+            ) : (
+              <div
+                className={
+                  eocLayout === 'single'
+                    ? 'space-y-6'
+                    : 'grid grid-cols-1 xl:grid-cols-2 gap-6 items-start'
+                }
+              >
+                {filteredProblems.map((prob) => (
+                  <div key={prob.id} id={`prob_${prob.id}`} className="scroll-mt-20">
+                    <NumericalPracticeCard
+                      {...prob}
+                      bestScore={progress.passedTasks[prob.id]}
+                      onPassScore={recordTaskPass}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* PREVIOUS / NEXT CHAPTER NAVIGATION FOOTER */}
+      <footer className="pt-6 border-t border-[#E6E1D6] dark:border-[#262B38] flex flex-wrap items-center justify-between gap-3">
+        {prevMeta ? (
+          <button
+            type="button"
+            onClick={() => onNavigateModule(prevMeta.id)}
+            className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] hover:border-indigo-300 text-left cursor-pointer transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#78716C] shrink-0" />
+            <div>
+              <div className="text-[10px] font-mono uppercase text-[#78716C] dark:text-[#8E95A5]">
+                Previous Chapter
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                {prevMeta.number}. {prevMeta.shortTitle}
+              </div>
+            </div>
+          </button>
+        ) : (
+          <div />
+        )}
+
+        {nextMeta ? (
+          <button
+            type="button"
+            onClick={() => onNavigateModule(nextMeta.id)}
+            className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border border-indigo-200 dark:border-indigo-500/35 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-right cursor-pointer transition-colors ml-auto"
+          >
+            <div>
+              <div className="text-[10px] font-mono uppercase text-indigo-700 dark:text-indigo-300">
+                Next Chapter
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-indigo-950 dark:text-indigo-100">
+                {nextMeta.number}. {nextMeta.shortTitle}
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onNavigateModule('cheat-sheet')}
+            className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border border-indigo-200 dark:border-indigo-500/35 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-right cursor-pointer transition-colors ml-auto"
+          >
+            <div>
+              <div className="text-[10px] font-mono uppercase text-indigo-700 dark:text-indigo-300">
+                Next Step
+              </div>
+              <div className="text-xs sm:text-sm font-semibold text-indigo-950 dark:text-indigo-100">
+                8. Formula Sheet &amp; Twins
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          </button>
+        )}
+      </footer>
     </div>
   );
 }

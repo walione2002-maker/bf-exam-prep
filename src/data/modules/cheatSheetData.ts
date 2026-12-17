@@ -123,8 +123,8 @@ export const MANUAL_SOLVING_ROWS: ManualGuideRow[] = [
 export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
   {
     id: 'cs-tvm',
-    title: 'Time Value of Money & Compounding',
-    badge: 'Syllabus Ch 5 · 15e Ch 5',
+    title: '1. Time Value of Money & Compounding',
+    badge: 'Step 1 · 15e Ch 5',
     chapterRef: 'Ch 5',
     description:
       'Lump sums, ordinary vs. start-of-period annuities, perpetuities, EFF% (EAR) vs. APR, loan amortization, and growing/inflation streams.',
@@ -136,13 +136,31 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
     ],
     formulaLabPage: {
       chapterPage: 1,
-      label: 'Open Ch 5 Page in Formula Lab',
+      label: 'Open Step 1 in Formula Lab',
+    },
+  },
+  {
+    id: 'cs-tax-fcf',
+    title: '2. Corporate Tax, NOWC, FCF & Ratios',
+    badge: 'Step 2 · 15e Ch 3–4',
+    chapterRef: 'Ch 3–4',
+    description:
+      'Brigham & Houston 15e progressive corporate brackets, 70% dividend exclusion, 2/20 NOL rules, NOWC (AP & Accruals excluded from WACC), FCF, Sales/Inv turnover & DuPont.',
+    formulas: [
+      { label: 'NOWC & Free Cash Flow (15e Eq. 3.1/3.3)', latex: '\\text{NOWC} = (\\text{CA}-\\text{Excess Cash})-(\\text{CL}-\\text{NP}), \\quad \\text{FCF} = [\\text{EBIT}(1-T)+\\text{Depr}] - [\\text{CapEx}+\\Delta\\text{NOWC}]' },
+      { label: '15e Tax & Loss Rules (Sec. 3-5)', latex: '\\text{Fed 15\\%–35\\% (Allied } T=40\\%\\text{)}, \\; \\text{70\\% Div Excl } (12\\%\\text{ @ }40\\%), \\; \\text{NOL: 2-Yr Back / 20-Yr Fwd}' },
+      { label: 'Ch 4 Inventory Turnover, ROIC & DuPont', latex: '\\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inv}}, \\; \\text{ROIC} = \\frac{\\text{EBIT}(1-T)}{\\text{Debt}+\\text{Equity}}, \\; ROE = \\frac{NI}{\\text{Sales}} \\times \\frac{\\text{Sales}}{TA} \\times \\frac{TA}{E}' },
+      { label: 'EVA, MVA & Enterprise Value', latex: '\\text{EVA} = (\\text{ROIC} - \\text{WACC})\\times\\text{Capital}, \\quad \\text{EV} = \\text{MV}_{\\text{Eq}} + \\text{Notes} + \\text{LT Debt} - \\text{Cash}' },
+    ],
+    formulaLabPage: {
+      chapterPage: 2,
+      label: 'Open Step 2 in Formula Lab',
     },
   },
   {
     id: 'cs-risk-capm',
-    title: 'Risk, Sharpe Ratio, Beta & CAPM (SML)',
-    badge: 'Syllabus Ch 8 · 15e Ch 8 (+ Ch 2-7)',
+    title: '3. Risk, Sharpe Ratio, Beta & CAPM (SML)',
+    badge: 'Step 3 · 15e Ch 8 (+ Ch 2-7)',
     chapterRef: 'Ch 8',
     description:
       'Discrete state distributions, historical Est. σ (N−1), CV, Sharpe Ratio, Portfolio Beta, CAPM required return, SML shifts, and Fama-French/EMH.',
@@ -153,32 +171,31 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
       { label: 'CAPM / Security Market Line', latex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i' },
     ],
     formulaLabPage: {
-      chapterPage: 2,
-      label: 'Open Ch 8 Page in Formula Lab',
+      chapterPage: 3,
+      label: 'Open Step 3 in Formula Lab',
     },
   },
   {
-    id: 'cs-stocks-fcf',
-    title: 'Stocks, Preferred Stock & Corporate Valuation Model',
-    badge: 'Syllabus Ch 9 · 15e Ch 9',
-    chapterRef: 'Ch 9',
+    id: 'cs-stocks-ddm',
+    title: '4. Equity Valuation: Dividends & Preferred Stock',
+    badge: 'Step 4 · 15e Ch 9 (DDM & Pref)',
+    chapterRef: 'Ch 9 (Pt A)',
     description:
-      'Gordon constant growth, dividend + capital gains yield, retention g, nonconstant horizon value P_N, preferred stock, and Allied FCF corporate model.',
+      'Gordon constant growth, dividend + capital gains yield, retention g, nonconstant horizon value P_N, and preferred stock (unlocks DCF r_s & r_p for WACC!).',
     formulas: [
       { label: 'Gordon Model & Total Return', latex: '\\hat{P}_0 = \\frac{D_1}{r_s - g} = \\frac{D_0(1+g)}{r_s - g}, \\quad \\hat{r}_s = \\frac{D_1}{P_0} + g, \\quad g = (1 - \\text{Payout})ROE' },
       { label: 'Nonconstant Horizon & Preferred', latex: '\\hat{P}_N = \\frac{D_N(1+g)}{r_s - g}, \\quad V_p = \\frac{D_p}{r_p}, \\quad \\hat{r}_p = \\frac{D_p}{V_p}' },
-      { label: 'Corporate Operations & Horizon Value', latex: 'V_{\\text{op}} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\quad HV_N = \\frac{FCF_N(1+g_{FCF})}{\\text{WACC}-g_{FCF}}' },
-      { label: 'Company-to-Share Equity Bridge', latex: '\\hat{P}_0 = \\frac{V_{\\text{op}} + \\text{Non-Op Assets} - \\text{Debt} - \\text{Preferred Stock}}{\\text{Shares Outstanding}}' },
+      { label: 'Quarterly Preferred EFF%', latex: 'r_{\\text{Nom}} = \\frac{4D_q}{V_p}, \\qquad \\text{EFF\\%} = \\left(1 + \\frac{D_q}{V_p}\\right)^4 - 1' },
     ],
     formulaLabPage: {
-      chapterPage: 3,
-      label: 'Open Ch 9 Page in Formula Lab',
+      chapterPage: 4,
+      label: 'Open Step 4 in Formula Lab',
     },
   },
   {
     id: 'cs-wacc',
-    title: 'The Cost of Capital (WACC) & RE Breakpoint',
-    badge: 'Syllabus Ch 10 · 15e Ch 10',
+    title: '5. The Cost of Capital (WACC) & RE Breakpoint',
+    badge: 'Step 5 · 15e Ch 10',
     chapterRef: 'Ch 10',
     description:
       '15e target weights w_d, w_p, w_c (exclude AP & accruals!), after-tax debt r_d(1−T), preferred r_p, 3 methods for r_s, new equity r_e, and BP_RE.',
@@ -188,39 +205,43 @@ export const CHEAT_SHEET_CARDS: CheatSheetCard[] = [
       { label: 'Own-Bond+RP & CAPM/DCF Equity', latex: 'r_s = r_{RF} + (RP_M)b_i = \\frac{D_1}{P_0} + g = \\text{Bond Yield} + RP_{3\\%\\text{–}5\\%}' },
     ],
     formulaLabPage: {
-      chapterPage: 4,
-      label: 'Open Ch 10 Page in Formula Lab',
+      chapterPage: 5,
+      label: 'Open Step 5 in Formula Lab',
+    },
+  },
+  {
+    id: 'cs-corporate-fcf',
+    title: '6. Corporate (FCF) Valuation & Enterprise Multiples',
+    badge: 'Step 6 · 15e Ch 9 (Sec. 9-7)',
+    chapterRef: 'Ch 9 (Pt B)',
+    description:
+      'Placed after WACC: discount FCF (Step 2) at WACC (Step 5) for Value of Operations V_op, apply the Entity-to-Equity Bridge, and price firms via EV/EBITDA.',
+    formulas: [
+      { label: 'Corporate Operations & Horizon Value', latex: 'V_{\\text{op}} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\quad HV_N = \\frac{FCF_N(1+g_{FCF})}{\\text{WACC}-g_{FCF}}' },
+      { label: 'Company-to-Share Equity Bridge', latex: '\\hat{P}_0 = \\frac{V_{\\text{op}} + \\text{Non-Op Assets} - \\text{Debt} - \\text{Preferred Stock}}{\\text{Shares Outstanding}}' },
+      { label: 'EV / EBITDA Equity Recovery', latex: '\\text{EV} = (\\text{EV/EBITDA})_{\\text{ind}}\\times\\text{EBITDA}, \\quad \\hat{P}_0 = \\frac{\\text{EV} + \\text{Cash} - \\text{Total Debt}}{\\text{Shares}}' },
+    ],
+    formulaLabPage: {
+      chapterPage: 6,
+      label: 'Open Step 6 in Formula Lab',
     },
   },
   {
     id: 'cs-capbud',
-    title: 'Capital Budgeting Criteria & Ch 12-7 Unequal Lives',
-    badge: 'Syllabus Ch 11 · 15e Ch 11 (+ 12-7)',
-    chapterRef: 'Ch 11',
+    title: '7. Capital Budgeting, EAA & MACRS Cash Flows',
+    badge: 'Step 7 · 15e Ch 11, 12-7 & 12A',
+    chapterRef: 'Ch 11 & 12',
     description:
-      'Five 15e Ch 11 criteria (NPV, IRR with manual interpolation, MIRR, Payback, Discounted Payback), Crossover Rate, plus Ch 12-7 Replacement Chain & EAA.',
+      'Five 15e Ch 11 criteria (NPV, IRR with manual interpolation, MIRR, Payback, Discounted Payback), Crossover Rate, Ch 12-7 Replacement Chain & EAA, plus App. 12A MACRS.',
     formulas: [
       { label: 'NPV & Manual IRR Interpolation', latex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1+r)^t}, \\quad \\text{IRR} \\approx r_1 + \\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}(r_2 - r_1)' },
       { label: 'MIRR & Payback Equations', latex: '\\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+r)^{N-t}}{\\sum |COF_t|/(1+r)^t}\\right)^{1/N} - 1, \\quad \\text{PB} = k + \\frac{\\text{Unrecovered}}{CF_{k+1}}' },
       { label: 'Ch 12-7 EAA (= Ch 5 Loan PMT) & Replacement Chain', latex: '\\text{EAA} = \\frac{\\text{NPV}}{\\left[\\frac{(1+r)^{-N}-1}{-r}\\right]}, \\quad \\text{NPV}_{\\text{Chain}} = \\text{NPV}_1 + \\frac{\\text{NPV}_1}{(1+r)^k}' },
+      { label: 'App. 12A MACRS & Salvage Tax', latex: '\\text{3-Yr: } 33\\%,45\\%,15\\%,7\\% \\;|\\; \\text{5-Yr: } 20\\%,32\\%,19\\%,12\\%,11\\%,6\\% \\;|\\; \\text{AT Salv} = SV - T(SV - BV_{\\text{rem}})' },
     ],
     formulaLabPage: {
-      chapterPage: 5,
-      label: 'Open Ch 11 Page in Formula Lab',
+      chapterPage: 7,
+      label: 'Open Step 7 in Formula Lab',
     },
-  },
-  {
-    id: 'cs-tax-fcf',
-    title: '2017 Tax Rules, NOWC, FCF, Ratios & MACRS',
-    badge: '15e Ch 3, Ch 4 & App. 12A',
-    chapterRef: 'Ch 3–4 & 12A',
-    description:
-      'Brigham & Houston 15e 2017 progressive corporate tax brackets, 70% dividend exclusion, 2/20 NOL rules, NOWC, FCF, Sales/Inv turnover, DuPont & MACRS.',
-    formulas: [
-      { label: 'NOWC & Free Cash Flow (15e Eq. 3.1/3.3)', latex: '\\text{NOWC} = (\\text{CA}-\\text{Excess Cash})-(\\text{CL}-\\text{NP}), \\quad \\text{FCF} = [\\text{EBIT}(1-T)+\\text{Depr}] - [\\text{CapEx}+\\Delta\\text{NOWC}]' },
-      { label: '15e 2017 Tax & Loss Rules (Sec. 3-9)', latex: '\\text{Fed 15\\%–35\\% (Allied } T=40\\%\\text{)}, \\; \\text{70\\% Div Excl } (12\\%\\text{ @ }40\\%), \\; \\text{NOL: 2-Yr Back / 20-Yr Fwd}' },
-      { label: 'Ch 4 Inventory Turnover, ROIC & DuPont', latex: '\\text{Inv TO}_{15e} = \\frac{\\text{Sales}}{\\text{Inv}}, \\; \\text{ROIC} = \\frac{\\text{EBIT}(1-T)}{\\text{Debt}+\\text{Equity}}, \\; ROE = \\frac{NI}{\\text{Sales}} \\times \\frac{\\text{Sales}}{TA} \\times \\frac{TA}{E}' },
-      { label: 'App. 12A MACRS & Salvage Tax', latex: '\\text{3-Yr: } 33\\%,45\\%,15\\%,7\\% \\;|\\; \\text{5-Yr: } 20\\%,32\\%,19\\%,12\\%,11\\%,6\\% \\;|\\; \\text{Tax}_{\\text{sv}} = T(SV - BV)' },
-    ],
   },
 ];

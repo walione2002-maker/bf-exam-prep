@@ -1,7 +1,16 @@
 import { useMemo, useState } from 'react';
-import { Award, CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import {
+  Award,
+  Calculator,
+  CheckCircle2,
+  KeyRound,
+  ListOrdered,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
 import type { QuizQuestion, QuizTopic } from '../types';
+import { GlossaryText } from './GlossaryText';
 import { MathBlock } from './MathBlock';
 
 interface QuizEngineProps {
@@ -9,28 +18,33 @@ interface QuizEngineProps {
 }
 
 type TopicFilter = 'All' | QuizTopic;
+type QuizCardTab = 'solve' | 'answer' | 'working';
 
 const TOPICS: TopicFilter[] = [
   'All',
   'TVM',
+  'Tax, FCF & Ratios',
   'Risk & Return',
   'Stocks & FCF',
   'Cost of Capital',
   'Capital Budgeting',
-  'Tax, FCF & Ratios',
 ];
 
 export function QuizEngine({ questions }: QuizEngineProps) {
-  const { recordQuizCorrect } = useProgress();
+  const { progress, recordQuizCorrect } = useProgress();
   const [topicFilter, setTopicFilter] = useState<TopicFilter>('All');
+  const [unmasteredOnly, setUnmasteredOnly] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [tabs, setTabs] = useState<Record<string, QuizCardTab>>({});
 
   const visibleQuestions = useMemo(
     () =>
-      topicFilter === 'All'
-        ? questions
-        : questions.filter((q) => q.topic === topicFilter),
-    [questions, topicFilter]
+      questions.filter((q) => {
+        if (topicFilter !== 'All' && q.topic !== topicFilter) return false;
+        if (unmasteredOnly && progress.quizCorrectIds.includes(q.id)) return false;
+        return true;
+      }),
+    [questions, topicFilter, unmasteredOnly, progress.quizCorrectIds]
   );
 
   const answeredCount = Object.keys(answers).length;
@@ -44,10 +58,14 @@ export function QuizEngine({ questions }: QuizEngineProps) {
     }
   };
 
+  const setCardTab = (qId: string, tab: QuizCardTab) => {
+    setTabs((prev) => ({ ...prev, [qId]: tab }));
+  };
+
   return (
-    <div className="space-y-5">
+    <div className="max-w-4xl mx-auto space-y-6">
       {/* Header Stats & Topic Filters */}
-      <div className="p-4 rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-[#27272A] flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] space-y-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {TOPICS.map((t) => (
             <button
@@ -56,8 +74,8 @@ export function QuizEngine({ questions }: QuizEngineProps) {
               onClick={() => setTopicFilter(t)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                 topicFilter === t
-                  ? 'bg-emerald-50 dark:bg-emerald-600/20 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40'
-                  : 'bg-slate-50 dark:bg-[#09090B] text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-[#27272A] hover:text-slate-900 dark:hover:text-zinc-200'
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-[#FBF9F5] dark:bg-[#13161E] text-[#57534E] dark:text-[#A1A7B5] border-[#E6E1D6] dark:border-[#282E3D] hover:text-[#1C1917] dark:hover:text-white'
               }`}
             >
               {t}
@@ -65,146 +83,257 @@ export function QuizEngine({ questions }: QuizEngineProps) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] text-slate-700 dark:text-zinc-200 tabular-nums">
-            <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>
-              Score:{' '}
-              <strong className="text-emerald-700 dark:text-emerald-400">
-                {correctCount}
-              </strong>{' '}
-              / {answeredCount} answered ({questions.length} total)
-            </span>
-          </div>
-
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#EDE9DF] dark:border-[#242938]">
           <button
             type="button"
-            onClick={() => setAnswers({})}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-[#18181D] dark:hover:bg-zinc-800 border border-slate-200 dark:border-[#27272A] text-xs text-slate-700 dark:text-zinc-300 cursor-pointer"
+            onClick={() => setUnmasteredOnly((u) => !u)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+              unmasteredOnly
+                ? 'bg-indigo-600 border-indigo-600 text-white'
+                : 'bg-[#FBF9F5] dark:bg-[#13161E] border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5]'
+            }`}
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset Session</span>
+            {unmasteredOnly ? 'Showing Unmastered' : 'Hide Mastered'} ({progress.quizCorrectIds.length}/{questions.length})
           </button>
+
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] text-[#1C1917] dark:text-[#EAEDF3] tabular-nums">
+              <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span>
+                Score: <strong>{correctCount}</strong> / {answeredCount} answered
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAnswers({});
+                setTabs({});
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#13161E] hover:bg-[#F7F5F0] dark:hover:bg-[#1F2430] border border-[#E6E1D6] dark:border-[#282E3D] text-xs text-[#57534E] dark:text-[#A1A7B5] cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Questions List */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
-        {visibleQuestions.map((q, idx) => {
-          const picked = answers[q.id];
-          const isAnswered = picked !== undefined;
-          const isCorrect = picked === q.correctIndex;
+      {/* Questions List (Comfortable Single-Column Study Flow) */}
+      <div className="space-y-5">
+        {visibleQuestions.length === 0 ? (
+          <div className="p-10 rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] text-center text-sm text-[#57534E] dark:text-[#A1A7B5]">
+            All questions in this topic are already mastered! Turn off &ldquo;Hide Mastered&rdquo; to review them again.
+          </div>
+        ) : (
+          visibleQuestions.map((q, idx) => {
+            const picked = answers[q.id];
+            const isAnswered = picked !== undefined;
+            const isCorrect = picked === q.correctIndex;
+            const previouslyMastered = progress.quizCorrectIds.includes(q.id);
+            const tab: QuizCardTab = tabs[q.id] ?? 'solve';
 
-          return (
-            <div
-              key={q.id}
-              className="rounded-2xl border border-slate-200 dark:border-[#27272A] bg-white dark:bg-[#111114] p-5 sm:p-6 space-y-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#18181D] text-xs font-mono text-slate-600 dark:text-zinc-400">
-                    Q{idx + 1}
-                  </span>
-                  <span className="text-xs font-medium px-2 py-0.5 rounded bg-cyan-50 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
-                    {q.topic}
-                  </span>
-                  <span
-                    className={`text-[11px] font-mono px-2 py-0.5 rounded ${
-                      q.difficulty === 'Exam Trap'
-                        ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300'
-                        : q.difficulty === 'Calculation'
-                          ? 'bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300'
-                          : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300'
-                    }`}
-                  >
-                    {q.difficulty}
-                  </span>
-                </div>
-
-                {isAnswered && (
-                  <span
-                    className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                      isCorrect
-                        ? 'text-emerald-700 dark:text-emerald-400'
-                        : 'text-rose-700 dark:text-rose-400'
-                    }`}
-                  >
-                    {isCorrect ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4" /> Correct
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="w-4 h-4" /> Incorrect
-                      </>
-                    )}
-                  </span>
-                )}
-              </div>
-
-              <h4 className="text-[15.5px] font-medium text-slate-900 dark:text-[#F4F4F5] leading-[1.7]">
-                {q.question}
-              </h4>
-
-              {q.formulaLatex && (
-                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] overflow-x-auto">
-                  <MathBlock latex={q.formulaLatex} display />
-                </div>
-              )}
-
-              <div className="space-y-2.5">
-                {q.options.map((opt, optIdx) => {
-                  const isThisPicked = picked === optIdx;
-                  const isThisCorrect = optIdx === q.correctIndex;
-
-                  let style =
-                    'bg-slate-50 dark:bg-[#09090B] border-slate-200 dark:border-[#27272A] text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-zinc-600 hover:text-slate-900 dark:hover:text-[#F4F4F5]';
-                  if (isAnswered) {
-                    if (isThisCorrect) {
-                      style =
-                        'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-400 dark:border-emerald-500/60 text-emerald-900 dark:text-emerald-200';
-                    } else if (isThisPicked) {
-                      style =
-                        'bg-rose-50 dark:bg-rose-950/35 border-rose-400 dark:border-rose-500/60 text-rose-900 dark:text-rose-200';
-                    } else {
-                      style =
-                        'bg-slate-50/50 dark:bg-[#09090B] border-slate-200/70 dark:border-[#27272A]/60 text-slate-400 dark:text-zinc-500';
-                    }
-                  }
-
-                  return (
-                    <button
-                      key={optIdx}
-                      type="button"
-                      disabled={isAnswered}
-                      onClick={() => selectAnswer(q, optIdx)}
-                      className={`w-full min-h-[44px] p-3.5 rounded-xl border text-left text-sm transition-colors flex items-start gap-3 ${
-                        isAnswered ? 'cursor-default' : 'cursor-pointer'
-                      } ${style}`}
+            return (
+              <div
+                key={q.id}
+                className="rounded-2xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] overflow-hidden shadow-2xs"
+              >
+                {/* Header with Tabs */}
+                <div className="px-5 py-3.5 bg-[#FBF9F5] dark:bg-[#14171F] border-b border-[#E6E1D6] dark:border-[#282E3D] flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2 py-0.5 rounded bg-[#EFECE4] dark:bg-[#232836] text-xs font-mono font-semibold text-[#44403C] dark:text-[#C8CDD8]">
+                      Q{idx + 1}
+                    </span>
+                    <span className="text-xs font-medium px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-300">
+                      {q.topic}
+                    </span>
+                    <span
+                      className={`text-[11px] font-mono px-2 py-0.5 rounded ${
+                        q.difficulty === 'Exam Trap'
+                          ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                          : q.difficulty === 'Calculation'
+                            ? 'bg-teal-50 dark:bg-teal-500/15 text-teal-800 dark:text-teal-300'
+                            : 'bg-[#EDEAE2] dark:bg-[#232836] text-[#57534E] dark:text-[#A1A7B5]'
+                      }`}
                     >
-                      <span className="font-mono font-bold text-slate-400 dark:text-zinc-500 shrink-0">
-                        {String.fromCharCode(65 + optIdx)}.
+                      {q.difficulty}
+                    </span>
+                    {isAnswered ? (
+                      <span
+                        className={`inline-flex items-center gap-1 text-xs font-semibold ${
+                          isCorrect
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-rose-700 dark:text-rose-400'
+                        }`}
+                      >
+                        {isCorrect ? (
+                          <>
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Correct
+                          </>
+                        ) : (
+                          <>
+                            <XCircle className="w-3.5 h-3.5" /> Incorrect
+                          </>
+                        )}
                       </span>
-                      <span className="leading-[1.6]">{opt}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                    ) : previouslyMastered ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Mastered
+                      </span>
+                    ) : null}
+                  </div>
 
-              {isAnswered && (
-                <div className="p-4 rounded-xl bg-cyan-50/70 dark:bg-[#0E1318] border border-cyan-200 dark:border-cyan-500/30 text-[15px] text-slate-700 dark:text-zinc-200 flex items-start gap-3 leading-[1.7]">
-                  <HelpCircle className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-1" />
-                  <div>
-                    <strong className="text-cyan-800 dark:text-cyan-300">
-                      Explanation:
-                    </strong>{' '}
-                    {q.explanation}
+                  {/* Solve | Know Answer | Show Working */}
+                  <div className="inline-flex items-center p-0.5 rounded-xl bg-[#EFECE4] dark:bg-[#11141B] border border-[#E6E1D6] dark:border-[#282E3D] gap-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setCardTab(q.id, 'solve')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                        tab === 'solve'
+                          ? 'bg-white dark:bg-[#232836] text-[#1C1917] dark:text-white shadow-2xs'
+                          : 'text-[#57534E] dark:text-[#9CA3B2]'
+                      }`}
+                    >
+                      <Calculator className="w-3 h-3" />
+                      <span>Solve</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCardTab(q.id, 'answer')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                        tab === 'answer'
+                          ? 'bg-amber-600 text-white shadow-2xs'
+                          : 'text-[#57534E] dark:text-[#9CA3B2]'
+                      }`}
+                    >
+                      <KeyRound className="w-3 h-3" />
+                      <span>Know Answer</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCardTab(q.id, 'working')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                        tab === 'working'
+                          ? 'bg-indigo-600 text-white shadow-2xs'
+                          : 'text-[#57534E] dark:text-[#9CA3B2]'
+                      }`}
+                    >
+                      <ListOrdered className="w-3 h-3" />
+                      <span>Show Working</span>
+                    </button>
                   </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
+
+                <div className="p-5 sm:p-6 space-y-4">
+                  <h4 className="text-[15.5px] font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75]">
+                    <GlossaryText text={q.question} />
+                  </h4>
+
+                  {q.formulaLatex && (
+                    <div className="p-3.5 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] overflow-x-auto">
+                      <MathBlock latex={q.formulaLatex} display />
+                    </div>
+                  )}
+
+                  {tab === 'solve' && (
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        {q.options.map((opt, optIdx) => {
+                          const isThisPicked = picked === optIdx;
+                          const isThisCorrect = optIdx === q.correctIndex;
+
+                          let style =
+                            'bg-[#FBF9F5] dark:bg-[#13161E] border-[#E6E1D6] dark:border-[#282E3D] text-[#1C1917] dark:text-[#D9DEE8] hover:border-indigo-300 dark:hover:border-indigo-500/40';
+                          if (isAnswered) {
+                            if (isThisCorrect) {
+                              style =
+                                'bg-emerald-50/80 dark:bg-emerald-950/25 border-emerald-400 dark:border-emerald-500/50 text-emerald-950 dark:text-emerald-100';
+                            } else if (isThisPicked) {
+                              style =
+                                'bg-rose-50/80 dark:bg-rose-950/25 border-rose-400 dark:border-rose-500/50 text-rose-950 dark:text-rose-100';
+                            } else {
+                              style =
+                                'bg-[#FBF9F5]/60 dark:bg-[#13161E]/60 border-[#EDE9DF] dark:border-[#242938] text-[#78716C] dark:text-[#7D8596]';
+                            }
+                          }
+
+                          return (
+                            <button
+                              key={optIdx}
+                              type="button"
+                              disabled={isAnswered}
+                              onClick={() => selectAnswer(q, optIdx)}
+                              className={`w-full min-h-[44px] p-3.5 rounded-xl border text-left text-sm transition-colors flex items-start gap-3 ${
+                                isAnswered ? 'cursor-default' : 'cursor-pointer'
+                              } ${style}`}
+                            >
+                              <span className="font-mono font-bold text-[#78716C] dark:text-[#8E95A5] shrink-0">
+                                {String.fromCharCode(65 + optIdx)}.
+                              </span>
+                              <span className="leading-[1.6]">{opt}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {isAnswered && (
+                        <div className="p-4 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D] text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                          <strong className="text-indigo-700 dark:text-indigo-300">
+                            Working / Explanation:
+                          </strong>{' '}
+                          {q.explanation}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {tab === 'answer' && (
+                    <div className="rounded-xl bg-[#FFFBEB]/85 dark:bg-[#1C1912] border border-amber-200 dark:border-amber-500/30 p-4 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                          <KeyRound className="w-3.5 h-3.5" />
+                          Exact Answer Key
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setCardTab(q.id, 'working')}
+                          className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+                        >
+                          Show Working →
+                        </button>
+                      </div>
+                      <div className="p-3.5 rounded-lg bg-white dark:bg-[#14171F] border border-amber-200/80 dark:border-amber-500/25 flex items-start gap-2.5">
+                        <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-500/20 font-mono text-xs font-bold text-emerald-800 dark:text-emerald-300 shrink-0">
+                          {String.fromCharCode(65 + q.correctIndex)}
+                        </span>
+                        <span className="text-sm font-medium text-[#1C1917] dark:text-[#EAEDF3] leading-relaxed">
+                          {q.options[q.correctIndex]}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {tab === 'working' && (
+                    <div className="rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-indigo-200/90 dark:border-indigo-500/30 p-4 space-y-2.5">
+                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
+                        <ListOrdered className="w-4 h-4" />
+                        <span>Step-by-Step Working &amp; Logic</span>
+                      </div>
+                      <div className="p-3.5 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] space-y-2">
+                        <div className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                          Answer: Option {String.fromCharCode(65 + q.correctIndex)} — {q.options[q.correctIndex]}
+                        </div>
+                        <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.75]">
+                          <GlossaryText text={q.explanation} />
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
     </div>
   );

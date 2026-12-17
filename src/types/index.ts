@@ -3,15 +3,16 @@ export type ModuleTier = 'overview' | 'core' | 'bridge' | 'practice';
 export type ModuleId =
   | 'command-center'
   | 'tvm'
+  | 'fcf-tcja'
   | 'risk-return'
   | 'stocks-valuation'
   | 'cost-of-capital'
+  | 'corporate-valuation'
   | 'capital-budgeting'
-  | 'fcf-tcja'
-  | 'mock-finals'
-  | 'trap-hunter'
+  | 'cheat-sheet'
   | 'concept-quiz'
-  | 'cheat-sheet';
+  | 'trap-hunter'
+  | 'mock-finals';
 
 export interface ModuleMeta {
   id: ModuleId;
@@ -23,6 +24,9 @@ export interface ModuleMeta {
   chapterRef: string;
   whiteboardRef?: string;
   weightLabel?: string;
+  requires?: string;
+  unlocks?: string;
+  whyHere?: string;
   keywords: string[];
 }
 
@@ -271,7 +275,7 @@ export interface CheatSheetCard {
   description: string;
   formulas: { label: string; latex: string; note?: string }[];
   formulaLabPage?: {
-    chapterPage: 1 | 2 | 3 | 4 | 5;
+    chapterPage: 1 | 2 | 3 | 4 | 5 | 6 | 7;
     label: string;
   };
 }
