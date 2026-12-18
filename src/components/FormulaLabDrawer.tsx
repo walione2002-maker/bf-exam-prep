@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpenCheck,
   ChevronLeft,
@@ -36,18 +36,24 @@ export function FormulaLabDrawer({
 }: FormulaLabDrawerProps) {
   const [activePage, setActivePage] = useState<FormulaLabPageNumber>(initialPage);
   const [filterText, setFilterText] = useState('');
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    prevFocusRef.current = document.activeElement as HTMLElement | null;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 20);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prev;
+      window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', onKeyDown);
+      prevFocusRef.current?.focus?.();
     };
   }, [open, onClose]);
 
@@ -82,7 +88,12 @@ export function FormulaLabDrawer({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="formula-lab-title"
+      className="fixed inset-0 z-50 flex justify-end"
+    >
       <div
         className="fixed inset-0 bg-slate-900/45 dark:bg-black/75 backdrop-blur-xs"
         onClick={onClose}
@@ -93,7 +104,10 @@ export function FormulaLabDrawer({
           <div className="flex items-center gap-2.5 min-w-0">
             <BookOpenCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3] truncate">
+              <h2
+                id="formula-lab-title"
+                className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3] truncate"
+              >
                 Formula Lab · 7-Module Formula Sheet
               </h2>
               <p className="text-[11px] text-[#78716C] dark:text-[#8E95A5] truncate">
@@ -103,6 +117,7 @@ export function FormulaLabDrawer({
           </div>
 
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             className="min-w-[38px] min-h-[38px] p-2 rounded-lg bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-white flex items-center justify-center shrink-0 cursor-pointer"

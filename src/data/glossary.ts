@@ -1138,6 +1138,19 @@ for (const entry of FINANCE_GLOSSARY) {
   }
 }
 
+export function getGlossaryEntryByTerm(term: string): GlossaryEntry | undefined {
+  return GLOSSARY_MAP[term.toLowerCase()];
+}
+
+const MAX_CACHE_ENTRIES = 1000;
+function cacheSet<K, V>(map: Map<K, V>, key: K, value: V): void {
+  if (map.size >= MAX_CACHE_ENTRIES) {
+    const firstKey = map.keys().next().value;
+    if (firstKey !== undefined) map.delete(firstKey);
+  }
+  map.set(key, value);
+}
+
 function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -1183,12 +1196,23 @@ const SINGLE_PROSE_REGEXES = COMPILED_PROSE_PATTERNS.map((p) => ({
   entry: p.entry,
 }));
 
+const PROSE_TOKEN_CACHE = new Map<string, GlossaryEntry | null>();
+
 function resolveProseTokenEntry(token: string): GlossaryEntry | undefined {
   const direct = GLOSSARY_MAP[token.toLowerCase()];
   if (direct) return direct;
-  for (const item of SINGLE_PROSE_REGEXES) {
-    if (item.re.test(token)) return item.entry;
+
+  if (PROSE_TOKEN_CACHE.has(token)) {
+    return PROSE_TOKEN_CACHE.get(token) ?? undefined;
   }
+
+  for (const item of SINGLE_PROSE_REGEXES) {
+    if (item.re.test(token)) {
+      cacheSet(PROSE_TOKEN_CACHE, token, item.entry);
+      return item.entry;
+    }
+  }
+  cacheSet(PROSE_TOKEN_CACHE, token, null);
   return undefined;
 }
 
@@ -1198,17 +1222,28 @@ interface TextSegment {
   entry?: GlossaryEntry;
 }
 
+const TOKENIZE_CACHE = new Map<string, TextSegment[]>();
+const TEXT_TERMS_CACHE = new Map<string, GlossaryEntry[]>();
+const LATEX_TERMS_CACHE = new Map<string, GlossaryEntry[]>();
+
 /**
  * Splits prose into plain text and matched symbol/abbreviation segments for inline Quick-Tips.
  */
 export function tokenizeGlossaryText(text: string): TextSegment[] {
   if (!text) return [];
+  const cached = TOKENIZE_CACHE.get(text);
+  if (cached) return cached;
+
   const out: TextSegment[] = [];
   let lastIdx = 0;
   MASTER_PROSE_REGEX.lastIndex = 0;
   let match: RegExpExecArray | null;
 
   while ((match = MASTER_PROSE_REGEX.exec(text)) !== null) {
+    if (match[0].length === 0) {
+      MASTER_PROSE_REGEX.lastIndex++;
+      continue;
+    }
     const matched = match[1];
     const entry = resolveProseTokenEntry(matched);
     if (!entry) continue;
@@ -1229,6 +1264,7 @@ export function tokenizeGlossaryText(text: string): TextSegment[] {
   if (lastIdx < text.length) {
     out.push({ kind: 'text', value: text.slice(lastIdx) });
   }
+  cacheSet(TOKENIZE_CACHE, text, out);
   return out;
 }
 
@@ -1237,6 +1273,9 @@ export function tokenizeGlossaryText(text: string): TextSegment[] {
  */
 export function extractGlossaryTermsFromText(text: string): GlossaryEntry[] {
   if (!text) return [];
+  const cached = TEXT_TERMS_CACHE.get(text);
+  if (cached) return cached;
+
   const seen = new Set<string>();
   const found: GlossaryEntry[] = [];
   for (const seg of tokenizeGlossaryText(text)) {
@@ -1245,6 +1284,7 @@ export function extractGlossaryTermsFromText(text: string): GlossaryEntry[] {
       found.push(seg.entry);
     }
   }
+  cacheSet(TEXT_TERMS_CACHE, text, found);
   return found;
 }
 
@@ -1261,6 +1301,9 @@ const COMPILED_LATEX_PATTERNS = FINANCE_GLOSSARY.filter(
  */
 export function extractGlossaryEntriesFromLatex(latex: string): GlossaryEntry[] {
   if (!latex) return [];
+  const cached = LATEX_TERMS_CACHE.get(latex);
+  if (cached) return cached;
+
   const seen = new Set<string>();
   const found: GlossaryEntry[] = [];
 
@@ -1274,5 +1317,6 @@ export function extractGlossaryEntriesFromLatex(latex: string): GlossaryEntry[] 
       }
     }
   }
+  cacheSet(LATEX_TERMS_CACHE, latex, found);
   return found;
 }

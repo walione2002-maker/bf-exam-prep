@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "katex/dist/katex.min.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -105,6 +104,17 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Defer layout/paint for long off-screen study & roadmap cards */
+.cv-auto-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.cv-auto-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 /* KaTeX theme tuning */

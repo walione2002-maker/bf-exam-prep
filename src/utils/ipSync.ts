@@ -22,23 +22,47 @@ interface GetResponse {
 let initialFetchPromise: Promise<GetResponse> | null = null;
 let pendingPatch: RemoteUserState = {};
 let saveTimer: number | null = null;
-const statusListeners = new Set<(status: SyncStatus) => void>();
+let lifecycleBound = false;
+const statusListeners = new Set<() => void>();
 let currentStatus: SyncStatus = 'loading';
 
 function notifyStatus(next: SyncStatus) {
+  if (currentStatus === next) return;
   currentStatus = next;
-  statusListeners.forEach((fn) => fn(next));
+  statusListeners.forEach((fn) => fn());
 }
 
-export function subscribeSyncStatus(fn: (status: SyncStatus) => void): () => void {
+export function getSyncStatus(): SyncStatus {
+  return currentStatus;
+}
+
+export function subscribeSyncStatus(fn: () => void): () => void {
   statusListeners.add(fn);
-  fn(currentStatus);
   return () => {
     statusListeners.delete(fn);
   };
 }
 
+function bindLifecycleFlush() {
+  if (lifecycleBound || typeof window === 'undefined') return;
+  lifecycleBound = true;
+
+  const flushIfHidden = () => {
+    if (pendingPatch.progress || pendingPatch.preferences) {
+      flushRemoteSave(true);
+    }
+  };
+
+  window.addEventListener('pagehide', flushIfHidden);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushIfHidden();
+    }
+  });
+}
+
 export function fetchRemoteUserData(): Promise<GetResponse> {
+  bindLifecycleFlush();
   if (!initialFetchPromise) {
     notifyStatus('loading');
     initialFetchPromise = fetch('/api/user-data', {
@@ -63,27 +87,33 @@ export function fetchRemoteUserData(): Promise<GetResponse> {
   return initialFetchPromise;
 }
 
-async function flushRemoteSave() {
+function flushRemoteSave(keepalive = false) {
   const payload = pendingPatch;
   pendingPatch = {};
-  saveTimer = null;
+  if (saveTimer !== null) {
+    window.clearTimeout(saveTimer);
+    saveTimer = null;
+  }
 
   if (!payload.progress && !payload.preferences) return;
 
   notifyStatus('saving');
-  try {
-    const res = await fetch('/api/user-data', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+  fetch('/api/user-data', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive,
+  })
+    .then((res) => {
+      notifyStatus(res.ok ? 'synced' : 'local');
+    })
+    .catch(() => {
+      notifyStatus('local');
     });
-    notifyStatus(res.ok ? 'synced' : 'local');
-  } catch {
-    notifyStatus('local');
-  }
 }
 
 export function queueRemoteSave(patch: RemoteUserState) {
+  bindLifecycleFlush();
   pendingPatch = {
     progress: patch.progress ?? pendingPatch.progress,
     preferences:
@@ -96,7 +126,7 @@ export function queueRemoteSave(patch: RemoteUserState) {
     window.clearTimeout(saveTimer);
   }
   saveTimer = window.setTimeout(() => {
-    void flushRemoteSave();
+    flushRemoteSave(false);
   }, 600);
 }
 

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -7,14 +7,16 @@ import {
   Landmark,
   X,
 } from 'lucide-react';
+import { prefetchLessonModule } from '../data/lessonsRegistry';
 import { MODULES_META } from '../data/navigation';
-import { getModuleAccent } from '../data/themeAccents';
 import {
   TOTAL_MOCK_EXAMS,
   TOTAL_QUIZ_QUESTIONS,
   TOTAL_TRAPS,
-  useProgress,
-} from '../hooks/useProgress';
+} from '../data/syllabusManifest';
+import { getModuleAccent } from '../data/themeAccents';
+import { useProgress } from '../hooks/useProgress';
+import { getSyncStatus, subscribeSyncStatus } from '../utils/ipSync';
 import type { ModuleId, ModuleMeta, ModuleTier } from '../types';
 
 interface SidebarProps {
@@ -34,10 +36,11 @@ const TIER_GROUPS: { tier: ModuleTier; label: string }[] = [
 
 function isModuleDone(
   mod: ModuleMeta,
+  completedLessonSet: Set<string>,
   progress: ReturnType<typeof useProgress>['progress']
 ): boolean {
   if (mod.tier === 'core' || mod.tier === 'bridge') {
-    return progress.completedLessons.includes(mod.id);
+    return completedLessonSet.has(mod.id);
   }
   if (mod.id === 'trap-hunter') {
     return progress.solvedTraps.length >= TOTAL_TRAPS;
@@ -59,7 +62,8 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
-  const { progress, readinessPercent, syncStatus } = useProgress();
+  const { progress, completedLessonSet, readinessPercent } = useProgress();
+  const syncStatus = useSyncExternalStore(subscribeSyncStatus, getSyncStatus);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -134,13 +138,15 @@ export function Sidebar({
               )}
               {items.map((mod) => {
                 const active = activeModule === mod.id;
-                const done = isModuleDone(mod, progress);
+                const done = isModuleDone(mod, completedLessonSet, progress);
                 const accent = getModuleAccent(mod.id);
 
                 return (
                   <button
                     key={mod.id}
                     type="button"
+                    onMouseEnter={() => prefetchLessonModule(mod.id)}
+                    onFocus={() => prefetchLessonModule(mod.id)}
                     onClick={() => {
                       onSelectModule(mod.id);
                       if (isMobile) onCloseMobile();

@@ -4,9 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "generate:manifest": "tsx scripts/generate-manifest.ts",
+    "predev": "npm run generate:manifest",
     "dev": "vite",
+    "prebuild": "npm run generate:manifest",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "tsx src/utils/financeMath.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

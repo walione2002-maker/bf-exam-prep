@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import {
   Calculator,
   CheckCircle2,
@@ -11,9 +11,9 @@ import {
 } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
 import type { ConceptPractice } from '../types';
+import { formatPartValue } from '../utils/format';
 import { GlossaryText, InlineQuickTips } from './GlossaryText';
 import { MathBlock } from './MathBlock';
-import { formatPartValue } from './NumericalPracticeCard';
 
 interface ConceptPracticeBoxProps {
   conceptTitle: string;
@@ -28,11 +28,11 @@ function parseNum(raw: string): number {
   return Number(cleaned);
 }
 
-export function ConceptPracticeBox({
+export const ConceptPracticeBox = memo(function ConceptPracticeBox({
   conceptTitle,
   practice,
 }: ConceptPracticeBoxProps) {
-  const { progress, recordConceptCheckPass } = useProgress();
+  const { solvedConceptCheckSet, recordConceptCheckPass } = useProgress();
   const [questionType, setQuestionType] = useState<'mcq' | 'numerical'>('mcq');
 
   // MCQ state
@@ -41,7 +41,7 @@ export function ConceptPracticeBox({
   const { mcq, numerical } = practice;
   const mcqAnswered = selectedOption !== null;
   const mcqCorrect = selectedOption === mcq.correctIndex;
-  const mcqSaved = (progress.solvedConceptChecks ?? []).includes(mcq.id);
+  const mcqSaved = solvedConceptCheckSet.has(mcq.id);
 
   // Numerical state
   const [numTab, setNumTab] = useState<QuestionTab>('solve');
@@ -49,7 +49,7 @@ export function ConceptPracticeBox({
   const [checked, setChecked] = useState(false);
   const [showHints, setShowHints] = useState(false);
 
-  const numSaved = (progress.solvedConceptChecks ?? []).includes(numerical.id);
+  const numSaved = solvedConceptCheckSet.has(numerical.id);
 
   const handleSelectOption = (idx: number) => {
     setSelectedOption(idx);
@@ -606,4 +606,4 @@ export function ConceptPracticeBox({
       )}
     </div>
   );
-}
+});

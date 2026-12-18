@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import {
   Calculator,
   CheckCircle2,
@@ -11,6 +11,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { NumericalInputPart, WorkedStep } from '../types';
+import { formatPartValue } from '../utils/format';
 import { GlossaryText, InlineQuickTips } from './GlossaryText';
 import { MathBlock } from './MathBlock';
 
@@ -41,20 +42,7 @@ function parseNumericInput(raw: string): number {
   return Number(cleaned);
 }
 
-export function formatPartValue(part: NumericalInputPart): string {
-  const decimals = part.decimals ?? 2;
-  const formatted = part.expected.toLocaleString('en-US', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-  if (part.unit === '$') return `$${formatted}`;
-  if (part.unit === '$M') return `$${formatted}M`;
-  if (part.unit === '%') return `${formatted}%`;
-  if (part.unit) return `${formatted} ${part.unit}`;
-  return formatted;
-}
-
-export function NumericalPracticeCard({
+export const NumericalPracticeCard = memo(function NumericalPracticeCard({
   id,
   title,
   sourceRef,
@@ -487,4 +475,4 @@ export function NumericalPracticeCard({
       </div>
     </div>
   );
-}
+});

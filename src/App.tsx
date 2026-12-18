@@ -1,17 +1,29 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import type { FormulaLabPageNumber } from './data/formulaLabData';
-import { SearchModal } from './components/SearchModal';
+import {
+  getCachedLessonModule,
+  isLessonModuleId,
+  loadLessonModule,
+} from './data/lessonsRegistry';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
-import { LESSON_MAP } from './data/lessonsRegistry';
-import { ProgressProvider } from './hooks/useProgress';
-import { ThemeProvider } from './hooks/useTheme';
-import type { ModuleId } from './types';
+import { ProgressProvider } from './hooks/ProgressProvider';
+import { ThemeProvider } from './hooks/ThemeProvider';
+import type { ModuleId, ModuleSectionContent } from './types';
 import { fetchRemoteUserData, queueRemoteSave } from './utils/ipSync';
 import { CommandCenterView } from './views/CommandCenterView';
-import { LessonModuleView } from './views/LessonModuleView';
 
+const LessonModuleView = lazy(() =>
+  import('./views/LessonModuleView').then((m) => ({
+    default: m.LessonModuleView,
+  }))
+);
+const SearchModal = lazy(() =>
+  import('./components/SearchModal').then((m) => ({
+    default: m.SearchModal,
+  }))
+);
 const FormulaLabDrawer = lazy(() =>
   import('./components/FormulaLabDrawer').then((m) => ({
     default: m.FormulaLabDrawer,
@@ -40,6 +52,21 @@ const TrapHunterView = lazy(() =>
 
 const LAST_MODULE_KEY = 'bf_last_module_v1';
 
+const VALID_MODULES = new Set<ModuleId>([
+  'command-center',
+  'tvm',
+  'fcf-tcja',
+  'risk-return',
+  'stocks-valuation',
+  'cost-of-capital',
+  'corporate-valuation',
+  'capital-budgeting',
+  'cheat-sheet',
+  'concept-quiz',
+  'trap-hunter',
+  'mock-finals',
+]);
+
 const VALID_RESUME_MODULES = new Set<ModuleId>([
   'tvm',
   'fcf-tcja',
@@ -53,6 +80,34 @@ const VALID_RESUME_MODULES = new Set<ModuleId>([
   'trap-hunter',
   'mock-finals',
 ]);
+
+const MODULE_TO_LAB_PAGE: Partial<Record<ModuleId, FormulaLabPageNumber>> = {
+  tvm: 1,
+  'fcf-tcja': 2,
+  'risk-return': 3,
+  'stocks-valuation': 4,
+  'cost-of-capital': 5,
+  'corporate-valuation': 6,
+  'capital-budgeting': 7,
+};
+
+function readRouteFromUrl(): { moduleId: ModuleId; sectionId?: string } {
+  try {
+    const slug = window.location.pathname.replace(/^\/+|\/+$/g, '') as ModuleId;
+    const sectionId = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : undefined;
+    if (slug && VALID_MODULES.has(slug)) {
+      return { moduleId: slug, sectionId };
+    }
+  } catch {
+    // ignore URL parsing errors
+  }
+  return { moduleId: 'command-center' };
+}
+
+function buildUrlForRoute(id: ModuleId, sectionId?: string): string {
+  const path = id === 'command-center' ? '/' : `/${id}`;
+  return sectionId ? `${path}#${encodeURIComponent(sectionId)}` : path;
+}
 
 function readLastModule(): ModuleId | null {
   try {
@@ -73,7 +128,17 @@ function ViewFallback() {
 }
 
 function AppShell() {
-  const [activeModule, setActiveModule] = useState<ModuleId>('command-center');
+  const [initialRoute] = useState(readRouteFromUrl);
+  const [activeModule, setActiveModule] = useState<ModuleId>(
+    initialRoute.moduleId
+  );
+  const [loadedLesson, setLoadedLesson] = useState<ModuleSectionContent | null>(
+    () =>
+      isLessonModuleId(initialRoute.moduleId)
+        ? getCachedLessonModule(initialRoute.moduleId)
+        : null
+  );
+  const [failedLessonId, setFailedLessonId] = useState<ModuleId | null>(null);
   const [lastVisitedModule, setLastVisitedModule] = useState<ModuleId | null>(() =>
     readLastModule()
   );
@@ -84,6 +149,77 @@ function AppShell() {
   const [formulaLabOpen, setFormulaLabOpen] = useState(false);
   const [formulaLabPage, setFormulaLabPage] = useState<FormulaLabPageNumber>(1);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const pendingSectionRef = useRef<string | undefined>(initialRoute.sectionId);
+
+  const isActiveLesson = isLessonModuleId(activeModule);
+  const lessonContent =
+    isActiveLesson
+      ? (getCachedLessonModule(activeModule) ??
+          (loadedLesson?.id === activeModule ? loadedLesson : null))
+      : null;
+  const lessonError = isActiveLesson && failedLessonId === activeModule;
+
+  // Load lesson module payload on demand when activeModule is a lesson
+  useEffect(() => {
+    if (!isLessonModuleId(activeModule)) return;
+    if (getCachedLessonModule(activeModule)) return;
+
+    let active = true;
+    loadLessonModule(activeModule)
+      .then((mod) => {
+        if (!active) return;
+        setFailedLessonId((prev) => (prev === activeModule ? null : prev));
+        setLoadedLesson(mod);
+      })
+      .catch(() => {
+        if (active) setFailedLessonId(activeModule);
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeModule]);
+
+  // Scroll to deep-linked section once the active module finishes mounting
+  useEffect(() => {
+    const targetId = pendingSectionRef.current;
+    if (!targetId) return;
+    if (isLessonModuleId(activeModule) && lessonContent?.id !== activeModule) {
+      return;
+    }
+
+    let attempts = 0;
+    let frame = 0;
+    const tryScroll = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        pendingSectionRef.current = undefined;
+        return;
+      }
+      if (attempts < 20) {
+        attempts++;
+        frame = window.requestAnimationFrame(tryScroll);
+      } else {
+        pendingSectionRef.current = undefined;
+      }
+    };
+    frame = window.requestAnimationFrame(tryScroll);
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeModule, lessonContent]);
+
+  // Sync browser Back/Forward with activeModule
+  useEffect(() => {
+    const onPopState = () => {
+      const route = readRouteFromUrl();
+      pendingSectionRef.current = route.sectionId;
+      setActiveModule(route.moduleId);
+      if (!route.sectionId) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -118,8 +254,15 @@ function AppShell() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleSelectModule = (id: ModuleId, sectionId?: string) => {
+  const handleSelectModule = useCallback((id: ModuleId, sectionId?: string) => {
+    pendingSectionRef.current = sectionId;
     setActiveModule(id);
+
+    const nextUrl = buildUrlForRoute(id, sectionId);
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState(null, '', nextUrl);
+    }
+
     if (id !== 'command-center') {
       setLastVisitedModule(id);
       queueRemoteSave({ preferences: { lastModule: id } });
@@ -129,32 +272,18 @@ function AppShell() {
         // ignore storage errors
       }
     }
-    if (sectionId) {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 80);
-    } else {
+    if (!sectionId) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
+  }, []);
 
-  const MODULE_TO_LAB_PAGE: Partial<Record<ModuleId, FormulaLabPageNumber>> = {
-    tvm: 1,
-    'fcf-tcja': 2,
-    'risk-return': 3,
-    'stocks-valuation': 4,
-    'cost-of-capital': 5,
-    'corporate-valuation': 6,
-    'capital-budgeting': 7,
-  };
-
-  const openFormulaLab = (page?: FormulaLabPageNumber) => {
-    setFormulaLabPage(page ?? MODULE_TO_LAB_PAGE[activeModule] ?? 1);
-    setFormulaLabOpen(true);
-  };
-
-  const lessonContent = LESSON_MAP[activeModule];
+  const openFormulaLab = useCallback(
+    (page?: FormulaLabPageNumber) => {
+      setFormulaLabPage(page ?? MODULE_TO_LAB_PAGE[activeModule] ?? 1);
+      setFormulaLabOpen(true);
+    },
+    [activeModule]
+  );
 
   return (
     <div className="min-h-dvh bg-[#F7F5F0] text-[#1C1917] dark:bg-[#11141B] dark:text-[#EAEDF3] flex transition-colors duration-150">
@@ -187,15 +316,37 @@ function AppShell() {
               lastVisitedModule={lastVisitedModule}
             />
           )}
-          {lessonContent && (
-            <LessonModuleView
-              key={lessonContent.id}
-              content={lessonContent}
-              onOpenFormulaLab={(page) => openFormulaLab(page)}
-              onNavigateModule={handleSelectModule}
-            />
-          )}
+
           <Suspense fallback={<ViewFallback />}>
+            {isActiveLesson &&
+              (lessonError ? (
+                <div className="max-w-4xl mx-auto p-10 rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-white dark:bg-[#181C25] text-center space-y-3">
+                  <p className="text-sm text-rose-600 dark:text-rose-400">
+                    Failed to load chapter content. Please check your connection.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFailedLessonId(null);
+                      loadLessonModule(activeModule)
+                        .then(setLoadedLesson)
+                        .catch(() => setFailedLessonId(activeModule));
+                    }}
+                    className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : lessonContent?.id === activeModule ? (
+                <LessonModuleView
+                  key={lessonContent.id}
+                  content={lessonContent}
+                  onOpenFormulaLab={(page) => openFormulaLab(page)}
+                  onNavigateModule={handleSelectModule}
+                />
+              ) : (
+                <ViewFallback />
+              ))}
             {activeModule === 'mock-finals' && (
               <MockFinalsView onOpenFormulaLab={() => openFormulaLab()} />
             )}
@@ -221,12 +372,14 @@ function AppShell() {
       )}
 
       {searchOpen && (
-        <SearchModal
-          open={searchOpen}
-          onClose={() => setSearchOpen(false)}
-          onNavigate={handleSelectModule}
-          onOpenFormulaLab={(page) => openFormulaLab(page)}
-        />
+        <Suspense fallback={null}>
+          <SearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={handleSelectModule}
+            onOpenFormulaLab={(page) => openFormulaLab(page)}
+          />
+        </Suspense>
       )}
 
       {formulaLabOpen && (

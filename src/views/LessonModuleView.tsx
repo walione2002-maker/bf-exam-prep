@@ -26,6 +26,10 @@ import { ConceptPracticeBox } from '../components/ConceptPracticeBox';
 import { GlossaryText, InlineQuickTips } from '../components/GlossaryText';
 import { MathBlock } from '../components/MathBlock';
 import { NumericalPracticeCard } from '../components/NumericalPracticeCard';
+import {
+  LESSON_ORDER,
+  prefetchLessonModule,
+} from '../data/lessonsRegistry';
 import { MODULES_META } from '../data/navigation';
 import { useProgress } from '../hooks/useProgress';
 import type { ModuleId, ModuleSectionContent } from '../types';
@@ -72,22 +76,18 @@ const MODULE_PAGE_MAP: Partial<Record<string, FormulaLabPageNumber>> = {
   'capital-budgeting': 7,
 };
 
-const LESSON_ORDER: ModuleId[] = [
-  'tvm',
-  'fcf-tcja',
-  'risk-return',
-  'stocks-valuation',
-  'cost-of-capital',
-  'corporate-valuation',
-  'capital-budgeting',
-];
-
 export function LessonModuleView({
   content,
   onOpenFormulaLab,
   onNavigateModule,
 }: LessonModuleViewProps) {
-  const { progress, toggleLessonComplete, recordTaskPass } = useProgress();
+  const {
+    progress,
+    completedLessonSet,
+    solvedConceptCheckSet,
+    toggleLessonComplete,
+    recordTaskPass,
+  } = useProgress();
   const [showChapterGuide, setShowChapterGuide] = useState(true);
   const [showFormulaSheet, setShowFormulaSheet] = useState(false);
   const [showCapstoneExamples, setShowCapstoneExamples] = useState(false);
@@ -103,7 +103,7 @@ export function LessonModuleView({
   const [collapsedWalkthroughs, setCollapsedWalkthroughs] = useState<Record<string, boolean>>({});
 
   const meta = MODULES_META.find((m) => m.id === content.id);
-  const isCompleted = progress.completedLessons.includes(content.id);
+  const isCompleted = completedLessonSet.has(content.id);
   const concepts = content.conceptSections ?? [];
   const hasSimulator =
     content.id === 'tvm' ||
@@ -128,11 +128,10 @@ export function LessonModuleView({
   ).length;
 
   const solvedConceptCount = concepts.reduce((acc, c) => {
-    const solvedList = progress.solvedConceptChecks ?? [];
     return (
       acc +
-      (solvedList.includes(c.practice.mcq.id) ? 1 : 0) +
-      (solvedList.includes(c.practice.numerical.id) ? 1 : 0)
+      (solvedConceptCheckSet.has(c.practice.mcq.id) ? 1 : 0) +
+      (solvedConceptCheckSet.has(c.practice.numerical.id) ? 1 : 0)
     );
   }, 0);
 
@@ -460,7 +459,7 @@ export function LessonModuleView({
           <article
             key={concept.id}
             id={concept.id}
-            className="scroll-mt-20 space-y-6 pb-12 border-b border-[#E6E1D6] dark:border-[#262B38]"
+            className="scroll-mt-20 space-y-6 pb-12 border-b border-[#E6E1D6] dark:border-[#262B38] cv-auto-section"
           >
             {/* Topic Title Header */}
             <div className="space-y-1.5">
@@ -1028,7 +1027,11 @@ export function LessonModuleView({
                 }
               >
                 {filteredProblems.map((prob) => (
-                  <div key={prob.id} id={`prob_${prob.id}`} className="scroll-mt-20">
+                  <div
+                    key={prob.id}
+                    id={`prob_${prob.id}`}
+                    className="scroll-mt-20 cv-auto-section"
+                  >
                     <NumericalPracticeCard
                       {...prob}
                       bestScore={progress.passedTasks[prob.id]}
@@ -1047,6 +1050,8 @@ export function LessonModuleView({
         {prevMeta ? (
           <button
             type="button"
+            onMouseEnter={() => prefetchLessonModule(prevMeta.id)}
+            onFocus={() => prefetchLessonModule(prevMeta.id)}
             onClick={() => onNavigateModule(prevMeta.id)}
             className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border border-[#E6E1D6] dark:border-[#282E3D] bg-white dark:bg-[#181C25] hover:border-indigo-300 text-left cursor-pointer transition-colors"
           >
@@ -1067,6 +1072,8 @@ export function LessonModuleView({
         {nextMeta ? (
           <button
             type="button"
+            onMouseEnter={() => prefetchLessonModule(nextMeta.id)}
+            onFocus={() => prefetchLessonModule(nextMeta.id)}
             onClick={() => onNavigateModule(nextMeta.id)}
             className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl border border-indigo-200 dark:border-indigo-500/35 bg-indigo-50 dark:bg-indigo-500/15 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-right cursor-pointer transition-colors ml-auto"
           >

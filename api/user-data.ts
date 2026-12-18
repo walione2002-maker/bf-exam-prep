@@ -55,6 +55,22 @@ async function ensureSchema() {
   return schemaReadyPromise;
 }
 
+function isUndefinedTableError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const code = (error as { code?: unknown }).code;
+  return code === '42P01';
+}
+
+async function runWithSchemaFallback<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (error) {
+    if (!isUndefinedTableError(error)) throw error;
+    await ensureSchema();
+    return fn();
+  }
+}
+
 function getClientIpHash(request: Request): string {
   const forwardedFor = request.headers.get('x-forwarded-for');
   const firstIp = forwardedFor ? forwardedFor.split(',')[0]?.trim() : '';
@@ -144,16 +160,17 @@ function jsonResponse(body: unknown, status = 200) {
 
 export async function GET(request: Request) {
   try {
-    await ensureSchema();
     const sql = getSql();
     const ipHash = getClientIpHash(request);
 
-    const rows = (await sql`
-      SELECT state, updated_at
-      FROM bf_ip_user_state
-      WHERE ip_hash = ${ipHash}
-      LIMIT 1
-    `) as Array<{ state: UserStatePayload; updated_at: string }>;
+    const rows = (await runWithSchemaFallback(
+      () => sql`
+        SELECT state, updated_at
+        FROM bf_ip_user_state
+        WHERE ip_hash = ${ipHash}
+        LIMIT 1
+      `
+    )) as Array<{ state: UserStatePayload; updated_at: string }>;
 
     if (!rows || rows.length === 0) {
       return jsonResponse({ found: false, state: null });
@@ -180,36 +197,42 @@ export async function PUT(request: Request) {
     const parsed = JSON.parse(rawText) as unknown;
     const incoming = sanitizePayload(parsed);
 
-    await ensureSchema();
     const sql = getSql();
     const ipHash = getClientIpHash(request);
+    const hasProgress = incoming.progress !== undefined;
+    const progressJson = hasProgress ? JSON.stringify(incoming.progress) : null;
+    const prefsJson = JSON.stringify(incoming.preferences ?? {});
 
-    const existingRows = (await sql`
-      SELECT state
-      FROM bf_ip_user_state
-      WHERE ip_hash = ${ipHash}
-      LIMIT 1
-    `) as Array<{ state: UserStatePayload }>;
-
-    const prevState = existingRows?.[0]?.state ?? {};
-    const mergedState: UserStatePayload = {
-      progress: incoming.progress ?? prevState.progress,
-      preferences: {
-        ...(prevState.preferences ?? {}),
-        ...(incoming.preferences ?? {}),
-      },
-    };
-
-    const stateJson = JSON.stringify(mergedState);
-    const updated = (await sql`
-      INSERT INTO bf_ip_user_state (ip_hash, state, updated_at)
-      VALUES (${ipHash}, ${stateJson}::jsonb, NOW())
-      ON CONFLICT (ip_hash)
-      DO UPDATE SET
-        state = EXCLUDED.state,
-        updated_at = NOW()
-      RETURNING updated_at
-    `) as Array<{ updated_at: string }>;
+    // Single atomic JSONB upsert eliminates the extra SELECT round-trip and lost-update races.
+    const updated = (await runWithSchemaFallback(
+      () => sql`
+        INSERT INTO bf_ip_user_state (ip_hash, state, updated_at)
+        VALUES (
+          ${ipHash},
+          CASE
+            WHEN ${hasProgress}
+              THEN jsonb_build_object('progress', ${progressJson}::jsonb, 'preferences', ${prefsJson}::jsonb)
+            ELSE jsonb_build_object('preferences', ${prefsJson}::jsonb)
+          END,
+          NOW()
+        )
+        ON CONFLICT (ip_hash)
+        DO UPDATE SET
+          state = jsonb_strip_nulls(
+            jsonb_build_object(
+              'progress',
+              CASE
+                WHEN ${hasProgress} THEN ${progressJson}::jsonb
+                ELSE bf_ip_user_state.state -> 'progress'
+              END,
+              'preferences',
+              COALESCE(bf_ip_user_state.state -> 'preferences', '{}'::jsonb) || ${prefsJson}::jsonb
+            )
+          ),
+          updated_at = NOW()
+        RETURNING updated_at
+      `
+    )) as Array<{ updated_at: string }>;
 
     return jsonResponse({
       ok: true,
@@ -223,14 +246,15 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
-    await ensureSchema();
     const sql = getSql();
     const ipHash = getClientIpHash(request);
 
-    await sql`
-      DELETE FROM bf_ip_user_state
-      WHERE ip_hash = ${ipHash}
-    `;
+    await runWithSchemaFallback(
+      () => sql`
+        DELETE FROM bf_ip_user_state
+        WHERE ip_hash = ${ipHash}
+      `
+    );
 
     return jsonResponse({ ok: true });
   } catch (error) {

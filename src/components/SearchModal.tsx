@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -10,16 +10,12 @@ import {
   Sigma,
   X,
 } from 'lucide-react';
+import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import {
-  FORMULA_LAB_CHAPTERS,
-  type FormulaLabPageNumber,
-} from '../data/formulaLabData';
-import { FINANCE_GLOSSARY } from '../data/glossary';
-import { ALL_LESSON_MODULES } from '../data/lessonsRegistry';
-import { CHEAT_SHEET_CARDS } from '../data/modules/cheatSheetData';
-import { MOCK_EXAMS } from '../data/modules/mockExamsData';
-import { TRAP_HUNTER_ITEMS } from '../data/modules/trapHunterData';
-import { MODULES_META } from '../data/navigation';
+  getCachedSearchIndex,
+  loadSearchIndex,
+  type SearchHit,
+} from '../data/searchIndex';
 import type { ModuleId } from '../types';
 
 interface SearchModalProps {
@@ -27,25 +23,6 @@ interface SearchModalProps {
   onClose: () => void;
   onNavigate: (moduleId: ModuleId, sectionId?: string) => void;
   onOpenFormulaLab: (page?: FormulaLabPageNumber) => void;
-}
-
-interface SearchHit {
-  id: string;
-  kind:
-    | 'Module'
-    | 'Concept'
-    | 'Formula Lab'
-    | 'Practice Problem'
-    | 'Exam Trap'
-    | 'Formula Sheet'
-    | 'Mock Paper'
-    | 'Definition';
-  title: string;
-  subtitle: string;
-  targetModule: ModuleId;
-  targetSectionId?: string;
-  formulaLabPage?: FormulaLabPageNumber;
-  badge: string;
 }
 
 export function SearchModal({
@@ -56,149 +33,67 @@ export function SearchModal({
 }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [allItems, setAllItems] = useState<SearchHit[] | null>(() =>
+    getCachedSearchIndex()
+  );
+  const [loadError, setLoadError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
+    prevFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 30);
+
+    let active = true;
+    if (!allItems) {
+      loadSearchIndex()
+        .then((items) => {
+          if (active) setAllItems(items);
+        })
+        .catch(() => {
+          if (active) setLoadError(true);
+        });
+    }
+
     return () => {
-      document.body.style.overflow = prev;
+      active = false;
+      document.body.style.overflow = prevOverflow;
       window.clearTimeout(focusTimer);
+      prevFocusRef.current?.focus?.();
     };
-  }, [open]);
-
-  const allItems = useMemo<SearchHit[]>(() => {
-    const moduleHits: SearchHit[] = MODULES_META.map((m) => ({
-      id: `mod_${m.id}`,
-      kind: 'Module',
-      title: `${m.number}. ${m.title}`,
-      subtitle: `${m.chapterRef} — ${m.subtitle} (${m.keywords.join(' ')})`,
-      targetModule: m.id,
-      badge: m.whiteboardRef ?? m.chapterRef,
-    }));
-
-    const conceptHits: SearchHit[] = ALL_LESSON_MODULES.flatMap((mod) =>
-      (mod.conceptSections ?? []).map((sec) => ({
-        id: `sec_${sec.id}`,
-        kind: 'Concept' as const,
-        title: `${sec.number}. ${sec.title}`,
-        subtitle: `${sec.subtitle} — ${sec.practice.numerical.title}`,
-        targetModule: mod.id,
-        targetSectionId: sec.id,
-        badge: `${mod.id.toUpperCase()}`,
-      }))
-    );
-
-    const labHits: SearchHit[] = FORMULA_LAB_CHAPTERS.flatMap((chap) =>
-      chap.groups.flatMap((group) =>
-        group.items.map((item) => ({
-          id: `lab_${item.id}`,
-          kind: 'Formula Lab' as const,
-          title: item.title,
-          subtitle: `${group.groupTitle} — ${item.examRule}`,
-          targetModule: 'cheat-sheet',
-          formulaLabPage: chap.pageNumber,
-          badge: `Lab Pg ${chap.pageNumber}`,
-        }))
-      )
-    );
-
-    const taskHits: SearchHit[] = ALL_LESSON_MODULES.flatMap((mod) =>
-      mod.practiceProblems.map((p) => ({
-        id: `prob_${p.id}`,
-        kind: 'Practice Problem' as const,
-        title: p.title,
-        subtitle: p.prompt,
-        targetModule: mod.id,
-        targetSectionId: `prob_${p.id}`,
-        badge: p.sourceRef,
-      }))
-    );
-
-    const trapHits: SearchHit[] = TRAP_HUNTER_ITEMS.map((t) => ({
-      id: `trap_${t.id}`,
-      kind: 'Exam Trap',
-      title: `Trap #${t.number}: ${t.title}`,
-      subtitle: `${t.topic} — ${t.symptom}`,
-      targetModule: 'trap-hunter',
-      targetSectionId: `trap_${t.id}`,
-      badge: t.chapterRef,
-    }));
-
-    const cheatHits: SearchHit[] = CHEAT_SHEET_CARDS.map((c) => ({
-      id: `cs_${c.id}`,
-      kind: 'Formula Sheet',
-      title: c.title,
-      subtitle: c.description,
-      targetModule: 'cheat-sheet',
-      badge: c.badge,
-    }));
-
-    const mockHits: SearchHit[] = MOCK_EXAMS.flatMap((m) => [
-      {
-        id: `mock_${m.id}`,
-        kind: 'Mock Paper' as const,
-        title: m.title,
-        subtitle: m.topicsTested.join(' · '),
-        targetModule: 'mock-finals' as ModuleId,
-        badge: `Paper ${m.number}`,
-      },
-      ...m.questions.map((q) => ({
-        id: `mockq_${q.id}`,
-        kind: 'Mock Paper' as const,
-        title: `Paper ${m.number} Q${q.number}: ${q.title}`,
-        subtitle: `${q.topicTag} (${q.marks} Marks)`,
-        targetModule: 'mock-finals' as ModuleId,
-        badge: `P${m.number} · ${q.marks}m`,
-      })),
-    ]);
-
-    const defHits: SearchHit[] = FINANCE_GLOSSARY.map((g) => ({
-      id: `def_${g.term}`,
-      kind: 'Definition',
-      title: `${g.term} — ${g.fullForm}`,
-      subtitle: g.formula ? `${g.definition} (${g.formula})` : g.definition,
-      targetModule: 'cheat-sheet',
-      badge: 'Definition',
-    }));
-
-    return [
-      ...defHits,
-      ...moduleHits,
-      ...conceptHits,
-      ...labHits,
-      ...taskHits,
-      ...trapHits,
-      ...cheatHits,
-      ...mockHits,
-    ];
-  }, []);
+  }, [open, allItems]);
 
   const filtered = useMemo(() => {
+    if (!allItems) return [];
     const q = query.trim().toLowerCase();
     if (!q) return allItems.slice(0, 12);
-    return allItems
-      .filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.subtitle.toLowerCase().includes(q) ||
-          item.badge.toLowerCase().includes(q)
-      )
-      .slice(0, 16);
+    const out: SearchHit[] = [];
+    for (let i = 0; i < allItems.length; i++) {
+      const item = allItems[i];
+      if (item.haystack.includes(q)) {
+        out.push(item);
+        if (out.length >= 16) break;
+      }
+    }
+    return out;
   }, [allItems, query]);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, filtered.length - 1));
 
-  const selectHit = (hit: SearchHit) => {
-    if (hit.formulaLabPage) {
-      onOpenFormulaLab(hit.formulaLabPage);
-    } else {
-      onNavigate(hit.targetModule, hit.targetSectionId);
-    }
-    onClose();
-  };
+  const selectHit = useCallback(
+    (hit: SearchHit) => {
+      if (hit.formulaLabPage) {
+        onOpenFormulaLab(hit.formulaLabPage);
+      } else {
+        onNavigate(hit.targetModule, hit.targetSectionId);
+      }
+      onClose();
+    },
+    [onClose, onNavigate, onOpenFormulaLab]
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -221,12 +116,17 @@ export function SearchModal({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, [open, onClose, filtered, safeIndex, selectHit]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[max(1rem,env(safe-area-inset-top))] sm:pt-16 px-3 sm:px-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search syllabus, definitions, and formulas"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[max(1rem,env(safe-area-inset-top))] sm:pt-16 px-3 sm:px-4"
+    >
       <div
         className="fixed inset-0 bg-slate-900/40 dark:bg-black/75 backdrop-blur-xs"
         onClick={onClose}
@@ -255,7 +155,15 @@ export function SearchModal({
         </div>
 
         <div className="max-h-[65dvh] sm:max-h-[420px] overflow-y-auto overscroll-contain divide-y divide-[#EDE9DF] dark:divide-[#242938]">
-          {filtered.length === 0 ? (
+          {loadError ? (
+            <div className="p-8 text-center text-sm text-rose-600 dark:text-rose-400">
+              Could not load search index. Please check your connection and try again.
+            </div>
+          ) : !allItems ? (
+            <div className="p-8 text-center text-sm font-mono text-[#57534E] dark:text-[#A1A7B5]">
+              Building search index…
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-[#57534E] dark:text-[#A1A7B5]">
               No syllabus topics, definitions, or formulas matched &ldquo;{query}&rdquo;.
             </div>
@@ -276,7 +184,9 @@ export function SearchModal({
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div className="mt-0.5 shrink-0">
-                      {(hit.kind === 'Module' || hit.kind === 'Concept' || hit.kind === 'Definition') && (
+                      {(hit.kind === 'Module' ||
+                        hit.kind === 'Concept' ||
+                        hit.kind === 'Definition') && (
                         <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                       )}
                       {hit.kind === 'Formula Lab' && (
@@ -318,7 +228,7 @@ export function SearchModal({
 
         <div className="px-4 py-2 bg-slate-50 dark:bg-[#0B0B0E] border-t border-slate-200 dark:border-[#27272A] flex items-center justify-between text-[11px] font-mono text-slate-400 dark:text-zinc-500">
           <span>↑↓ Navigate · Enter Open · Esc Close</span>
-          <span>{filtered.length} results</span>
+          <span>{allItems ? `${filtered.length} results` : 'Loading…'}</span>
         </div>
       </div>
     </div>

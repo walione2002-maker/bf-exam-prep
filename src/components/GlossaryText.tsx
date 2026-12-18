@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   extractGlossaryEntriesFromLatex,
   extractGlossaryTermsFromText,
+  getGlossaryEntryByTerm,
   tokenizeGlossaryText,
   type GlossaryEntry,
 } from '../data/glossary';
@@ -13,8 +15,21 @@ interface FloatingTipState {
   placeBelow: boolean;
 }
 
+function computeTooltipPosition(el: HTMLElement, entry: GlossaryEntry): FloatingTipState {
+  const rect = el.getBoundingClientRect();
+  const halfWidth = 152;
+  const x = Math.min(
+    Math.max(rect.left + rect.width / 2, halfWidth),
+    window.innerWidth - halfWidth
+  );
+  const placeBelow = rect.top < 150;
+  const y = placeBelow ? rect.bottom : rect.top;
+  return { entry, x, y, placeBelow };
+}
+
 function QuickTipPopover({ tip }: { tip: FloatingTipState }) {
-  return (
+  if (typeof document === 'undefined') return null;
+  return createPortal(
     <span
       role="tooltip"
       style={{
@@ -40,15 +55,16 @@ function QuickTipPopover({ tip }: { tip: FloatingTipState }) {
           {tip.entry.formula}
         </code>
       )}
-    </span>
+    </span>,
+    document.body
   );
 }
 
 /**
- * Renders prose with instant Quick-Tip popovers (on hover/focus) and click-to-pin cards
- * for every finance abbreviation, Greek symbol, and subscripted notation.
+ * Renders prose with instant Quick-Tip popovers (via event delegation + portal)
+ * and click-to-pin cards for every finance abbreviation, Greek symbol, and notation.
  */
-export function GlossaryText({
+export const GlossaryText = memo(function GlossaryText({
   text,
   className = '',
   interactiveClick = true,
@@ -62,59 +78,81 @@ export function GlossaryText({
 
   const parts = useMemo(() => tokenizeGlossaryText(text), [text]);
 
-  const openHover = (el: HTMLElement, entry: GlossaryEntry) => {
-    if (typeof window === 'undefined') return;
-    const rect = el.getBoundingClientRect();
-    const halfWidth = 152;
-    const x = Math.min(
-      Math.max(rect.left + rect.width / 2, halfWidth),
-      window.innerWidth - halfWidth
-    );
-    const placeBelow = rect.top < 150;
-    const y = placeBelow ? rect.bottom : rect.top;
-    setHoverTip({ entry, x, y, placeBelow });
-  };
+  const findTermTarget = useCallback((target: EventTarget | null) => {
+    if (!(target instanceof HTMLElement)) return null;
+    const termEl = target.closest<HTMLElement>('[data-gterm]');
+    if (!termEl) return null;
+    const termKey = termEl.dataset.gterm;
+    if (!termKey) return null;
+    const entry = getGlossaryEntryByTerm(termKey);
+    return entry ? { termEl, entry } : null;
+  }, []);
+
+  const handleMouseOver = useCallback(
+    (e: MouseEvent<HTMLSpanElement>) => {
+      const hit = findTermTarget(e.target);
+      if (hit) setHoverTip(computeTooltipPosition(hit.termEl, hit.entry));
+    },
+    [findTermTarget]
+  );
+
+  const handleMouseOut = useCallback((e: MouseEvent<HTMLSpanElement>) => {
+    if (e.target instanceof HTMLElement && e.target.closest('[data-gterm]')) {
+      setHoverTip(null);
+    }
+  }, []);
+
+  const handleClick = useCallback(
+    (e: MouseEvent<HTMLSpanElement>) => {
+      if (!interactiveClick) return;
+      const hit = findTermTarget(e.target);
+      if (!hit) return;
+      e.stopPropagation();
+      setHoverTip(null);
+      setActiveTerm((prev) => (prev?.term === hit.entry.term ? null : hit.entry));
+    },
+    [interactiveClick, findTermTarget]
+  );
+
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLSpanElement>) => {
+      if (!interactiveClick || (e.key !== 'Enter' && e.key !== ' ')) return;
+      const hit = findTermTarget(e.target);
+      if (!hit) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setActiveTerm((prev) => (prev?.term === hit.entry.term ? null : hit.entry));
+    },
+    [interactiveClick, findTermTarget]
+  );
 
   return (
-    <span className={className}>
+    <span
+      className={className}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseOut}
+      onFocusCapture={(e) => {
+        const hit = findTermTarget(e.target);
+        if (hit) setHoverTip(computeTooltipPosition(hit.termEl, hit.entry));
+      }}
+      onBlurCapture={(e) => {
+        if (e.target instanceof HTMLElement && e.target.closest('[data-gterm]')) {
+          setHoverTip(null);
+        }
+      }}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+    >
       {parts.map((part, idx) => {
         if (part.kind === 'text' || !part.entry) {
           return <span key={idx}>{part.value}</span>;
         }
-        const entry = part.entry;
         return (
           <span
             key={idx}
+            data-gterm={part.entry.term}
             role={interactiveClick ? 'button' : undefined}
             tabIndex={interactiveClick ? 0 : undefined}
-            onMouseEnter={(e) => openHover(e.currentTarget, entry)}
-            onMouseLeave={() => setHoverTip(null)}
-            onFocus={(e) => openHover(e.currentTarget, entry)}
-            onBlur={() => setHoverTip(null)}
-            onClick={
-              interactiveClick
-                ? (e) => {
-                    e.stopPropagation();
-                    setHoverTip(null);
-                    setActiveTerm((prev) =>
-                      prev?.term === entry.term ? null : entry
-                    );
-                  }
-                : undefined
-            }
-            onKeyDown={
-              interactiveClick
-                ? (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setActiveTerm((prev) =>
-                        prev?.term === entry.term ? null : entry
-                      );
-                    }
-                  }
-                : undefined
-            }
             className="inline border-b border-dotted border-indigo-500/75 dark:border-indigo-400/75 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/75 dark:hover:bg-indigo-500/15 rounded-[2px] font-medium cursor-help transition-colors"
           >
             {part.value}
@@ -150,13 +188,13 @@ export function GlossaryText({
       )}
     </span>
   );
-}
+});
 
 /**
  * Compact 1-line Quick-Tip chip strip rendered locally right below dense blocks
  * (prompts, walkthrough scenarios, formulas, or prose blocks) for only the symbols/abbreviations used there.
  */
-export function QuickTipChips({
+export const QuickTipChips = memo(function QuickTipChips({
   entries,
   label = 'Quick Tips',
   className = '',
@@ -170,19 +208,6 @@ export function QuickTipChips({
 
   if (entries.length === 0) return null;
 
-  const openHover = (el: HTMLElement, entry: GlossaryEntry) => {
-    if (typeof window === 'undefined') return;
-    const rect = el.getBoundingClientRect();
-    const halfWidth = 152;
-    const x = Math.min(
-      Math.max(rect.left + rect.width / 2, halfWidth),
-      window.innerWidth - halfWidth
-    );
-    const placeBelow = rect.top < 150;
-    const y = placeBelow ? rect.bottom : rect.top;
-    setHoverTip({ entry, x, y, placeBelow });
-  };
-
   return (
     <div className={`space-y-1.5 ${className}`}>
       <div className="flex flex-wrap items-center gap-1.5">
@@ -195,7 +220,7 @@ export function QuickTipChips({
             <button
               key={entry.term}
               type="button"
-              onMouseEnter={(e) => openHover(e.currentTarget, entry)}
+              onMouseEnter={(e) => setHoverTip(computeTooltipPosition(e.currentTarget, entry))}
               onMouseLeave={() => setHoverTip(null)}
               onClick={() => {
                 setHoverTip(null);
@@ -248,13 +273,13 @@ export function QuickTipChips({
       )}
     </div>
   );
-}
+});
 
 /**
  * Automatically lists short Quick-Tip chips for terms/symbols inside a text block,
  * optionally excluding symbols already shown in a nearby formula.
  */
-export function InlineQuickTips({
+export const InlineQuickTips = memo(function InlineQuickTips({
   text,
   excludeLatex,
   label = 'Quick Tips',
@@ -275,4 +300,4 @@ export function InlineQuickTips({
   }, [text, excludeLatex]);
 
   return <QuickTipChips entries={entries} label={label} className={className} />;
-}
+});
