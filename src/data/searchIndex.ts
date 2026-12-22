@@ -71,17 +71,28 @@ export function loadSearchIndex(): Promise<SearchHit[]> {
         );
 
         const conceptHits: SearchHit[] = allLessons.flatMap((mod) =>
-          (mod.conceptSections ?? []).map((sec) =>
+          (mod.conceptSections ?? []).flatMap((sec) => [
             withHaystack({
               id: `sec_${sec.id}`,
               kind: 'Concept',
               title: `${sec.number}. ${sec.title}`,
-              subtitle: `${sec.subtitle} — ${sec.practice.numerical.title}`,
+              subtitle: `${sec.subtitle} — ${sec.practice.numericals.map((n) => n.title).join(' | ')}`,
               targetModule: mod.id,
               targetSectionId: sec.id,
               badge: mod.id.toUpperCase(),
-            })
-          )
+            }),
+            ...sec.practice.numericals.map((n, idx) =>
+              withHaystack({
+                id: `drill_${n.id}`,
+                kind: 'Practice Problem',
+                title: `${sec.number} Drill ${idx + 1}: ${n.title}`,
+                subtitle: `${n.sourceRef} — ${n.prompt}`,
+                targetModule: mod.id,
+                targetSectionId: sec.id,
+                badge: `${mod.id.toUpperCase()} · D${idx + 1}`,
+              })
+            ),
+          ])
         );
 
         const labHits: SearchHit[] = FORMULA_LAB_CHAPTERS.flatMap((chap) =>

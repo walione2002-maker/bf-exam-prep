@@ -144,12 +144,15 @@ export function CommandCenterView({
     const lesson = LESSON_MANIFEST[modId];
     if (!lesson) return null;
     const concepts = lesson.concepts;
-    const totalChecks = concepts.length * 2;
+    const totalChecks = concepts.reduce(
+      (acc, c) => acc + 1 + c.numericalIds.length,
+      0
+    );
     const checksDone = concepts.reduce(
       (acc, c) =>
         acc +
         (solvedConceptCheckSet.has(c.mcqId) ? 1 : 0) +
-        (solvedConceptCheckSet.has(c.numericalId) ? 1 : 0),
+        c.numericalIds.filter((id) => solvedConceptCheckSet.has(id)).length,
       0
     );
     const totalEoc = lesson.practiceProblemIds.length;
@@ -579,9 +582,13 @@ export function CommandCenterView({
                         <div className="border-t border-slate-100 dark:border-zinc-800/80 divide-y divide-slate-100 dark:divide-zinc-800/70">
                           {concepts.map((c) => {
                             const mcqDone = solvedConceptCheckSet.has(c.mcqId);
-                            const numDone = solvedConceptCheckSet.has(c.numericalId);
-                            const bothDone = mcqDone && numDone;
-                            const partial = !bothDone && (mcqDone || numDone);
+                            const numDoneCount = c.numericalIds.filter((id) =>
+                              solvedConceptCheckSet.has(id)
+                            ).length;
+                            const totalForTopic = 1 + c.numericalIds.length;
+                            const doneForTopic = (mcqDone ? 1 : 0) + numDoneCount;
+                            const allDone = doneForTopic === totalForTopic;
+                            const partial = !allDone && doneForTopic > 0;
 
                             return (
                               <button
@@ -594,7 +601,7 @@ export function CommandCenterView({
                               >
                                 <div className="flex items-start gap-3 min-w-0">
                                   <span className="mt-0.5 shrink-0">
-                                    {bothDone ? (
+                                    {allDone ? (
                                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                                     ) : partial ? (
                                       <CircleDot className="w-4 h-4 text-amber-500" />
@@ -618,14 +625,16 @@ export function CommandCenterView({
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span
                                     className={`text-[10px] font-mono px-2 py-0.5 rounded border tabular-nums ${
-                                      bothDone
+                                      allDone
                                         ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/35 text-emerald-700 dark:text-emerald-300'
                                         : partial
                                           ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/35 text-amber-700 dark:text-amber-300'
                                           : 'bg-slate-50 dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400'
                                     }`}
                                   >
-                                    {bothDone ? '2/2 Drills ✓' : partial ? '1/2 Drills' : '0/2 Drills'}
+                                    {allDone
+                                      ? `${doneForTopic}/${totalForTopic} Drills ✓`
+                                      : `${doneForTopic}/${totalForTopic} Drills`}
                                   </span>
                                   <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
                                 </div>

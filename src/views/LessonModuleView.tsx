@@ -99,6 +99,11 @@ export function LessonModuleView({
     'All' | 'Challenge' | 'Exam Level' | 'Core'
   >('All');
   const [collapsedWalkthroughs, setCollapsedWalkthroughs] = useState<Record<string, boolean>>({});
+  const [activeExampleByTopic, setActiveExampleByTopic] = useState<Record<string, number>>({});
+  const [activeDrillByTopic, setActiveDrillByTopic] = useState<Record<string, number>>({});
+  const [activePracticeTabByTopic, setActivePracticeTabByTopic] = useState<
+    Record<string, 'mcq' | 'numerical'>
+  >({});
 
   const meta = MODULES_META.find((m) => m.id === content.id);
   const isCompleted = completedLessonSet.has(content.id);
@@ -125,11 +130,16 @@ export function LessonModuleView({
     (p) => (progress.passedTasks[p.id] ?? 0) >= 70
   ).length;
 
+  const totalConceptChecks = concepts.reduce(
+    (acc, c) => acc + 1 + c.practice.numericals.length,
+    0
+  );
+
   const solvedConceptCount = concepts.reduce((acc, c) => {
     return (
       acc +
       (solvedConceptCheckSet.has(c.practice.mcq.id) ? 1 : 0) +
-      (solvedConceptCheckSet.has(c.practice.numerical.id) ? 1 : 0)
+      c.practice.numericals.filter((n) => solvedConceptCheckSet.has(n.id)).length
     );
   }, 0);
 
@@ -209,7 +219,7 @@ export function LessonModuleView({
           <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] font-mono tabular-nums">
             Topics: <strong className="text-[#1C1917] dark:text-[#EAEDF3]">{concepts.length}</strong> · Drills Done:{' '}
             <strong className="text-[#1C1917] dark:text-[#EAEDF3]">
-              {solvedConceptCount}/{concepts.length * 2}
+              {solvedConceptCount}/{totalConceptChecks}
             </strong>
           </span>
           <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#181C25] border border-[#E6E1D6] dark:border-[#282E3D] font-mono tabular-nums">
@@ -237,9 +247,11 @@ export function LessonModuleView({
           </button>
 
           {concepts.map((c, idx) => {
-            const mcqOk = (progress.solvedConceptChecks ?? []).includes(c.practice.mcq.id);
-            const numOk = (progress.solvedConceptChecks ?? []).includes(c.practice.numerical.id);
-            const bothDone = mcqOk && numOk;
+            const mcqOk = solvedConceptCheckSet.has(c.practice.mcq.id);
+            const allNumOk = c.practice.numericals.every((n) =>
+              solvedConceptCheckSet.has(n.id)
+            );
+            const allTopicDone = mcqOk && allNumOk;
             return (
               <button
                 key={c.id}
@@ -258,7 +270,7 @@ export function LessonModuleView({
                   {c.number}
                 </span>
                 <span>{c.title.split('(')[0].trim()}</span>
-                {bothDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
+                {allTopicDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
               </button>
             );
           })}
@@ -449,9 +461,30 @@ export function LessonModuleView({
         </div>
       )}
 
-      {/* EACH TOPIC: EXPLANATION → EXACT BOOK SAMPLE & ANSWER → PRACTICE QUESTIONS */}
+      {/* EACH TOPIC: EXPLANATION → MATCHED BOOK EXAMPLES → PROGRESSIVE PRACTICE DRILLS */}
       {visibleConcepts.map((concept) => {
         const isExampleCollapsed = !!collapsedWalkthroughs[concept.id];
+        const walkthroughs = concept.walkthroughs;
+        const activeExampleIdx = Math.min(
+          Math.max(0, activeExampleByTopic[concept.id] ?? 0),
+          Math.max(0, walkthroughs.length - 1)
+        );
+        const activeExample = walkthroughs[activeExampleIdx];
+        const matchingDrillIndices = concept.practice.numericals
+          .map((d, idx) => (d.matchedExampleIndex === activeExampleIdx ? idx : -1))
+          .filter((idx) => idx >= 0);
+
+        const jumpToExample = (exampleIdx: number) => {
+          setActiveExampleByTopic((prev) => ({ ...prev, [concept.id]: exampleIdx }));
+          setCollapsedWalkthroughs((prev) => ({ ...prev, [concept.id]: false }));
+          setTimeout(() => scrollToSection(`${concept.id}-examples`), 20);
+        };
+
+        const jumpToDrill = (drillIdx: number) => {
+          setActiveDrillByTopic((prev) => ({ ...prev, [concept.id]: drillIdx }));
+          setActivePracticeTabByTopic((prev) => ({ ...prev, [concept.id]: 'numerical' }));
+          setTimeout(() => scrollToSection(`${concept.id}-practice`), 20);
+        };
 
         return (
           <article
@@ -539,95 +572,231 @@ export function LessonModuleView({
               )}
             </div>
 
-            {/* 2. EXACT BOOK SAMPLE PROBLEM & ANSWER FOR THIS TOPIC (OPEN BY DEFAULT) */}
-            <div className="rounded-2xl border border-amber-300/90 dark:border-amber-500/35 bg-[#FFFDF7] dark:bg-[#191712] overflow-hidden shadow-2xs">
-              <div className="px-5 sm:px-6 py-4 bg-amber-50/90 dark:bg-[#221E15] border-b border-amber-200/80 dark:border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
-                <div className="space-y-0.5 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                    <BookMarked className="w-3.5 h-3.5 shrink-0" />
-                    <span>
-                      Topic {concept.number} Book Sample &amp; Answer · Reverse-Engineer This
+            {/* 2. EXACT BOOK SAMPLES & ANSWERS FOR THIS TOPIC (MATCHED TO DRILLS) */}
+            {activeExample && (
+              <div
+                id={`${concept.id}-examples`}
+                className="scroll-mt-24 rounded-2xl border border-amber-300/90 dark:border-amber-500/35 bg-[#FFFDF7] dark:bg-[#191712] overflow-hidden shadow-2xs"
+              >
+                <div className="px-5 sm:px-6 py-4 bg-amber-50/90 dark:bg-[#221E15] border-b border-amber-200/80 dark:border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                      <BookMarked className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        Topic {concept.number} Book Samples &amp; Answers ({walkthroughs.length}) · Study Pattern First
+                      </span>
+                    </div>
+                    <h4 className="text-base font-bold text-[#1C1917] dark:text-[#EAEDF3]">
+                      {activeExample.title}
+                    </h4>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="px-2.5 py-1 rounded-md bg-white/90 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-[11px] font-mono text-amber-900 dark:text-amber-200">
+                      {activeExample.sourceRef}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => toggleWalkthrough(concept.id)}
+                      aria-expanded={!isExampleCollapsed}
+                      className="p-1.5 rounded-lg bg-white/80 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 cursor-pointer"
+                      title={isExampleCollapsed ? 'Expand book examples' : 'Collapse book examples'}
+                    >
+                      {isExampleCollapsed ? (
+                        <ChevronDown className="w-4 h-4" />
+                      ) : (
+                        <ChevronUp className="w-4 h-4" />
+                      )}
+                    </button>
                   </div>
-                  <h4 className="text-base font-bold text-[#1C1917] dark:text-[#EAEDF3]">
-                    {concept.walkthrough.title}
-                  </h4>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-1 rounded-md bg-white/90 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-[11px] font-mono text-amber-900 dark:text-amber-200">
-                    {concept.walkthrough.sourceRef}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => toggleWalkthrough(concept.id)}
-                    aria-expanded={!isExampleCollapsed}
-                    className="p-1.5 rounded-lg bg-white/80 dark:bg-[#14171F] border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 cursor-pointer"
-                    title={isExampleCollapsed ? 'Expand book example' : 'Collapse book example'}
-                  >
-                    {isExampleCollapsed ? (
-                      <ChevronDown className="w-4 h-4" />
-                    ) : (
-                      <ChevronUp className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {!isExampleCollapsed && (
-                <div className="p-5 sm:p-6 space-y-4">
+                {!isExampleCollapsed && (
                   <div>
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#78716C] dark:text-[#9CA3B2] mb-1.5">
-                      Question From Book
-                    </div>
-                    <p className="text-[15px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[74ch]">
-                      <GlossaryText text={concept.walkthrough.scenario} />
-                    </p>
-                    <InlineQuickTips text={concept.walkthrough.scenario} className="mt-2" />
-                  </div>
-
-                  <div className="space-y-2.5">
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
-                      Exact Step-by-Step Book Working
-                    </div>
-                    {concept.walkthrough.steps.map((st, si) => (
-                      <div
-                        key={si}
-                        className="p-3.5 rounded-xl bg-white dark:bg-[#151821] border border-[#E6E1D6] dark:border-[#282E3D] space-y-1.5"
-                      >
-                        <div className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
-                          {st.label}
+                    {/* Example Pattern Switcher Bar */}
+                    {walkthroughs.length > 1 && (
+                      <div className="px-5 py-3 bg-amber-50/50 dark:bg-[#1D1912] border-b border-amber-200/70 dark:border-amber-500/20 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Worked example switcher">
+                          {walkthroughs.map((wt, wi) => {
+                            const isSelected = wi === activeExampleIdx;
+                            return (
+                              <button
+                                key={wi}
+                                type="button"
+                                role="tab"
+                                aria-selected={isSelected}
+                                onClick={() =>
+                                  setActiveExampleByTopic((prev) => ({
+                                    ...prev,
+                                    [concept.id]: wi,
+                                  }))
+                                }
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-amber-600 border-amber-600 text-white shadow-2xs'
+                                    : 'bg-white dark:bg-[#14171F] border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200 hover:border-amber-400'
+                                }`}
+                              >
+                                <span className="font-mono">Example {wi + 1}</span>
+                                {wt.patternTag && (
+                                  <span
+                                    className={`font-normal text-[11px] ${
+                                      isSelected
+                                        ? 'text-amber-100'
+                                        : 'text-amber-800/80 dark:text-amber-300/80'
+                                    }`}
+                                  >
+                                    · {wt.patternTag}
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
                         </div>
-                        <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
-                          <GlossaryText text={st.detail} />
+                        <div className="inline-flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            disabled={activeExampleIdx === 0}
+                            onClick={() =>
+                              setActiveExampleByTopic((prev) => ({
+                                ...prev,
+                                [concept.id]: Math.max(0, activeExampleIdx - 1),
+                              }))
+                            }
+                            className="inline-flex items-center gap-0.5 px-2 py-1 rounded-md border border-amber-200 dark:border-amber-500/30 bg-white dark:bg-[#14171F] text-[11px] font-medium text-amber-900 dark:text-amber-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ChevronLeft className="w-3.5 h-3.5" />
+                            Prev
+                          </button>
+                          <button
+                            type="button"
+                            disabled={activeExampleIdx >= walkthroughs.length - 1}
+                            onClick={() =>
+                              setActiveExampleByTopic((prev) => ({
+                                ...prev,
+                                [concept.id]: Math.min(walkthroughs.length - 1, activeExampleIdx + 1),
+                              }))
+                            }
+                            className="inline-flex items-center gap-0.5 px-2 py-1 rounded-md border border-amber-200 dark:border-amber-500/30 bg-white dark:bg-[#14171F] text-[11px] font-medium text-amber-900 dark:text-amber-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            Next
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="p-5 sm:p-6 space-y-4">
+                      <div>
+                        <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#78716C] dark:text-[#9CA3B2] mb-1.5">
+                          Question From Book
+                        </div>
+                        <p className="text-[15px] text-[#1C1917] dark:text-[#EAEDF3] leading-[1.75] whitespace-pre-line max-w-[74ch]">
+                          <GlossaryText text={activeExample.scenario} />
                         </p>
-                        {st.formulaLatex && (
-                          <div className="pt-1 rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
-                            <MathBlock latex={st.formulaLatex} display />
+                        <InlineQuickTips text={activeExample.scenario} className="mt-2" />
+                      </div>
+
+                      {activeExample.givenTable && (
+                        <div className="overflow-x-auto rounded-xl border border-amber-200/80 dark:border-amber-500/25">
+                          <table className="w-full text-left text-xs sm:text-sm">
+                            <thead>
+                              <tr className="bg-amber-50/70 dark:bg-[#221E15] border-b border-amber-200/70 dark:border-amber-500/20 font-mono text-[#57534E] dark:text-[#A1A7B5]">
+                                {activeExample.givenTable.headers.map((h, i) => (
+                                  <th key={i} className="px-3.5 py-2.5 font-semibold">
+                                    {h}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-amber-100 dark:divide-amber-500/15 font-mono tabular-nums">
+                              {activeExample.givenTable.rows.map((row, ri) => (
+                                <tr key={ri} className="bg-white dark:bg-[#151821]">
+                                  {row.map((cell, ci) => (
+                                    <td
+                                      key={ci}
+                                      className="px-3.5 py-2.5 text-[#1C1917] dark:text-[#D9DEE8]"
+                                    >
+                                      {cell}
+                                    </td>
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+
+                      <div className="space-y-2.5">
+                        <div className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
+                          Exact Step-by-Step Book Working
+                        </div>
+                        {activeExample.steps.map((st, si) => (
+                          <div
+                            key={si}
+                            className="p-3.5 rounded-xl bg-white dark:bg-[#151821] border border-[#E6E1D6] dark:border-[#282E3D] space-y-1.5"
+                          >
+                            <div className="text-xs sm:text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3]">
+                              {st.label}
+                            </div>
+                            <p className="text-sm text-[#44403C] dark:text-[#C8CDD8] leading-[1.7]">
+                              <GlossaryText text={st.detail} />
+                            </p>
+                            {st.formulaLatex && (
+                              <div className="pt-1 rounded-lg bg-[#FBF9F5] dark:bg-[#11141B] px-3 py-2 border border-[#EDE9DF] dark:border-[#242938]">
+                                <MathBlock latex={st.formulaLatex} display />
+                              </div>
+                            )}
                           </div>
+                        ))}
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="space-y-0.5">
+                          <div className="text-sm font-mono font-bold text-emerald-900 dark:text-emerald-200">
+                            Sample Answer: {activeExample.finalAnswer}
+                          </div>
+                          {activeExample.manualFormula && (
+                            <span className="block text-xs font-mono text-emerald-800 dark:text-emerald-300">
+                              {activeExample.manualFormula}
+                            </span>
+                          )}
+                        </div>
+                        {matchingDrillIndices.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => jumpToDrill(matchingDrillIndices[0])}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                          >
+                            <span>
+                              Practice Similar Drill{' '}
+                              {matchingDrillIndices.map((i) => `#${i + 1}`).join(' / ')}
+                            </span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
                         )}
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="text-sm font-mono font-bold text-emerald-900 dark:text-emerald-200">
-                      Sample Answer: {concept.walkthrough.finalAnswer}
                     </div>
-                    {concept.walkthrough.manualFormula && (
-                      <span className="text-xs font-mono text-emerald-800 dark:text-emerald-300">
-                        {concept.walkthrough.manualFormula}
-                      </span>
-                    )}
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            )}
 
-            {/* 3. TOPIC PRACTICE QUESTIONS (Solve | Know Answer | Show Working) */}
+            {/* 3. TOPIC PRACTICE QUESTIONS (MCQ + 4-5 PROGRESSIVE VERBATIM NUMERICAL DRILLS) */}
             <ConceptPracticeBox
+              conceptId={concept.id}
               conceptTitle={concept.title}
               practice={concept.practice}
+              walkthroughs={walkthroughs}
+              activeQuestionType={activePracticeTabByTopic[concept.id]}
+              onSelectQuestionType={(type) =>
+                setActivePracticeTabByTopic((prev) => ({ ...prev, [concept.id]: type }))
+              }
+              activeDrillIndex={activeDrillByTopic[concept.id]}
+              onSelectDrillIndex={(idx) =>
+                setActiveDrillByTopic((prev) => ({ ...prev, [concept.id]: idx }))
+              }
+              onJumpToExample={jumpToExample}
             />
           </article>
         );

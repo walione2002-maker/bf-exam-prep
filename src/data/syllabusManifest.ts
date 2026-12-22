@@ -8,7 +8,7 @@ export interface ConceptManifestEntry {
   title: string;
   subtitle: string;
   mcqId: string;
-  numericalId: string;
+  numericalIds: string[];
 }
 
 export interface LessonManifestEntry {
@@ -33,7 +33,7 @@ export const LESSON_IDS: ModuleId[] = [
 
 export const VALID_LESSON_IDS = new Set<string>(LESSON_IDS);
 
-export const VALID_CONCEPT_CHECK_IDS = new Set<string>(["tvm_c1_mcq","tvm_c1_num","tvm_c2_mcq","tvm_c2_num","tvm_c3_mcq","tvm_c3_num","tvm_c4_mcq","tvm_c4_num","tvm_c5_mcq","tvm_c5_num","tvm_c6_mcq","tvm_c6_num","rr_c1_mcq","rr_c1_num","rr_c2_mcq","rr_c2_num","rr_c3_mcq","rr_c3_num","rr_c4_mcq","rr_c4_num","rr_c5_mcq","rr_c5_num","stk_c1_mcq","stk_c1_num","stk_c2_mcq","stk_c2_num","stk_c3_mcq","stk_c3_num","stk_c4_mcq","stk_c4_num","stk_c5_mcq","stk_c5_num","coc_c1_mcq","coc_c1_num","coc_c2_mcq","coc_c2_num","coc_c3_mcq","coc_c3_num","coc_c4_mcq","coc_c4_num","coc_c5_mcq","coc_c5_num","cb_c1_mcq","cb_c1_num","cb_c2_mcq","cb_c2_num","cb_c4_mcq","cb_c4_num","cb_c3_mcq","cb_c3_num","cb_c5_mcq","cb_c5_num","cb_c6_mcq","cb_c6_num"]);
+export const VALID_CONCEPT_CHECK_IDS = new Set<string>(["tvm_c1_mcq","tvm_c1_num","tvm_c1_num_2","tvm_c1_num_3","tvm_c1_num_4","tvm_c1_num_5","tvm_c2_mcq","tvm_c2_num","tvm_c2_num_2","tvm_c2_num_3","tvm_c2_num_4","tvm_c2_num_5","tvm_c3_mcq","tvm_c3_num","tvm_c3_num_2","tvm_c3_num_3","tvm_c3_num_4","tvm_c3_num_5","tvm_c4_mcq","tvm_c4_num","tvm_c4_num_2","tvm_c4_num_3","tvm_c4_num_4","tvm_c4_num_5","tvm_c5_mcq","tvm_c5_num","tvm_c5_num_2","tvm_c5_num_3","tvm_c5_num_4","tvm_c5_num_5","tvm_c6_mcq","tvm_c6_num","tvm_c6_num_2","tvm_c6_num_3","tvm_c6_num_4","tvm_c6_num_5","rr_c1_mcq","rr_c1_num","rr_c1_num_2","rr_c1_num_3","rr_c1_num_4","rr_c1_num_5","rr_c2_mcq","rr_c2_num","rr_c2_num_2","rr_c2_num_3","rr_c2_num_4","rr_c3_mcq","rr_c3_num","rr_c3_num_2","rr_c3_num_3","rr_c3_num_4","rr_c4_mcq","rr_c4_num","rr_c4_num_2","rr_c4_num_3","rr_c4_num_4","rr_c4_num_5","rr_c5_mcq","rr_c5_num","rr_c5_num_2","rr_c5_num_3","rr_c5_num_4","rr_c5_num_5","stk_c1_mcq","stk_c1_num","stk_c1_num_2","stk_c1_num_3","stk_c1_num_4","stk_c1_num_5","stk_c2_mcq","stk_c2_num","stk_c2_num_2","stk_c2_num_3","stk_c2_num_4","stk_c2_num_5","stk_c3_mcq","stk_c3_num","stk_c3_num_2","stk_c3_num_3","stk_c3_num_4","stk_c3_num_5","stk_c4_mcq","stk_c4_num","stk_c4_num_2","stk_c4_num_3","stk_c4_num_4","stk_c4_num_5","stk_c5_mcq","stk_c5_num","stk_c5_num_2","stk_c5_num_3","stk_c5_num_4","stk_c5_num_5","coc_c1_mcq","coc_c1_num","coc_c1_num_2","coc_c1_num_3","coc_c1_num_4","coc_c1_num_5","coc_c2_mcq","coc_c2_num","coc_c2_num_2","coc_c2_num_3","coc_c2_num_4","coc_c3_mcq","coc_c3_num","coc_c3_num_2","coc_c3_num_3","coc_c3_num_4","coc_c3_num_5","coc_c4_mcq","coc_c4_num","coc_c4_num_2","coc_c4_num_3","coc_c4_num_4","coc_c4_num_5","coc_c5_mcq","coc_c5_num","coc_c5_num_2","coc_c5_num_3","coc_c5_num_4","coc_c5_num_5","cb_c1_mcq","cb_c1_num","cb_c1_num_2","cb_c1_num_3","cb_c1_num_4","cb_c1_num_5","cb_c2_mcq","cb_c2_num","cb_c2_num_2","cb_c2_num_3","cb_c2_num_4","cb_c2_num_5","cb_c4_mcq","cb_c4_num","cb_c4_num_2","cb_c4_num_3","cb_c4_num_4","cb_c4_num_5","cb_c3_mcq","cb_c3_num","cb_c3_num_2","cb_c3_num_3","cb_c3_num_4","cb_c3_num_5","cb_c5_mcq","cb_c5_num","cb_c5_num_2","cb_c5_num_3","cb_c5_num_4","cb_c5_num_5","cb_c6_mcq","cb_c6_num","cb_c6_num_2","cb_c6_num_3","cb_c6_num_4","cb_c6_num_5"]);
 export const VALID_TASK_IDS = new Set<string>(["tvm_p1","tvm_p2","tvm_p3","tvm_p4","tvm_p5","tvm_p6","tvm_p7","tvm_p8","tvm_p9","tvm_p10","tvm_p11","tvm_p12","rr_p1","rr_p2","rr_p3","rr_p4","rr_p5","rr_p6","rr_p7","rr_p8","rr_p9","rr_p10","rr_p11","rr_p12","rr_p13","stk_p1","stk_p3_ddm","stk_p4","stk_p5","stk_p6","stk_p7","stk_p9","stk_p10_ddm","stk_p11","stk_p12","stk_p2","stk_p3","stk_p8","stk_p10","coc_p1","coc_p2","coc_p3","coc_p4","coc_p5","coc_p6","coc_p7","coc_p8","coc_p9","coc_p10","coc_p11","coc_p12","cb_p1","cb_p2","cb_p3","cb_p4","cb_p5","cb_p6","cb_p7","cb_p9","cb_p10","cb_p11","cb_p12"]);
 export const VALID_MOCK_IDS = new Set<string>(["mock-1-standard","mock-3-psx","mock-4-gauntlet","mock-5-expected-core","mock-6-expected-hard"]);
 export const VALID_QUIZ_IDS = new Set<string>(["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q34","q35","q41","q42","q43","q44","q45","q46","q47","q48","q49","q50","q51","q52","q53","q54","q55","q56","q57","q58","q59","q60","q61","q62","q63","q64","q65"]);
@@ -41,7 +41,7 @@ export const VALID_TRAP_IDS = new Set<string>(["trap-01","trap-02","trap-03","tr
 
 export const TOTAL_LESSON_MODULES = 5;
 export const TOTAL_CONCEPTS = 27;
-export const TOTAL_CONCEPT_CHECKS = 54;
+export const TOTAL_CONCEPT_CHECKS = 159;
 export const TOTAL_PRACTICE_TASKS = 62;
 export const TOTAL_TRAPS = 25;
 export const TOTAL_MOCK_EXAMS = 5;
@@ -71,7 +71,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Timelines, Compounding & Discounting Lump Sums (Sec. 5-1 to 5-5)",
         "subtitle": "Moving single cash flows forward (FV) and backward (PV), plus solving I and N on paper.",
         "mcqId": "tvm_c1_mcq",
-        "numericalId": "tvm_c1_num"
+        "numericalIds": [
+          "tvm_c1_num",
+          "tvm_c1_num_2",
+          "tvm_c1_num_3",
+          "tvm_c1_num_4",
+          "tvm_c1_num_5"
+        ]
       },
       {
         "id": "tvm-c2",
@@ -79,7 +85,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Ordinary Annuities, Annuities Due & Deferred Streams (Sec. 5-6 to 5-11)",
         "subtitle": "Valuing equal periodic payments—and why period-start (due) multiplies every ordinary formula by (1 + I).",
         "mcqId": "tvm_c2_mcq",
-        "numericalId": "tvm_c2_num"
+        "numericalIds": [
+          "tvm_c2_num",
+          "tvm_c2_num_2",
+          "tvm_c2_num_3",
+          "tvm_c2_num_4",
+          "tvm_c2_num_5"
+        ]
       },
       {
         "id": "tvm-c3",
@@ -87,7 +99,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Perpetuities & Uneven Cash Flow Streams (Sec. 5-11 to 5-14)",
         "subtitle": "Pricing infinite consols cleanly with PMT / I and discounting mixed streams term-by-term.",
         "mcqId": "tvm_c3_mcq",
-        "numericalId": "tvm_c3_num"
+        "numericalIds": [
+          "tvm_c3_num",
+          "tvm_c3_num_2",
+          "tvm_c3_num_3",
+          "tvm_c3_num_4",
+          "tvm_c3_num_5"
+        ]
       },
       {
         "id": "tvm-c4",
@@ -95,7 +113,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Nonannual Compounding & Effective Annual Rate (Sec. 5-15 to 5-16)",
         "subtitle": "Separating Quoted APR (I_NOM), Periodic Rate (I_PER), and Effective Annual Rate (EFF% / EAR).",
         "mcqId": "tvm_c4_mcq",
-        "numericalId": "tvm_c4_num"
+        "numericalIds": [
+          "tvm_c4_num",
+          "tvm_c4_num_2",
+          "tvm_c4_num_3",
+          "tvm_c4_num_4",
+          "tvm_c4_num_5"
+        ]
       },
       {
         "id": "tvm-c5",
@@ -103,7 +127,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Amortized Loans: Interest vs. Principal Split Over Time (Sec. 5-18)",
         "subtitle": "Building manual amortization tables row by row—and finding unpaid loan balances instantly.",
         "mcqId": "tvm_c5_mcq",
-        "numericalId": "tvm_c5_num"
+        "numericalIds": [
+          "tvm_c5_num",
+          "tvm_c5_num_2",
+          "tvm_c5_num_3",
+          "tvm_c5_num_4",
+          "tvm_c5_num_5"
+        ]
       },
       {
         "id": "tvm-c6",
@@ -111,7 +141,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Fractional Periods, Inflation & Growing Streams (Sec. 5-17, 5-33, 5-39, 5-40)",
         "subtitle": "Solving growing savings/inflation deposits, partial years, and college/retirement funding goals on paper.",
         "mcqId": "tvm_c6_mcq",
-        "numericalId": "tvm_c6_num"
+        "numericalIds": [
+          "tvm_c6_num",
+          "tvm_c6_num_2",
+          "tvm_c6_num_3",
+          "tvm_c6_num_4",
+          "tvm_c6_num_5"
+        ]
       }
     ]
   },
@@ -139,7 +175,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Expected Return, Standard Deviation (SD / σ), Coefficient of Variation (CV) & Sharpe Ratio (Sec. 8-2A to 8-2D)",
         "subtitle": "Evaluating stand-alone probability distributions (Martin Products & U.S. Water) using Standard Deviation (σ), Coefficient of Variation (CV), and Sharpe Ratio.",
         "mcqId": "rr_c1_mcq",
-        "numericalId": "rr_c1_num"
+        "numericalIds": [
+          "rr_c1_num",
+          "rr_c1_num_2",
+          "rr_c1_num_3",
+          "rr_c1_num_4",
+          "rr_c1_num_5"
+        ]
       },
       {
         "id": "rr-c2",
@@ -147,7 +189,12 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Historical Realized Returns & Sample Standard Deviation (N − 1 Rule, Eq. 8.2a)",
         "subtitle": "Estimating return, sample volatility (Est. σ), CV, and Sharpe Ratio from past annual data.",
         "mcqId": "rr_c2_mcq",
-        "numericalId": "rr_c2_num"
+        "numericalIds": [
+          "rr_c2_num",
+          "rr_c2_num_2",
+          "rr_c2_num_3",
+          "rr_c2_num_4"
+        ]
       },
       {
         "id": "rr-c3",
@@ -155,7 +202,12 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Portfolio Return, Correlation (ρ) & Diversification Benefit (Sec. 8-3A to 8-3B)",
         "subtitle": "How holding negatively or imperfectly correlated stocks slashes unsystematic volatility without sacrificing return.",
         "mcqId": "rr_c3_mcq",
-        "numericalId": "rr_c3_num"
+        "numericalIds": [
+          "rr_c3_num",
+          "rr_c3_num_2",
+          "rr_c3_num_3",
+          "rr_c3_num_4"
+        ]
       },
       {
         "id": "rr-c4",
@@ -163,7 +215,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Beta Coefficient (b_i), Market Risk & Portfolio Beta (Sec. 8-3C, Eq. 8.5)",
         "subtitle": "Measuring systematic volatility relative to the market portfolio and rebalancing portfolios.",
         "mcqId": "rr_c4_mcq",
-        "numericalId": "rr_c4_num"
+        "numericalIds": [
+          "rr_c4_num",
+          "rr_c4_num_2",
+          "rr_c4_num_3",
+          "rr_c4_num_4",
+          "rr_c4_num_5"
+        ]
       },
       {
         "id": "rr-c5",
@@ -171,7 +229,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Capital Asset Pricing Model (CAPM), SML Shifts, Alpha & Sec. 8-5 Concerns (Sec. 8-4 & 8-5)",
         "subtitle": "Separating r_M from RP_M, inflation vs. risk-aversion shifts, positive alpha, and empirical tests.",
         "mcqId": "rr_c5_mcq",
-        "numericalId": "rr_c5_num"
+        "numericalIds": [
+          "rr_c5_num",
+          "rr_c5_num_2",
+          "rr_c5_num_3",
+          "rr_c5_num_4",
+          "rr_c5_num_5"
+        ]
       }
     ]
   },
@@ -200,7 +264,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Constant & Declining Growth Stocks (Sec. 9-4 & 9-5, Eq. 9.2)",
         "subtitle": "Valuing Keller Medical Products, zero-growth, and negative-growth common equities.",
         "mcqId": "stk_c1_mcq",
-        "numericalId": "stk_c1_num"
+        "numericalIds": [
+          "stk_c1_num",
+          "stk_c1_num_2",
+          "stk_c1_num_3",
+          "stk_c1_num_4",
+          "stk_c1_num_5"
+        ]
       },
       {
         "id": "stk-c2",
@@ -208,7 +278,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Expected Return, Dividend Yield, Capital Gains Yield & Future Prices (Sec. 9-5)",
         "subtitle": "Rearranging Gordon’s model to solve r_hat_s, implied growth g, and P_t in future years.",
         "mcqId": "stk_c2_mcq",
-        "numericalId": "stk_c2_num"
+        "numericalIds": [
+          "stk_c2_num",
+          "stk_c2_num_2",
+          "stk_c2_num_3",
+          "stk_c2_num_4",
+          "stk_c2_num_5"
+        ]
       },
       {
         "id": "stk-c3",
@@ -216,7 +292,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Nonconstant (Supernormal & Delayed) Dividend Valuation (Sec. 9-6, Eq. 9.6)",
         "subtitle": "Discounting explicit transition dividends plus the Horizon Price P_N at Year N.",
         "mcqId": "stk_c3_mcq",
-        "numericalId": "stk_c3_num"
+        "numericalIds": [
+          "stk_c3_num",
+          "stk_c3_num_2",
+          "stk_c3_num_3",
+          "stk_c3_num_4",
+          "stk_c3_num_5"
+        ]
       },
       {
         "id": "stk-c4",
@@ -224,7 +306,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Enterprise-Based Approach: Corporate Valuation (FCF) Model & Multiples (Sec. 9-7, Eq. 9.7–9.9 & Table 9.2)",
         "subtitle": "Discounting firm-wide Free Cash Flow at WACC, bridging to Equity, and EV/EBITDA valuation.",
         "mcqId": "stk_c4_mcq",
-        "numericalId": "stk_c4_num"
+        "numericalIds": [
+          "stk_c4_num",
+          "stk_c4_num_2",
+          "stk_c4_num_3",
+          "stk_c4_num_4",
+          "stk_c4_num_5"
+        ]
       },
       {
         "id": "stk-c5",
@@ -232,7 +320,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Preferred Stock Valuation & Market Equilibrium (Sec. 9-8, Eq. 9.10 & App. 9A)",
         "subtitle": "Pricing perpetuity preferred shares, handling quarterly payouts, and market equilibrium dynamics.",
         "mcqId": "stk_c5_mcq",
-        "numericalId": "stk_c5_num"
+        "numericalIds": [
+          "stk_c5_num",
+          "stk_c5_num_2",
+          "stk_c5_num_3",
+          "stk_c5_num_4",
+          "stk_c5_num_5"
+        ]
       }
     ]
   },
@@ -259,7 +353,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Investor Capital Components & After-Tax Cost of Debt (Sec. 10-2 & 10-3, Eq. 10.2)",
         "subtitle": "Excluding AP/Accruals and computing marginal r_d(1 - T) from current bond YTM.",
         "mcqId": "coc_c1_mcq",
-        "numericalId": "coc_c1_num"
+        "numericalIds": [
+          "coc_c1_num",
+          "coc_c1_num_2",
+          "coc_c1_num_3",
+          "coc_c1_num_4",
+          "coc_c1_num_5"
+        ]
       },
       {
         "id": "coc-c2",
@@ -267,7 +367,12 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Cost of Preferred Stock r_p (Sec. 10-4, Eq. 10.3)",
         "subtitle": "Perpetual preferred dividend divided by net issuing price—with zero tax adjustment.",
         "mcqId": "coc_c2_mcq",
-        "numericalId": "coc_c2_num"
+        "numericalIds": [
+          "coc_c2_num",
+          "coc_c2_num_2",
+          "coc_c2_num_3",
+          "coc_c2_num_4"
+        ]
       },
       {
         "id": "coc-c3",
@@ -275,7 +380,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Cost of Retained Earnings (r_s): CAPM, DCF & Bond-Yield + Risk Premium (Sec. 10-5, Eq. 10.4–10.8)",
         "subtitle": "Triangulating equity cost using three independent textbook methods.",
         "mcqId": "coc_c3_mcq",
-        "numericalId": "coc_c3_num"
+        "numericalIds": [
+          "coc_c3_num",
+          "coc_c3_num_2",
+          "coc_c3_num_3",
+          "coc_c3_num_4",
+          "coc_c3_num_5"
+        ]
       },
       {
         "id": "coc-c4",
@@ -283,7 +394,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Flotation Costs (r_e) & Retained Earnings Breakpoint (BP_RE) (Sec. 10-6, Eq. 10.9–10.10)",
         "subtitle": "Accounting for new equity issuing fees and marginal WACC jump points.",
         "mcqId": "coc_c4_mcq",
-        "numericalId": "coc_c4_num"
+        "numericalIds": [
+          "coc_c4_num",
+          "coc_c4_num_2",
+          "coc_c4_num_3",
+          "coc_c4_num_4",
+          "coc_c4_num_5"
+        ]
       },
       {
         "id": "coc-c5",
@@ -291,7 +408,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Composite Weighted Average Cost of Capital (WACC), Market-Value Weights & Divisional Risk (Sec. 10-7 to 10-9)",
         "subtitle": "Allied Table 10.1 synthesis and avoiding single-hurdle-rate capital misallocation.",
         "mcqId": "coc_c5_mcq",
-        "numericalId": "coc_c5_num"
+        "numericalIds": [
+          "coc_c5_num",
+          "coc_c5_num_2",
+          "coc_c5_num_3",
+          "coc_c5_num_4",
+          "coc_c5_num_5"
+        ]
       }
     ]
   },
@@ -317,7 +440,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Net Present Value (NPV) — The Wealth Standard (Sec. 11-2, Eq. 11.1)",
         "subtitle": "Discounting after-tax cash flows at risk-adjusted WACC to measure dollar value added.",
         "mcqId": "cb_c1_mcq",
-        "numericalId": "cb_c1_num"
+        "numericalIds": [
+          "cb_c1_num",
+          "cb_c1_num_2",
+          "cb_c1_num_3",
+          "cb_c1_num_4",
+          "cb_c1_num_5"
+        ]
       },
       {
         "id": "cb-c2",
@@ -325,7 +454,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Internal Rate of Return (IRR) & Multiple IRRs (Sec. 11-3 & 11-4, Eq. 11.2)",
         "subtitle": "Manual bracketing interpolation and diagnosing non-normal cash flows.",
         "mcqId": "cb_c2_mcq",
-        "numericalId": "cb_c2_num"
+        "numericalIds": [
+          "cb_c2_num",
+          "cb_c2_num_2",
+          "cb_c2_num_3",
+          "cb_c2_num_4",
+          "cb_c2_num_5"
+        ]
       },
       {
         "id": "cb-c4",
@@ -333,7 +468,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Reinvestment Rate Assumptions & Modified IRR (MIRR) (Sec. 11-5 & 11-6, Eq. 11.2a)",
         "subtitle": "Reinvesting positive inflows at WACC and collapsing all costs to t = 0.",
         "mcqId": "cb_c4_mcq",
-        "numericalId": "cb_c4_num"
+        "numericalIds": [
+          "cb_c4_num",
+          "cb_c4_num_2",
+          "cb_c4_num_3",
+          "cb_c4_num_4",
+          "cb_c4_num_5"
+        ]
       },
       {
         "id": "cb-c3",
@@ -341,7 +482,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "NPV Profiles, Crossover Rate & Ranking Conflicts (Sec. 11-7)",
         "subtitle": "Finding the exact crossover rate where two mutually exclusive projects switch rankings.",
         "mcqId": "cb_c3_mcq",
-        "numericalId": "cb_c3_num"
+        "numericalIds": [
+          "cb_c3_num",
+          "cb_c3_num_2",
+          "cb_c3_num_3",
+          "cb_c3_num_4",
+          "cb_c3_num_5"
+        ]
       },
       {
         "id": "cb-c5",
@@ -349,7 +496,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Regular & Discounted Payback Period (Sec. 11-8, Eq. 11.3)",
         "subtitle": "Measuring liquidity recovery time and recognizing all three payback limitations.",
         "mcqId": "cb_c5_mcq",
-        "numericalId": "cb_c5_num"
+        "numericalIds": [
+          "cb_c5_num",
+          "cb_c5_num_2",
+          "cb_c5_num_3",
+          "cb_c5_num_4",
+          "cb_c5_num_5"
+        ]
       },
       {
         "id": "cb-c6",
@@ -357,7 +510,13 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "title": "Conclusions, Criteria in Practice & Case-Study Workflow (Sec. 11-9 & 11-10)",
         "subtitle": "Synthesizing all five Ch 11 criteria on a single case-study exam question — NPV, IRR, MIRR, PB & DPB.",
         "mcqId": "cb_c6_mcq",
-        "numericalId": "cb_c6_num"
+        "numericalIds": [
+          "cb_c6_num",
+          "cb_c6_num_2",
+          "cb_c6_num_3",
+          "cb_c6_num_4",
+          "cb_c6_num_5"
+        ]
       }
     ]
   }

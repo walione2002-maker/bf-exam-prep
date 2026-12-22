@@ -100,29 +100,106 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Accounts payable and accrued wages fluctuate automatically with sales without explicit coupon payments and are netted out when computing NOWC. Only interest-bearing debt (notes payable + long-term bonds), preferred stock, and common equity belong in the WACC pool.',
         'Even if a firm issued 7% or 8% coupon bonds a decade ago, market interest rates move every day: investors evaluate new projects against the current marginal YTM required to float new debt today.',
       ],
-      walkthrough: {
-        title: 'Marginal Bond YTM vs. Historical Coupon & Tax Shield',
-        sourceRef: 'Brigham & Houston 15e · Problems 10-1 & 10-22(b)',
-        scenario:
-          'Coleman Technologies has 15-year, 12% semiannual coupon bonds trading today at $1,153.72 ($1,000 par), and faces a 40% marginal tax rate. Find Coleman’s pre-tax r_d and after-tax debt component cost.',
-        steps: [
-          {
-            label: 'Step 1: Solve Pre-Tax Annual YTM Manually Using Semiannual Periods',
-            detail:
-              'With 15 years remaining and semiannual coupons, N = 15 × 2 = 30 periods, PMT = (12% / 2) × $1,000 = $60, FV = $1,000, and Price = $1,153.72 > $1,000 (so YTM < 12%). Testing r_semi = 5.0% (10.00% annual): PVIFA(5%, 30) = (1 − 1.05⁻³⁰)/0.05 = 15.37245, so PV = $60 × 15.37245 + $1,000 / 1.05³⁰ = $922.35 + $231.38 = $1,153.72 exact!',
-            formulaLatex:
-              'r_d = 2 \\times r_{\\text{semi}} = 2 \\times 5.00\\% = 10.00\\% \\text{ (use marginal YTM, NOT the 12\\% coupon!)}',
-            result: '10.00%',
+      walkthroughs: [
+        {
+          title: 'Allied Food Products: After-Tax Cost of Debt (Eq. 10.2)',
+          patternTag: 'After-Tax Cost of Debt',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-3 (p. 361)',
+          scenario:
+            'In effect, the government pays part of the cost of debt because interest is tax deductible. Therefore, if Allied can borrow at an interest rate of 10%, and its marginal federal-plus-state tax rate is 40%, its after-tax cost of debt will be 6%:\n\n(Footnote 6 context: If Allied borrowed $100,000 at 10%, it would have to write a check for $10,000 to pay annual interest charges. However, that $10,000 would be a tax deduction, which at a 40% tax rate would save $4,000 annually in taxes.)',
+          steps: [
+            {
+              label: 'Step 1: Identify Pre-Tax Marginal Debt Cost r_d & Tax Rate T',
+              detail:
+                'Use the interest rate Allied must pay on NEW debt today: r_d = 10.0%. Marginal federal-plus-state corporate tax rate T = 40% (0.40).',
+              formulaLatex: 'r_d = 10.0\\%, \\qquad T = 40\\% = 0.40',
+              result: 'r_d = 10%, T = 40%',
+            },
+            {
+              label: 'Step 2: Apply the Interest Tax Shield Factor (1 − T)',
+              detail:
+                'Because interest is tax deductible, subtract the tax savings r_d T from r_d: 10%(1.0 − 0.4) = 10%(0.6) = 6.0%. (On $100,000 borrowed, $10,000 interest − $4,000 tax savings = $6,000 net cost.)',
+              formulaLatex: 'r_d(1 - T) = 10\\%(1.0 - 0.4) = 10\\%(0.6) = 6.0\\%',
+              result: '6.0%',
+            },
+          ],
+          finalAnswer: 'After-tax cost of debt r_d(1 − T) = 6.0%',
+          manualFormula: 'r_d(1 - T) = r_d - r_d * T',
+        },
+        {
+          title: 'Estimating r_d From Outstanding Noncallable Bond YTM (Sec. 10-3 SelfTest)',
+          patternTag: 'Bond YTM to r_d(1 − T)',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-3 SelfTest (p. 362)',
+          scenario:
+            'A company has outstanding 20-year noncallable bonds with a face value of $1,000, an 11% annual coupon, and a market price of $1,294.54. If the company was to issue new debt, what would be a reasonable estimate of the interest rate on that debt? If the company’s tax rate is 40%, what is its after-tax cost of debt?',
+          steps: [
+            {
+              label: 'Step 1: Set Up the Bond Valuation Equation & Solve Pre-Tax YTM r_d',
+              detail:
+                'With annual coupons, N = 20, PMT = 11% × $1,000 = $110, FV = $1,000, and market price PV = −$1,294.54 > $1,000 (so YTM < 11%). Testing r_d = 8.0%: PVIFA(8%, 20) = (1 − 1.08⁻²⁰)/0.08 = 9.818147, so PV = $110(9.818147) + $1,000 / 1.08²⁰ = $1,079.996 + $214.548 = $1,294.54 exact!',
+              formulaLatex: '\\$1,294.54 = \\$110\\left(\\frac{1 - 1.08^{-20}}{0.08}\\right) + \\frac{\\$1,000}{1.08^{20}} \\implies r_d = 8.0\\%',
+              result: '8.0%',
+            },
+            {
+              label: 'Step 2: Multiply Pre-Tax Marginal YTM by (1 − T)',
+              detail:
+                'Apply the 40% marginal tax rate to the current market YTM (NOT the historical 11% coupon rate): 8.0% × (1 − 0.40) = 4.8%.',
+              formulaLatex: 'r_d(1 - T) = 8.0\\%(1 - 0.40) = 8.0\\%(0.60) = 4.8\\%',
+              result: '4.8%',
+            },
+          ],
+          finalAnswer: 'Pre-tax marginal r_d = 8.0% · After-tax cost of debt = 4.8%',
+          manualFormula: 'PV = PMT * [1 - (1 + r_d)^(-N)] / r_d + FV / (1 + r_d)^N; r_d,AT = r_d(1 - T)',
+        },
+        {
+          title: 'Allied Food Products: Investor-Supplied Capital Weights (Table 10.1)',
+          patternTag: 'Book vs. Market Capital Weights',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-1, Table 10.1 (pp. 358–359)',
+          scenario:
+            'Table 10.1 shows Allied Food Products’s balance sheet (dollars in millions) on 12/31/18 alongside (1) book values of investor-supplied capital, (2) market values of investor-supplied capital, and (3) the target capital structure.\nAssets at Book Value: Cash $10, Receivables $375, Inventories $615 (Total C.A. $1,000); Net fixed assets $1,000; Total Assets $2,000.\nNotes:\n1. The market value calculations assume that the company’s debt is trading at par, so the market value of debt equals the book value of debt.\n2. The market value of equity is the share price of common stock multiplied by the number of shares outstanding. At 12/31/18, the firm has 50 million shares outstanding, and its stock sold for $23.06 per share.',
+          givenTable: {
+            headers: ['Claims ($M)', 'Book $', 'Book %', 'Inv. Book $ (1)', 'Inv. Book %', 'Inv. Mkt $ (2)', 'Inv. Mkt %', 'Target (3)'],
+            rows: [
+              ['Accounts payable', '$60', '3.0%', '—', '—', '—', '—', '—'],
+              ['Accruals', '140', '7.0%', '—', '—', '—', '—', '—'],
+              ['Notes payable', '110', '5.5%', '$110', '—', '$110', '—', '—'],
+              ['Total C.L.', '$310', '15.5%', '—', '—', '—', '—', '—'],
+              ['Long-term debt', '750', '37.5%', '750', '—', '750', '—', '—'],
+              ['Total liabilities', '$1,060', '53.0%', '$860', '47.8%', '$860', '42.7%', '45.0%'],
+              ['Preferred stock', '–', '0.0%', '–', '0.0%', '–', '0.0%', '2.0%'],
+              ['Common stock', '130', '6.5%', '130', '—', '—', '—', '—'],
+              ['Retained earnings', '810', '40.5%', '810', '—', '—', '—', '—'],
+              ['Total common equity', '$940', '47.0%', '$940', '52.2%', '$1,153', '57.3%', '53.0%'],
+              ['Total', '$2,000', '100.0%', '$1,800', '100.0%', '$2,013', '100.0%', '100.0%'],
+            ],
           },
-          {
-            label: 'Step 2: Apply Interest Tax Shield (1 − T) at T = 40%',
-            detail: 'Multiply marginal pre-tax YTM (10.00%) by (1 − 0.40) = 0.60.',
-            formulaLatex: 'r_{d,\\text{AT}} = r_d(1 - T) = 10.00\\%(1 - 0.40) = 10.00\\%(0.60) = 6.00\\%',
-            result: '6.00%',
-          },
-        ],
-        finalAnswer: 'Pre-tax marginal r_d = 10.00% · After-tax debt cost = 6.00%',
-      },
+          steps: [
+            {
+              label: 'Step 1: Exclude Spontaneous Payables & Accruals',
+              detail:
+                'Accounts payable ($60M) and accruals ($140M) arise spontaneously from operations, not from investors, so exclude both. Investor-supplied debt = Notes payable ($110M) + Long-term debt ($750M) = $860M.',
+              formulaLatex: 'D = \\$110\\text{M} + \\$750\\text{M} = \\$860\\text{M} \\quad (\\text{AP \\& Accruals excluded})',
+              result: '$860M debt',
+            },
+            {
+              label: 'Step 2: Compute Book-Value Investor Capital Weights',
+              detail:
+                'Book common equity = $130M + $810M = $940M. Total book investor capital = $860M + $940M = $1,800M, giving w_d = $860/$1,800 = 47.78% (47.8%) and w_c = $940/$1,800 = 52.22% (52.2%).',
+              formulaLatex: 'w_{d,\\text{book}} = \\frac{860}{1,800} = 47.8\\%, \\qquad w_{c,\\text{book}} = \\frac{940}{1,800} = 52.2\\%',
+              result: '47.8% / 52.2%',
+            },
+            {
+              label: 'Step 3: Compute Market-Value Equity & Weights vs. Target Weights',
+              detail:
+                'Market value of equity = 50 million shares × $23.06 = $1,153M ($1.153B). Total market investor capital = $860M + $1,153M = $2,013M, so market weights are w_d = $860/$2,013 = 42.72% (42.7%) and w_c = $1,153/$2,013 = 57.28% (57.3%). Target weights for future WACC are 45.0% debt, 2.0% preferred, and 53.0% common equity.',
+              formulaLatex: 'w_{d,\\text{mkt}} = \\frac{860}{2,013} = 42.7\\%, \\qquad w_{c,\\text{mkt}} = \\frac{50 \\times \\$23.06}{2,013} = \\frac{1,153}{2,013} = 57.3\\%',
+              result: '42.7% / 57.3%',
+            },
+          ],
+          finalAnswer: 'Book: 47.8% debt / 52.2% equity · Market: 42.7% debt / 57.3% equity · Target: 45% / 2% / 53%',
+          manualFormula: 'Equity MV = Shares * P_0; w_d = D / (D + P + E); exclude AP & Accruals',
+        },
+      ],
       commonMistake: {
         trap: 'Using the old coupon rate (e.g., 8% or 12%) instead of current YTM, or including Accounts Payable in WACC weights',
         whyWrong: 'Historical coupon rates reflect past interest environments; if interest rates fell to 10%, new debt only costs 10% pre-tax, not 12%.',
@@ -143,39 +220,227 @@ export const costOfCapitalData: ModuleSectionContent = {
           explanation:
             'WACC measures the MARGINAL cost of INVESTOR-SUPPLIED capital today: 10% current YTM × (1 - T), excluding spontaneous Accounts Payable & Accruals.',
         },
-        numerical: {
-          id: 'coc_c1_num',
-          title: 'Problems 10-1 & 10-3 · After-Tax Debt Cost (Holmes) & Implied Equity Cost (Pearson)',
-          sourceRef: '15e Problems 10-1 & 10-3',
-          difficulty: 'Core',
-          marks: 6,
-          prompt:
-            '10-1 AFTER-TAX COST OF DEBT: The Holmes Company’s currently outstanding bonds have an 8% coupon and a 10% yield to maturity. Holmes believes it could issue new bonds at par that would provide a similar yield to maturity. If its marginal tax rate is 40%, what is Holmes’ after-tax cost of debt?\n\n10-3 COST OF COMMON EQUITY: Pearson Motors has a target capital structure of 30% debt and 70% common equity, with no preferred stock. The yield to maturity on the company’s outstanding bonds is 9%, and its tax rate is 40%. Pearson’s CFO estimates that the company’s WACC is 10.50%. What is Pearson’s cost of common equity?',
-          parts: [
-            { id: 'holmes_rd', label: 'A. Holmes after-tax cost of debt (%)', unit: '%', expected: 6.0, tolerance: 0.05, decimals: 2 },
-            { id: 'pearson_rs', label: 'B. Pearson cost of common equity r_s (%)', unit: '%', expected: 12.69, tolerance: 0.05, decimals: 2 },
-          ],
-          hints: [
-            'Holmes: Ignore the 8% coupon! Use new marginal YTM = 10% × (1 - 0.40).',
-            'Pearson: 10.50% = 0.30 × 9%(1 - 0.40) + 0.70 × r_s → 10.50% = 1.62% + 0.70 r_s.',
-          ],
-          solutionSteps: [
-            {
-              label: 'A (10-1): Holmes After-Tax Cost of Debt',
-              detail:
-                'Ignore the historical 8% coupon rate; new debt requires the current marginal YTM r_d = 10.00%. Multiply by (1 − T) = (1 − 0.40) = 0.60: 10.00% × 0.60 = 6.00%.',
-              formulaLatex: 'r_{d,\\text{AT}} = r_d(1 - T) = 10.00\\%(1 - 0.40) = 6.00\\%',
-              result: '6.00%',
+        numericals: [
+          {
+            id: 'coc_c1_num',
+            title: 'Problem 10-1 · Holmes Company After-Tax Cost of Debt',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-1 (p. 378)',
+            difficulty: 'Core',
+            marks: 4,
+            patternTag: 'After-Tax Cost of Debt',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-1 AFTER-TAX COST OF DEBT The Holmes Company’s currently outstanding bonds have an 8% coupon and a 10% yield to maturity. Holmes believes it could issue new bonds at par that would provide a similar yield to maturity. If its marginal tax rate is 40%, what is Holmes’ after-tax cost of debt?',
+            parts: [
+              { id: 'holmes_rd', label: 'Holmes after-tax cost of debt r_d(1 − T)', unit: '%', expected: 6.0, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Ignore the historical 8% coupon rate! New debt requires the current marginal YTM of 10%.',
+              'Multiply r_d = 10% by (1 − T) = (1 − 0.40).',
+            ],
+            manualFormula: 'r_d(1 - T) = YTM * (1 - T)',
+            solutionSteps: [
+              {
+                label: 'Select Marginal YTM & Apply Tax Shield (1 − T)',
+                detail:
+                  'Ignore the historical 8% coupon rate; new bonds issued at par require the current marginal YTM r_d = 10.00%. Multiply by (1 − T) = (1 − 0.40) = 0.60: 10.00% × 0.60 = 6.00%.',
+                formulaLatex: 'r_d(1 - T) = 10.00\\%(1 - 0.40) = 10.00\\%(0.60) = 6.00\\%',
+                result: '6.00%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c1_num_2',
+            title: 'Problem ST-2(a) · Lancaster Engineering After-Tax Debt Cost',
+            sourceRef: 'Brigham & Houston 15e · Ch. 10 ST-2 (p. 377, App. A Verified)',
+            difficulty: 'Core',
+            marks: 4,
+            patternTag: 'After-Tax Cost of Debt',
+            matchedExampleIndex: 0,
+            prompt:
+              'ST-2 WACC Lancaster Engineering Inc. (LEI) has the following capital structure, which it considers to be optimal:\n\nLEI’s expected net income this year is $34,285.72, its established dividend payout ratio is 30%, its federal-plus-state tax rate is 40%, and investors expect future earnings and dividends to grow at a constant rate of 9%. LEI paid a dividend of $3.60 per share last year, and its stock currently sells for $54.00 per share. LEI can obtain new capital in the following ways: (1) New preferred stock with a dividend of $11.00 can be sold to the public at a price of $95.00 per share. (2) Debt can be sold at an interest rate of 12%.\na. Determine the cost of each capital component. [Enter the after-tax cost of debt component only for this topic.]',
+            givenTable: {
+              headers: ['Capital Component', 'Optimal Weight'],
+              rows: [
+                ['Debt', '25%'],
+                ['Preferred stock', '15%'],
+                ['Common equity', '60%'],
+                ['Total', '100%'],
+              ],
             },
-            {
-              label: 'B (10-3): Back-Solving Pearson’s Cost of Common Equity r_s',
-              detail:
-                'First compute after-tax debt cost: r_d(1 − T) = 9.00%(1 − 0.40) = 5.40%. Weighted debt contribution = 0.30 × 5.40% = 1.62%. Substitute into WACC = w_d r_d(1 − T) + w_c r_s: 10.50% = 1.62% + 0.70 r_s → r_s = (10.50% − 1.62%) / 0.70 = 8.88% / 0.70 = 12.6857% ≈ 12.69%.',
-              formulaLatex: 'r_s = \\frac{\\text{WACC} - w_d r_d(1 - T)}{w_c} = \\frac{10.50\\% - 0.30(5.40\\%)}{0.70} = \\frac{8.88\\%}{0.70} = 12.69\\%',
-              result: '12.69%',
+            parts: [
+              { id: 'lei_rd_at', label: 'LEI after-tax cost of debt r_d(1 − T)', unit: '%', expected: 7.2, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'LEI can sell new debt at r_d = 12%, and its federal-plus-state tax rate is T = 40%.',
+              'Compute 12% × (1 − 0.40) = 12% × 0.60.',
+            ],
+            manualFormula: 'r_d(1 - T) = r_d * (1 - T)',
+            solutionSteps: [
+              {
+                label: 'LEI After-Tax Cost of Debt (ST-2a)',
+                detail:
+                  'New debt carries a pre-tax interest rate r_d = 12.00% and T = 40%. Multiply by (1 − T) = 0.60: r_d(1 − T) = 12.00%(0.60) = 7.20%. (Appendix A verified.)',
+                formulaLatex: 'r_d(1 - T) = 12\\%(0.6) = 7.20\\%',
+                result: '7.20%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c1_num_3',
+            title: 'Problem 10-9 · Paulson Company Market-Value Weights & WACC',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-9 (p. 379)',
+            difficulty: 'Exam Level',
+            marks: 8,
+            patternTag: 'Book vs. Market Capital Weights',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-9 WACC The Paulson Company’s year-end balance sheet is shown below. Its cost of common equity is 14%, its before-tax cost of debt is 10%, and its marginal tax rate is 40%. Assume that the firm’s long-term debt sells at par value. The firm’s total debt, which is the sum of the company’s short-term debt and long-term debt, equals $1,167. The firm has 576 shares of common stock outstanding that sell for $4.00 per share. Calculate Paulson’s WACC using market-value weights.',
+            givenTable: {
+              headers: ['Assets', 'Amount', 'Liabilities and Equity', 'Amount'],
+              rows: [
+                ['Cash', '$120', 'Accounts payable and accruals', '$10'],
+                ['Accounts receivable', '240', 'Short-term debt', '47'],
+                ['Inventories', '360', 'Long-term debt', '1,120'],
+                ['Plant and equipment, net', '2,160', 'Common equity', '1,703'],
+                ['Total assets', '$2,880', 'Total liabilities and equity', '$2,880'],
+              ],
             },
-          ],
-        },
+            parts: [
+              { id: 'paul_wd', label: 'Market-value debt weight w_d', unit: '%', expected: 33.62, tolerance: 0.08, decimals: 2 },
+              { id: 'paul_wc', label: 'Market-value common equity weight w_c', unit: '%', expected: 66.38, tolerance: 0.08, decimals: 2 },
+              { id: 'paul_rdat', label: 'After-tax cost of debt r_d(1 − T)', unit: '%', expected: 6.0, tolerance: 0.05, decimals: 2 },
+              { id: 'paul_wacc', label: 'Paulson market-value WACC', unit: '%', expected: 11.31, tolerance: 0.06, decimals: 2 },
+            ],
+            hints: [
+              'Exclude spontaneous Accounts payable and accruals ($10)! Total debt = $47 + $1,120 = $1,167.',
+              'Market value of equity = 576 × $4.00 = $2,304 (ignore $1,703 book equity). Total MV = $1,167 + $2,304 = $3,471.',
+            ],
+            manualFormula: 'Equity MV = 576 * $4.00; Total MV = D + Equity MV; WACC = w_d*r_d(1-T) + w_c*r_s',
+            solutionSteps: [
+              {
+                label: 'Step 1: Exclude AP ($10) & Compute Market-Value Weights',
+                detail:
+                  'Exclude Accounts payable and accruals ($10). Total investor debt MV = $47 + $1,120 = $1,167. Common equity MV = 576 shares × $4.00 = $2,304 (never use book equity $1,703). Total MV = $1,167 + $2,304 = $3,471, so w_d = 1,167 / 3,471 = 33.6214% ≈ 33.62% and w_c = 2,304 / 3,471 = 66.3786% ≈ 66.38%.',
+                formulaLatex: 'w_d = \\frac{\\$1,167}{\\$3,471} = 33.62\\%, \\qquad w_c = \\frac{576 \\times \\$4.00}{\\$3,471} = \\frac{\\$2,304}{\\$3,471} = 66.38\\%',
+                result: 'w_d = 33.62%, w_c = 66.38%',
+              },
+              {
+                label: 'Step 2: After-Tax Debt Cost r_d(1 − T)',
+                detail: 'Multiply before-tax debt cost 10.00% by (1 − 0.40) = 0.60 to get 6.00%.',
+                formulaLatex: 'r_d(1 - T) = 10.00\\%(1 - 0.40) = 6.00\\%',
+                result: '6.00%',
+              },
+              {
+                label: 'Step 3: Market-Value WACC',
+                detail:
+                  'Blend using unrounded weights and r_s = 14.00%: 0.336214(6.00%) + 0.663786(14.00%) = 2.0173% + 9.2930% = 11.3103% ≈ 11.31%.',
+                formulaLatex: '\\text{WACC} = 0.336214(6.00\\%) + 0.663786(14.00\\%) = 2.02\\% + 9.29\\% = 11.31\\%',
+                result: '11.31%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c1_num_4',
+            title: 'Problem 10-22(a & b) · Coleman Technologies Capital Sources & Bond YTM',
+            sourceRef: 'Brigham & Houston 15e · Integrated Case 10-22(a & b) (pp. 382–383)',
+            difficulty: 'Exam Level',
+            marks: 8,
+            patternTag: 'Bond YTM to r_d(1 − T)',
+            matchedExampleIndex: 1,
+            prompt:
+              '10-22 COST OF CAPITAL Coleman Technologies is considering a major expansion program that has been proposed by the company’s information technology group. Before proceeding with the expansion, the company must estimate its cost of capital. Suppose you are an assistant to Jerry Lehman, the financial vice president. Your first task is to estimate Coleman’s cost of capital. Lehman has provided you with the following data, which he believes may be relevant to your task.\n• The firm’s tax rate is 40%.\n• The current price of Coleman’s 12% coupon, semiannual payment, noncallable bonds with 15 years remaining to maturity, is $1,153.72. Coleman does not use short-term, interest-bearing debt on a permanent basis. New bonds would be privately placed with no flotation cost.\n• The current price of the firm’s 10%, $100.00 par value, quarterly dividend, perpetual preferred stock is $111.10.\n• Coleman’s common stock is currently selling for $50.00 per share. Its last dividend (D_0) was $4.19, and dividends are expected to grow at a constant annual rate of 5% in the foreseeable future. Coleman’s beta is 1.2, the yield on T-bonds is 7%, and the market risk premium is estimated to be 6%. For the bond-yield-plus-risk-premium approach, the firm uses a risk premium of 4%.\n• Coleman’s target capital structure is 30% debt, 10% preferred stock, and 60% common equity.\n\na. 1. What sources of capital should be included when you estimate Coleman’s WACC?\n2. Should the component costs be figured on a before-tax or an after-tax basis?\n3. Should the costs be historical (embedded) costs or new (marginal) costs?\nb. What is the market interest rate on Coleman’s debt and its component cost of debt?',
+            parts: [
+              { id: 'col_b_rd', label: 'b1. Pre-tax market interest rate r_d (annual nominal)', unit: '%', expected: 10.0, tolerance: 0.05, decimals: 2 },
+              { id: 'col_b_rdat', label: 'b2. After-tax component cost of debt r_d(1 − T)', unit: '%', expected: 6.0, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Semiannual bond: N = 15 × 2 = 30, PMT = (12% / 2) × $1,000 = $60, FV = $1,000, PV = −$1,153.72.',
+              'Test r_semi = 5.0%: PV = $60 × PVIFA(5%, 30) + $1,000 / 1.05³⁰ = $1,153.72 → annual r_d = 2 × 5.0% = 10.0%.',
+            ],
+            manualFormula: '1153.72 = 60 * [1 - (1 + r_semi)^(-30)] / r_semi + 1000 / (1 + r_semi)^30; r_d = 2*r_semi',
+            solutionSteps: [
+              {
+                label: 'a. Qualitative Conceptual Answers (1, 2 & 3)',
+                detail:
+                  '(1) Include ONLY investor-supplied long-term capital: long-term debt, preferred stock, and common equity (exclude spontaneous accounts payable and accruals; Coleman has no permanent short-term debt). (2) Figure component costs on an after-tax basis because stock value depends on after-tax cash flows (only debt interest receives the 1 − T tax shield). (3) Use new (marginal) costs reflecting today’s market yields, NOT historical (embedded) coupon rates.',
+                result: 'Investor capital · After-tax · Marginal',
+              },
+              {
+                label: 'b1. Pre-Tax Annual Market Interest Rate (YTM) r_d',
+                detail:
+                  'With 15 years remaining and semiannual coupons, N = 30, PMT = $60, FV = $1,000, and PV = −$1,153.72. Testing r_semi = 5.0%: PVIFA(5%, 30) = (1 − 1.05⁻³⁰)/0.05 = 15.37245, so PV = $60(15.37245) + $1,000/1.05³⁰ = $922.35 + $231.38 = $1,153.72 exact. Multiply by 2 for the annual nominal YTM: r_d = 2 × 5.00% = 10.00%.',
+                formulaLatex: 'r_d = 2 \\times r_{\\text{semi}} = 2 \\times 5.00\\% = 10.00\\%',
+                result: '10.00%',
+              },
+              {
+                label: 'b2. After-Tax Component Cost of Debt r_d(1 − T)',
+                detail:
+                  'Multiply the 10.00% marginal pre-tax YTM by (1 − 0.40) = 0.60: 10.00%(0.60) = 6.00%. (Ignore the old 12% coupon rate.)',
+                formulaLatex: 'r_d(1 - T) = 10.00\\%(1 - 0.40) = 6.00\\%',
+                result: '6.00%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c1_num_5',
+            title: 'Problem 10-21(a, Debt & MV Weights) · Skye Computer Balance Sheet',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-21 (p. 382)',
+            difficulty: 'Challenge',
+            marks: 9,
+            patternTag: 'Book vs. Market Capital Weights',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-21 CALCULATING THE WACC Here is the condensed 2018 balance sheet for Skye Computer Company (in thousands of dollars):\n\nSkye’s earnings per share last year were $3.20. The common stock sells for $55.00, last year’s dividend (D_0) was $2.10, and a flotation cost of 10% would be required to sell new common stock. Security analysts are projecting that the common dividend will grow at an annual rate of 9%. Skye’s preferred stock pays a dividend of $3.30 per share, and its preferred stock sells for $30.00 per share. The firm’s before-tax cost of debt is 10%, and its marginal tax rate is 35%. The firm’s currently outstanding 10% annual coupon rate, long-term debt sells at par value. The market risk premium is 5%, the risk-free rate is 6%, and Skye’s beta is 1.516. The firm’s total debt, which is the sum of the company’s short-term debt and long-term debt, equals $1.2 million.\n[For Topic 01, compute the after-tax cost of debt and Skye’s market-value capital structure weights w_d, w_p, and w_c, excluding Accounts payable and accruals.]',
+            givenTable: {
+              headers: ['Assets ($000s)', '2018', 'Liabilities and Equity ($000s)', '2018'],
+              rows: [
+                ['Current assets', '$2,000', 'Accounts payable and accruals', '$900'],
+                ['Net fixed assets', '3,000', 'Short-term debt', '100'],
+                ['', '', 'Long-term debt', '1,100'],
+                ['', '', 'Preferred stock (10,000 shares)', '250'],
+                ['', '', 'Common stock (50,000 shares)', '1,300'],
+                ['', '', 'Retained earnings', '1,350'],
+                ['', '', 'Total common equity', '$2,650'],
+                ['Total assets', '$5,000', 'Total liabilities and equity', '$5,000'],
+              ],
+            },
+            parts: [
+              { id: 'sk_rdat', label: 'After-tax cost of debt r_d(1 − T)', unit: '%', expected: 6.5, tolerance: 0.05, decimals: 2 },
+              { id: 'sk_wd', label: 'Market-value debt weight w_d', unit: '%', expected: 28.24, tolerance: 0.08, decimals: 2 },
+              { id: 'sk_wp', label: 'Market-value preferred weight w_p', unit: '%', expected: 7.06, tolerance: 0.08, decimals: 2 },
+              { id: 'sk_wc', label: 'Market-value common equity weight w_c', unit: '%', expected: 64.71, tolerance: 0.08, decimals: 2 },
+            ],
+            hints: [
+              'Watch the tax rate: T = 35% (NOT 40%!). r_d(1 − T) = 10% × (1 − 0.35).',
+              'Exclude $900k AP & accruals. Debt MV = $1,200k; Preferred MV = 10,000 × $30 = $300k; Common MV = 50,000 × $55 = $2,750k → Total MV = $4,250k.',
+            ],
+            manualFormula: 'Total MV = ($100k+$1,100k) + (10k*$30) + (50k*$55) = $4,250k',
+            solutionSteps: [
+              {
+                label: 'Step 1: After-Tax Cost of Debt at T = 35%',
+                detail:
+                  'Before-tax debt cost r_d = 10.00% (long-term 10% bonds trade at par), and marginal tax rate T = 35%. Compute r_d(1 − T) = 10.00%(1 − 0.35) = 6.50%.',
+                formulaLatex: 'r_d(1 - T) = 10.00\\%(1 - 0.35) = 6.50\\%',
+                result: '6.50%',
+              },
+              {
+                label: 'Step 2: Exclude AP ($900k) & Value Each Investor Capital Slice at Market',
+                detail:
+                  'Exclude spontaneous Accounts payable and accruals ($900k). Total debt MV = $100k + $1,100k = $1,200k ($1.2 million). Preferred MV = 10,000 shares × $30.00 = $300k (ignore $250k book). Common equity MV = 50,000 shares × $55.00 = $2,750k (ignore $2,650k book). Total MV = $1,200k + $300k + $2,750k = $4,250k.',
+                formulaLatex: 'V_{\\text{total}} = \\$1,200\\text{k} + \\$300\\text{k} + \\$2,750\\text{k} = \\$4,250\\text{k}',
+                result: '$4,250k total MV',
+              },
+              {
+                label: 'Step 3: Compute Market-Value Weights w_d, w_p, w_c',
+                detail:
+                  'w_d = $1,200k / $4,250k = 28.2353% ≈ 28.24%; w_p = $300k / $4,250k = 7.0588% ≈ 7.06%; w_c = $2,750k / $4,250k = 64.7059% ≈ 64.71%. (Sum = 100.01% due to rounding.)',
+                formulaLatex: 'w_d = 28.24\\%, \\qquad w_p = 7.06\\%, \\qquad w_c = 64.71\\%',
+                result: '28.24% / 7.06% / 64.71%',
+              },
+            ],
+          },
+        ],
       },
     },
     {
@@ -222,22 +487,69 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Because preferred dividends are equity distributions made out of after-tax income, the issuer pays 100% of r_p without any (1 - T) tax reduction—making after-tax debt (e.g., 10% × 0.60 = 6.0%) cheaper than preferred (9.0%) even when market preferred yields sit below bond YTMs.',
         'If underwriting flotation fees apply (such as 5% in Problem 10-14 Travis), divide D_p by NET proceeds P_p(1 - F_p), NOT the gross market price. (In Allied’s Table 10.1 example, the $10 preferred stock is sold directly to hedge funds at $97.50 with no flotation costs.)',
       ],
-      walkthrough: {
-        title: 'Cost of Preferred Stock (Problem 10-2 · Torch Industries)',
-        sourceRef: 'Brigham & Houston 15e · Problem 10-2 (App. B Verified)',
-        scenario:
-          '10-2 COST OF PREFERRED STOCK: Torch Industries can issue perpetual preferred stock at a price of $57.00 a share. The stock would pay a constant annual dividend of $6.00 a share. What is the company’s cost of preferred stock, r_p?',
-        steps: [
-          {
-            label: 'Step 1: Divide Annual Dividend D_p by Issuing Price P_p (No Tax Shield)',
-            detail:
-              'Divide the perpetual annual dividend $6.00 by the issuing price $57.00: $6.00 / $57.00 = 0.105263 = 10.53%. Because preferred dividends are not tax-deductible, do NOT multiply by (1 − T).',
-            formulaLatex: 'r_p = \\frac{D_p}{P_p} = \\frac{\\$6.00}{\\$57.00} = 10.526\\% \\approx 10.53\\%',
-            result: '10.53%',
-          },
-        ],
-        finalAnswer: 'Torch Industries cost of preferred stock r_p = 10.53%',
-      },
+      walkthroughs: [
+        {
+          title: 'Allied Food Products: Cost of Preferred Stock (Eq. 10.3)',
+          patternTag: 'Preferred Stock (No Flotation)',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-4 (p. 362)',
+          scenario:
+            'Allied does not have any preferred stock outstanding, but the company plans to issue some in the future and therefore has included it in its target capital structure. Allied would sell this stock to a few large hedge funds, the stock would have a $10.00 dividend per share, and it would be priced at $97.50 a share. Therefore, Allied’s cost of preferred stock would be 10.3%:\n\n(Footnote 10: This preferred stock would be sold directly to a group of hedge funds, so no flotation costs would be incurred.)',
+          steps: [
+            {
+              label: 'Step 1: Divide Annual Dividend D_p by Issuing Price P_p (No Tax Shield)',
+              detail:
+                'With zero flotation cost, divide the fixed annual dividend $10.00 by $97.50: $10.00 / $97.50 = 10.2564% ≈ 10.3% (10.26% exact). Do NOT multiply by (1 − T) because preferred dividends are not tax deductible.',
+              formulaLatex: 'r_p = \\frac{D_p}{P_p} = \\frac{\\$10.00}{\\$97.50} = 10.26\\% \\;(\\approx 10.3\\%)',
+              result: '10.3%',
+            },
+          ],
+          finalAnswer: 'Allied cost of preferred stock r_p = 10.3% (10.26% exact)',
+          manualFormula: 'r_p = D_p / P_p  (NO tax adjustment!)',
+        },
+        {
+          title: 'Preferred Stock Flotation Adjustment Formula (Eq. 10.9, g = 0)',
+          patternTag: 'Preferred Stock With Flotation',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-4 fn. 10 & Sec. 10-6B fn. 19 (pp. 362, 369)',
+          scenario:
+            'Footnote 19 (Sec. 10-6B): Flotation costs for preferred stock and bonds are handled similarly to common stock. In both cases, the dollars of flotation costs are deducted from the price of the security, P_p for preferred stock and $1,000 for bonds issued at par. Then for preferred, the cost is found using Equation 10.9 with g = 0.',
+          steps: [
+            {
+              label: 'Step 1: Deduct Underwriting Flotation Fees From Gross Price P_p',
+              detail:
+                'When percentage flotation cost F_p applies, the issuing firm nets only P_net = P_p(1 − F_p) per share (or P_p minus dollar flotation costs).',
+              formulaLatex: 'P_{p,\\text{net}} = P_p(1 - F_p)',
+              result: 'P_p(1 − F_p)',
+            },
+            {
+              label: 'Step 2: Apply Equation 10.9 With g = 0 (Still No Tax Shield)',
+              detail:
+                'Set g = 0 in Equation 10.9 (since traditional preferred pays a fixed perpetual dividend D_p) and divide by net proceeds P_p(1 − F_p). Dividing by a smaller denominator raises r_p above the zero-flotation yield.',
+              formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)} + 0 = \\frac{D_p}{P_{p,\\text{net}}}',
+              result: 'D_p / [P_p(1 − F_p)]',
+            },
+          ],
+          finalAnswer: 'With flotation F_p: r_p = D_p / [P_p(1 − F_p)] (NO tax adjustment)',
+          manualFormula: 'r_p = D_p / (P_p * (1 - F_p))',
+        },
+        {
+          title: 'Problem ST-2(a): Lancaster Engineering Preferred Stock Component',
+          patternTag: 'Preferred Stock (No Flotation)',
+          sourceRef: 'Brigham & Houston 15e · Ch. 10 ST-2(a) (p. 377, App. A Verified)',
+          scenario:
+            'Lancaster Engineering Inc. (LEI) has an optimal capital structure of 25% debt, 15% preferred stock, and 60% common equity. New preferred stock with a dividend of $11.00 can be sold to the public at a price of $95.00 per share. Find the cost of preferred stock r_p.',
+          steps: [
+            {
+              label: 'Step 1: Divide D_p = $11.00 by Price P_p = $95.00',
+              detail:
+                'Appendix A solution: r_p = Preferred dividend / P_p = $11 / $95 = 0.115789 ≈ 11.58%. Even though LEI’s tax rate is 40%, make NO tax adjustment to preferred stock.',
+              formulaLatex: 'r_p = \\frac{\\text{Preferred dividend}}{P_p} = \\frac{\\$11.00}{\\$95.00} = 11.58\\%',
+              result: '11.58%',
+            },
+          ],
+          finalAnswer: 'LEI cost of preferred stock r_p = 11.58%',
+          manualFormula: 'r_p = D_p / P_p',
+        },
+      ],
       commonMistake: {
         trap: 'Multiplying r_p by (1 - T) as if preferred dividends were tax-deductible like debt interest',
         whyWrong: 'IRS rules treat preferred dividends as equity distributions, not interest expense. Multiplying by (1 - 0.40) artificially cuts r_p by 40%!',
@@ -258,38 +570,122 @@ export const costOfCapitalData: ModuleSectionContent = {
           explanation:
             'Corporate buyers’ dividend-received exclusion explains why preferred yields can be lower than bond yields in the market, but the ISSUER gets zero tax deduction for paying preferred dividends—so after-tax cost to Coleman is 9.0% vs. 6.0% for debt!',
         },
-        numerical: {
-          id: 'coc_c2_num',
-          title: 'Problems 10-2 & 10-14 · Preferred Cost With & Without Flotation (Torch & Travis)',
-          sourceRef: '15e Problems 10-2 & 10-14 (App. B Verified)',
-          difficulty: 'Core',
-          marks: 6,
-          prompt:
-            '10-2 COST OF PREFERRED STOCK: Torch Industries can issue perpetual preferred stock at a price of $57.00 a share. The stock would pay a constant annual dividend of $6.00 a share. What is the company’s cost of preferred stock, r_p?\n\n10-14 COST OF PREFERRED STOCK INCLUDING FLOTATION: Travis Industries plans to issue perpetual preferred stock with an $11.00 dividend. The stock is currently selling for $108.50, but flotation costs will be 5% of the market price, so the net price will be $103.08 per share. What is the cost of the preferred stock, including flotation?',
-          parts: [
-            { id: 'torch', label: 'A. Torch Industries cost of preferred r_p (%)', unit: '%', expected: 10.53, tolerance: 0.05, decimals: 2 },
-            { id: 'travis', label: 'B. Travis Industries net preferred cost r_p (%)', unit: '%', expected: 10.67, tolerance: 0.05, decimals: 2 },
-          ],
-          hints: [
-            'Torch: $6.00 / $57.00.',
-            'Travis: divide $11.00 by NET issuing proceeds ($108.50 × 0.95 = $103.075), NOT market price $108.50!',
-          ],
-          solutionSteps: [
-            {
-              label: 'A (10-2): Torch Zero-Flotation Cost of Preferred Stock',
-              detail: 'With zero flotation cost, divide D_p = $6.00 by P_p = $57.00: $6.00 / $57.00 = 10.5263% ≈ 10.53% (no tax adjustment).',
-              formulaLatex: 'r_p = \\frac{D_p}{P_p} = \\frac{\\$6.00}{\\$57.00} = 10.53\\%',
-              result: '10.53%',
-            },
-            {
-              label: 'B (10-14): Travis Preferred Stock Cost Including 5% Flotation',
-              detail:
-                'Compute net issuing proceeds per share: P_p(1 − F_p) = $108.50 × (1 − 0.05) = $103.075 ($103.08 rounded). Then divide D_p = $11.00 by net proceeds: $11.00 / $103.075 = 10.6718% ≈ 10.67%.',
-              formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)} = \\frac{\\$11.00}{\\$108.50(1 - 0.05)} = \\frac{\\$11.00}{\\$103.075} = 10.67\\%',
-              result: '10.67%',
-            },
-          ],
-        },
+        numericals: [
+          {
+            id: 'coc_c2_num',
+            title: 'Problem 10-2 · Torch Industries Cost of Preferred Stock',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-2 (p. 378, App. B Verified)',
+            difficulty: 'Core',
+            marks: 4,
+            patternTag: 'Preferred Stock (No Flotation)',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-2 COST OF PREFERRED STOCK Torch Industries can issue perpetual preferred stock at a price of $57.00 a share. The stock would pay a constant annual dividend of $6.00 a share. What is the company’s cost of preferred stock, r_p?',
+            parts: [
+              { id: 'torch_rp', label: 'Torch Industries cost of preferred r_p', unit: '%', expected: 10.53, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Use Equation 10.3: r_p = D_p / P_p with D_p = $6.00 and P_p = $57.00.',
+            ],
+            manualFormula: 'r_p = D_p / P_p',
+            solutionSteps: [
+              {
+                label: 'Zero-Flotation Cost of Preferred Stock (10-2)',
+                detail:
+                  'Divide annual preferred dividend $6.00 by issuing price $57.00: $6.00 / $57.00 = 10.5263% ≈ 10.53% (no tax adjustment; Appendix B verified).',
+                formulaLatex: 'r_p = \\frac{D_p}{P_p} = \\frac{\\$6.00}{\\$57.00} = 10.53\\%',
+                result: '10.53%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c2_num_2',
+            title: 'Sec. 10-4 SelfTest · Cost of Preferred Stock',
+            sourceRef: 'Brigham & Houston 15e · Sec. 10-4 SelfTest (p. 363)',
+            difficulty: 'Core',
+            marks: 4,
+            patternTag: 'Preferred Stock (No Flotation)',
+            matchedExampleIndex: 0,
+            prompt:
+              'A company’s preferred stock currently trades at $80 per share and pays a $6 annual dividend per share. Ignoring flotation costs, what is the firm’s cost of preferred stock?',
+            parts: [
+              { id: 'st_rp', label: 'Cost of preferred stock r_p', unit: '%', expected: 7.5, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Divide the $6 annual dividend by the $80 current price per share.',
+            ],
+            manualFormula: 'r_p = D_p / P_p',
+            solutionSteps: [
+              {
+                label: 'Divide Annual Dividend by Preferred Price',
+                detail:
+                  'Ignoring flotation costs, r_p = $6 / $80 = 0.0750 = 7.50% (no tax adjustment; matches inline SelfTest answer).',
+                formulaLatex: 'r_p = \\frac{\\$6.00}{\\$80.00} = 7.50\\%',
+                result: '7.50%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c2_num_3',
+            title: 'Problem 10-14 · Travis Industries Preferred Cost Including Flotation',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-14 (p. 380, App. B Verified)',
+            difficulty: 'Exam Level',
+            marks: 5,
+            patternTag: 'Preferred Stock With Flotation',
+            matchedExampleIndex: 1,
+            prompt:
+              '10-14 COST OF PREFERRED STOCK INCLUDING FLOTATION Travis Industries plans to issue perpetual preferred stock with an $11.00 dividend. The stock is currently selling for $108.50, but flotation costs will be 5% of the market price, so the net price will be $103.08 per share. What is the cost of the preferred stock, including flotation?',
+            parts: [
+              { id: 'travis_rp', label: 'Travis net cost of preferred stock r_p', unit: '%', expected: 10.67, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Divide $11.00 by NET issuing proceeds ($108.50 × 0.95 = $103.075, rounded $103.08), NOT the gross market price $108.50!',
+            ],
+            manualFormula: 'r_p = D_p / [P_p * (1 - F_p)]',
+            solutionSteps: [
+              {
+                label: 'Divide D_p by Net Issuing Proceeds P_p(1 − F_p)',
+                detail:
+                  'Net proceeds = $108.50 × (1 − 0.05) = $103.075 ($103.08 rounded). Divide $11.00 by $103.075: 10.6718% ≈ 10.67% (using $103.08 gives 10.6713% ≈ 10.67%; Appendix B verified).',
+                formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)} = \\frac{\\$11.00}{\\$108.50(1 - 0.05)} = \\frac{\\$11.00}{\\$103.075} = 10.67\\%',
+                result: '10.67%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c2_num_4',
+            title: 'Problem 10-22(c) · Coleman Technologies Preferred Cost & Tax Trap',
+            sourceRef: 'Brigham & Houston 15e · Integrated Case 10-22(c) (pp. 382–383)',
+            difficulty: 'Challenge',
+            marks: 6,
+            patternTag: 'Preferred Stock (No Flotation)',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-22 COST OF CAPITAL Coleman Technologies is considering a major expansion program that has been proposed by the company’s information technology group. Before proceeding with the expansion, the company must estimate its cost of capital. Suppose you are an assistant to Jerry Lehman, the financial vice president. Your first task is to estimate Coleman’s cost of capital. Lehman has provided you with the following data, which he believes may be relevant to your task.\n• The firm’s tax rate is 40%.\n• The current price of Coleman’s 12% coupon, semiannual payment, noncallable bonds with 15 years remaining to maturity, is $1,153.72. Coleman does not use short-term, interest-bearing debt on a permanent basis. New bonds would be privately placed with no flotation cost.\n• The current price of the firm’s 10%, $100.00 par value, quarterly dividend, perpetual preferred stock is $111.10.\n• Coleman’s common stock is currently selling for $50.00 per share. Its last dividend (D_0) was $4.19, and dividends are expected to grow at a constant annual rate of 5% in the foreseeable future. Coleman’s beta is 1.2, the yield on T-bonds is 7%, and the market risk premium is estimated to be 6%. For the bond-yield-plus-risk-premium approach, the firm uses a risk premium of 4%.\n• Coleman’s target capital structure is 30% debt, 10% preferred stock, and 60% common equity.\n\nc. 1. What is the firm’s cost of preferred stock?\n2. Coleman’s preferred stock is riskier to investors than its debt, yet the preferred’s yield to investors is lower than the yield to maturity on the debt. Does this suggest that you have made a mistake? (Hint: Think about taxes.)',
+            parts: [
+              { id: 'col_c_rp', label: 'c1. Nominal cost of preferred stock r_p', unit: '%', expected: 9.0, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Annual dividend D_p = 10% × $100.00 par = $10.00 ($2.50 per quarter). Divide by P_p = $111.10 with NO (1 − T) tax shield!',
+            ],
+            manualFormula: 'r_p = D_p / P_p = (0.10 * $100) / $111.10  (no tax adjustment)',
+            solutionSteps: [
+              {
+                label: 'c1. Nominal Cost of Preferred Stock r_p',
+                detail:
+                  'Annual dividend D_p = 10% × $100.00 = $10.00 ($2.50 quarterly). Divide by price P_p = $111.10 with zero corporate tax deduction: $10.00 / $111.10 = 9.0009% ≈ 9.00%. (Note: on a quarterly compounding basis, EAR = (1 + $2.50/$111.10)⁴ − 1 = 9.31%.)',
+                formulaLatex: 'r_p = \\frac{D_p}{P_p} = \\frac{\\$10.00}{\\$111.10} = 9.00\\%',
+                result: '9.00%',
+              },
+              {
+                label: 'c2. Why Preferred Yield (9.0%) Can Sit Below Bond YTM (10.0%)',
+                detail:
+                  'No mistake! Corporations own most preferred stock and can exclude a large share of preferred dividends received from taxable income, whereas bond interest is fully taxable—so corporate investors accept a lower pre-tax yield on preferred than on bonds. However, to the ISSUER (Coleman), preferred dividends are NOT tax deductible, so preferred’s after-tax cost (9.00%) still exceeds debt’s after-tax cost (10.00% × 0.60 = 6.00%).',
+                result: 'No mistake — tax effect on investors',
+              },
+            ],
+          },
+        ],
       },
     },
     {
@@ -302,7 +698,7 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Because each method relies on different assumptions (beta estimates in CAPM vs. constant growth g in DCF vs. judgmental spread in BY+RP), financial managers compute all available methods and average them—like Allied’s 13.0%, 14.0%, 13.7% → 13.5%, or Coleman’s 14.2%, 13.8%, 14.0% → 14.0%.',
         'Watch how DCF growth g is given: sometimes directly (e.g., 6%), sometimes via Retention Ratio × ROE [g = (1 - Payout) × ROE], and sometimes as a 5-year historical EPS CAGR as in Problem 10-16 (Bouchard Company)!',
       ],
-      formulaLatex: 'r_s = r_{RF} + (RP_M)b_i \\quad | \\quad r_s = \\frac{D_1}{P_0} + g \\quad | \\quad r_s = r_d + RP_{\\text{equity}}',
+      formulaLatex: '\\begin{gathered} r_s = r_{RF} + (RP_M)b_i \\quad | \\quad r_s = \\frac{D_1}{P_0} + g \\quad | \\quad r_s = r_d + RP_{\\text{equity}} \\\\[4pt] g = \\left(\\frac{EPS_{\\text{end}}}{EPS_{\\text{start}}}\\right)^{1/N} - 1 \\quad | \\quad g = r_s - \\frac{D_1}{P_0} \\quad | \\quad r_s = \\frac{\\text{WACC} - w_d r_d(1 - T)}{w_c} \\end{gathered}',
       formulaNote: 'Brigham & Houston 15e Equations 10.4–10.7 (Three Independent Equity Cost Estimators)',
       symbolLegend: [
         {
@@ -332,43 +728,105 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Common stockholders own both retained earnings and paid-in capital. Retaining net income instead of paying dividends deprives investors of reinvesting at rate r_s on equivalent-risk stocks—making r_s the strict opportunity cost of internal equity.',
         'Exam problems frequently combine DCF, CAPM, and Bond-Yield+RP (typically adding 3%–5% to the firm’s own pre-tax bond yield r_d). When all three appear without weights, take the simple arithmetic mean.',
       ],
-      walkthrough: {
-        title: 'Cost of Common Equity (Problem 10-6 · Callahan Technologies Inc.)',
-        sourceRef: 'Brigham & Houston 15e · Problem 10-6 (App. B Verified)',
-        scenario:
-          '10-6 COST OF COMMON EQUITY: The future earnings, dividends, and common stock price of Callahan Technologies Inc. are expected to grow 6% per year. Callahan’s common stock currently sells for $22.00 per share, its last dividend was $2.00, and it will pay a $2.12 dividend at the end of the current year.\na. Using the DCF approach, what is its cost of common equity?\nb. If the firm’s beta is 1.2, the risk-free rate is 6%, and the average return on the market is 13%, what will be the firm’s cost of common equity using the CAPM approach?\nc. If the firm’s bonds earn a return of 11%, based on the bond-yield-plus-risk-premium approach, what will be r_s? Use the midpoint of the risk premium range discussed in Section 10-5 in your calculations.\nd. If you have equal confidence in the inputs used for the three approaches, what is your estimate of Callahan’s cost of common equity?',
-        steps: [
-          {
-            label: 'Step 1 (Part a): Discounted Cash Flow (DCF) Approach',
-            detail:
-              'Next year’s dividend D_1 = $2.12 is already given (do not grow it again; notice $2.00 × 1.06 = $2.12). Divide by P_0 = $22.00 and add g = 6.00%: $2.12 / $22.00 + 6.00% = 9.636% + 6.00% = 15.636% ≈ 15.64% (15.6% in App. B).',
-            formulaLatex: 'r_s = \\frac{D_1}{P_0} + g = \\frac{\\$2.12}{\\$22.00} + 6.00\\% = 9.64\\% + 6.00\\% = 15.64\\%',
-            result: '15.64%',
-          },
-          {
-            label: 'Step 2 (Part b): Capital Asset Pricing Model (CAPM) Approach',
-            detail:
-              'Compute the market risk premium RP_M = r_M − r_RF = 13.00% − 6.00% = 7.00%. Multiply by beta = 1.2 and add r_RF = 6.00%: 6.00% + 1.2(7.00%) = 6.00% + 8.40% = 14.40%.',
-            formulaLatex: 'r_s = r_{RF} + (r_M - r_{RF})b_i = 6.00\\% + (13.00\\% - 6.00\\%)(1.2) = 14.40\\%',
-            result: '14.40%',
-          },
-          {
-            label: 'Step 3 (Part c): Bond-Yield-Plus-Risk-Premium (BY+RP) Approach',
-            detail:
-              'Add the midpoint of the 3%–5% risk premium range (4.00%) to the firm’s pre-tax bond yield r_d = 11.00%: 11.00% + 4.00% = 15.00%.',
-            formulaLatex: 'r_s = r_d + RP = 11.00\\% + 4.00\\% = 15.00\\%',
-            result: '15.00%',
-          },
-          {
-            label: 'Step 4 (Part d): Equal-Confidence Average Cost of Retained Earnings r_s',
-            detail:
-              'Average the three estimates with equal weight: (15.6% + 14.4% + 15.0%) / 3 = 45.0% / 3 = 15.00% (using 15.64% gives 15.01%).',
-            formulaLatex: 'r_s = \\frac{15.6\\% + 14.4\\% + 15.0\\%}{3} = \\frac{45.0\\%}{3} = 15.0\\%',
-            result: '15.0%',
-          },
-        ],
-        finalAnswer: 'DCF = 15.6% · CAPM = 14.4% · BY+RP = 15.0% · Average r_s = 15.0%',
-      },
+      walkthroughs: [
+        {
+          title: 'Allied Food Products: CAPM Approach (Eq. 10.5)',
+          patternTag: 'CAPM Approach',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-5A (p. 365)',
+          scenario:
+            'Assume that in today’s market, r_RF = 5.6%, the market risk premium is RP_M = 5.0%, and Allied’s beta is 1.48. Using the CAPM approach, Allied’s cost of equity is estimated to be 13.0%:',
+          steps: [
+            {
+              label: 'Step 1: Substitute r_RF, RP_M, and Beta Into Equation 10.5',
+              detail:
+                'Notice RP_M = 5.0% is ALREADY the market risk premium (r_M − r_RF), so do NOT subtract r_RF again. Compute 5.6% + (5.0%)(1.48) = 5.6% + 7.4% = 13.0%.',
+              formulaLatex: 'r_s = r_{RF} + (RP_M)b_i = 5.6\\% + (5.0\\%)(1.48) = 13.0\\%',
+              result: '13.0%',
+            },
+          ],
+          finalAnswer: 'Allied CAPM cost of equity r_s = 13.0%',
+          manualFormula: 'r_s = r_RF + (RP_M) * b_i = r_RF + (r_M - r_RF) * b_i',
+        },
+        {
+          title: 'Allied Food Products: Bond-Yield-Plus-Risk-Premium Approach',
+          patternTag: 'BY+RP Approach',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-5B (pp. 365–366)',
+          scenario:
+            'Empirical studies suggest that the risk premium on a firm’s stock over its own bonds generally ranges from 3 to 5 percentage points. For example, given that Allied’s bonds yield 10%, its cost of equity might be estimated as follows:\nThe bonds of a riskier company might have a higher yield, 12%, in which case the estimated cost of equity would be 16%:',
+          steps: [
+            {
+              label: 'Step 1: Add Midpoint Risk Premium (4.0%) to Pre-Tax Bond Yield',
+              detail:
+                'Use the midpoint of the 3%–5% judgmental range (4.0%) added to the firm’s own pre-tax bond yield: Allied = 10.0% + 4.0% = 14.0% (range 13% to 15%).',
+              formulaLatex: 'r_s = \\text{Bond yield} + \\text{Risk premium} = 10.0\\% + 4.0\\% = 14.0\\%',
+              result: '14.0%',
+            },
+            {
+              label: 'Step 2: Compare Against a Riskier Firm (12% Bond Yield)',
+              detail:
+                'For a riskier firm whose bonds yield 12.0%, adding the same 4.0% midpoint risk premium produces 12.0% + 4.0% = 16.0%.',
+              formulaLatex: 'r_s = 12.0\\% + 4.0\\% = 16.0\\%',
+              result: '16.0%',
+            },
+          ],
+          finalAnswer: 'Allied BY+RP r_s = 14.0% (range 13%–15%) · Riskier firm = 16.0%',
+          manualFormula: 'r_s = r_d + Risk Premium (3% to 5%, midpoint 4%)',
+        },
+        {
+          title: 'Allied Food Products: DCF Approach (Eq. 10.8) & Averaging',
+          patternTag: 'DCF Approach (Eq. 10.8)',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-5C & 10-5D (p. 367)',
+          scenario:
+            'To illustrate the DCF approach, Allied’s stock sells for $23.06, its next expected dividend is $1.25, and analysts expect its growth rate to be 8.3%. Thus, Allied’s expected and required rates of return (hence, its cost of retained earnings) are estimated to be 13.7%:\n\n(Sec. 10-5D: In our examples, Allied’s estimated cost of equity was 13.0% by the CAPM, 14.0% by the bond-yield-plus-risk premium method, and 13.7% by the DCF method. For Allied, we used a range of 13% to 14%; Allied then used 13.5% as the final estimate of its cost of retained earnings, r_s, when it calculated its WACC.)',
+          steps: [
+            {
+              label: 'Step 1: Compute Dividend Yield D_1 / P_0 & Add Expected Growth g',
+              detail:
+                'D_1 = $1.25 is already next year’s expected dividend. Divide by P_0 = $23.06 to get $1.25 / $23.06 = 5.42% (textbook rounds to 5.4%), then add g = 8.3%: 5.4% + 8.3% = 13.7% (exact 13.72%).',
+              formulaLatex: '\\hat{r}_s = r_s = \\frac{\\$1.25}{\\$23.06} + 8.3\\% = 5.4\\% + 8.3\\% = 13.7\\%',
+              result: '13.7%',
+            },
+            {
+              label: 'Step 2: Reconcile All Three Estimates (Sec. 10-5D)',
+              detail:
+                'Compare CAPM (13.0%), BY+RP (14.0%), and DCF (13.7%): arithmetic mean = (13.0% + 14.0% + 13.7%) / 3 = 13.57%; using judgment within the 13%–14% range, Allied selects r_s = 13.5%.',
+              formulaLatex: '\\text{Range: } 13.0\\%\\text{–}14.0\\% \\implies \\text{Allied final } r_s = 13.5\\%',
+              result: '13.5%',
+            },
+          ],
+          finalAnswer: 'Allied DCF r_s = 13.7% · Final blended estimate r_s = 13.5%',
+          manualFormula: 'r_s = D_1 / P_0 + g',
+        },
+        {
+          title: 'Sec. 10-5 SelfTest: Triangulating CAPM, DCF & BY+RP',
+          patternTag: 'All-3 Methods Combined',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-5 SelfTest (p. 368)',
+          scenario:
+            'Suppose you are an analyst with the following data: r_RF = 5.5%, r_M − r_RF = 6%, b = 0.8, D_1 = $1.00, P_0 = $25.00, g = 6%, and r_d = firm’s bond yield = 6.5%. What is this firm’s cost of equity using the CAPM, DCF, and bond-yield-plus-risk-premium approaches? Use the midrange of the judgmental risk premium for the bond-yield-plus-risk-premium approach.',
+          steps: [
+            {
+              label: 'Step 1: CAPM Approach',
+              detail: 'r_M − r_RF = 6.0% is already the market risk premium. Compute 5.5% + 0.8(6.0%) = 5.5% + 4.8% = 10.3%.',
+              formulaLatex: 'r_s = 5.5\\% + (6.0\\%)(0.8) = 10.3\\%',
+              result: '10.3%',
+            },
+            {
+              label: 'Step 2: DCF Approach',
+              detail: 'D_1 = $1.00, P_0 = $25.00, g = 6.0%: $1.00 / $25.00 + 6.0% = 4.0% + 6.0% = 10.0%.',
+              formulaLatex: 'r_s = \\frac{\\$1.00}{\\$25.00} + 6.0\\% = 10.0\\%',
+              result: '10.0%',
+            },
+            {
+              label: 'Step 3: Bond-Yield-Plus-Risk-Premium Approach',
+              detail: 'Add the midrange 4.0% risk premium to pre-tax bond yield r_d = 6.5%: 6.5% + 4.0% = 10.5%.',
+              formulaLatex: 'r_s = 6.5\\% + 4.0\\% = 10.5\\%',
+              result: '10.5%',
+            },
+          ],
+          finalAnswer: 'CAPM = 10.3% · DCF = 10.0% · Bond yield + RP = 10.5%',
+          manualFormula: 'CAPM: r_RF + (r_M-r_RF)b | DCF: D_1/P_0 + g | BY+RP: r_d + 4%',
+        },
+      ],
       commonMistake: {
         trap: 'Confusing Market Return r_M with Market Risk Premium RP_M in CAPM, or treating Retained Earnings as free (0% cost)',
         whyWrong: 'In Problem 10-6, "average return on the market is 13%" is r_M, so RP_M = 13% - 6% = 7%. Plugging 13% directly into RP_M double-counts r_RF!',
@@ -389,55 +847,229 @@ export const costOfCapitalData: ModuleSectionContent = {
           explanation:
             'If management cannot earn at least r_s on retained funds, it should distribute them as dividends so investors can earn r_s on the open market.',
         },
-        numerical: {
-          id: 'coc_c3_num',
-          title: 'Problems 10-16 & 10-12(a) · Historical EPS Growth DCF (Bouchard) & Empire Electric r_s',
-          sourceRef: '15e Problems 10-16 & 10-12(a)',
-          difficulty: 'Exam Level',
-          marks: 8,
-          prompt:
-            '10-16 COST OF COMMON EQUITY: The Bouchard Company’s EPS was $6.50 in 2018, up from $4.42 in 2013. The company pays out 40% of its earnings as dividends, and its common stock sells for $36.00.\na. Calculate the past growth rate in earnings. (Hint: This is a 5-year growth period.)\nb. The last dividend was D_0 = 0.4($6.50) = $2.60. Calculate the next expected dividend, D_1, assuming that the past growth rate continues.\nc. What is Bouchard’s cost of retained earnings, r_s?\n\n10-12 WACC (Part a — Empire Electric Company): Empire Electric Company (EEC) uses only debt and common equity. It can borrow unlimited amounts at an interest rate of r_d = 9% as long as it finances at its target capital structure, which calls for 35% debt and 65% common equity. Its last dividend (D_0) was $2.20, its expected constant growth rate is 6%, and its common stock sells for $26. EEC’s tax rate is 40%.\na. What is its cost of common equity?',
-          parts: [
-            { id: 'bouch_g', label: 'A1. Bouchard 5-yr EPS growth g (%)', unit: '%', expected: 8.02, tolerance: 0.05, decimals: 2 },
-            { id: 'bouch_d1', label: 'A2. Bouchard next dividend D_1 ($)', unit: '$', expected: 2.81, tolerance: 0.02, decimals: 2 },
-            { id: 'bouch_rs', label: 'A3. Bouchard cost of equity r_s (%)', unit: '%', expected: 15.81, tolerance: 0.08, decimals: 2 },
-            { id: 'eec_rs', label: 'B. Empire Electric cost of equity r_s (%)', unit: '%', expected: 14.97, tolerance: 0.05, decimals: 2 },
-          ],
-          hints: [
-            'Bouchard g: (6.50 / 4.42)^(1/5) - 1 = 8.02% (App. B rounds to 8%). Then D_1 = $2.60(1.08) = $2.81.',
-            'EEC: remember to grow D_0 = $2.20 by 1.06 to get D_1 = $2.332!',
-          ],
-          solutionSteps: [
-            {
-              label: 'A1 (10-16a): Bouchard 5-Year Historical EPS Growth Rate g',
-              detail:
-                'Over the 5-year period from 2013 ($4.42) to 2018 ($6.50), compute the compound annual growth rate: g = (6.50 / 4.42)^(1/5) − 1 = (1.470588)^0.2 − 1 = 1.080197 − 1 = 8.0197% ≈ 8.02% (App. B rounds to 8%).',
-              formulaLatex: 'g = \\left(\\frac{\\$6.50}{\\$4.42}\\right)^{1/5} - 1 = (1.470588)^{0.2} - 1 = 8.02\\%',
-              result: '8.02%',
+        numericals: [
+          {
+            id: 'coc_c3_num',
+            title: 'Problem 10-3 · Pearson Motors Implied Cost of Common Equity',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-3 (p. 378)',
+            difficulty: 'Core',
+            marks: 5,
+            patternTag: 'Implied r_s From WACC',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-3 COST OF COMMON EQUITY Pearson Motors has a target capital structure of 30% debt and 70% common equity, with no preferred stock. The yield to maturity on the company’s outstanding bonds is 9%, and its tax rate is 40%. Pearson’s CFO estimates that the company’s WACC is 10.50%. What is Pearson’s cost of common equity?',
+            parts: [
+              { id: 'pearson_rs', label: 'Pearson cost of common equity r_s', unit: '%', expected: 12.69, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              '10.50% = 0.30 × 9%(1 − 0.40) + 0.70 × r_s → 10.50% = 1.62% + 0.70 r_s.',
+            ],
+            manualFormula: 'r_s = [WACC - w_d * r_d * (1 - T)] / w_c',
+            solutionSteps: [
+              {
+                label: 'Back-Solve Cost of Common Equity r_s From WACC',
+                detail:
+                  'After-tax debt cost = 9.00%(1 − 0.40) = 5.40%. Debt contribution = 0.30 × 5.40% = 1.62%. Solve 10.50% = 1.62% + 0.70 r_s → r_s = (10.50% − 1.62%) / 0.70 = 8.88% / 0.70 = 12.6857% ≈ 12.69%.',
+                formulaLatex: 'r_s = \\frac{10.50\\% - 0.30(9.00\\%)(1 - 0.40)}{0.70} = \\frac{8.88\\%}{0.70} = 12.69\\%',
+                result: '12.69%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c3_num_2',
+            title: 'Problem 10-6 · Callahan Technologies Cost of Common Equity (3 Methods)',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-6 (p. 379, App. B Verified)',
+            difficulty: 'Core',
+            marks: 8,
+            patternTag: 'All-3 Methods Combined',
+            matchedExampleIndex: 3,
+            prompt:
+              '10-6 COST OF COMMON EQUITY The future earnings, dividends, and common stock price of Callahan Technologies Inc. are expected to grow 6% per year. Callahan’s common stock currently sells for $22.00 per share, its last dividend was $2.00, and it will pay a $2.12 dividend at the end of the current year.\na. Using the DCF approach, what is its cost of common equity?\nb. If the firm’s beta is 1.2, the risk-free rate is 6%, and the average return on the market is 13%, what will be the firm’s cost of common equity using the CAPM approach?\nc. If the firm’s bonds earn a return of 11%, based on the bond-yield-plus-risk-premium approach, what will be r_s? Use the midpoint of the risk premium range discussed in Section 10-5 in your calculations.\nd. If you have equal confidence in the inputs used for the three approaches, what is your estimate of Callahan’s cost of common equity?',
+            parts: [
+              { id: 'cal_dcf', label: 'a. DCF cost of common equity r_s', unit: '%', expected: 15.64, tolerance: 0.06, decimals: 2 },
+              { id: 'cal_capm', label: 'b. CAPM cost of common equity r_s', unit: '%', expected: 14.4, tolerance: 0.05, decimals: 2 },
+              { id: 'cal_byrp', label: 'c. BY+RP cost of common equity r_s', unit: '%', expected: 15.0, tolerance: 0.05, decimals: 2 },
+              { id: 'cal_avg', label: 'd. Equal-confidence average r_s', unit: '%', expected: 15.0, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'In part a, D_1 = $2.12 is already next year’s dividend ($2.00 × 1.06). Do NOT multiply it by 1.06 again!',
+              'In part b, "average return on the market is 13%" is r_M — subtract r_RF = 6% first to get RP_M = 7%!',
+            ],
+            manualFormula: 'DCF: D_1/P_0 + g | CAPM: r_RF + (r_M-r_RF)b | BY+RP: r_d + 4%',
+            solutionSteps: [
+              {
+                label: 'a. Discounted Cash Flow (DCF) Approach',
+                detail:
+                  'Next dividend D_1 = $2.12, P_0 = $22.00, g = 6.00%: $2.12 / $22.00 + 6.00% = 9.6364% + 6.00% = 15.6364% ≈ 15.64% (App. B rounds to 15.6%).',
+                formulaLatex: 'r_s = \\frac{\\$2.12}{\\$22.00} + 6.00\\% = 15.64\\%',
+                result: '15.64%',
+              },
+              {
+                label: 'b. Capital Asset Pricing Model (CAPM) Approach',
+                detail:
+                  'Market risk premium RP_M = r_M − r_RF = 13.00% − 6.00% = 7.00%. Multiply by beta = 1.2 and add r_RF = 6.00%: 6.00% + (7.00%)(1.2) = 14.40%.',
+                formulaLatex: 'r_s = 6.00\\% + (13.00\\% - 6.00\\%)(1.2) = 14.40\\%',
+                result: '14.40%',
+              },
+              {
+                label: 'c. Bond-Yield-Plus-Risk-Premium Approach',
+                detail:
+                  'Add the midpoint of the 3%–5% range (4.00%) to the firm’s bond yield 11.00%: 11.00% + 4.00% = 15.00%.',
+                formulaLatex: 'r_s = 11.00\\% + 4.00\\% = 15.00\\%',
+                result: '15.00%',
+              },
+              {
+                label: 'd. Equal-Confidence Average Cost of Equity',
+                detail:
+                  'Average all three methods: (15.6% + 14.4% + 15.0%) / 3 = 15.00% (App. B verified; unrounded 15.6364% gives 15.01%).',
+                formulaLatex: 'r_s = \\frac{15.6\\% + 14.4\\% + 15.0\\%}{3} = 15.00\\%',
+                result: '15.00%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c3_num_3',
+            title: 'Problem 10-16 · Bouchard Company Historical EPS Growth & DCF',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-16 (p. 380, App. B Verified)',
+            difficulty: 'Exam Level',
+            marks: 7,
+            patternTag: 'DCF Approach (Eq. 10.8)',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-16 COST OF COMMON EQUITY The Bouchard Company’s EPS was $6.50 in 2018, up from $4.42 in 2013. The company pays out 40% of its earnings as dividends, and its common stock sells for $36.00.\na. Calculate the past growth rate in earnings. (Hint: This is a 5-year growth period.)\nb. The last dividend was D_0 = 0.4($6.50) = $2.60. Calculate the next expected dividend, D_1, assuming that the past growth rate continues.\nc. What is Bouchard’s cost of retained earnings, r_s?',
+            parts: [
+              { id: 'bouch_g', label: 'a. Past 5-year EPS growth rate g', unit: '%', expected: 8.02, tolerance: 0.08, decimals: 2 },
+              { id: 'bouch_d1', label: 'b. Next expected dividend D_1', unit: '$', expected: 2.81, tolerance: 0.03, decimals: 2 },
+              { id: 'bouch_rs', label: 'c. Cost of retained earnings r_s', unit: '%', expected: 15.81, tolerance: 0.08, decimals: 2 },
+            ],
+            hints: [
+              'Compound growth over 5 years: g = ($6.50 / $4.42)^(1/5) − 1.',
+              'App. B rounds g = 8%, giving D_1 = $2.60(1.08) = $2.81 and r_s = $2.81/$36.00 + 8% = 15.81%.',
+            ],
+            manualFormula: 'g = (EPS_2018 / EPS_2013)^(1/5) - 1; D_1 = D_0(1+g); r_s = D_1/P_0 + g',
+            solutionSteps: [
+              {
+                label: 'a. 5-Year Historical EPS Growth Rate g',
+                detail:
+                  'From 2013 ($4.42) to 2018 ($6.50) is 5 compounding periods: g = ($6.50 / $4.42)^(1/5) − 1 = 1.080185 − 1 = 8.0185% ≈ 8.02% (App. B rounds to 8%).',
+                formulaLatex: 'g = \\left(\\frac{\\$6.50}{\\$4.42}\\right)^{1/5} - 1 = 8.02\\% \\;(\\text{App. B: } 8\\%)',
+                result: '8.02%',
+              },
+              {
+                label: 'b. Next Expected Dividend D_1',
+                detail:
+                  'D_0 = 0.40($6.50) = $2.60. Grow by g: $2.60(1.080185) = $2.8085 ≈ $2.81 (using App. B rounded g = 8%: $2.60 × 1.08 = $2.808 ≈ $2.81).',
+                formulaLatex: 'D_1 = D_0(1 + g) = \\$2.60(1.0802) = \\$2.81',
+                result: '$2.81',
+              },
+              {
+                label: 'c. Cost of Retained Earnings r_s',
+                detail:
+                  'Using App. B inputs (D_1 = $2.81, g = 8.00%): r_s = $2.81 / $36.00 + 8.00% = 7.8056% + 8.00% = 15.8056% ≈ 15.81% (unrounded g = 8.0185% gives 15.82%).',
+                formulaLatex: 'r_s = \\frac{\\$2.81}{\\$36.00} + 8.00\\% = 15.81\\%',
+                result: '15.81%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c3_num_4',
+            title: 'Problem 10-17 · Sidman Products Implied Growth Rate g & Next EPS',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-17 (p. 380)',
+            difficulty: 'Exam Level',
+            marks: 6,
+            patternTag: 'DCF Approach (Eq. 10.8)',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-17 CALCULATION OF g AND EPS Sidman Products’s common stock currently sells for $60.00 a share. The firm is expected to earn $5.40 per share this year and to pay a year-end dividend of $3.60, and it finances only with common equity.\na. If investors require a 9% return, what is the expected growth rate?\nb. If Sidman reinvests retained earnings in projects whose average return is equal to the stock’s expected rate of return, what will be next year’s EPS? (Hint: Refer to Equation 9.4 in Chapter 9.)',
+            parts: [
+              { id: 'sid_g', label: 'a. Expected constant growth rate g', unit: '%', expected: 3.0, tolerance: 0.05, decimals: 2 },
+              { id: 'sid_eps1', label: 'b. Expected next-year EPS_1', unit: '$', expected: 5.56, tolerance: 0.02, decimals: 2 },
+            ],
+            hints: [
+              'Rearrange DCF Eq. 10.8 for g: g = r_s − D_1 / P_0.',
+              'Check Eq. 9.4: Retention ratio = ($5.40 − $3.60) / $5.40 = 1/3, and ROE = r_s = 9% → g = (1/3)(9%) = 3.00%!',
+            ],
+            manualFormula: 'g = r_s - D_1 / P_0; EPS_1 = EPS_0 * (1 + g)',
+            solutionSteps: [
+              {
+                label: 'a. Solve Expected Growth Rate g From DCF Equation 10.8',
+                detail:
+                  'Rearrange r_s = D_1 / P_0 + g: g = 9.00% − ($3.60 / $60.00) = 9.00% − 6.00% = 3.00%. (Cross-check via Eq. 9.4: Retention ratio = ($5.40 − $3.60) / $5.40 = 1/3, ROE = 9.00%, so g = ROE × Retention = 9.00% × 1/3 = 3.00%.)',
+                formulaLatex: 'g = r_s - \\frac{D_1}{P_0} = 9.00\\% - \\frac{\\$3.60}{\\$60.00} = 3.00\\%',
+                result: '3.00%',
+              },
+              {
+                label: 'b. Compute Next Year’s Expected EPS_1',
+                detail:
+                  'Because reinvested earnings earn ROE = r_s = 9.00%, earnings also grow at g = 3.00%: EPS_1 = $5.40 × (1 + 0.03) = $5.562 ≈ $5.56.',
+                formulaLatex: '\\text{EPS}_1 = \\text{EPS}_0(1 + g) = \\$5.40(1.03) = \\$5.56',
+                result: '$5.56',
+              },
+            ],
+          },
+          {
+            id: 'coc_c3_num_5',
+            title: 'Problem 10-20 · Foust Company 10-Year EPS CAGR, r_s & WACC',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-20 (p. 381, App. B Verified)',
+            difficulty: 'Challenge',
+            marks: 10,
+            patternTag: 'DCF Approach (Eq. 10.8)',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-20 WACC The following table gives Foust Company’s earnings per share for the last 10 years. The common stock, 7.8 million shares outstanding, is now (1/1/19) selling for $65.00 per share. The expected dividend at the end of the current year (12/31/19) is 55% of the 2018 EPS. Because investors expect past trends to continue, g may be based on the historical earnings growth rate. (Note that 9 years of growth are reflected in the 10 years of data.)\n\nThe current interest rate on new debt is 9%; Foust’s marginal tax rate is 40%, and its target capital structure is 40% debt and 60% equity.\na. Calculate Foust’s after-tax cost of debt and common equity. Calculate the cost of equity as r_s = D_1/P_0 + g.\nb. Find Foust’s WACC.',
+            givenTable: {
+              headers: ['Year', 'EPS', 'Year', 'EPS'],
+              rows: [
+                ['2009', '$3.90', '2014', '$5.73'],
+                ['2010', '4.21', '2015', '6.19'],
+                ['2011', '4.55', '2016', '6.68'],
+                ['2012', '4.91', '2017', '7.22'],
+                ['2013', '5.31', '2018', '7.80'],
+              ],
             },
-            {
-              label: 'A2 (10-16b): Bouchard Next Expected Dividend D_1',
-              detail:
-                'With a 40% payout ratio on 2018 EPS ($6.50), D_0 = 0.40 × $6.50 = $2.60. Grow D_0 by g: $2.60 × (1 + 0.0802) = $2.8085 ≈ $2.81 (using App. B rounded g = 8%: $2.60 × 1.08 = $2.808 ≈ $2.81).',
-              formulaLatex: 'D_1 = D_0(1 + g) = \\$2.60(1 + 0.0802) = \\$2.81',
-              result: '$2.81',
-            },
-            {
-              label: 'A3 (10-16c): Bouchard Cost of Retained Earnings r_s',
-              detail:
-                'Using D_1 = $2.81, P_0 = $36.00, and App. B g = 8.00%: r_s = $2.81 / $36.00 + 8.00% = 7.8056% + 8.00% = 15.8056% ≈ 15.81% (unrounded g = 8.02% gives 7.801% + 8.02% = 15.82%).',
-              formulaLatex: 'r_s = \\frac{D_1}{P_0} + g = \\frac{\\$2.81}{\\$36.00} + 8.00\\% = 7.81\\% + 8.00\\% = 15.81\\%',
-              result: '15.81%',
-            },
-            {
-              label: 'B (10-12a): Empire Electric Cost of Common Equity r_s',
-              detail:
-                'First grow D_0 = $2.20 by g = 6.00%: D_1 = $2.20 × 1.06 = $2.332. Divide by P_0 = $26.00 and add g = 6.00%: $2.332 / $26.00 + 6.00% = 8.9692% + 6.00% = 14.9692% ≈ 14.97%.',
-              formulaLatex: 'r_s = \\frac{D_0(1 + g)}{P_0} + g = \\frac{\\$2.20(1.06)}{\\$26.00} + 6.00\\% = \\frac{\\$2.332}{\\$26.00} + 6.00\\% = 14.97\\%',
-              result: '14.97%',
-            },
-          ],
-        },
+            parts: [
+              { id: 'foust_rdat', label: 'a1. After-tax cost of debt r_d(1 − T)', unit: '%', expected: 5.4, tolerance: 0.05, decimals: 2 },
+              { id: 'foust_g', label: 'a2. 9-year historical EPS growth rate g', unit: '%', expected: 8.01, tolerance: 0.05, decimals: 2 },
+              { id: 'foust_d1', label: 'a3. Expected dividend D_1 (12/31/19)', unit: '$', expected: 4.29, tolerance: 0.03, decimals: 2 },
+              { id: 'foust_rs', label: 'a4. Cost of common equity r_s', unit: '%', expected: 14.61, tolerance: 0.08, decimals: 2 },
+              { id: 'foust_wacc', label: 'b. Foust Company WACC', unit: '%', expected: 10.92, tolerance: 0.08, decimals: 2 },
+            ],
+            hints: [
+              '10 years of data (2009–2018) contain N = 9 compounding intervals: g = ($7.80 / $3.90)^(1/9) − 1 = 2^(1/9) − 1.',
+              'D_1 is ALREADY defined as 55% of 2018 EPS: 0.55 × $7.80 = $4.29 (do NOT grow it again!).',
+            ],
+            manualFormula: 'g = (7.80 / 3.90)^(1/9) - 1; D_1 = 0.55 * 7.80; r_s = D_1/P_0 + g',
+            solutionSteps: [
+              {
+                label: 'a1. After-Tax Cost of Debt r_d(1 − T)',
+                detail: 'r_d(1 − T) = 9.00%(1 − 0.40) = 5.40% (App. B verified).',
+                formulaLatex: 'r_d(1 - T) = 9.00\\%(1 - 0.40) = 5.40\\%',
+                result: '5.40%',
+              },
+              {
+                label: 'a2. 9-Year Historical EPS Growth Rate g',
+                detail:
+                  'EPS doubled over 9 years from 2009 ($3.90) to 2018 ($7.80): g = ($7.80 / $3.90)^(1/9) − 1 = 2^(1/9) − 1 = 8.0060% ≈ 8.01%.',
+                formulaLatex: 'g = \\left(\\frac{\\$7.80}{\\$3.90}\\right)^{1/9} - 1 = 2^{1/9} - 1 = 8.01\\%',
+                result: '8.01%',
+              },
+              {
+                label: 'a3 & a4. Expected Dividend D_1 & Cost of Common Equity r_s',
+                detail:
+                  'D_1 = 0.55 × $7.80 = $4.29. Dividend yield = $4.29 / $65.00 = 6.6000%. Add g = 8.0060%: r_s = 6.6000% + 8.0060% = 14.6060% ≈ 14.61% (App. B rounds to 14.6%).',
+                formulaLatex: 'r_s = \\frac{\\$4.29}{\\$65.00} + 8.006\\% = 6.60\\% + 8.006\\% = 14.61\\%',
+                result: '14.61%',
+              },
+              {
+                label: 'b. Foust Company WACC',
+                detail:
+                  'Blend 40% debt (5.40% after-tax) and 60% common equity (14.6060%): 0.40(5.40%) + 0.60(14.6060%) = 2.1600% + 8.7636% = 10.9236% ≈ 10.92% (App. B verified).',
+                formulaLatex: '\\text{WACC} = 0.40(5.40\\%) + 0.60(14.606\\%) = 2.16\\% + 8.76\\% = 10.92\\%',
+                result: '10.92%',
+              },
+            ],
+          },
+        ],
       },
     },
     {
@@ -450,7 +1082,7 @@ export const costOfCapitalData: ModuleSectionContent = {
         'How big can the capital budget grow before hitting r_e? Compute the Retained Earnings Breakpoint (Eq. 10.10): BP_RE = Addition to Retained Earnings / Equity Weight w_c. Up to BP_RE, WACC uses r_s; for every capital dollar above BP_RE, WACC uses r_e!',
         'When BOTH cheap debt and retained earnings have breakpoints (Problem 10-10 Olsen Outfitters), find BOTH breakpoints (BP_RE and BP_debt), locate where the total expansion dollar sits, and blend the marginal costs active on that last dollar!',
       ],
-      formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g, \\qquad BP_{RE} = \\frac{\\text{Addition to Retained Earnings}}{w_c}',
+      formulaLatex: '\\begin{gathered} r_e = \\frac{D_1}{P_0(1 - F)} + g \\qquad F = \\frac{P_0 - P_{\\text{net}}}{P_0} \\qquad BP_{RE} = \\frac{\\text{Addition to RE}}{w_c} \\\\[4pt] \\text{ROE} = \\frac{NI}{\\text{Equity}} \\qquad \\text{Retention } b = \\frac{g}{\\text{ROE}} \\qquad \\text{Payout} = 1 - \\frac{g}{\\text{ROE}} \\end{gathered}',
       formulaNote: 'Brigham & Houston 15e Equations 10.9 & 10.10 (External Equity & Breakpoint)',
       symbolLegend: [
         {
@@ -485,36 +1117,90 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Notice that flotation F shrinks ONLY the cash the company pockets per share [P_0(1 - F)], leaving investors’ long-run dividend growth rate g completely untouched outside the fraction bar.',
         'Once total capital raised crosses BP_RE (or any low-cost debt breakpoint BP_debt), the marginal cost of capital jumps stepwise upward for every incremental dollar beyond the breakpoint.',
       ],
-      walkthrough: {
-        title: 'Cost of Common Equity With and Without Flotation (Problem 10-7 · Evanec)',
-        sourceRef: 'Brigham & Houston 15e · Problem 10-7',
-        scenario:
-          '10-7 COST OF COMMON EQUITY WITH AND WITHOUT FLOTATION: The Evanec Company’s next expected dividend, D_1, is $3.18; its growth rate is 6%; and its common stock now sells for $36.00. New stock (external equity) can be sold to net $32.40 per share.\na. What is Evanec’s cost of retained earnings, r_s?\nb. What is Evanec’s percentage flotation cost, F?\nc. What is Evanec’s cost of new common stock, r_e?',
-        steps: [
-          {
-            label: 'Step 1 (Part a): Cost of Retained Earnings r_s',
-            detail:
-              'D_1 = $3.18 is already next year’s expected dividend. Divide by P_0 = $36.00 and add g = 6.00%: $3.18 / $36.00 + 6.00% = 8.8333% + 6.00% = 14.8333% ≈ 14.83%.',
-            formulaLatex: 'r_s = \\frac{D_1}{P_0} + g = \\frac{\\$3.18}{\\$36.00} + 6.00\\% = 8.83\\% + 6.00\\% = 14.83\\%',
-            result: '14.83%',
-          },
-          {
-            label: 'Step 2 (Part b): Percentage Flotation Cost F',
-            detail:
-              'Underwriting flotation fee per share is $36.00 − $32.40 = $3.60. Express as a percentage of gross price P_0 = $36.00: $3.60 / $36.00 = 10.00%.',
-            formulaLatex: 'F = \\frac{P_0 - P_{\\text{net}}}{P_0} = \\frac{\\$36.00 - \\$32.40}{\\$36.00} = \\frac{\\$3.60}{\\$36.00} = 10.00\\%',
-            result: '10.00%',
-          },
-          {
-            label: 'Step 3 (Part c): Cost of New Common Equity r_e Using Net Proceeds',
-            detail:
-              'Divide D_1 = $3.18 by net proceeds P_0(1 − F) = $36.00(0.90) = $32.40, then add g = 6.00% outside the fraction: $3.18 / $32.40 + 6.00% = 9.8148% + 6.00% = 15.8148% ≈ 15.81%.',
-            formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g = \\frac{\\$3.18}{\\$32.40} + 6.00\\% = 9.81\\% + 6.00\\% = 15.81\\%',
-            result: '15.81%',
-          },
-        ],
-        finalAnswer: 'r_s = 14.83% · Flotation F = 10.00% · New Equity r_e = 15.81%',
-      },
+      walkthroughs: [
+        {
+          title: 'Flotation Costs: Approach 1 (Project Cost) vs. Approach 2 (Allied Eq. 10.9)',
+          patternTag: 'Equity Cost With Flotation',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-6A & 10-6B (pp. 368–369)',
+          scenario:
+            'Approach 1 (Sec. 10-6A): Consider a 1-year project with an initial cost (not including flotation costs) of $100 million. After 1 year, the project is expected to produce an inflow of $115 million. Therefore, its expected rate of return is $115/$100 − 1 = 0.15 = 15.0%. However, if the project requires the company to raise $100 million of new capital and incur $2 million of flotation costs, the total upfront cost will rise to $102 million, which will lower the expected rate of return to $115/$102 − 1 = 0.1275 = 12.75%.\n\nApproach 2 (Sec. 10-6B): Assuming that Allied has a flotation cost of 10%, its cost of new common equity, r_e, would be calculated using D_1 = $1.25, P_0 = $23.06, g = 8.3%, and previously estimated r_s = 13.5% (pure DCF = 13.7%).',
+          steps: [
+            {
+              label: 'Step 1 (Approach 1): Add Flotation Costs to Initial Project Outlay',
+              detail:
+                'Total upfront outlay rises from $100M to $102M, lowering the 1-year project return from 15.0% to $115M / $102M − 1 = 12.7451% ≈ 12.75%.',
+              formulaLatex: 'r_{\\text{proj}} = \\frac{\\$115\\text{M}}{\\$100\\text{M} + \\$2\\text{M}} - 1 = 12.75\\%',
+              result: '12.75%',
+            },
+            {
+              label: 'Step 2 (Approach 2): Adjust Net Proceeds P_0(1 − F) in Eq. 10.9',
+              detail:
+                'Compute net proceeds P_0(1 − F) = $23.06(1 − 0.10) = $20.754 ($20.75 in text). Divide D_1 = $1.25 by $20.75 and add g = 8.3% outside the fraction: 6.02% + 8.3% = 14.32% (text 14.3%).',
+              formulaLatex: 'r_e = \\frac{\\$1.25}{\\$23.06(1 - 0.10)} + 8.3\\% = \\frac{\\$1.25}{\\$20.75} + 8.3\\% = 6.0\\% + 8.3\\% = 14.3\\%',
+              result: '14.3%',
+            },
+            {
+              label: 'Step 3: Compute Flotation Cost Adjustment & External Equity Cost r_e',
+              detail:
+                'Flotation cost adjustment = Adjusted DCF cost − Pure DCF cost = 14.3% − 13.7% = 0.6%. Add to Allied’s blended r_s = 13.5% to obtain r_e = 13.5% + 0.6% = 14.1%.',
+              formulaLatex: 'r_e = r_s + (14.3\\% - 13.7\\%) = 13.5\\% + 0.6\\% = 14.1\\%',
+              result: '14.1%',
+            },
+          ],
+          finalAnswer: 'Approach 1: 12.75% · Approach 2: DCF r_e = 14.3%, Adj = 0.6%, External r_e = 14.1%',
+          manualFormula: 'r_e = D_1 / [P_0(1 - F)] + g',
+        },
+        {
+          title: 'Allied Food Products: Retained Earnings Breakpoint BP_RE (Eq. 10.10)',
+          patternTag: 'Retained Earnings Breakpoint',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-6C (p. 370)',
+          scenario:
+            'Allied’s addition to retained earnings in 2019 is expected to be $66 million (as we will see later in Chapter 17), and its target capital structure consists of 45% debt, 2% preferred, and 53% equity. Calculate its retained earnings breakpoint for 2019 and verify the financing mix at the breakpoint.',
+          steps: [
+            {
+              label: 'Step 1: Divide Addition to Retained Earnings by Target Equity Fraction',
+              detail:
+                'Using Equation 10.10: Retained earnings breakpoint = $66M / 0.53 = $124.528M ≈ $124.5 million.',
+              formulaLatex: 'BP_{RE} = \\frac{\\text{Addition to retained earnings}}{w_c} = \\frac{\\$66\\text{M}}{0.53} = \\$124.5\\text{M}',
+              result: '$124.5M',
+            },
+            {
+              label: 'Step 2: Verify the Exact Capital Structure Proof',
+              detail:
+                'A capital budget of $124.5M is financed with 0.45($124.5M) = $56M debt, 0.02($124.5M) = $2.5M preferred stock, and 0.53($124.5M) = $66M retained earnings. Beyond $124.5M, equity must come from new common stock at r_e = 14.1%.',
+              formulaLatex: '0.45(\\$124.5) + 0.02(\\$124.5) + 0.53(\\$124.5) = \\$56 + \\$2.5 + \\$66 = \\$124.5\\text{M}',
+              result: 'Verified ($66M RE)',
+            },
+          ],
+          finalAnswer: 'BP_RE = $124.5 million ($124.53M exact)',
+          manualFormula: 'BP_RE = Addition to RE / w_c  (same pattern: BP_debt = Debt tier / w_d)',
+        },
+        {
+          title: 'Sec. 10-6C SelfTest: New External Equity r_e & Firm A Breakpoint',
+          patternTag: 'Flotation r_e & BP_RE Quick Check',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-6C SelfTest (p. 370)',
+          scenario:
+            '1. A firm’s common stock has D_1 = $1.50, P_0 = $30.00, g = 5%, and F = 4%. If the firm must issue new stock, what is its cost of new external equity?\n2. Suppose Firm A plans to retain $100 million of earnings for the year. It wants to finance its capital budget using a target capital structure of 46% debt, 3% preferred, and 51% common equity. How large could its capital budget be before it must issue new common stock?',
+          steps: [
+            {
+              label: 'Step 1: External Equity Cost r_e (4% Flotation)',
+              detail:
+                'Net proceeds P_0(1 − F) = $30.00(0.96) = $28.80. Divide D_1 = $1.50 by $28.80 and add g = 5%: 5.2083% + 5.00% = 10.2083% ≈ 10.21%.',
+              formulaLatex: 'r_e = \\frac{\\$1.50}{\\$30.00(1 - 0.04)} + 5\\% = \\frac{\\$1.50}{\\$28.80} + 5\\% = 10.21\\%',
+              result: '10.21%',
+            },
+            {
+              label: 'Step 2: Firm A Retained Earnings Breakpoint BP_RE',
+              detail:
+                'Divide $100 million retained earnings by the 51% target common equity weight: $100M / 0.51 = $196.0784M ≈ $196.08 million.',
+              formulaLatex: 'BP_{RE} = \\frac{\\$100\\text{M}}{0.51} = \\$196.08\\text{M}',
+              result: '$196.08 million',
+            },
+          ],
+          finalAnswer: 'r_e = 10.21% · BP_RE = $196.08 million',
+          manualFormula: 'r_e = D_1 / [P_0(1-F)] + g; BP_RE = RE / w_c',
+        },
+      ],
       commonMistake: {
         trap: 'Dividing the ENTIRE (D_1 / P_0 + g) by (1 - F) instead of ONLY dividing D_1 by P_0(1 - F)',
         whyWrong: 'Investors still demand total growth g = 6%; underwriters take fees ONLY out of the issuing price P_0, not out of future growth g!',
@@ -535,47 +1221,194 @@ export const costOfCapitalData: ModuleSectionContent = {
           explanation:
             'BP_RE = $40M / 0.50 = $80M. Because the $90M budget exceeds $80M, external equity (r_e > r_s) is required beyond $80M, raising marginal WACC.',
         },
-        numerical: {
-          id: 'coc_c4_num',
-          title: 'Problems 10-4 & 10-10 · Jarett Flotation Cost & Olsen Marginal Last-Dollar WACC',
-          sourceRef: '15e Problems 10-4 & 10-10 (App. B Verified)',
-          difficulty: 'Exam Level',
-          marks: 9,
-          prompt:
-            '10-4 COST OF EQUITY WITH AND WITHOUT FLOTATION: Jarett & Sons’s common stock currently trades at $30.00 a share. It is expected to pay an annual dividend of $1.00 a share at the end of the year (D_1 = $1.00), and the constant growth rate is 4% a year.\na. What is the company’s cost of common equity if all of its equity comes from retained earnings?\nb. If the company issued new stock, it would incur a 10% flotation cost. What would be the cost of equity from new stock?\n\n10-10 WACC: Olsen Outfitters Inc. believes that its optimal capital structure consists of 55% common equity and 45% debt, and its tax rate is 40%. Olsen must raise additional capital to fund its upcoming expansion. The firm will have $4 million of retained earnings with a cost of r_s = 11%. New common stock in an amount up to $8 million would have a cost of r_e = 12.5%. Furthermore, Olsen can raise up to $4 million of debt at an interest rate of r_d = 9% and an additional $5 million of debt at r_d = 13%. The CFO estimates that a proposed expansion would require an investment of $8.2 million. What is the WACC for the last dollar raised to complete the expansion?',
-          parts: [
-            { id: 'jar_rs', label: 'A1. Jarett cost of retained earnings r_s (%)', unit: '%', expected: 7.33, tolerance: 0.05, decimals: 2 },
-            { id: 'jar_re', label: 'A2. Jarett cost of new equity r_e (%)', unit: '%', expected: 7.7, tolerance: 0.05, decimals: 2 },
-            { id: 'olsen_wacc', label: 'B. Olsen WACC on the $8.2M-th dollar (%)', unit: '%', expected: 9.31, tolerance: 0.05, decimals: 2 },
-          ],
-          hints: [
-            'Jarett: P_net = $30.00(0.90) = $27.00 → r_e = $1.00/$27.00 + 4%.',
-            'Olsen: BP_RE = $4M / 0.55 = $7.27M; BP_debt = $4M / 0.45 = $8.89M. At $8.2M, Olsen has crossed BP_RE ($7.27M) so it uses r_e = 12.5%, while STILL below BP_debt ($8.89M) so it uses r_d = 9%!',
-          ],
-          solutionSteps: [
-            {
-              label: 'A1 (10-4a): Jarett Cost of Retained Earnings r_s',
-              detail:
-                'D_1 = $1.00, P_0 = $30.00, and g = 4.00%. Compute D_1 / P_0 + g = $1.00 / $30.00 + 4.00% = 3.3333% + 4.00% = 7.3333% ≈ 7.33%.',
-              formulaLatex: 'r_s = \\frac{D_1}{P_0} + g = \\frac{\\$1.00}{\\$30.00} + 4.00\\% = 3.33\\% + 4.00\\% = 7.33\\%',
-              result: '7.33%',
-            },
-            {
-              label: 'A2 (10-4b): Jarett Cost of New Common Stock r_e (10% Flotation)',
-              detail:
-                'Compute net issuing proceeds P_0(1 − F) = $30.00 × (1 − 0.10) = $27.00. Divide D_1 = $1.00 by $27.00 and add g = 4.00%: $1.00 / $27.00 + 4.00% = 3.7037% + 4.00% = 7.7037% ≈ 7.70%.',
-              formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g = \\frac{\\$1.00}{\\$30.00(0.90)} + 4.00\\% = \\frac{\\$1.00}{\\$27.00} + 4.00\\% = 7.70\\%',
-              result: '7.70%',
-            },
-            {
-              label: 'B (10-10): Olsen Marginal WACC on the $8.2M-th Dollar',
-              detail:
-                'Locate both breakpoints: BP_RE = $4.0M / 0.55 = $7.2727M ($7.27M) and BP_debt = $4.0M / 0.45 = $8.8889M ($8.89M). Since $7.27M < $8.20M < $8.89M, the $8.2M-th dollar uses external common stock (r_e = 12.50%) alongside the initial low-cost debt tier (r_d = 9.00% → after-tax r_d(1 − T) = 9.00% × 0.60 = 5.40%). Blend: 0.45(5.40%) + 0.55(12.50%) = 2.430% + 6.875% = 9.305% ≈ 9.31%.',
-              formulaLatex: '\\text{WACC}_{\\$8.2\\text{M}} = w_d r_d(1 - T) + w_c r_e = 0.45(9.0\\%)(0.60) + 0.55(12.5\\%) = 2.43\\% + 6.875\\% = 9.31\\%',
-              result: '9.31%',
-            },
-          ],
-        },
+        numericals: [
+          {
+            id: 'coc_c4_num',
+            title: 'Problem 10-4 · Jarett & Sons Equity With & Without Flotation',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-4 (p. 378, App. B Verified)',
+            difficulty: 'Core',
+            marks: 5,
+            patternTag: 'Equity Cost With Flotation',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-4 COST OF EQUITY WITH AND WITHOUT FLOTATION Jarett & Sons’s common stock currently trades at $30.00 a share. It is expected to pay an annual dividend of $1.00 a share at the end of the year (D_1 = $1.00), and the constant growth rate is 4% a year.\na. What is the company’s cost of common equity if all of its equity comes from retained earnings?\nb. If the company issued new stock, it would incur a 10% flotation cost. What would be the cost of equity from new stock?',
+            parts: [
+              { id: 'jar_rs', label: 'a. Cost of retained earnings r_s', unit: '%', expected: 7.33, tolerance: 0.05, decimals: 2 },
+              { id: 'jar_re', label: 'b. Cost of new common stock r_e', unit: '%', expected: 7.7, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'For part b, adjust ONLY the denominator under D_1: P_net = $30.00(1 − 0.10) = $27.00, leaving + 4% outside.',
+            ],
+            manualFormula: 'r_s = D_1/P_0 + g; r_e = D_1/[P_0(1-F)] + g',
+            solutionSteps: [
+              {
+                label: 'a. Cost of Retained Earnings r_s',
+                detail:
+                  'r_s = $1.00 / $30.00 + 4.00% = 3.3333% + 4.00% = 7.3333% ≈ 7.33% (App. B verified).',
+                formulaLatex: 'r_s = \\frac{\\$1.00}{\\$30.00} + 4.00\\% = 7.33\\%',
+                result: '7.33%',
+              },
+              {
+                label: 'b. Cost of New Common Stock r_e (10% Flotation)',
+                detail:
+                  'Net proceeds = $30.00(1 − 0.10) = $27.00. Compute $1.00 / $27.00 + 4.00% = 3.7037% + 4.00% = 7.7037% ≈ 7.70% (App. B verified).',
+                formulaLatex: 'r_e = \\frac{\\$1.00}{\\$30.00(0.90)} + 4.00\\% = \\frac{\\$1.00}{\\$27.00} + 4.00\\% = 7.70\\%',
+                result: '7.70%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c4_num_2',
+            title: 'Problem 10-7 · Evanec Company Flotation Cost F & External Equity r_e',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-7 (p. 379)',
+            difficulty: 'Core',
+            marks: 6,
+            patternTag: 'Equity Cost With Flotation',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-7 COST OF COMMON EQUITY WITH AND WITHOUT FLOTATION The Evanec Company’s next expected dividend, D_1, is $3.18; its growth rate is 6%; and its common stock now sells for $36.00. New stock (external equity) can be sold to net $32.40 per share.\na. What is Evanec’s cost of retained earnings, r_s?\nb. What is Evanec’s percentage flotation cost, F?\nc. What is Evanec’s cost of new common stock, r_e?',
+            parts: [
+              { id: 'ev_rs', label: 'a. Cost of retained earnings r_s', unit: '%', expected: 14.83, tolerance: 0.05, decimals: 2 },
+              { id: 'ev_f', label: 'b. Percentage flotation cost F', unit: '%', expected: 10.0, tolerance: 0.05, decimals: 2 },
+              { id: 'ev_re', label: 'c. Cost of new common stock r_e', unit: '%', expected: 15.81, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Flotation fee per share = $36.00 − $32.40 = $3.60. Express as a percentage of gross price $36.00.',
+            ],
+            manualFormula: 'F = (P_0 - P_net) / P_0; r_e = D_1 / P_net + g',
+            solutionSteps: [
+              {
+                label: 'a. Cost of Retained Earnings r_s',
+                detail:
+                  '$3.18 / $36.00 + 6.00% = 8.8333% + 6.00% = 14.8333% ≈ 14.83%.',
+                formulaLatex: 'r_s = \\frac{\\$3.18}{\\$36.00} + 6.00\\% = 14.83\\%',
+                result: '14.83%',
+              },
+              {
+                label: 'b. Percentage Flotation Cost F',
+                detail:
+                  'Dollar flotation fee = $36.00 − $32.40 = $3.60. Divide by gross price $36.00: $3.60 / $36.00 = 10.00%.',
+                formulaLatex: 'F = \\frac{\\$36.00 - \\$32.40}{\\$36.00} = 10.00\\%',
+                result: '10.00%',
+              },
+              {
+                label: 'c. Cost of New Common Stock r_e',
+                detail:
+                  'Divide D_1 = $3.18 by net proceeds $32.40 and add g = 6.00%: 9.8148% + 6.00% = 15.8148% ≈ 15.81%.',
+                formulaLatex: 'r_e = \\frac{\\$3.18}{\\$32.40} + 6.00\\% = 15.81\\%',
+                result: '15.81%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c4_num_3',
+            title: 'Problem 10-13 · Banyan Co. Dividend-Yield Flotation Shortcut',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-13 (p. 380)',
+            difficulty: 'Exam Level',
+            marks: 5,
+            patternTag: 'Equity Cost With Flotation',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-13 COST OF COMMON EQUITY WITH FLOTATION Banyan Co.’s common stock currently sells for $46.75 per share. The growth rate is a constant 6%, and the company has an expected dividend yield of 5%. The expected long-run dividend payout ratio is 20%, and the expected return on equity (ROE) is 7.5%. New stock can be sold to the public at the current price, but a flotation cost of 5% would be incurred. What would be the cost of new equity?',
+            parts: [
+              { id: 'ban_re', label: 'Banyan cost of new equity r_e', unit: '%', expected: 11.26, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Expected dividend yield D_1 / P_0 = 5% is already given! Divide 5% by (1 − 0.05), then add g = 6%.',
+              'The payout ratio (20%) and ROE (7.5%) are distractors here because constant growth g = 6% is explicitly given.',
+            ],
+            manualFormula: 'r_e = (D_1 / P_0) / (1 - F) + g',
+            solutionSteps: [
+              {
+                label: 'Divide Expected Dividend Yield by (1 − F) and Add g',
+                detail:
+                  'Because D_1 / P_0 = 5.00%, F = 5.00%, and g = 6.00% are already given (payout and ROE are extra distractor data), substitute into r_e = (D_1 / P_0) / (1 − F) + g: 5.00% / 0.95 + 6.00% = 5.2632% + 6.00% = 11.2632% ≈ 11.26%.',
+                formulaLatex: 'r_e = \\frac{5.00\\%}{1 - 0.05} + 6.00\\% = 5.263\\% + 6.00\\% = 11.26\\%',
+                result: '11.26%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c4_num_4',
+            title: 'Problem 10-10 · Olsen Outfitters Double Breakpoints & Last-Dollar WACC',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-10 (pp. 379–380, App. B Verified)',
+            difficulty: 'Exam Level',
+            marks: 8,
+            patternTag: 'Retained Earnings Breakpoint',
+            matchedExampleIndex: 1,
+            prompt:
+              '10-10 WACC Olsen Outfitters Inc. believes that its optimal capital structure consists of 55% common equity and 45% debt, and its tax rate is 40%. Olsen must raise additional capital to fund its upcoming expansion. The firm will have $4 million of retained earnings with a cost of r_s = 11%. New common stock in an amount up to $8 million would have a cost of r_e = 12.5%. Furthermore, Olsen can raise up to $4 million of debt at an interest rate of r_d = 9% and an additional $5 million of debt at r_d = 13%. The CFO estimates that a proposed expansion would require an investment of $8.2 million. What is the WACC for the last dollar raised to complete the expansion?',
+            parts: [
+              { id: 'ols_bpre', label: 'Retained earnings breakpoint BP_RE', unit: '$M', expected: 7.27, tolerance: 0.05, decimals: 2 },
+              { id: 'ols_bpd', label: 'Low-cost debt breakpoint BP_debt', unit: '$M', expected: 8.89, tolerance: 0.05, decimals: 2 },
+              { id: 'ols_wacc', label: 'WACC on the $8.2M-th dollar', unit: '%', expected: 9.31, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'BP_RE = $4M / 0.55; BP_debt = $4M / 0.45. Check where $8.2M sits between those two breakpoints!',
+            ],
+            manualFormula: 'BP_X = Available X / w_X; WACC = w_d * r_d(1-T) + w_c * r_e',
+            solutionSteps: [
+              {
+                label: 'Step 1: Locate Both Breakpoints (BP_RE & BP_debt)',
+                detail:
+                  'BP_RE = $4.0M / 0.55 = $7.2727M ≈ $7.27M. BP_debt = $4.0M / 0.45 = $8.8889M ≈ $8.89M.',
+                formulaLatex: 'BP_{RE} = \\frac{\\$4.0\\text{M}}{0.55} = \\$7.27\\text{M}, \\qquad BP_{\\text{debt}} = \\frac{\\$4.0\\text{M}}{0.45} = \\$8.89\\text{M}',
+                result: '$7.27M and $8.89M',
+              },
+              {
+                label: 'Step 2: Select Active Marginal Costs at $8.2M & Blend WACC',
+                detail:
+                  'Since $7.27M < $8.20M < $8.89M, the last dollar has crossed BP_RE (must use new equity r_e = 12.50%) while remaining BELOW BP_debt (still uses initial debt r_d = 9.00%, after-tax 9.00% × 0.60 = 5.40%). Blend: 0.45(5.40%) + 0.55(12.50%) = 2.430% + 6.875% = 9.305% ≈ 9.31% (App. B verified).',
+                formulaLatex: '\\text{WACC}_{\\$8.2\\text{M}} = 0.45(9.0\\%)(0.60) + 0.55(12.5\\%) = 2.43\\% + 6.875\\% = 9.31\\%',
+                result: '9.31%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c4_num_5',
+            title: 'Problem 10-15 · Kahn Inc. Implied r_s, Growth Rate g & Payout Ratio',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-15 (p. 380)',
+            difficulty: 'Challenge',
+            marks: 9,
+            patternTag: 'Flotation r_e & BP_RE Quick Check',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-15 WACC AND COST OF COMMON EQUITY Kahn Inc. has a target capital structure of 60% common equity and 40% debt to fund its $10 billion in operating assets. Furthermore, Kahn Inc. has a WACC of 13%, a before-tax cost of debt of 10%, and a tax rate of 40%. The company’s retained earnings are adequate to provide the common equity portion of its capital budget. Its expected dividend next year (D_1) is $3, and the current stock price is $35.\na. What is the company’s expected growth rate?\nb. If the firm’s net income is expected to be $1.1 billion, what portion of its net income is the firm expected to pay out as dividends? (Hint: Refer to Equation 9.4 in Chapter 9.)',
+            parts: [
+              { id: 'kahn_rs', label: 'Cost of retained earnings r_s (from WACC)', unit: '%', expected: 17.67, tolerance: 0.05, decimals: 2 },
+              { id: 'kahn_g', label: 'a. Expected growth rate g', unit: '%', expected: 9.1, tolerance: 0.05, decimals: 2 },
+              { id: 'kahn_pay', label: 'b. Expected dividend payout ratio', unit: '%', expected: 50.39, tolerance: 0.25, decimals: 2 },
+            ],
+            hints: [
+              'Retained earnings are adequate, so WACC uses r_s: 13% = 0.40 × 10%(0.60) + 0.60 × r_s.',
+              'Equity = 60% × $10B = $6.0B → ROE = $1.1B / $6.0B = 18.333%. Use Eq. 9.4: g = ROE × (1 − Payout).',
+            ],
+            manualFormula: 'g = r_s - D_1/P_0; ROE = NI / Equity; Payout = 1 - g / ROE',
+            solutionSteps: [
+              {
+                label: 'Step 1: Back-Solve r_s From WACC (Retained Earnings Sufficient)',
+                detail:
+                  'After-tax debt = 10.00%(1 − 0.40) = 6.00%. Substitute into 13.00% = 0.40(6.00%) + 0.60 r_s → r_s = (13.00% − 2.40%) / 0.60 = 10.60% / 0.60 = 17.6667% ≈ 17.67%.',
+                formulaLatex: 'r_s = \\frac{13.00\\% - 0.40(6.00\\%)}{0.60} = \\frac{10.60\\%}{0.60} = 17.67\\%',
+                result: '17.67%',
+              },
+              {
+                label: 'a. Solve Expected Growth Rate g',
+                detail:
+                  'Subtract expected dividend yield D_1 / P_0 = $3 / $35 = 8.5714% from r_s = 17.6667%: g = 17.6667% − 8.5714% = 9.0952% ≈ 9.10%.',
+                formulaLatex: 'g = 17.6667\\% - \\frac{\\$3.00}{\\$35.00} = 9.10\\%',
+                result: '9.10%',
+              },
+              {
+                label: 'b. Implied Dividend Payout Ratio (Eq. 9.4)',
+                detail:
+                  'Common equity = 60% × $10B = $6.0B, so ROE = $1.1B / $6.0B = 18.3333%. From g = ROE × (1 − Payout): Payout = 1 − g / ROE = 1 − (9.0952% / 18.3333%) = 1 − 0.4961 = 50.39%.',
+                formulaLatex: '\\text{Payout} = 1 - \\frac{9.0952\\%}{18.3333\\%} = 50.39\\%',
+                result: '50.39%',
+              },
+            ],
+          },
+        ],
       },
     },
     {
@@ -587,7 +1420,7 @@ export const costOfCapitalData: ModuleSectionContent = {
         'When target capital structure is not given directly, compute weights using MARKET VALUES—Shares × Current Share Price for equity and current market value for debt—NEVER balance-sheet book equity! And always exclude spontaneous Accounts Payable & Accruals from the total.',
         'In 15e Section 10-9, a firm with divisions of different risk (say, a safe division at 7%, average at 10%, and high-risk at 13%) MUST adjust each project’s hurdle rate for risk. Applying the flat 10% corporate WACC to all divisions automatically rejects safe value-creating projects (like 9% > 7%) and accepts risky value-destroying projects (like 11% < 13%)!',
       ],
-      formulaLatex: '\\text{WACC} = w_d r_d(1 - T) + w_p r_p + w_c r_s',
+      formulaLatex: '\\begin{gathered} \\text{WACC} = w_d r_d(1 - T) + w_p r_p + w_c r_s \\qquad w_d = \\frac{r_s - \\text{WACC}}{r_s - r_d(1 - T)} \\\\[4pt] \\text{Divisional Hurdle} = \\text{WACC} \\pm \\text{Risk Adjustment} \\end{gathered}',
       formulaNote: 'Brigham & Houston 15e Equation 10.1 & Sec. 10-9 Divisional Risk-Adjusted Hurdle Rates',
       symbolLegend: [
         {
@@ -621,42 +1454,90 @@ export const costOfCapitalData: ModuleSectionContent = {
         'Market values outperform historical accounting book figures because shareholders evaluate returns against what their shares are worth TODAY (Shares × P_0), not original paid-in par value.',
         'Under Sec. 10-9, composite WACC applies strictly to average-risk investments. Adding +2% to +3% for risky R&D divisions and subtracting 2% for stable utility divisions prevents misallocating capital.',
       ],
-      walkthrough: {
-        title: 'Allied Food Products Composite WACC & Breakpoint Synthesis',
-        sourceRef: 'Brigham & Houston 15e · Table 10.1 & Sec. 10-6C / 10-7',
-        scenario:
-          'Allied targets 45% debt (r_d = 10%, T = 40%), 2% preferred ($10 dividend at $97.50 net price), and 53% common equity (r_s = 13.5%, r_e = 14.1% with 10% flotation). Verify Allied’s Table 10.1 WACC with retained earnings vs. new stock, plus BP_RE given $66M retained earnings.',
-        steps: [
-          {
-            label: 'Step 1: Compute After-Tax Debt & Preferred Component Costs',
-            detail:
-              'After-tax debt cost = 10.0%(1 − 0.40) = 6.00%; weighted debt contribution = 0.45 × 6.00% = 2.70%. Preferred cost (no tax shield) = $10.00 / $97.50 = 10.2564% ≈ 10.26% (10.3% in Table 10.1); weighted contribution = 0.02 × 10.2564% = 0.2051%.',
-            formulaLatex: 'w_d r_d(1-T) = 0.45(6.00\\%) = 2.70\\%, \\qquad w_p r_p = 0.02\\left(\\frac{\\$10.00}{\\$97.50}\\right) = 0.205\\%',
-            result: '2.70% debt + 0.205% pref',
-          },
-          {
-            label: 'Step 2: Composite WACC With Retained Earnings (r_s = 13.5%)',
-            detail:
-              'Add equity contribution 0.53 × 13.50% = 7.155%: WACC_RE = 2.700% + 0.2051% + 7.155% = 10.0601% ≈ 10.06% (Table 10.1 rounds to 10.1%).',
-            formulaLatex: '\\text{WACC}_{RE} = 0.45(6.00\\%) + 0.02(10.26\\%) + 0.53(13.50\\%) = 10.06\\% \\;(\\approx 10.1\\%)',
-            result: '10.06%',
-          },
-          {
-            label: 'Step 3: Locate Retained Earnings Breakpoint BP_RE',
-            detail: 'Divide expected retained earnings ($66M) by common equity target weight (0.53): $66M / 0.53 = $124.528M ≈ $124.53M.',
-            formulaLatex: 'BP_{RE} = \\frac{\\text{RE}}{w_c} = \\frac{\\$66\\text{M}}{0.53} = \\$124.53\\text{M}',
-            result: '$124.53M',
-          },
-          {
-            label: 'Step 4: Marginal WACC Above BP_RE Using New Common Stock (r_e = 14.1%)',
-            detail:
-              'Past $124.53M, replace r_s = 13.5% with r_e = 14.1% (equity contribution = 0.53 × 14.10% = 7.473%): WACC_new = 2.700% + 0.2051% + 7.473% = 10.3781% ≈ 10.38% (Table 10.1 rounds to 10.4%).',
-            formulaLatex: '\\text{WACC}_{\\text{new}} = 0.45(6.00\\%) + 0.02(10.26\\%) + 0.53(14.10\\%) = 10.38\\% \\;(\\approx 10.4\\%)',
-            result: '10.38%',
-          },
-        ],
-        finalAnswer: 'WACC_RE = 10.06% (10.1%) · WACC_new = 10.38% (10.4%) · BP_RE = $124.53M',
-      },
+      walkthroughs: [
+        {
+          title: 'Allied Food Products: Composite WACC With RE vs. New Stock (Sec. 10-7)',
+          patternTag: 'Composite WACC (Eq. 10.1)',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-7 & Table 10.1 (pp. 358, 371)',
+          scenario:
+            'Allied’s target capital structure calls for 45% debt, 2% preferred stock, and 53% common equity. Earlier we saw that its before-tax cost of debt is 10.0%; its after-tax cost of debt is r_d(1 − T) = 10%(0.6) = 6.0%; its cost of preferred stock is 10.3%; its cost of common equity from retained earnings is 13.5% (and r_e = 14.1% if issuing new common stock); and its marginal tax rate is 40%. Compute Allied’s WACC (1) with retained earnings and (2) with new common stock.',
+          steps: [
+            {
+              label: 'Step 1: WACC With Retained Earnings (r_s = 13.5%)',
+              detail:
+                'Substitute target weights [45%, 2%, 53%] into Equation 10.1: 0.45(10%)(0.6) + 0.02(10.3%) + 0.53(13.5%) = 2.700% + 0.206% + 7.155% = 10.061% ≈ 10.1% (using unrounded r_p = 10.2564% gives 10.060%).',
+              formulaLatex: '\\text{WACC} = 0.45(10\\%)(0.6) + 0.02(10.3\\%) + 0.53(13.5\\%) = 10.1\\%',
+              result: '10.1% (10.06%)',
+            },
+            {
+              label: 'Step 2: WACC With New Common Stock (r_e = 14.1%)',
+              detail:
+                'Replace r_s = 13.5% with r_e = 14.1%: 0.45(10%)(0.6) + 0.02(10.3%) + 0.53(14.1%) = 2.700% + 0.206% + 7.473% = 10.379% ≈ 10.4% (unrounded r_p gives 10.378%).',
+              formulaLatex: '\\text{WACC} = 0.45(10\\%)(0.6) + 0.02(10.3\\%) + 0.53(14.1\\%) = 10.4\\%',
+              result: '10.4% (10.38%)',
+            },
+          ],
+          finalAnswer: 'WACC_RE = 10.1% (10.06%) · WACC_new = 10.4% (10.38%)',
+          manualFormula: 'WACC = w_d * r_d(1-T) + w_p * r_p + w_c * r_s (or r_e)',
+        },
+        {
+          title: 'Sec. 10-7 SelfTest: Firm A WACC & Capital Budget Cutoff',
+          patternTag: 'WACC Hurdle & Step-Up',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-7 SelfTest (p. 371)',
+          scenario:
+            'Firm A has the following data: Target capital structure of 46% debt, 3% preferred, and 51% common equity; Tax rate = 40%; r_d = 7%; r_p = 7.5%; r_s = 11.5%; and r_e = 12.5%.\n1. What is the firm’s WACC if it does not issue any new stock?\n2. What is Firm A’s WACC if it issues new common stock?\n3. Firm A has 11 equally risky capital budgeting projects, each costing $19.608 million and each having an expected rate of return of 8.25%. Firm A’s retained earnings breakpoint is $196.08 million. The firm’s WACC using retained earnings is 8.0% but increases to 8.5% if new equity must be issued. The company invests in projects where the expected return exceeds the cost of capital. How much capital should Firm A raise and invest? Why?',
+          steps: [
+            {
+              label: 'Step 1: WACC Without New Stock (r_s = 11.5%)',
+              detail:
+                '0.46(7.0%)(1 − 0.40) + 0.03(7.5%) + 0.51(11.5%) = 1.932% + 0.225% + 5.865% = 8.022% ≈ 8.02%.',
+              formulaLatex: '\\text{WACC}_{RE} = 0.46(4.2\\%) + 0.03(7.5\\%) + 0.51(11.5\\%) = 8.02\\%',
+              result: '8.02%',
+            },
+            {
+              label: 'Step 2: WACC With New Common Stock (r_e = 12.5%)',
+              detail:
+                '0.46(4.2%) + 0.03(7.5%) + 0.51(12.5%) = 1.932% + 0.225% + 6.375% = 8.532% ≈ 8.53%.',
+              formulaLatex: '\\text{WACC}_{\\text{new}} = 1.932\\% + 0.225\\% + 6.375\\% = 8.53\\%',
+              result: '8.53%',
+            },
+            {
+              label: 'Step 3: Optimal Capital Budget Cutoff',
+              detail:
+                'The first 10 projects require 10 × $19.608M = $196.08M (= BP_RE) and earn 8.25% > 8.0% WACC (ACCEPT). The 11th project forces new equity, pushing WACC to 8.5% > 8.25% return (REJECT).',
+              formulaLatex: '10 \\times \\$19.608\\text{M} = \\$196.08\\text{M} \\quad (\\text{11th: } 8.25\\% < 8.5\\%)',
+              result: '$196.08 million',
+            },
+          ],
+          finalAnswer: 'WACC_RE = 8.02% · WACC_new = 8.53% · Invest $196.08 million (10 projects)',
+          manualFormula: 'Accept projects while Expected Return > Marginal WACC',
+        },
+        {
+          title: 'Firm A: Divisional Costs of Capital & Hurdle Rate Errors (Sec. 10-9)',
+          patternTag: 'Divisional Risk-Adjusted WACC',
+          sourceRef: 'Brigham & Houston 15e · Sec. 10-9, Figs. 10.1 & 10.2 (pp. 374–375)',
+          scenario:
+            'For example, assume that Firm A (the average-risk firm with a composite WACC of 10%) has two divisions, L and H. Division L has relatively little risk, and if it were operated as a separate firm, its WACC would be 7%. Division H has higher risk, and its divisional cost of capital is 13%. Because the two divisions are of equal size, Firm A’s composite WACC is calculated as 0.50(7%) + 0.50(13%) = 10%. However, it would be a mistake to use this 10% WACC for either division. To see this point, assume that Division L is considering a relatively low-risk project with an expected return of 9%, and Division H is considering a higher-risk project with an expected return of 11%.',
+          steps: [
+            {
+              label: 'Step 1: Compare Each Project Against Its Own Risk-Adjusted Hurdle',
+              detail:
+                'Division L (low risk): 9% expected return > 7% divisional WACC → ACCEPT. Division H (high risk): 11% expected return < 13% divisional WACC → REJECT.',
+              formulaLatex: '\\text{Div L: } 9\\% > 7\\%\\;(\\text{Accept}), \\qquad \\text{Div H: } 11\\% < 13\\%\\;(\\text{Reject})',
+              result: 'Accept L, Reject H',
+            },
+            {
+              label: 'Step 2: Contrast With the Flat 10% Corporate WACC Error',
+              detail:
+                'Applying Firm A’s composite 10% WACC to both divisions reverses BOTH decisions: Division H would wrongly accept 11% (> 10%), while Division L would wrongly reject 9% (< 10%)—making the firm riskier and eroding shareholder value.',
+              formulaLatex: '\\text{Flat 10\\% mistake: Reject L } (9\\%<10\\%), \\; \\text{Accept H } (11\\%>10\\%)',
+              result: 'Both decisions reversed!',
+            },
+          ],
+          finalAnswer: 'Use divisional hurdles: Accept Division L (9% > 7%), Reject Division H (11% < 13%)',
+          manualFormula: 'Accept iff Return > Risk-Adjusted Divisional WACC',
+        },
+      ],
       commonMistake: {
         trap: 'Using book value of common equity instead of Market Value (Shares × P_0), or accepting high-risk projects at the lower composite WACC',
         whyWrong: 'Book equity ignores growth and market prices, understating true equity weight; and misapplying composite WACC shifts the firm toward excessive risky ventures.',
@@ -677,46 +1558,230 @@ export const costOfCapitalData: ModuleSectionContent = {
           explanation:
             'A flat 10% hurdle mistakes risky 11.5% for a winner (false accept, destroying value since required 12%) and safe 9.5% for a loser (false reject, passing up NPV > 0 since required 8%).',
         },
-        numerical: {
-          id: 'coc_c5_num',
-          title: 'Allied Food Products · Table 10.1 Exact WACC & Breakpoint Verification',
-          sourceRef: '15e Chapter 10 Table 10.1 & Eq. 10.10',
-          difficulty: 'Exam Level',
-          marks: 7,
-          prompt:
-            'Allied targets 45% debt (r_d = 10%, T = 40%), 2% preferred (r_p = 10.26% from $10 / $97.50), and 53% common equity (r_s = 13.5%, r_e = 14.1%), with $66M projected retained earnings.\nCompute (a) composite WACC using retained earnings (%), (b) marginal WACC using new common stock (%), and (c) Retained Earnings Breakpoint BP_RE ($ millions).',
-          parts: [
-            { id: 'wacc_re', label: 'a. Allied WACC with retained earnings (%)', unit: '%', expected: 10.06, tolerance: 0.06, decimals: 2 },
-            { id: 'wacc_new', label: 'b. Allied WACC with new common stock (%)', unit: '%', expected: 10.38, tolerance: 0.06, decimals: 2 },
-            { id: 'bp_re', label: 'c. Retained Earnings Breakpoint BP_RE ($M)', unit: '$', expected: 124.53, tolerance: 0.2, decimals: 2 },
-          ],
-          hints: [
-            'w_d r_d(1-T) = 0.45 × 6.0% = 2.70%; w_p r_p = 0.02 × 10.26% = 0.205%.',
-            'BP_RE = $66M / 0.53.',
-          ],
-          solutionSteps: [
-            {
-              label: 'a. Allied WACC With Retained Earnings (r_s = 13.5%)',
-              detail:
-                'After-tax debt = 10.0%(1 − 0.40) = 6.00%. Weighted sum: 0.45(6.00%) + 0.02(10.26%) + 0.53(13.50%) = 2.7000% + 0.2052% + 7.1550% = 10.0602% ≈ 10.06% (Table 10.1 shows 10.1%).',
-              formulaLatex: '\\text{WACC}_{RE} = 0.45(6.00\\%) + 0.02(10.26\\%) + 0.53(13.50\\%) = 2.70\\% + 0.205\\% + 7.155\\% = 10.06\\%',
-              result: '10.06%',
+        numericals: [
+          {
+            id: 'coc_c5_num',
+            title: 'Problem 10-5 · Midwest Water Works Project Selection',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-5 (p. 379)',
+            difficulty: 'Core',
+            marks: 5,
+            patternTag: 'WACC Hurdle & Step-Up',
+            matchedExampleIndex: 1,
+            prompt:
+              '10-5 PROJECT SELECTION Midwest Water Works estimates that its WACC is 10.5%. The company is considering the following capital budgeting projects:\n\nAssume that each of these projects is just as risky as the firm’s existing assets and that the firm may accept all the projects or only some of them. Which set of projects should be accepted? Explain.',
+            givenTable: {
+              headers: ['Project', 'Size', 'Rate of Return'],
+              rows: [
+                ['A', '$1 million', '12.0%'],
+                ['B', '2 million', '11.5'],
+                ['C', '2 million', '11.2'],
+                ['D', '2 million', '11.0'],
+                ['E', '1 million', '10.7'],
+                ['F', '1 million', '10.3'],
+                ['G', '1 million', '10.2'],
+              ],
             },
-            {
-              label: 'b. Allied Marginal WACC With New Common Stock (r_e = 14.1%)',
-              detail:
-                'Swap r_s = 13.5% for r_e = 14.1%: 0.45(6.00%) + 0.02(10.26%) + 0.53(14.10%) = 2.7000% + 0.2052% + 7.4730% = 10.3782% ≈ 10.38% (Table 10.1 shows 10.4%).',
-              formulaLatex: '\\text{WACC}_{\\text{new}} = 0.45(6.00\\%) + 0.02(10.26\\%) + 0.53(14.10\\%) = 2.70\\% + 0.205\\% + 7.473\\% = 10.38\\%',
-              result: '10.38%',
+            parts: [
+              { id: 'mid_bud', label: 'Total accepted capital budget ($M)', unit: '$M', expected: 8.0, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'All projects have average risk, so compare each project’s rate of return directly against WACC = 10.5%.',
+            ],
+            manualFormula: 'Accept all projects with Rate of Return > 10.5%',
+            solutionSteps: [
+              {
+                label: 'Select Projects Exceeding 10.5% WACC & Sum Budget',
+                detail:
+                  'Because all projects have the same risk as existing assets, accept every project earning more than 10.5%: A ($1M, 12.0%), B ($2M, 11.5%), C ($2M, 11.2%), D ($2M, 11.0%), and E ($1M, 10.7%). Reject F ($1M, 10.3% < 10.5%) and G ($1M, 10.2% < 10.5%). Total optimal budget = $1M + $2M + $2M + $2M + $1M = $8.00M.',
+                formulaLatex: '\\text{Accept A, B, C, D, E} \\implies \\$1 + \\$2 + \\$2 + \\$2 + \\$1 = \\$8.00\\text{M}',
+                result: '$8.00M (A–E)',
+              },
+            ],
+          },
+          {
+            id: 'coc_c5_num_2',
+            title: 'Problem 10-8 · Palencia Paints Cost of Equity & WACC',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-8 (p. 379, App. B Verified)',
+            difficulty: 'Core',
+            marks: 6,
+            patternTag: 'Composite WACC (Eq. 10.1)',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-8 COST OF COMMON EQUITY AND WACC Palencia Paints Corporation has a target capital structure of 35% debt and 65% common equity, with no preferred stock. Its before-tax cost of debt is 8%, and its marginal tax rate is 40%. The current stock price is P_0 = $22.00. The last dividend was D_0 = $2.25, and it is expected to grow at a 5% constant rate. What is its cost of common equity and its WACC?',
+            parts: [
+              { id: 'pal_rs', label: 'Cost of common equity r_s', unit: '%', expected: 15.74, tolerance: 0.05, decimals: 2 },
+              { id: 'pal_wacc', label: 'Palencia Paints WACC', unit: '%', expected: 11.91, tolerance: 0.05, decimals: 2 },
+            ],
+            hints: [
+              'Remember to grow D_0 = $2.25 by 1.05 to obtain D_1 = $2.3625 before dividing by $22.00!',
+            ],
+            manualFormula: 'r_s = D_0(1+g)/P_0 + g; WACC = 0.35*r_d(1-T) + 0.65*r_s',
+            solutionSteps: [
+              {
+                label: 'Step 1: Cost of Common Equity r_s',
+                detail:
+                  'D_1 = $2.25(1.05) = $2.3625. Compute r_s = $2.3625 / $22.00 + 5.00% = 10.7386% + 5.00% = 15.7386% ≈ 15.74% (App. B verified).',
+                formulaLatex: 'r_s = \\frac{\\$2.25(1.05)}{\\$22.00} + 5.00\\% = 15.74\\%',
+                result: '15.74%',
+              },
+              {
+                label: 'Step 2: Composite WACC',
+                detail:
+                  'After-tax debt = 8.00%(1 − 0.40) = 4.80%. Blend: 0.35(4.80%) + 0.65(15.7386%) = 1.6800% + 10.2301% = 11.9101% ≈ 11.91% (App. B verified).',
+                formulaLatex: '\\text{WACC} = 0.35(4.80\\%) + 0.65(15.7386\\%) = 11.91\\%',
+                result: '11.91%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c5_num_3',
+            title: 'Problem 10-11 · Hook Industries Debt Weight Back-Solve',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-11 (p. 380)',
+            difficulty: 'Exam Level',
+            marks: 7,
+            patternTag: 'Composite WACC (Eq. 10.1)',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-11 WACC AND PERCENTAGE OF DEBT FINANCING Hook Industries’s capital structure consists solely of debt and common equity. It can issue debt at r_d = 11%, and its common stock currently pays a $2.00 dividend per share (D_0 = $2.00). The stock’s price is currently $24.75, its dividend is expected to grow at a constant rate of 7% per year, its tax rate is 35%, and its WACC is 13.95%. What percentage of the company’s capital structure consists of debt?',
+            parts: [
+              { id: 'hk_rs', label: 'Cost of common equity r_s', unit: '%', expected: 15.65, tolerance: 0.05, decimals: 2 },
+              { id: 'hk_wd', label: 'Percentage of debt financing w_d', unit: '%', expected: 19.97, tolerance: 0.15, decimals: 2 },
+            ],
+            hints: [
+              'Watch T = 35%! r_d(1 − T) = 11%(0.65) = 7.15%; D_1 = $2.00(1.07) = $2.14.',
+              'Set 13.95% = w_d(7.15%) + (1 − w_d)(15.6465%) and solve for w_d.',
+            ],
+            manualFormula: 'w_d = (r_s - WACC) / (r_s - r_d(1-T))',
+            solutionSteps: [
+              {
+                label: 'Step 1: Compute Component Costs r_d(1 − T) and r_s',
+                detail:
+                  'r_d(1 − T) = 11.00%(1 − 0.35) = 7.15%. D_1 = $2.00(1.07) = $2.14 → r_s = $2.14 / $24.75 + 7.00% = 8.6465% + 7.00% = 15.6465% ≈ 15.65%.',
+                formulaLatex: 'r_s = \\frac{\\$2.00(1.07)}{\\$24.75} + 7.00\\% = 15.6465\\%',
+                result: '15.65%',
+              },
+              {
+                label: 'Step 2: Solve for Debt Weight w_d',
+                detail:
+                  'Set 13.95% = w_d(7.15%) + (1 − w_d)(15.6465%): w_d = (15.6465% − 13.95%) / (15.6465% − 7.15%) = 1.6965% / 8.4965% = 19.9667% ≈ 19.97%.',
+                formulaLatex: 'w_d = \\frac{15.6465\\% - 13.95\\%}{15.6465\\% - 7.15\\%} = 19.97\\%',
+                result: '19.97%',
+              },
+            ],
+          },
+          {
+            id: 'coc_c5_num_4',
+            title: 'Problem 10-18 · Adamson Corporation WACC & Optimal Capital Budget',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-18 (pp. 380–381, App. B Verified)',
+            difficulty: 'Exam Level',
+            marks: 9,
+            patternTag: 'Composite WACC (Eq. 10.1)',
+            matchedExampleIndex: 0,
+            prompt:
+              '10-18 WACC AND OPTIMAL CAPITAL BUDGET Adamson Corporation is considering four average-risk projects with the following costs and rates of return:\n\nThe company estimates that it can issue debt at a rate of r_d = 10%, and its tax rate is 30%. It can issue preferred stock that pays a constant dividend of $5.00 per year at $50.00 per share. Also, its common stock currently sells for $38.00 per share; the next expected dividend, D_1, is $4.25, and the dividend is expected to grow at a constant rate of 5% per year. The target capital structure consists of 75% common stock, 15% debt, and 10% preferred stock.\na. What is the cost of each of the capital components?\nb. What is Adamson’s WACC?\nc. Only projects with expected returns that exceed WACC will be accepted. Which projects should Adamson accept?',
+            givenTable: {
+              headers: ['Project', 'Cost', 'Expected Rate of Return'],
+              rows: [
+                ['1', '$2,000', '16.00%'],
+                ['2', '3,000', '15.00'],
+                ['3', '5,000', '13.75'],
+                ['4', '2,000', '12.50'],
+              ],
             },
-            {
-              label: 'c. Retained Earnings Breakpoint BP_RE ($M)',
-              detail: 'Divide projected retained earnings ($66M) by common equity target weight (0.53): $66M / 0.53 = $124.528M ≈ $124.53M.',
-              formulaLatex: 'BP_{RE} = \\frac{\\text{Addition to RE}}{w_c} = \\frac{\\$66\\text{M}}{0.53} = \\$124.53\\text{M}',
-              result: '$124.53M',
+            parts: [
+              { id: 'ad_rdat', label: 'a1. After-tax cost of debt r_d(1 − T)', unit: '%', expected: 7.0, tolerance: 0.05, decimals: 2 },
+              { id: 'ad_rp', label: 'a2. Cost of preferred stock r_p', unit: '%', expected: 10.0, tolerance: 0.05, decimals: 2 },
+              { id: 'ad_rs', label: 'a3. Cost of common equity r_s', unit: '%', expected: 16.18, tolerance: 0.05, decimals: 2 },
+              { id: 'ad_wacc', label: 'b. Adamson WACC', unit: '%', expected: 14.19, tolerance: 0.05, decimals: 2 },
+              { id: 'ad_bud', label: 'c. Total cost of accepted projects ($)', unit: '$', expected: 5000, tolerance: 1, decimals: 0 },
+            ],
+            hints: [
+              'Watch the tax rate: T = 30%! And D_1 = $4.25 is already next year’s expected dividend.',
+              'Match weights carefully to the text order: 75% common stock, 15% debt, 10% preferred stock!',
+            ],
+            manualFormula: 'WACC = 0.15*r_d(1-T) + 0.10*r_p + 0.75*r_s',
+            solutionSteps: [
+              {
+                label: 'a. Component Costs',
+                detail:
+                  'Debt: r_d(1 − T) = 10.00%(1 − 0.30) = 7.00%. Preferred: r_p = $5.00 / $50.00 = 10.00%. Common: r_s = $4.25 / $38.00 + 5.00% = 11.1842% + 5.00% = 16.1842% ≈ 16.18% (App. B verified).',
+                formulaLatex: 'r_d(1-T) = 7.00\\%, \\quad r_p = 10.00\\%, \\quad r_s = \\frac{\\$4.25}{\\$38.00} + 5.00\\% = 16.18\\%',
+                result: '7.00%, 10.00%, 16.18%',
+              },
+              {
+                label: 'b. Adamson Composite WACC',
+                detail:
+                  '0.15(7.00%) + 0.10(10.00%) + 0.75(16.1842%) = 1.0500% + 1.0000% + 12.1382% = 14.1882% ≈ 14.19% (App. B verified).',
+                formulaLatex: '\\text{WACC} = 0.15(7.00\\%) + 0.10(10.00\\%) + 0.75(16.1842\\%) = 14.19\\%',
+                result: '14.19%',
+              },
+              {
+                label: 'c. Optimal Project Selection',
+                detail:
+                  'Accept Projects 1 ($2,000, 16.00% > 14.19%) and 2 ($3,000, 15.00% > 14.19%). Reject Projects 3 (13.75% < 14.19%) and 4 (12.50% < 14.19%). Total cost = $2,000 + $3,000 = $5,000 (App. B verified).',
+                formulaLatex: '\\text{Accept Projects 1 and 2} \\implies \\$2,000 + \\$3,000 = \\$5,000',
+                result: '$5,000 (1 & 2)',
+              },
+            ],
+          },
+          {
+            id: 'coc_c5_num_5',
+            title: 'Problem 10-19 · Ziege Systems Risk-Adjusted Cost of Capital (a, b & c)',
+            sourceRef: 'Brigham & Houston 15e · Problem 10-19 (p. 381)',
+            difficulty: 'Challenge',
+            marks: 12,
+            patternTag: 'Divisional Risk-Adjusted WACC',
+            matchedExampleIndex: 2,
+            prompt:
+              '10-19 ADJUSTING COST OF CAPITAL FOR RISK Ziege Systems is considering the following independent projects for the coming year:\n\nZiege’s WACC is 10%, but it adjusts for risk by adding 2% to the WACC for high-risk projects and subtracting 2% for low-risk projects.\na. Which projects should Ziege accept if it faces no capital constraints?\nb. If Ziege can only invest a total of $13 million, which projects should it accept, and what would be the dollar size of its capital budget?\nc. Suppose Ziege can raise additional funds beyond the $13 million, but each new increment (or partial increment) of $5 million of new capital will cause the WACC to increase by 1%. Assuming that Ziege uses the same method of risk adjustment, which projects should it now accept, and what would be the dollar size of its capital budget?',
+            givenTable: {
+              headers: ['Project', 'Required Investment', 'Rate of Return', 'Risk'],
+              rows: [
+                ['A', '$4 million', '14.0%', 'High'],
+                ['B', '5 million', '11.5', 'High'],
+                ['C', '3 million', '9.5', 'Low'],
+                ['D', '2 million', '9.0', 'Average'],
+                ['E', '6 million', '12.5', 'High'],
+                ['F', '5 million', '12.5', 'Average'],
+                ['G', '6 million', '7.0', 'Low'],
+                ['H', '3 million', '11.5', 'Low'],
+              ],
             },
-          ],
-        },
+            parts: [
+              { id: 'zg_a', label: 'a. Unconstrained capital budget ($M)', unit: '$M', expected: 21.0, tolerance: 0.1, decimals: 2 },
+              { id: 'zg_b', label: 'b. Budget under $13M cap ($M)', unit: '$M', expected: 12.0, tolerance: 0.1, decimals: 2 },
+              { id: 'zg_c', label: 'c. Optimal budget with rising WACC ($M)', unit: '$M', expected: 15.0, tolerance: 0.1, decimals: 2 },
+            ],
+            hints: [
+              'Initial hurdles: High = 12%, Average = 10%, Low = 8%. Rank by excess return over hurdle: H (+3.5%), F (+2.5%), A (+2.0%), C (+1.5%), E (+0.5%).',
+              'In part c, Project C pushes capital from $12M to $15M (into the $13M–$18M tier where Low hurdle = 11% − 2% = 9.0%). Does 9.5% clear 9.0%? What about E (12.5%) vs. High hurdle 13.0%–14.0%?',
+            ],
+            manualFormula: 'Accept iff Return > Risk-Adjusted Marginal WACC (High +2%, Low -2%)',
+            solutionSteps: [
+              {
+                label: 'a. Unconstrained Risk-Adjusted Capital Budget',
+                detail:
+                  'Hurdles: High = 12.0%, Average = 10.0%, Low = 8.0%. Accept A ($4M, 14.0% > 12%), C ($3M, 9.5% > 8%), E ($6M, 12.5% > 12%), F ($5M, 12.5% > 10%), and H ($3M, 11.5% > 8%). Reject B (11.5% < 12%), D (9.0% < 10%), and G (7.0% < 8%). Total = $4M + $3M + $6M + $5M + $3M = $21.00M.',
+                formulaLatex: '\\text{Accept A, C, E, F, H} \\implies \\$4 + \\$3 + \\$6 + \\$5 + \\$3 = \\$21.00\\text{M}',
+                result: '$21.00M',
+              },
+              {
+                label: 'b. Capital Budget Under $13M Limit',
+                detail:
+                  'Rank positive-spread projects: H (+3.5%, $3M → $3M), F (+2.5%, $5M → $8M), A (+2.0%, $4M → $12M). Remaining $1M cannot fund C ($3M). Optimal budget = $12.00M (Projects H, F, A).',
+                formulaLatex: '\\text{Accept H, F, A} \\implies \\$3 + \\$5 + \\$4 = \\$12.00\\text{M}',
+                result: '$12.00M',
+              },
+              {
+                label: 'c. Optimal Capital Budget With +1% WACC per $5M Beyond $13M',
+                detail:
+                  'Up to $13M (base WACC = 10%): H ($3M), F ($5M), A ($4M) total $12M. Next, C ($3M, Low-risk, 9.5%) moves cumulative spending to $15M into the $13M–$18M tier (base WACC = 11% → Low hurdle = 9.0%). Because 9.5% > 9.0%, ACCEPT C! Next, E ($6M, High-risk, 12.5%) spans $15M–$21M facing High hurdles of 13.0%–14.0% (> 12.5%), so REJECT E. Total optimal budget = $15.00M (Projects H, F, A, C).',
+                formulaLatex: '\\text{Accept H, F, A, C} \\implies \\$3 + \\$5 + \\$4 + \\$3 = \\$15.00\\text{M}',
+                result: '$15.00M',
+              },
+            ],
+          },
+        ],
       },
     },
   ],

@@ -118,6 +118,8 @@ export interface PracticeProblemBlock {
   hints: string[];
   manualFormula?: string;
   solutionSteps: WorkedStep[];
+  patternTag?: string;
+  matchedExampleIndex?: number;
 }
 
 export interface FormulaDefinition {
@@ -129,8 +131,13 @@ export interface FormulaDefinition {
 
 export interface ConceptWalkthrough {
   title: string;
+  patternTag?: string;
   sourceRef: string;
   scenario: string;
+  givenTable?: {
+    headers: string[];
+    rows: string[][];
+  };
   steps: WorkedStep[];
   finalAnswer: string;
   manualFormula?: string;
@@ -146,7 +153,7 @@ export interface ConceptQuickMcq {
 
 export interface ConceptPractice {
   mcq: ConceptQuickMcq;
-  numerical: PracticeProblemBlock;
+  numericals: PracticeProblemBlock[];
 }
 
 export interface ConceptSection {
@@ -159,7 +166,7 @@ export interface ConceptSection {
   formulaLatex?: string;
   formulaNote?: string;
   symbolLegend?: FormulaDefinition[];
-  walkthrough: ConceptWalkthrough;
+  walkthroughs: ConceptWalkthrough[];
   commonMistake: {
     trap: string;
     whyWrong: string;
