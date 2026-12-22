@@ -1,15 +1,21 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import {
+  BookOpen,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Cloud,
+  Compass,
   Landmark,
+  Layers,
+  Sigma,
   X,
 } from 'lucide-react';
 import { prefetchLessonModule } from '../data/lessonsRegistry';
 import { MODULES_META } from '../data/navigation';
 import {
+  LESSON_MANIFEST,
   TOTAL_MOCK_EXAMS,
   TOTAL_QUIZ_QUESTIONS,
   TOTAL_TRAPS,
@@ -21,11 +27,21 @@ import type { ModuleId, ModuleMeta, ModuleTier } from '../types';
 
 interface SidebarProps {
   activeModule: ModuleId;
-  onSelectModule: (id: ModuleId) => void;
+  activeSectionId?: string;
+  onSelectModule: (id: ModuleId, sectionId?: string) => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+}
+
+function formatSidebarTopicTitle(title: string): string {
+  return title
+    .replace(
+      /\s*\((?:[^()]*\b(?:Sec\.?|Eq\.?|Table|Appendix|App\.?)\b[^()]*)\)\s*$/i,
+      ''
+    )
+    .trim();
 }
 
 const TIER_GROUPS: { tier: ModuleTier; label: string }[] = [
@@ -56,14 +72,31 @@ function isModuleDone(
 
 export function Sidebar({
   activeModule,
+  activeSectionId,
   onSelectModule,
   collapsed,
   onToggleCollapse,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
-  const { progress, completedLessonSet, readinessPercent } = useProgress();
+  const { progress, completedLessonSet, solvedConceptCheckSet, readinessPercent } =
+    useProgress();
   const syncStatus = useSyncExternalStore(subscribeSyncStatus, getSyncStatus);
+  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>(
+    () => (LESSON_MANIFEST[activeModule] ? { [activeModule]: true } : {})
+  );
+  const [prevActiveModule, setPrevActiveModule] = useState<ModuleId>(activeModule);
+
+  if (activeModule !== prevActiveModule) {
+    setPrevActiveModule(activeModule);
+    if (LESSON_MANIFEST[activeModule] && !expandedChapters[activeModule]) {
+      setExpandedChapters((prev) => ({ ...prev, [activeModule]: true }));
+    }
+  }
+
+  const toggleChapterExpanded = (id: ModuleId) => {
+    setExpandedChapters((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -140,48 +173,205 @@ export function Sidebar({
                 const active = activeModule === mod.id;
                 const done = isModuleDone(mod, completedLessonSet, progress);
                 const accent = getModuleAccent(mod.id);
+                const manifest = LESSON_MANIFEST[mod.id];
+                const hasTopics = Boolean(manifest && manifest.concepts.length > 0);
+                const isExpanded = Boolean(expandedChapters[mod.id]);
+                const showDropdown = hasTopics && isExpanded && (!collapsed || isMobile);
 
                 return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    onMouseEnter={() => prefetchLessonModule(mod.id)}
-                    onFocus={() => prefetchLessonModule(mod.id)}
-                    onClick={() => {
-                      onSelectModule(mod.id);
-                      if (isMobile) onCloseMobile();
-                    }}
-                    title={
-                      collapsed && !isMobile
-                        ? `${mod.number}. ${mod.title}`
-                        : undefined
-                    }
-                    className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
-                      active
-                        ? accent.sidebarActive
-                        : 'text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-[#EAEDF3] hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
-                    }`}
-                  >
-                    <span
-                      className={`w-5 h-5 rounded-md text-[11px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${
-                        active ? accent.sidebarNumActive : accent.sidebarNumIdle
+                  <div key={mod.id} className="space-y-0.5">
+                    <div
+                      className={`w-full flex items-center rounded-lg transition-colors ${
+                        active
+                          ? accent.sidebarActive
+                          : 'text-[#57534E] dark:text-[#A1A7B5] hover:text-[#1C1917] dark:hover:text-[#EAEDF3] hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
                       }`}
                     >
-                      {mod.number}
-                    </span>
+                      <button
+                        type="button"
+                        onMouseEnter={() => prefetchLessonModule(mod.id)}
+                        onFocus={() => prefetchLessonModule(mod.id)}
+                        onClick={() => {
+                          if (hasTopics) {
+                            if (active) {
+                              toggleChapterExpanded(mod.id);
+                              return;
+                            }
+                            setExpandedChapters((prev) => ({
+                              ...prev,
+                              [mod.id]: true,
+                            }));
+                          }
+                          onSelectModule(mod.id);
+                          if (isMobile) onCloseMobile();
+                        }}
+                        title={
+                          collapsed && !isMobile
+                            ? `${mod.number}. ${mod.title}`
+                            : undefined
+                        }
+                        className="flex-1 min-w-0 flex items-center gap-2.5 px-2.5 py-2 text-left cursor-pointer"
+                      >
+                        <span
+                          className={`w-5 h-5 rounded-md text-[11px] font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${
+                            active ? accent.sidebarNumActive : accent.sidebarNumIdle
+                          }`}
+                        >
+                          {mod.number}
+                        </span>
 
-                    {(!collapsed || isMobile) && (
-                      <>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[13px] truncate">{mod.shortTitle}</div>
-                        </div>
+                        {(!collapsed || isMobile) && (
+                          <>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[13px] truncate">{mod.shortTitle}</div>
+                            </div>
 
-                        {done && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            {done && (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            )}
+                          </>
                         )}
-                      </>
+                      </button>
+
+                      {hasTopics && (!collapsed || isMobile) && (
+                        <button
+                          type="button"
+                          onMouseEnter={() => prefetchLessonModule(mod.id)}
+                          onFocus={() => prefetchLessonModule(mod.id)}
+                          onClick={() => toggleChapterExpanded(mod.id)}
+                          aria-expanded={isExpanded}
+                          aria-label={
+                            isExpanded
+                              ? `Collapse ${mod.shortTitle} topics`
+                              : `Expand ${mod.shortTitle} topics`
+                          }
+                          title={isExpanded ? 'Hide topics' : 'Show topics'}
+                          className="p-1.5 mr-1 rounded-md text-[#78716C] dark:text-[#8E95A5] hover:text-[#1C1917] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer transition-colors"
+                        >
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                              isExpanded ? 'rotate-0' : '-rotate-90'
+                            }`}
+                          />
+                        </button>
+                      )}
+                    </div>
+
+                    {showDropdown && manifest && (
+                      <div
+                        role="region"
+                        aria-label={`${mod.shortTitle} topics`}
+                        className="ml-4 pl-2.5 border-l border-[#E6E1D6] dark:border-[#262B38] py-1 space-y-0.5"
+                      >
+                        {manifest.concepts.map((concept) => {
+                          const topicActive = active && activeSectionId === concept.id;
+                          const topicDone =
+                            solvedConceptCheckSet.has(concept.mcqId) &&
+                            concept.numericalIds.every((id) =>
+                              solvedConceptCheckSet.has(id)
+                            );
+                          const displayTitle = formatSidebarTopicTitle(concept.title);
+
+                          return (
+                            <button
+                              key={concept.id}
+                              type="button"
+                              onMouseEnter={() => prefetchLessonModule(mod.id)}
+                              onClick={() => {
+                                onSelectModule(mod.id, concept.id);
+                                if (isMobile) onCloseMobile();
+                              }}
+                              title={`${concept.number}. ${concept.title}`}
+                              className={`w-full flex items-start gap-2 px-2 py-1.5 rounded-md text-left transition-colors cursor-pointer ${
+                                topicActive
+                                  ? 'bg-indigo-100/90 dark:bg-indigo-500/20 text-indigo-900 dark:text-indigo-200 font-semibold'
+                                  : 'text-[#57534E] dark:text-[#9CA3B2] hover:text-[#1C1917] dark:hover:text-[#EAEDF3] hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
+                              }`}
+                            >
+                              <span
+                                className={`font-mono text-[10px] font-bold leading-[1.45] shrink-0 ${
+                                  topicActive
+                                    ? 'text-indigo-700 dark:text-indigo-300'
+                                    : 'text-[#78716C] dark:text-[#7D8596]'
+                                }`}
+                              >
+                                {concept.number}
+                              </span>
+                              <span className="text-[11.5px] leading-[1.35] line-clamp-2 flex-1 min-w-0">
+                                {displayTitle}
+                              </span>
+                              {topicDone && (
+                                <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                              )}
+                            </button>
+                          );
+                        })}
+
+                        <div className="mt-1 pt-1.5 border-t border-[#ECE8DF] dark:border-[#232836] flex flex-wrap gap-1 px-0.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectModule(mod.id, 'chapter-start-guide');
+                              if (isMobile) onCloseMobile();
+                            }}
+                            className={`inline-flex items-center gap-1 px-1.5 py-1 rounded text-[10.5px] font-medium transition-colors cursor-pointer ${
+                              active && activeSectionId === 'chapter-start-guide'
+                                ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 font-semibold'
+                                : 'text-[#78716C] dark:text-[#8E95A5] hover:text-[#1C1917] dark:hover:text-white hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
+                            }`}
+                          >
+                            <Compass className="w-2.5 h-2.5" />
+                            <span>Intro</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectModule(mod.id, 'chapter-formulas');
+                              if (isMobile) onCloseMobile();
+                            }}
+                            className={`inline-flex items-center gap-1 px-1.5 py-1 rounded text-[10.5px] font-medium transition-colors cursor-pointer ${
+                              active && activeSectionId === 'chapter-formulas'
+                                ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-900 dark:text-indigo-200 font-semibold'
+                                : 'text-[#78716C] dark:text-[#8E95A5] hover:text-[#1C1917] dark:hover:text-white hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
+                            }`}
+                          >
+                            <Sigma className="w-2.5 h-2.5" />
+                            <span>Formulas</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectModule(mod.id, 'chapter-eoc-workbook');
+                              if (isMobile) onCloseMobile();
+                            }}
+                            className={`inline-flex items-center gap-1 px-1.5 py-1 rounded text-[10.5px] font-medium transition-colors cursor-pointer ${
+                              active && activeSectionId === 'chapter-eoc-workbook'
+                                ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-900 dark:text-indigo-200 font-semibold'
+                                : 'text-[#78716C] dark:text-[#8E95A5] hover:text-[#1C1917] dark:hover:text-white hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
+                            }`}
+                          >
+                            <BookOpen className="w-2.5 h-2.5" />
+                            <span>Problems ({manifest.practiceProblemIds.length})</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelectModule(mod.id, 'chapter-visualizer');
+                              if (isMobile) onCloseMobile();
+                            }}
+                            className={`inline-flex items-center gap-1 px-1.5 py-1 rounded text-[10.5px] font-medium transition-colors cursor-pointer ${
+                              active && activeSectionId === 'chapter-visualizer'
+                                ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-900 dark:text-indigo-200 font-semibold'
+                                : 'text-[#78716C] dark:text-[#8E95A5] hover:text-[#1C1917] dark:hover:text-white hover:bg-[#EFECE4]/70 dark:hover:bg-[#1D222E]'
+                            }`}
+                          >
+                            <Layers className="w-2.5 h-2.5" />
+                            <span>Lab</span>
+                          </button>
+                        </div>
+                      </div>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </div>

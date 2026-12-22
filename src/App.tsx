@@ -143,7 +143,23 @@ function AppShell() {
   const [formulaLabOpen, setFormulaLabOpen] = useState(false);
   const [formulaLabPage, setFormulaLabPage] = useState<FormulaLabPageNumber>(1);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const pendingSectionRef = useRef<string | undefined>(initialRoute.sectionId);
+  const [activeSectionId, setActiveSectionId] = useState<string | undefined>(
+    initialRoute.sectionId
+  );
+  const [scrollRequest, setScrollRequest] = useState<{
+    moduleId: ModuleId;
+    sectionId: string;
+    nonce: number;
+  } | null>(() =>
+    initialRoute.sectionId
+      ? {
+          moduleId: initialRoute.moduleId,
+          sectionId: initialRoute.sectionId,
+          nonce: 0,
+        }
+      : null
+  );
+  const scrollNonceRef = useRef(1);
 
   const isActiveLesson = isLessonModuleId(activeModule);
   const lessonContent =
@@ -175,39 +191,67 @@ function AppShell() {
 
   // Scroll to deep-linked section once the active module finishes mounting
   useEffect(() => {
-    const targetId = pendingSectionRef.current;
-    if (!targetId) return;
+    if (!scrollRequest || scrollRequest.moduleId !== activeModule) return;
     if (isLessonModuleId(activeModule) && lessonContent?.id !== activeModule) {
       return;
     }
 
+    const targetId = scrollRequest.sectionId;
     let attempts = 0;
     let frame = 0;
+    let settleTimer = 0;
     const tryScroll = () => {
       const el = document.getElementById(targetId);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        pendingSectionRef.current = undefined;
+        el.scrollIntoView({ behavior: 'instant', block: 'start' });
+        // Re-align once after content-visibility / lazy layout settles
+        const requestNonce = scrollRequest.nonce;
+        settleTimer = window.setTimeout(() => {
+          const settledEl = document.getElementById(targetId);
+          if (settledEl) {
+            const top = settledEl.getBoundingClientRect().top;
+            const marginTop =
+              parseFloat(window.getComputedStyle(settledEl).scrollMarginTop) || 80;
+            if (Math.abs(top - marginTop) > 24) {
+              settledEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+            }
+          }
+          setScrollRequest((prev) =>
+            prev && prev.nonce === requestNonce ? null : prev
+          );
+        }, 120);
         return;
       }
-      if (attempts < 20) {
+      if (attempts < 30) {
         attempts++;
         frame = window.requestAnimationFrame(tryScroll);
       } else {
-        pendingSectionRef.current = undefined;
+        setScrollRequest((prev) =>
+          prev && prev.nonce === scrollRequest.nonce ? null : prev
+        );
       }
     };
     frame = window.requestAnimationFrame(tryScroll);
-    return () => window.cancelAnimationFrame(frame);
-  }, [activeModule, lessonContent]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (settleTimer) window.clearTimeout(settleTimer);
+    };
+  }, [activeModule, lessonContent, scrollRequest]);
 
   // Sync browser Back/Forward with activeModule
   useEffect(() => {
     const onPopState = () => {
       const route = readRouteFromUrl();
-      pendingSectionRef.current = route.sectionId;
       setActiveModule(route.moduleId);
-      if (!route.sectionId) {
+      setActiveSectionId(route.sectionId);
+      if (route.sectionId) {
+        setScrollRequest({
+          moduleId: route.moduleId,
+          sectionId: route.sectionId,
+          nonce: scrollNonceRef.current++,
+        });
+      } else {
+        setScrollRequest(null);
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
@@ -249,8 +293,17 @@ function AppShell() {
   }, []);
 
   const handleSelectModule = useCallback((id: ModuleId, sectionId?: string) => {
-    pendingSectionRef.current = sectionId;
     setActiveModule(id);
+    setActiveSectionId(sectionId);
+    if (sectionId) {
+      setScrollRequest({
+        moduleId: id,
+        sectionId,
+        nonce: scrollNonceRef.current++,
+      });
+    } else {
+      setScrollRequest(null);
+    }
 
     const nextUrl = buildUrlForRoute(id, sectionId);
     if (window.location.pathname + window.location.hash !== nextUrl) {
@@ -284,6 +337,7 @@ function AppShell() {
       {!focusMode && (
         <Sidebar
           activeModule={activeModule}
+          activeSectionId={activeSectionId}
           onSelectModule={handleSelectModule}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -337,6 +391,15 @@ function AppShell() {
                   content={lessonContent}
                   onOpenFormulaLab={(page) => openFormulaLab(page)}
                   onNavigateModule={handleSelectModule}
+                  requestedSection={
+                    scrollRequest?.moduleId === lessonContent.id
+                      ? {
+                          sectionId: scrollRequest.sectionId,
+                          nonce: scrollRequest.nonce,
+                        }
+                      : null
+                  }
+                  onActiveSectionChange={setActiveSectionId}
                 />
               ) : (
                 <ViewFallback />

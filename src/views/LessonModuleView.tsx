@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -64,6 +64,8 @@ interface LessonModuleViewProps {
   content: ModuleSectionContent;
   onOpenFormulaLab: (page?: FormulaLabPageNumber) => void;
   onNavigateModule: (id: ModuleId, sectionId?: string) => void;
+  requestedSection?: { sectionId: string; nonce: number } | null;
+  onActiveSectionChange?: (sectionId: string | undefined) => void;
 }
 
 const MODULE_PAGE_MAP: Partial<Record<string, FormulaLabPageNumber>> = {
@@ -78,6 +80,8 @@ export function LessonModuleView({
   content,
   onOpenFormulaLab,
   onNavigateModule,
+  requestedSection,
+  onActiveSectionChange,
 }: LessonModuleViewProps) {
   const {
     progress,
@@ -107,13 +111,92 @@ export function LessonModuleView({
 
   const meta = MODULES_META.find((m) => m.id === content.id);
   const isCompleted = completedLessonSet.has(content.id);
-  const concepts = content.conceptSections ?? [];
+  const concepts = useMemo(
+    () => content.conceptSections ?? [],
+    [content.conceptSections]
+  );
   const hasSimulator =
     content.id === 'tvm' ||
     content.id === 'risk-return' ||
     content.id === 'stocks-valuation' ||
     content.id === 'cost-of-capital' ||
     content.id === 'capital-budgeting';
+
+  // Ensure a sidebar-selected or deep-linked section is visible/expanded before scrolling
+  const [lastRequestedNonce, setLastRequestedNonce] = useState<number | null>(null);
+  const requestedSectionId = requestedSection?.sectionId;
+  const requestedSectionNonce = requestedSection?.nonce;
+  if (
+    requestedSectionId &&
+    requestedSectionNonce !== undefined &&
+    requestedSectionNonce !== lastRequestedNonce
+  ) {
+    setLastRequestedNonce(requestedSectionNonce);
+    const conceptIdx = concepts.findIndex((c) => c.id === requestedSectionId);
+    if (conceptIdx >= 0) {
+      setFocusedTopicIndex(conceptIdx);
+    } else if (requestedSectionId === 'chapter-start-guide') {
+      setShowChapterGuide(true);
+    } else if (requestedSectionId === 'chapter-formulas') {
+      setShowFormulaSheet(true);
+    } else if (requestedSectionId === 'chapter-capstones') {
+      setShowCapstoneExamples(true);
+    } else if (requestedSectionId === 'chapter-visualizer') {
+      setShowSimulator(true);
+    } else if (
+      requestedSectionId === 'chapter-eoc-workbook' ||
+      requestedSectionId.startsWith('prob_')
+    ) {
+      setShowCapstones(true);
+    }
+  }
+
+  // Track which chapter section/topic is currently in view for sidebar highlighting
+  useEffect(() => {
+    if (!onActiveSectionChange) return;
+    const ids = [
+      'chapter-start-guide',
+      ...concepts.map((c) => c.id),
+      'chapter-formulas',
+      ...(content.examples.length > 0 ? ['chapter-capstones'] : []),
+      ...(hasSimulator ? ['chapter-visualizer'] : []),
+      'chapter-eoc-workbook',
+    ];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        }
+        const firstVisible = ids.find((id) => visible.has(id));
+        if (firstVisible) {
+          onActiveSectionChange(firstVisible);
+        }
+      },
+      { rootMargin: '-88px 0px -60% 0px', threshold: 0 }
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [
+    onActiveSectionChange,
+    concepts,
+    content.examples.length,
+    hasSimulator,
+    topicViewMode,
+    focusedTopicIndex,
+  ]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
