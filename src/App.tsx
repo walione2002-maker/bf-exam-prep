@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import type { FormulaLabPageNumber } from './data/formulaLabData';
 import {
   getCachedLessonModule,
@@ -395,6 +396,7 @@ export function App() {
     <ThemeProvider>
       <ProgressProvider>
         <AppShell />
+        <Analytics />
       </ProgressProvider>
     </ThemeProvider>
   );
