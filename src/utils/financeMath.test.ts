@@ -90,7 +90,7 @@ approx(
   '15e 10-22 Coleman WACC'
 );
 
-// 15e Chapter 11 & Sec. 12-7: Capital Budgeting & Unequal Lives (Table 11.1 S & L)
+// 15e Chapter 11: Capital Budgeting (Table 11.1 S & L)
 const cfS15 = [-1000, 500, 400, 300, 100];
 const cfL15 = [-1000, 100, 300, 400, 675];
 approx(npv(0.1, cfS15), 78.82, 0.1, '15e Table 11.1 Project S NPV');

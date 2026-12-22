@@ -14,7 +14,7 @@ export function ConceptQuizView() {
           Concept &amp; Manual Formula Quiz
         </h2>
         <p className="text-base text-slate-600 dark:text-zinc-300 leading-[1.7] max-w-4xl">
-          Taken from Brigham &amp; Houston 15e: test your conceptual understanding and manual formula reasoning across TVM (Ch 5), Risk &amp; CAPM (Ch 8), Stocks &amp; FCF (Ch 9), Cost of Capital / WACC (Ch 10), Capital Budgeting (Ch 11 + Sec 12-7), and Financial Statements, 2017 Taxes, FCF &amp; Ratios (Ch 3–4 &amp; App. 12A).
+          Strictly from <strong className="text-slate-900 dark:text-zinc-100">Brigham &amp; Houston 15e</strong>: test your conceptual understanding and manual formula reasoning across Ch 5 (TVM), Ch 8 (Risk &amp; Rates of Return), Ch 9 (Stocks &amp; Valuation incl. Sec. 9-7 &amp; App. 9A), Ch 10 (Cost of Capital), and Ch 11 (Basics of Capital Budgeting).
         </p>
       </div>
 

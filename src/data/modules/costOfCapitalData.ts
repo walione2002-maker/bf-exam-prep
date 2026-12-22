@@ -56,7 +56,7 @@ export const costOfCapitalData: ModuleSectionContent = {
       formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g \\;\\; > \\;\\; r_s = \\frac{D_1}{P_0} + g',
     },
     {
-      title: '3. Retained Earnings Breakpoint (BP_RE) & Divisional Risk Adjustment (Sec. 10-8 & 10-9)',
+      title: '3. Retained Earnings Breakpoint (BP_RE) & Divisional Risk Adjustment (Sec. 10-6C & 10-9)',
       detail:
         'If Allied expects $66M in retained earnings and finances 53% with equity, it can fund $66M / 0.53 = $124.53M of total projects before issuing new common stock. Moreover, 15e Sec. 10-9 stresses adjusting the corporate WACC upward (e.g., +2% to +3%) for high-risk divisions and downward for safe divisions so the firm neither rejects good safe projects nor accepts bad risky ones.',
     },
@@ -65,7 +65,7 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       id: 'coc-c1',
       number: '01',
-      title: 'Investor Capital Components & After-Tax Cost of Debt (Sec. 10-1 & 10-2)',
+      title: 'Investor Capital Components & After-Tax Cost of Debt (Sec. 10-2 & 10-3, Eq. 10.2)',
       subtitle: 'Excluding AP/Accruals and computing marginal r_d(1 - T) from current bond YTM.',
       intuition: [
         'In 15e Chapter 10, investor-supplied capital includes ONLY short-term notes payable, long-term debt, preferred stock, and common equity. Accounts payable and accruals arise spontaneously from daily operations and are already subtracted inside NOWC—so including them in WACC would double-count working capital and bias capital weights.',
@@ -181,12 +181,12 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       id: 'coc-c2',
       number: '02',
-      title: 'Cost of Preferred Stock r_p (Sec. 10-3, Eq. 10.3)',
+      title: 'Cost of Preferred Stock r_p (Sec. 10-4, Eq. 10.3)',
       subtitle: 'Perpetual preferred dividend divided by net issuing price—with zero tax adjustment.',
       intuition: [
         'Preferred stock’s component cost r_p equals its annual preferred dividend D_p divided by current issuing price P_p—or divided by net proceeds P_p(1 - F_p) if flotation costs are incurred (Eq. 10.3).',
         'Crucial contrast with debt: preferred dividends are paid out of AFTER-TAX net income, so the issuing firm receives NO tax deduction! Never multiply r_p by (1 - T).',
-        'Wait: why did Coleman Technologies (Problem 10-22) see a 9.00% preferred yield alongside a 10.00% pre-tax bond YTM even though preferred stock is riskier to investors? Because under 15e corporate tax rules (Sec. 3-5, Table 3.8), corporate investors exclude 70% of preferred dividends received from taxable income, bidding up preferred prices and pushing pre-tax yields down!',
+        'Note on corporate buyers: in the real market, preferred yields often appear lower than pre-tax bond YTMs (e.g., Coleman’s 9.0% preferred vs. 10.0% debt in Problem 10-22) because corporate investors exclude most dividends received from taxable income—yet the ISSUER receives zero tax deduction on preferred dividends paid!',
       ],
       formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)} = \\frac{D_p}{P_{p,\\text{net}}}',
       formulaNote: 'Brigham & Houston 15e Equation 10.3 (No corporate tax shield on dividends paid)',
@@ -220,7 +220,7 @@ export const costOfCapitalData: ModuleSectionContent = {
       ],
       deepExplanation: [
         'Because preferred dividends are equity distributions made out of after-tax income, the issuer pays 100% of r_p without any (1 - T) tax reduction—making after-tax debt (e.g., 10% × 0.60 = 6.0%) cheaper than preferred (9.0%) even when market preferred yields sit below bond YTMs.',
-        'If underwriting flotation fees apply (such as 5% in Problem 10-14 Travis or 2.5% in Allied Table 10.1), divide D_p by NET proceeds P_p(1 - F_p), NOT the gross market price.',
+        'If underwriting flotation fees apply (such as 5% in Problem 10-14 Travis), divide D_p by NET proceeds P_p(1 - F_p), NOT the gross market price. (In Allied’s Table 10.1 example, the $10 preferred stock is sold directly to hedge funds at $97.50 with no flotation costs.)',
       ],
       walkthrough: {
         title: 'Cost of Preferred Stock (Problem 10-2 · Torch Industries)',
@@ -251,12 +251,12 @@ export const costOfCapitalData: ModuleSectionContent = {
           options: [
             'Adjust bond YTM to 10%(1 - 0.40) = 6.0%, and leave preferred stock at 9.0% with NO (1 - T) adjustment',
             'Multiply BOTH debt (10%) and preferred (9.0%) by (1 - 0.40) to get 6.0% and 5.4%',
-            'Multiply only preferred by (1 - 0.40) because corporate buyers get a 70% exclusion',
+            'Multiply only preferred by (1 - 0.40) because corporate buyers get a dividend exclusion',
             'Ignore preferred stock because 9% is below 10%',
           ],
           correctIndex: 0,
           explanation:
-            'Corporate buyers’ 70% dividend exclusion explains why preferred yields are low in the market, but the ISSUER gets zero tax deduction for paying preferred dividends—so after-tax cost to Coleman is 9.0% vs. 6.0% for debt!',
+            'Corporate buyers’ dividend-received exclusion explains why preferred yields can be lower than bond yields in the market, but the ISSUER gets zero tax deduction for paying preferred dividends—so after-tax cost to Coleman is 9.0% vs. 6.0% for debt!',
         },
         numerical: {
           id: 'coc_c2_num',
@@ -295,7 +295,7 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       id: 'coc-c3',
       number: '03',
-      title: 'Cost of Retained Earnings (r_s): CAPM, Discounted Cash Flow (DCF) & Bond-Yield + Risk Premium (Sec. 10-4 to 10-6)',
+      title: 'Cost of Retained Earnings (r_s): CAPM, DCF & Bond-Yield + Risk Premium (Sec. 10-5, Eq. 10.4–10.8)',
       subtitle: 'Triangulating equity cost using three independent textbook methods.',
       intuition: [
         '15e presents three ways to estimate the cost of internal common equity (retained earnings), r_s: (1) CAPM: r_s = r_RF + (RP_M)b_i; (2) Discounted Cash Flow (DCF): r_s = D_1 / P_0 + g; and (3) Bond-Yield-Plus-Risk-Premium: r_s = r_d + Risk Premium (typically 3%–5%, midpoint 4%).',
@@ -378,7 +378,7 @@ export const costOfCapitalData: ModuleSectionContent = {
         mcq: {
           id: 'coc_c3_mcq',
           question:
-            'Why is there a positive cost r_s associated with using Retained Earnings instead of issuing new common stock (15e Sec. 10-4 & 10-22 d.1)?',
+            'Why is there a positive cost r_s associated with using Retained Earnings instead of issuing new common stock (15e Sec. 10-5 & 10-22 d.1)?',
           options: [
             'Because retained earnings belong to stockholders who could reinvest dividends in equally risky securities earning r_s (opportunity cost)',
             'Because the IRS charges a 15% retained earnings penalty tax if dividends are withheld',
@@ -443,15 +443,15 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       id: 'coc-c4',
       number: '04',
-      title: 'Flotation Costs (r_e) & Retained Earnings Breakpoint (BP_RE) (Sec. 10-7 & 10-8)',
+      title: 'Flotation Costs (r_e) & Retained Earnings Breakpoint (BP_RE) (Sec. 10-6, Eq. 10.9–10.10)',
       subtitle: 'Accounting for new equity issuing fees and marginal WACC jump points.',
       intuition: [
-        'When a firm’s capital budget exhausts retained earnings and forces it to issue NEW common stock, underwriters charge a percentage flotation cost F. As shown in Eq. 10.8, flotation reduces net proceeds per share from P_0 to P_0(1 - F), raising equity cost from r_s to r_e = D_1 / [P_0(1 - F)] + g.',
+        'When a firm’s capital budget exhausts retained earnings and forces it to issue NEW common stock, underwriters charge a percentage flotation cost F. As shown in Eq. 10.9, flotation reduces net proceeds per share from P_0 to P_0(1 - F), raising equity cost from r_s to r_e = D_1 / [P_0(1 - F)] + g.',
         'How big can the capital budget grow before hitting r_e? Compute the Retained Earnings Breakpoint (Eq. 10.10): BP_RE = Addition to Retained Earnings / Equity Weight w_c. Up to BP_RE, WACC uses r_s; for every capital dollar above BP_RE, WACC uses r_e!',
         'When BOTH cheap debt and retained earnings have breakpoints (Problem 10-10 Olsen Outfitters), find BOTH breakpoints (BP_RE and BP_debt), locate where the total expansion dollar sits, and blend the marginal costs active on that last dollar!',
       ],
       formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g, \\qquad BP_{RE} = \\frac{\\text{Addition to Retained Earnings}}{w_c}',
-      formulaNote: 'Brigham & Houston 15e Equations 10.8 & 10.10 (External Equity & Breakpoint)',
+      formulaNote: 'Brigham & Houston 15e Equations 10.9 & 10.10 (External Equity & Breakpoint)',
       symbolLegend: [
         {
           symbol: 'r_e',
@@ -581,7 +581,7 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       id: 'coc-c5',
       number: '05',
-      title: 'Composite Weighted Average Cost of Capital (WACC), Market-Value Weights & Divisional Risk (Sec. 10-7 & 10-9)',
+      title: 'Composite Weighted Average Cost of Capital (WACC), Market-Value Weights & Divisional Risk (Sec. 10-7 to 10-9)',
       subtitle: 'Allied Table 10.1 synthesis and avoiding single-hurdle-rate capital misallocation.',
       intuition: [
         'When target capital structure is not given directly, compute weights using MARKET VALUES—Shares × Current Share Price for equity and current market value for debt—NEVER balance-sheet book equity! And always exclude spontaneous Accounts Payable & Accruals from the total.',
@@ -623,7 +623,7 @@ export const costOfCapitalData: ModuleSectionContent = {
       ],
       walkthrough: {
         title: 'Allied Food Products Composite WACC & Breakpoint Synthesis',
-        sourceRef: 'Brigham & Houston 15e · Table 10.1 & Sec. 10-7/10-8',
+        sourceRef: 'Brigham & Houston 15e · Table 10.1 & Sec. 10-6C / 10-7',
         scenario:
           'Allied targets 45% debt (r_d = 10%, T = 40%), 2% preferred ($10 dividend at $97.50 net price), and 53% common equity (r_s = 13.5%, r_e = 14.1% with 10% flotation). Verify Allied’s Table 10.1 WACC with retained earnings vs. new stock, plus BP_RE given $66M retained earnings.',
         steps: [
@@ -1336,7 +1336,7 @@ export const costOfCapitalData: ModuleSectionContent = {
       difficulty: 'Challenge',
       marks: 18,
       prompt:
-        'Part A (15e Ch. 10 Table 10.1 & Sec. 10-8 Allied Food Products): Allied’s target capital structure consists of 45% debt, 2% preferred stock, and 53% common equity, with a 40% marginal tax rate. Pre-tax debt YTM r_d = 10.0%; preferred pays $10.00 on $100 par with 2.5% flotation (net price $97.50); cost of retained earnings r_s = 13.5%, and cost of new common stock r_e = 14.1%. Allied’s addition to retained earnings in 2019 is expected to be $66 million. Compute (1) r_p (%), (2) WACC with retained earnings (%), (3) WACC with new common stock (%), and (4) Retained Earnings Breakpoint BP_RE ($M).\n\nPart B (Sec. 10-6A Add Flotation Costs to a Project’s Cost): Consider a 1-year project with an initial cost (not including flotation costs) of $100 million. After 1 year, the project is expected to produce an inflow of $115 million. Therefore, its expected rate of return is $115 / $100 − 1 = 0.15 = 15.0%. However, if the project requires the company to raise $100 million of new capital and incur $2 million of flotation costs, what is the project’s lowered expected rate of return (%)?',
+        'Part A (15e Ch. 10 Table 10.1 & Sec. 10-6C/10-7 Allied Food Products): Allied’s target capital structure consists of 45% debt, 2% preferred stock, and 53% common equity, with a 40% marginal tax rate. Pre-tax debt YTM r_d = 10.0%; preferred pays $10.00 directly to hedge funds at $97.50 net price (no flotation costs); cost of retained earnings r_s = 13.5%, and cost of new common stock r_e = 14.1%. Allied’s addition to retained earnings in 2019 is expected to be $66 million. Compute (1) r_p (%), (2) WACC with retained earnings (%), (3) WACC with new common stock (%), and (4) Retained Earnings Breakpoint BP_RE ($M).\n\nPart B (Sec. 10-6A Add Flotation Costs to a Project’s Cost): Consider a 1-year project with an initial cost (not including flotation costs) of $100 million. After 1 year, the project is expected to produce an inflow of $115 million. Therefore, its expected rate of return is $115 / $100 − 1 = 0.15 = 15.0%. However, if the project requires the company to raise $100 million of new capital and incur $2 million of flotation costs, what is the project’s lowered expected rate of return (%)?',
       parts: [
         { id: 'coc_p10_a', label: 'Allied: Preferred stock cost r_p', unit: '%', expected: 10.26, tolerance: 0.06, decimals: 2 },
         { id: 'coc_p10_b', label: 'Allied: Composite WACC (retained earnings)', unit: '%', expected: 10.06, tolerance: 0.08, decimals: 2 },
@@ -1353,8 +1353,8 @@ export const costOfCapitalData: ModuleSectionContent = {
         {
           label: 'Allied (1): Cost of Preferred Stock r_p',
           detail:
-            'Annual dividend D_p = $10.00; net issuing price P_p(1 − F_p) = $100.00(1 − 0.025) = $97.50. Divide with no tax shield: $10.00 / $97.50 = 10.2564% ≈ 10.26% (Table 10.1 rounds to 10.3%).',
-          formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)} = \\frac{\\$10.00}{\\$97.50} = 10.26\\%',
+            'Annual dividend D_p = $10.00; direct-placement issuing price P_p = $97.50 (no flotation costs per 15e Sec. 10-4 fn. 10). Divide with no tax shield: $10.00 / $97.50 = 10.2564% ≈ 10.26% (Table 10.1 rounds to 10.3%).',
+          formulaLatex: 'r_p = \\frac{D_p}{P_p} = \\frac{\\$10.00}{\\$97.50} = 10.26\\%',
           result: '10.26%',
         },
         {
@@ -1390,7 +1390,7 @@ export const costOfCapitalData: ModuleSectionContent = {
     {
       id: 'coc_p11',
       title: 'Semiannual Bond YTM Extraction & Double-Breakpoint Marginal WACC',
-      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Sec. 10-2, 10-3 & 10-8 Synthesis',
+      sourceRef: 'Brigham & Houston 15e, Ch. 10 · Sec. 10-2, 10-3 & 10-6C Synthesis',
       difficulty: 'Challenge',
       marks: 20,
       prompt:

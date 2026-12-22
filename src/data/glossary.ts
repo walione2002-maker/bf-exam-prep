@@ -13,7 +13,7 @@ export interface GlossaryEntry {
 
 export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   // =========================================================
-  // RISK, RETURN & CAPM (Chapter 8 / Ch 2-7)
+  // RISK, RETURN & CAPM (Chapter 8)
   // =========================================================
   {
     term: 'r̂_p',
@@ -328,14 +328,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     formula: 'r_i = r_RF + (RP_M) · b_i',
     textPatterns: ['\\bSML\\b'],
   },
-  {
-    term: 'EMH',
-    shortLabel: 'Efficient Markets Hypothesis',
-    fullForm: 'Efficient Markets Hypothesis',
-    definition:
-      'Theory that stock prices rapidly reflect available info (Weak: past prices; Semistrong: all public info; Strong: all public + private info).',
-    textPatterns: ['\\bEMH\\b'],
-  },
+
 
   // =========================================================
   // TIME VALUE OF MONEY (Chapter 5)
@@ -491,34 +484,15 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
 
   // =========================================================
-  // TAXES, STATEMENTS, FCF & RATIOS (Chapters 3 & 4)
+  // SHARED INCOME & TAX INPUTS (Used in Ch 9 Sec. 9-7 & Ch 10)
   // =========================================================
   {
     term: 'T',
     shortLabel: 'Corporate Tax Rate',
     fullForm: 'Marginal Corporate Tax Rate',
     definition:
-      'Marginal income tax rate used in interest tax shields (1 − T), NOPAT = EBIT(1 − T), and depreciation tax shields T(Depr_t).',
-    latexPatterns: ['\\(1\\s*-\\s*T\\)', '\\bT\\(\\\\text\\{Depr\\}', '\\bT\\(SV\\b'],
-  },
-  {
-    term: 'T_marg',
-    shortLabel: 'Marginal Tax Rate',
-    fullForm: 'Marginal Corporate / Personal Tax Rate',
-    definition:
-      'Tax rate paid on the NEXT dollar of income — used in WACC debt tax shields r_d(1 − T) and incremental capital budgeting.',
-    textPatterns: ['\\bT_marg\\b'],
-    latexPatterns: ['T_\\{\\\\text\\{marg\\}\\}'],
-  },
-  {
-    term: 'T_avg',
-    shortLabel: 'Average Tax Rate',
-    fullForm: 'Average Tax Rate',
-    definition:
-      'Total tax bill divided by total taxable income (strictly less than T_marg under progressive brackets until top tier).',
-    formula: 'T_avg = Total Tax / Taxable Income',
-    textPatterns: ['\\bT_avg\\b'],
-    latexPatterns: ['T_\\{\\\\text\\{avg\\}\\}'],
+      'Marginal income tax rate used in the after-tax cost of debt r_d(1 − T) (Ch 10) and after-tax operating income EBIT(1 − T) (Ch 9 Sec. 9-7).',
+    latexPatterns: ['\\(1\\s*-\\s*T\\)'],
   },
   {
     term: 'NOWC',
@@ -526,27 +500,17 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     shortLabel: 'Net Op. Working Capital',
     fullForm: 'Net Operating Working Capital',
     definition:
-      'Investor-funded short-term working capital needed for operations. Excludes Accounts Payable & Accruals, short-term Notes Payable, and any Excess Cash.',
+      'Operating current assets minus spontaneous operating current liabilities (AP + Accruals); ΔNOWC appears inside Ch 9 Sec. 9-7 Free Cash Flow.',
     formula: 'NOWC = Operating CA − (Accounts Payable + Accruals)',
     textPatterns: ['(?:Δ)?NOWC\\b'],
     latexPatterns: ['(?:\\\\Delta)?\\\\text\\{NOWC\\}'],
-  },
-  {
-    term: 'NWC',
-    shortLabel: 'GAAP Net Working Capital',
-    fullForm: 'Net Working Capital (GAAP Accounting)',
-    definition:
-      'Total Current Assets minus Total Current Liabilities (includes Notes Payable, unlike NOWC).',
-    formula: 'NWC = Total CA − Total CL',
-    textPatterns: ['\\bNWC\\b'],
-    latexPatterns: ['\\\\text\\{NWC\\}'],
   },
   {
     term: 'NOPAT',
     shortLabel: 'Net Op. Profit After Tax',
     fullForm: 'Net Operating Profit After Taxes',
     definition:
-      'After-tax operating profit a firm would earn with zero debt, isolating core business profitability.',
+      'After-tax operating profit EBIT(1 − T), the starting point of Free Cash Flow inside Ch 9 Sec. 9-7.',
     formula: 'NOPAT = EBIT × (1 − T)',
     textPatterns: ['\\bNOPAT\\b'],
     latexPatterns: ['\\\\text\\{NOPAT\\}'],
@@ -557,17 +521,17 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     shortLabel: 'Free Cash Flow',
     fullForm: 'Free Cash Flow',
     definition:
-      'Cash flow actually available to all investors (bondholders + stockholders) after paying operating taxes and funding new fixed & working capital.',
-    formula: 'FCF = EBIT(1 − T) − ΔNOWC − ΔNFA',
+      'Cash flow available to all investors (bondholders + stockholders), discounted at WACC inside Ch 9 Sec. 9-7 Corporate Valuation.',
+    formula: 'FCF = [EBIT(1 − T) + Depr] − [CapEx + ΔNOWC]',
     textPatterns: ['\\bFCF(?:_[0-9t]+)?\\b'],
     latexPatterns: ['(?:\\\\text\\{FCF\\}|FCF)(?:_\\{?[0-9t]+\\}?)?'],
   },
   {
     term: 'EBIT',
     shortLabel: 'Operating Income',
-    fullForm: 'Earnings Before Interest and Taxes (Operating Income)',
+    fullForm: 'Earnings Before Interest and Taxes',
     definition:
-      'Operating profit from core operations before subtracting financing interest expense and income taxes.',
+      'Operating profit from core operations before interest expense and income taxes.',
     textPatterns: ['\\bEBIT\\b'],
     latexPatterns: ['\\\\text\\{EBIT\\}'],
   },
@@ -576,170 +540,46 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     shortLabel: 'Op. Cash Proxy',
     fullForm: 'Earnings Before Interest, Taxes, Depreciation & Amortization',
     definition:
-      'Operating cash proxy before non-cash depreciation/amortization, interest, and taxes; used in EV/EBITDA valuation and project OCF.',
+      'Operating cash earnings proxy used in EV/EBITDA enterprise multiples (Ch 9 Sec. 9-7, TripleJ).',
     textPatterns: ['\\bEBITDA\\b'],
     latexPatterns: ['\\\\text\\{EBITDA\\}'],
-  },
-  {
-    term: 'EBT',
-    shortLabel: 'Taxable Income',
-    fullForm: 'Earnings Before Taxes',
-    definition:
-      'Profit remaining after deducting interest expense from EBIT, directly subject to income taxes.',
-    formula: 'EBT = EBIT − Interest = Net Income / (1 − T)',
-    textPatterns: ['\\bEBT\\b'],
-    latexPatterns: ['\\\\text\\{EBT\\}'],
-  },
-  {
-    term: 'ROIC',
-    shortLabel: 'Return on Invested Capital',
-    fullForm: 'Return on Invested Capital',
-    definition:
-      'After-tax operating return earned on all investor-supplied capital (Notes Payable + Long-Term Debt + Preferred + Common Equity). Value grows when ROIC > WACC.',
-    formula: 'ROIC = NOPAT / Total Invested Capital',
-    textPatterns: ['\\bROIC\\b'],
-    latexPatterns: ['\\\\text\\{ROIC\\}'],
   },
   {
     term: 'EVA',
     shortLabel: 'Economic Value Added',
     fullForm: 'Economic Value Added',
     definition:
-      'Single-year dollar economic profit after deducting the full dollar capital charge (Total Invested Capital × WACC).',
+      'Dollar economic profit after charging investors’ cost of capital; noted as an alternative valuation link in Ch 9 Sec. 9-7.',
     formula: 'EVA = EBIT(1 − T) − (Total Invested Capital × WACC)',
     textPatterns: ['\\bEVA\\b'],
     latexPatterns: ['\\\\text\\{EVA\\}'],
-  },
-  {
-    term: 'MVA',
-    shortLabel: 'Market Value Added',
-    fullForm: 'Market Value Added',
-    definition:
-      'Cumulative shareholder wealth created above total book common equity contributed by investors.',
-    formula: 'MVA = (Shares × Stock Price) − Book Common Equity',
-    textPatterns: ['\\bMVA\\b'],
-    latexPatterns: ['\\\\text\\{MVA\\}'],
   },
   {
     term: 'ROE',
     shortLabel: 'Return on Equity',
     fullForm: 'Return on Common Equity',
     definition:
-      'Net income per dollar of common stockholders’ book equity; decomposed by DuPont into PM × TAT × EM.',
-    formula: 'ROE = Net Income / Common Equity = PM × TAT × EM',
+      'Net income per dollar of common equity; drives sustainable dividend growth g = (1 − Payout) × ROE in Ch 9 Eq. 9.4 & Ch 10.',
+    formula: 'ROE = Net Income / Common Equity',
     textPatterns: ['\\bROE\\b'],
     latexPatterns: ['\\\\text\\{ROE\\}'],
-  },
-  {
-    term: 'ROA',
-    shortLabel: 'Return on Assets',
-    fullForm: 'Return on Total Assets',
-    definition:
-      'Net income generated per dollar of total firm assets (= PM × TAT).',
-    formula: 'ROA = Net Income / Total Assets',
-    textPatterns: ['\\bROA\\b'],
-    latexPatterns: ['\\\\text\\{ROA\\}'],
-  },
-  {
-    term: 'BEP',
-    shortLabel: 'Basic Earning Power',
-    fullForm: 'Basic Earning Power Ratio',
-    definition:
-      'Raw operating earning power of a firm’s assets before debt leverage and taxes: EBIT / Total Assets.',
-    formula: 'BEP = EBIT / Total Assets',
-    textPatterns: ['\\bBEP\\b'],
-    latexPatterns: ['\\\\text\\{BEP\\}'],
-  },
-  {
-    term: 'TAT',
-    aliases: ['TATO'],
-    shortLabel: 'Total Assets Turnover',
-    fullForm: 'Total Assets Turnover',
-    definition:
-      'Dollars of sales generated per dollar of total assets (= Sales / Total Assets).',
-    textPatterns: ['\\bTATO?\\b'],
-    latexPatterns: ['\\\\text\\{TATO?\\}'],
-  },
-  {
-    term: 'EM',
-    shortLabel: 'Equity Multiplier',
-    fullForm: 'Equity Multiplier (Financial Leverage)',
-    definition:
-      'DuPont leverage multiplier showing total assets per dollar of common equity (= Total Assets / Common Equity).',
-    textPatterns: ['\\bEM\\b'],
-    latexPatterns: ['\\\\text\\{EM\\}'],
-  },
-  {
-    term: 'PM',
-    shortLabel: 'Profit Margin',
-    fullForm: 'Net Profit Margin',
-    definition:
-      'Percentage of each sales dollar remaining as Net Income after all expenses, interest, and taxes.',
-    textPatterns: ['\\bPM\\b'],
-    latexPatterns: ['\\\\text\\{PM\\}'],
-  },
-  {
-    term: 'DSO',
-    shortLabel: 'Days Sales Outstanding',
-    fullForm: 'Days Sales Outstanding',
-    definition:
-      'Average days to collect cash after a credit sale (365-day year in Brigham & Houston 15e).',
-    formula: 'DSO = Accounts Receivable / (Annual Sales / 365)',
-    textPatterns: ['\\bDSO\\b'],
   },
   {
     term: 'EV',
     shortLabel: 'Enterprise Value',
     fullForm: 'Enterprise Value',
     definition:
-      'Total market value of a firm’s operating business: Equity Market Cap + Total Debt (Notes + LT Debt) − Cash & Equivalents.',
+      'Total market value of operating business: MV Equity + Total Debt − Cash & Equivalents (Ch 9 Sec. 9-7).',
     textPatterns: ['\\bEV\\b'],
     latexPatterns: ['\\\\text\\{EV\\}'],
-  },
-  {
-    term: 'NOL',
-    shortLabel: 'Net Operating Loss',
-    fullForm: 'Net Operating Loss',
-    definition:
-      'Negative taxable income; in 15e, carried back 2 prior years for an immediate tax refund and forward up to 20 years.',
-    textPatterns: ['\\bNOLs?\\b'],
-    latexPatterns: ['\\\\text\\{NOL Rule\\}'],
-  },
-  {
-    term: 'Inv TO',
-    shortLabel: 'Inventory Turnover (Sales/Inv)',
-    fullForm: 'Inventory Turnover (15e Ch 4 uses Sales ÷ Inventories)',
-    definition:
-      'Brigham & Houston 15e Ch 4 defines Inventory Turnover using Sales in the numerator (NOT Cost of Goods Sold).',
-    formula: 'Inv TO = Sales / Inventories',
-    textPatterns: ['\\bInv TO\\b'],
-    latexPatterns: ['\\\\text\\{Inv TO\\}'],
   },
   {
     term: 'AP',
     shortLabel: 'Accounts Payable',
     fullForm: 'Accounts Payable',
     definition:
-      'Spontaneous vendor trade credit; subtracted inside NOWC and EXCLUDED from WACC capital weights.',
+      'Spontaneous vendor trade credit; EXCLUDED from WACC capital weights (Ch 10 Sec. 10-2).',
     textPatterns: ['\\bAP\\b'],
-  },
-  {
-    term: 'AR',
-    shortLabel: 'Accounts Receivable',
-    fullForm: 'Accounts Receivable',
-    definition:
-      'Uncollected customer credit sales included in Operating Current Assets.',
-    textPatterns: ['\\bAR\\b'],
-  },
-  {
-    term: 'NFA',
-    aliases: ['ΔNFA'],
-    shortLabel: 'Net Fixed Assets',
-    fullForm: 'Net Fixed Assets (Net Plant & Equipment)',
-    definition:
-      'Long-term property, plant, and equipment net of accumulated depreciation; ΔNFA enters Free Cash Flow.',
-    textPatterns: ['(?:Δ)?NFA\\b'],
-    latexPatterns: ['(?:\\\\Delta)?\\\\text\\{NFA\\}'],
   },
   {
     term: 'EPS',
@@ -764,17 +604,9 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     shortLabel: 'Market / Book',
     fullForm: 'Market-to-Book Ratio',
     definition:
-      'Stock market price divided by book value per share (P_0 / BVPS).',
+      'Stock market price divided by book value per share (cited in Ch 8 Sec. 8-5 Fama & French findings).',
     textPatterns: ['\\bM/B\\b'],
     latexPatterns: ['\\\\text\\{M/B\\}'],
-  },
-  {
-    term: 'BVPS',
-    shortLabel: 'Book Value / Share',
-    fullForm: 'Book Value Per Share',
-    definition:
-      'Accounting common equity divided by common shares outstanding.',
-    textPatterns: ['\\bBVPS\\b'],
   },
 
   // =========================================================
@@ -992,7 +824,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
 
   // =========================================================
-  // CAPITAL BUDGETING (Chapters 11 & 12)
+  // CAPITAL BUDGETING (Chapter 11)
   // =========================================================
   {
     term: 'NPV',
@@ -1072,61 +904,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     textPatterns: ['\\b(?:DPB|PB)(?:_[SL])?\\b'],
     latexPatterns: ['(?:DPB|PB)_\\{?[SL]\\}?', '\\\\text\\{(?:Payback|Discounted Payback)\\}'],
   },
-  {
-    term: 'PI',
-    shortLabel: 'Profitability Index',
-    fullForm: 'Profitability Index',
-    definition:
-      'Present value of future cash inflows divided by initial cost (1 + NPV / |CF_0|).',
-    formula: 'PI = PV(Future Cash Flows) / Initial Cost',
-    textPatterns: ['\\bPI\\b'],
-  },
-  {
-    term: 'EAA',
-    shortLabel: 'Equivalent Annual Annuity',
-    fullForm: 'Equivalent Annual Annuity',
-    definition:
-      'Converts a repeatable project’s 1-cycle NPV into an equivalent constant annual cash flow over its own life n for unequal-life comparison.',
-    formula: 'EAA = NPV / PVIFA(WACC, n)',
-    textPatterns: ['\\bEAA\\b'],
-    latexPatterns: ['\\\\text\\{EAA\\}(?:_\\{?[^}]+\\}?)?'],
-  },
-  {
-    term: 'LCM',
-    shortLabel: 'Least Common Multiple',
-    fullForm: 'Least Common Multiple Replacement Horizon',
-    definition:
-      'Common horizon (e.g., 6 years for 2-yr vs. 3-yr assets) used to compare unequal-lived projects via Replacement Chain.',
-    textPatterns: ['\\bLCM\\b'],
-  },
-  {
-    term: 'MACRS',
-    shortLabel: 'Accelerated Tax Depr.',
-    fullForm: 'Modified Accelerated Cost Recovery System',
-    definition:
-      'IRS front-loaded tax depreciation schedule (e.g., 3-yr MACRS: 33.33%, 44.45%, 14.81%, 7.41%) creating early tax shields.',
-    textPatterns: ['\\bMACRS\\b'],
-  },
-  {
-    term: 'OCF_t / Depr_t',
-    aliases: ['OCF', 'OCF_t', 'Depr', 'Depr_t'],
-    shortLabel: 'Operating CF & Depr.',
-    fullForm: 'Project Operating Cash Flow & Depreciation Tax Shield',
-    definition:
-      'OCF_t = EBITDA(1 − T) + T(Depr_t), adding the non-cash depreciation tax savings back to after-tax operating profit.',
-    textPatterns: ['\\bOCF(?:_[0-9t]+)?\\b', '\\bDepr(?:_[0-9t]+)?\\b'],
-    latexPatterns: ['(?:\\\\text\\{OCF\\}|OCF)(?:_\\{?[0-9t]+\\}?)?', '\\\\text\\{Depr\\}(?:_\\{?[0-9t]+\\}?)?'],
-  },
-  {
-    term: 'SV / BV_rem / AT Salv',
-    aliases: ['SV', 'BV_rem', 'AT Salv'],
-    shortLabel: 'Salvage & Book Value',
-    fullForm: 'Salvage Value (SV), Remaining Book Value (BV_rem) & After-Tax Salvage',
-    definition:
-      'Net disposal cash flow = SV − T(SV − BV_rem). Selling below remaining book value generates a tax-loss refund!',
-    textPatterns: ['\\b(?:SV|BV_rem|BV_[0-9]+|AT Salv)\\b'],
-    latexPatterns: ['\\bSV\\b', 'BV_\\{?(?:\\\\text\\{rem\\}|[0-9]+)\\}?', '\\\\text\\{AT Salv(?:age)?\\}'],
-  },
+
 ];
 
 // Fast lookup map by lowercase term and alias

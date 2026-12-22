@@ -55,11 +55,9 @@ const LAST_MODULE_KEY = 'bf_last_module_v1';
 const VALID_MODULES = new Set<ModuleId>([
   'command-center',
   'tvm',
-  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
-  'corporate-valuation',
   'capital-budgeting',
   'cheat-sheet',
   'concept-quiz',
@@ -69,11 +67,9 @@ const VALID_MODULES = new Set<ModuleId>([
 
 const VALID_RESUME_MODULES = new Set<ModuleId>([
   'tvm',
-  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
-  'corporate-valuation',
   'capital-budgeting',
   'cheat-sheet',
   'concept-quiz',
@@ -83,12 +79,10 @@ const VALID_RESUME_MODULES = new Set<ModuleId>([
 
 const MODULE_TO_LAB_PAGE: Partial<Record<ModuleId, FormulaLabPageNumber>> = {
   tvm: 1,
-  'fcf-tcja': 2,
-  'risk-return': 3,
-  'stocks-valuation': 4,
-  'cost-of-capital': 5,
-  'corporate-valuation': 6,
-  'capital-budgeting': 7,
+  'risk-return': 2,
+  'stocks-valuation': 3,
+  'cost-of-capital': 4,
+  'capital-budgeting': 5,
 };
 
 function readRouteFromUrl(): { moduleId: ModuleId; sectionId?: string } {

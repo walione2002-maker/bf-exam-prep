@@ -15,11 +15,9 @@ import { MathBlock } from './MathBlock';
 
 const LAB_PAGE_MODULE_IDS = [
   'tvm',
-  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
-  'corporate-valuation',
   'capital-budgeting',
 ] as const;
 
@@ -108,7 +106,7 @@ export function FormulaLabDrawer({
                 id="formula-lab-title"
                 className="text-sm font-semibold text-[#1C1917] dark:text-[#EAEDF3] truncate"
               >
-                Formula Lab · 7-Module Formula Sheet
+                Formula Lab · 5-Chapter Formula Sheet
               </h2>
               <p className="text-[11px] text-[#78716C] dark:text-[#8E95A5] truncate">
                 Brigham &amp; Houston 15e · Manual Paper Equations
@@ -175,7 +173,7 @@ export function FormulaLabDrawer({
             <div className={`absolute inset-x-0 top-0 h-1 ${currentAccent.cardTopStripe}`} />
             <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
               <span className={`text-[11px] font-mono font-semibold uppercase tracking-wider ${currentAccent.badgeText}`}>
-                Page {currentChapter.pageNumber} of 7 · {currentChapter.chapterBadge}
+                Page {currentChapter.pageNumber} of 5 · {currentChapter.chapterBadge}
               </span>
               <span className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded border ${currentAccent.badgeBg} ${currentAccent.badgeText}`}>
                 {currentChapter.groups.reduce((acc, g) => acc + g.items.length, 0)} Formulas
@@ -260,14 +258,14 @@ export function FormulaLabDrawer({
           </button>
 
           <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">
-            Page {activePage} / 7 · {currentChapter.shortTab}
+            Page {activePage} / 5 · {currentChapter.shortTab}
           </span>
 
           <button
             type="button"
-            disabled={activePage === 7}
+            disabled={activePage === 5}
             onClick={() =>
-              setActivePage((p) => Math.min(7, p + 1) as FormulaLabPageNumber)
+              setActivePage((p) => Math.min(5, p + 1) as FormulaLabPageNumber)
             }
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-xs font-semibold text-emerald-800 dark:text-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >

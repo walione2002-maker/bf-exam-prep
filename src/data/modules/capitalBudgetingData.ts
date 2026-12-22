@@ -3,61 +3,62 @@ import type { ModuleSectionContent } from '../../types';
 export const capitalBudgetingData: ModuleSectionContent = {
   id: 'capital-budgeting',
   overview:
-    'Capital Budgeting, Unequal Lives & Project Cash Flows (Brigham & Houston 15e · Chapter 11, Chapter 12 & Appendix 12A) is the final capstone where TVM (Mod 1), Taxes & NOWC (Mod 2), WACC (Mod 5), and Entity DCF (Mod 6) all converge! Master the 5 core project metrics (NPV, IRR, MIRR, Payback, Discounted Payback), Crossover conflicts, Sec. 12-7 Replacement Chain & EAA, and Ch 12 MACRS depreciation & replacement cash flows.',
+    'The Basics of Capital Budgeting (Brigham & Houston 15e · Strictly Chapter 11, Sec. 11-1 to 11-10) covers all five core project evaluation criteria — NPV, IRR (incl. multiple IRRs), Reinvestment Assumptions & MIRR, NPV Profiles & Crossover Rate, Regular & Discounted Payback — plus practical survey conclusions (Sec. 11-9 & 11-10) and full case-study walkthroughs so you are ready for Sir’s Capital Budgeting case-study exam question.',
   learningGoals: [
-    'Compute Net Present Value (NPV) manually at WACC (Module 5) and explain why NPV is the single best measure of shareholder wealth creation.',
-    'Compute Internal Rate of Return (IRR) via manual trial-and-error interpolation and diagnose non-normal cash flows that create multiple IRRs (Project M & Problem 11-19).',
-    'Construct NPV Profiles, compute exact Crossover Rates (IRR of ΔCF = CF_A - CF_B), and resolve scale/timing ranking conflicts in favor of NPV.',
-    'Compute MIRR, Regular & Discounted Payback, Sec. 12-7 Replacement Chain & EAA for unequal lives, and Ch 12 / App. 12A MACRS depreciation & replacement cash flows.',
+    'Classify capital budgeting projects (independent vs. mutually exclusive; normal vs. non-normal cash flows) (Sec. 11-1).',
+    'Compute Net Present Value (NPV, Eq. 11.1) manually at WACC (Ch 10) and explain why NPV is the single best measure of shareholder wealth.',
+    'Compute IRR (Eq. 11.2) via manual trial-and-error interpolation and diagnose non-normal cash flows producing multiple IRRs (Sec. 11-3 & 11-4).',
+    'Explain reinvestment rate assumptions (Sec. 11-5) and compute Modified IRR (MIRR, Eq. 11.2a) using WACC (Sec. 11-6).',
+    'Construct NPV Profiles, solve exact Crossover Rates (Sec. 11-7), compute Regular & Discounted Payback (Sec. 11-8), and apply all 5 methods together on case-study questions (Sec. 11-9 & 11-10).',
   ],
   analogy: {
     title: 'Two Ways to Buy a Food Truck: Today’s Profit vs. Growth Speedometer',
     headline: 'NPV counts exact spendable profit in today’s dollars; IRR only reads the percentage speed.',
     paragraphs: [
       'Imagine a $100 lemonade stand doubling your money to $200 in 1 year (100% IRR, $82 NPV) versus a $1,000,000 downtown store earning 25% IRR ($136k NPV). A naive IRR filter picks the tiny lemonade stand and leaves tens of thousands of real dollars on the table!',
-      'Meanwhile, NPV acts like an accountant translating every future cash inflow and outflow into TODAY’S cash profit after paying your investors’ required WACC. Because capital budgeting’s sole purpose is maximizing total stock value, larger positive NPV ALWAYS wins mutually exclusive battles.',
+      'Meanwhile, NPV translates every future cash inflow and outflow into TODAY’S cash profit after paying your investors’ required WACC. Because capital budgeting’s sole purpose is maximizing stock value, larger positive NPV ALWAYS wins mutually exclusive battles.',
     ],
     takeaway:
-      'Independent normal projects: NPV, IRR, and MIRR agree. Mutually exclusive projects: NPV ALWAYS wins (MIRR fixes reinvestment rate & multiple IRRs, yet NPV wins scale conflicts too; unequal repeatable lives require Replacement Chain or EAA).',
+      'Independent normal projects: NPV, IRR, and MIRR agree. Mutually exclusive projects: NPV ALWAYS wins (MIRR fixes reinvestment rate & multiple IRRs, yet NPV still wins scale conflicts).',
   },
   keyFormulas: [
     {
       label: 'Net Present Value (Eq. 11.1) & IRR Definition (Eq. 11.2)',
       latex: '\\text{NPV} = \\sum_{t=0}^N \\frac{CF_t}{(1 + \\text{WACC})^t}, \\qquad \\sum_{t=0}^N \\frac{CF_t}{(1 + \\text{IRR})^t} = 0',
-      note: 'NPV assumes inflows reinvest at WACC; IRR assumes inflows reinvest at IRR',
+      note: 'NPV assumes inflows reinvest at WACC; IRR assumes inflows reinvest at IRR (Sec. 11-5)',
     },
     {
       label: 'Modified IRR (Eq. 11.2a — Same Formula as Ch 5 Lump-Sum Rate I)',
       latex: '\\text{MIRR} = \\left(\\frac{\\text{TV}}{\\text{PV}_{\\text{Costs}}}\\right)^{1/N} - 1, \\quad \\text{TV} = \\sum_{t=0}^N CIF_t(1+\\text{WACC})^{N-t}, \\quad \\text{PV}_{\\text{Costs}} = \\sum_{t=0}^N \\frac{|COF_t|}{(1+\\text{WACC})^t}',
-      note: 'Notice MIRR is literally Ch 5 I = (FV/PV)^(1/N) − 1 applied to total outflows & inflows!',
+      note: 'MIRR reinvests positive inflows at WACC and discounts all negative outflows to t = 0',
     },
     {
-      label: 'Crossover Rate & Linear Interpolation',
+      label: 'Crossover Rate & Linear Interpolation (Sec. 11-7)',
       latex: '\\sum_{t=0}^N \\frac{CF_{A,t} - CF_{B,t}}{(1 + r_{\\text{cross}})^t} = 0 \\qquad r \\approx r_1 + (r_2 - r_1)\\frac{\\text{NPV}_1}{\\text{NPV}_1 - \\text{NPV}_2}',
-      note: 'Same bracketing interpolation used for Manual Bond YTM in Ch 10',
+      note: 'Same bracketing interpolation used to solve IRR manually without a financial calculator',
     },
     {
-      label: 'Equivalent Annual Annuity (Sec. 12-7 — Same as Ch 5 Loan PMT)',
-      latex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
-      note: 'Same (−n) PVIFA formula as Ch 5 Loan PMT = Loan / PVIFA(r, n); use Chain if cost inflates',
+      label: 'Regular & Discounted Payback Period (Sec. 11-8, Eq. 11.3)',
+      latex: '\\text{Payback} = \\text{Years before full recovery} + \\frac{\\text{Unrecovered cost at start of year}}{\\text{Cash flow during full recovery year}}',
+      note: 'Regular uses raw CF_t; Discounted Payback uses PV(CF_t) = CF_t / (1 + WACC)^t',
     },
   ],
-  mentalModelTitle: '15e Chapter 11 Decision Rules & Sec. 12-7 Unequal-Life Architecture',
+  mentalModelTitle: 'Brigham & Houston 15e Chapter 11 Decision Rules (Sec. 11-1 to 11-10)',
   mentalModelPoints: [
     {
       title: '1. Five Core Chapter 11 Criteria (Why NPV Leads)',
       detail:
-        'Brigham & Houston 15e Chapter 11 centers on 5 methods: NPV, IRR, MIRR, Regular Payback, and Discounted Payback (Profitability Index is footnoted out of main decision tables). NPV assumes reinvestment at the realistic WACC (opportunity cost of capital), whereas IRR assumes cash flows reinvest at IRR itself.',
+        '15e Chapter 11 covers exactly 5 decision methods: NPV (Sec. 11-2), IRR (Sec. 11-3 & 11-4), MIRR (Sec. 11-6), Regular Payback, and Discounted Payback (Sec. 11-8). NPV assumes realistic reinvestment at WACC and directly measures dollar shareholder wealth created.',
     },
     {
-      title: '2. Sign Changes & Multiple IRRs (Descartes’ Rule)',
+      title: '2. Sign Changes, Multiple IRRs & Reinvestment (Sec. 11-4 & 11-5)',
       detail:
-        'Normal cash flows have ONLY 1 sign change ([-, +, +, ...]) and 1 unique IRR. Non-normal projects with a late decommissioning outflow (Project M: [-1.6, +10, -10] → 25% & 400%, or Strip Mine 11-19: [-2, +13, -12] → 11.4% & 438.6%) exhibit 2+ IRRs! Switch immediately to NPV or MIRR.',
+        'Normal cash flows have ONLY 1 sign change ([−, +, +, ...]) and 1 unique IRR. Non-normal projects with a late decommissioning outflow (Project M: [−1.6, +10, −10] → 25% & 400%, or Strip Mine 11-19: [−2, +13, −12] → 11.4% & 438.6%) have 2+ IRRs! Switch immediately to NPV or MIRR.',
     },
     {
-      title: '3. Sec. 12-7 Unequal Repeatable Lives: Replacement Chain vs. EAA',
+      title: '3. Case-Study Exam Readiness (Sec. 11-7, 11-9 & 11-10)',
       detail:
-        'Never compare a 2-year project’s raw NPV against a 4-year repeatable project directly! Repeat the 2-year project at t = 2 (Replacement Chain) or convert each cycle’s NPV into its Equivalent Annual Annuity (EAA). Exception: if replacement equipment cost changes over time (Problem 12-15), ONLY Replacement Chain gives the right answer.',
+        'On a case-study question (like Allied Components 11-24 or Problem 11-23), compute ALL 5 criteria, solve the Crossover Rate (IRR of ΔCF) whenever rankings conflict, note that Payback ignores tail cash flows, and justify your final verdict clearly with NPV.',
     },
   ],
   conceptSections: [
@@ -190,11 +191,11 @@ export const capitalBudgetingData: ModuleSectionContent = {
     {
       id: 'cb-c2',
       number: '02',
-      title: 'Internal Rate of Return (IRR) & Multiple IRRs (Sec. 11-3 & 11-4)',
+      title: 'Internal Rate of Return (IRR) & Multiple IRRs (Sec. 11-3 & 11-4, Eq. 11.2)',
       subtitle: 'Manual bracketing interpolation and diagnosing non-normal cash flows.',
       intuition: [
         'IRR is the exact discount rate where a project breaks even (NPV = 0)—conceptually identical to Yield to Maturity on a bond! Without a financial calculator on paper exams, solve IRR manually by trying two round rates: one giving a small positive NPV (r_low) and one giving a small negative NPV (r_high), then interpolating linearly.',
-        'Beware of Section 11-4’s Multiple-IRR Trap: every time a project’s cash flows flip sign (e.g., [-, +, -]), Descartes’ Rule allows another real IRR. In Project M ([-$1.6M, +$10M, -$10M]), BOTH 25% and 400% yield exact NPV = 0! Never rely on IRR when future cash outflows occur—use NPV or MIRR.',
+        'Beware of Section 11-4’s Multiple-IRR Trap: every time a project’s cash flows flip sign (e.g., [-, +, -]), the NPV equation can yield another real IRR. In Project M ([-$1.6M, +$10M, -$10M]), BOTH 25% and 400% yield exact NPV = 0! Never rely on IRR when future cash outflows occur—use NPV or MIRR.',
       ],
       formulaLatex: '\\sum_{t=0}^N \\frac{CF_t}{(1 + \\text{IRR})^t} = 0',
       formulaNote: 'Brigham & Houston 15e Equation 11.2 (Independent normal rule: accept if IRR > WACC)',
@@ -307,137 +308,9 @@ export const capitalBudgetingData: ModuleSectionContent = {
       },
     },
     {
-      id: 'cb-c3',
-      number: '03',
-      title: 'NPV Profiles, Crossover Rate & Conflicts (Sec. 11-5)',
-      subtitle: 'Finding the exact crossover rate where two mutually exclusive projects switch rankings.',
-      intuition: [
-        'Two mutually exclusive projects can clash (`IRR_A > IRR_B`, yet `NPV_B > NPV_A`) for two classic reasons: (1) TIMING differences (Project S returns cash quickly while Project L returns large cash in Years 3–4—like `S` vs `L` or Problem `11-12`), or (2) SCALE differences (Project A costs `$40M` vs `$12M` in Problem `11-16`).',
-        'Whenever WACC sits BELOW the **Crossover Rate** (the IRR of incremental cash flows `ΔCF = CF_L - CF_S`), the longer/larger project has higher NPV even if the shorter/smaller project has higher IRR! Why? Because NPV assumes intermediate inflows reinvest at realistic WACC, whereas IRR assumes unrealistic reinvestment at the higher IRR itself.',
-      ],
-      formulaLatex: '\\sum_{t=0}^N \\frac{CF_{A,t} - CF_{B,t}}{(1 + r_{\\text{cross}})^t} = 0',
-      formulaNote: 'Brigham & Houston 15e Section 11-5 NPV Profiles & Crossover Rate',
-      symbolLegend: [
-        {
-          symbol: 'r_cross',
-          fullForm: 'Crossover Rate',
-          meaning: 'Discount rate where two mutually exclusive projects have identical NPV (NPV_A = NPV_B), found as the IRR of incremental cash flows ΔCF.',
-          formula: 'Σ (CF_{A,t} − CF_{B,t}) / (1 + r_cross)^t = 0',
-        },
-        {
-          symbol: 'ΔCF',
-          fullForm: 'Incremental Cash Flow Stream',
-          meaning: 'Year-by-year cash flow difference (CF_{A,t} − CF_{B,t}) used to compute r_cross.',
-        },
-        {
-          symbol: 'NPV Profile',
-          fullForm: 'Net Present Value Sensitivity Curve',
-          meaning: 'Plot of NPV (vertical axis) vs. WACC (horizontal axis); conflicts between NPV and IRR happen ONLY when WACC < r_cross (always pick higher NPV!).',
-        },
-      ],
-      deepExplanation: [
-        'A lower WACC discounts distant cash flows gently, tilting NPV profiles steeply in favor of larger or back-loaded projects like Project L; a higher WACC crushes distant inflows faster, favoring quick-return projects like Project S.',
-        'Whenever WACC < Crossover Rate, NPV and IRR rank mutually exclusive alternatives oppositely. Always follow the project with higher positive NPV because maximizing total shareholder dollars beats percentage return ratios.',
-      ],
-      walkthrough: {
-        title: 'Table 11.1 Projects S & L Crossover Rate = 11.98%',
-        sourceRef: 'Brigham & Houston 15e · Section 11-5 (Figure 11.3)',
-        scenario:
-          'Using Table 11.1 cash flows—Project S: Year 0 = -$1,000, Year 1 = $500, Year 2 = $400, Year 3 = $300, Year 4 = $100 (IRR = 14.489%); Project L: Year 0 = -$1,000, Year 1 = $100, Year 2 = $300, Year 3 = $400, Year 4 = $675 (IRR = 13.549%)—find the exact crossover rate at which NPV_S = NPV_L.',
-        steps: [
-          {
-            label: 'Step 1: Subtract Cash Flows Year by Year (ΔCF = L - S)',
-            detail: 'ΔCF_0 = (-1,000) - (-1,000) = 0; ΔCF_1 = 100 - 500 = -400; ΔCF_2 = 300 - 400 = -100; ΔCF_3 = 400 - 300 = +100; ΔCF_4 = 675 - 100 = +575.',
-            formulaLatex: '\\Delta CF = CF_L - CF_S = [0,\\; -400,\\; -100,\\; +100,\\; +575]',
-            result: '[0, -400, -100, +100, +575]',
-          },
-          {
-            label: 'Step 2: Bracket IRR(ΔCF) by Testing r = 11% and r = 12%',
-            detail: 'At 11%: NPV(ΔCF) = -400/1.11 - 100/1.11^2 + 100/1.11^3 + 575/1.11^4 = -360.36 - 81.16 + 73.12 + 378.77 = +$10.37. At 12%: -357.14 - 79.72 + 71.18 + 365.42 = -$0.26. Interpolate to 11.975% (textbook rounds to 11.98%).',
-            formulaLatex: 'r_{\\text{cross}} \\approx 11\\% + \\frac{10.37}{10.37 - (-0.26)}(1\\%) = 11.975\\% \\;\\;(\\approx 11.98\\%)',
-            result: '11.98%',
-          },
-        ],
-        finalAnswer: 'Crossover Rate = 11.98% → Below 11.98% choose L (higher NPV); above choose S',
-      },
-      commonMistake: {
-        trap: 'Choosing whichever project has higher IRR when WACC is below the crossover rate, or skipping Year-by-Year ΔCF subtraction',
-        whyWrong: 'Picking higher-IRR Project S at WACC = 10% earns $78.82 instead of Project L’s $100.40—throwing away $21.58 per $1,000 invested!',
-        howToAvoid: 'Whenever WACC < Crossover Rate, follow the steeper NPV curve (higher NPV). Remember IRR NEVER changes when WACC moves.',
-      },
-      practice: {
-        mcq: {
-          id: 'cb_c3_mcq',
-          question:
-            'If a firm’s WACC rises significantly (say from 7% to 15%), how does that shift affect two mutually exclusive projects—one long-term (big late inflows) and one short-term (quick early inflows)—and their IRRs (15e Q 11-5)?',
-          options: [
-            'Higher WACC penalizes distant cash flows exponentially, favoring the SHORT-term project in NPV; meanwhile neither project’s IRR changes at all',
-            'Higher WACC favors the long-term project and lowers both IRRs',
-            'IRR rises together with WACC so long-term projects stay preferred',
-            'Crossover rate moves equal to the new WACC',
-          ],
-          correctIndex: 0,
-          explanation:
-            'Discounting late Year-4/5 cash flows by (1 + r)^t crushes long-term NPV faster when r rises, favoring quick-payback projects—and IRR is purely intrinsic to CF_0..CF_N, unaffected by WACC!',
-        },
-        numerical: {
-          id: 'cb_c3_num',
-          title: 'Problems 11-6 & 11-12 · Crossover Rate & Ranking Conflict Winner',
-          sourceRef: '15e Problems 11-6 & 11-12 (App. B Verified)',
-          difficulty: 'Exam Level',
-          marks: 8,
-          prompt:
-            'Problem 11-6 (IRR): Your division is considering two projects with cash flows ($M): Project A = [-$25, $5, $10, $17] and Project B = [-$20, $10, $9, $6]. (b) What are the projects’ IRRs at each WACC (5%, 10%, 15%)?\n\nProblem 11-12 (IRR and NPV): A company is analyzing two mutually exclusive projects, S and L, with the cash flows shown in the table below. The company’s WACC is 8.5%. What is the NPV and IRR of the better project? (Hint: The better project may or may not be the one with the higher IRR.)',
-          givenTable: {
-            headers: ['Project', 'Year 0', 'Year 1', 'Year 2', 'Year 3', 'Year 4'],
-            rows: [
-              ['Project S', '-$1,000', '$870', '$250', '$25', '$25'],
-              ['Project L', '-$1,000', '$0', '$250', '$400', '$845'],
-            ],
-          },
-          parts: [
-            { id: 'irr6_a', label: 'A1. Problem 11-6 Project A IRR (%)', unit: '%', expected: 11.1, tolerance: 0.1, decimals: 2 },
-            { id: 'irr6_b', label: 'A2. Problem 11-6 Project B IRR (%)', unit: '%', expected: 13.18, tolerance: 0.1, decimals: 2 },
-            { id: 'npv12_l', label: 'B1. Problem 11-12 better project NPV_L ($)', unit: '$', expected: 135.26, tolerance: 0.5, decimals: 2 },
-            { id: 'irr12_l', label: 'B2. IRR of the better project L (%)', unit: '%', expected: 12.7, tolerance: 0.15, decimals: 2 },
-          ],
-          hints: [
-            '11-6: Remember WACC = 10% > 7.81% crossover gives B higher NPV ($1.04M vs $0.58M) AND higher IRR (13.18% vs 11.10%), whereas at 5% WACC (< 7.81%) A wins on NPV ($3.52M vs $2.87M)!',
-            '11-12: Compute BOTH NPVs at 8.5%: NPV_S = $51.82 vs NPV_L = $135.26 → Project L is much better despite IRR_L (12.70%) < IRR_S (12.85%)!',
-          ],
-          solutionSteps: [
-            {
-              label: 'A1. Problem 11-6: Project A IRR (%)',
-              detail: 'Using CF_A = [-25, 5, 10, 17]: at r_1 = 10%, NPV_A = -25 + 4.5455 + 8.2645 + 12.7723 = +$0.5823M; at r_2 = 12%, NPV_A = -25 + 4.4643 + 7.9719 + 12.1003 = -$0.4635M. Interpolate: 10% + 2% × [0.5823 / (0.5823 + 0.4635)] = 11.11% (exact = 11.10%).',
-              formulaLatex: '\\text{IRR}_A \\approx 10\\% + 2\\%\\left(\\frac{0.5823}{0.5823 - (-0.4635)}\\right) = 11.11\\% \\;\\;(\\text{exact } 11.10\\%)',
-              result: '11.10%',
-            },
-            {
-              label: 'A2. Problem 11-6: Project B IRR (%)',
-              detail: 'Using CF_B = [-20, 10, 9, 6]: at r_1 = 13%, NPV_B = -20 + 8.8496 + 7.0483 + 4.1583 = +$0.0562M; at r_2 = 14%, NPV_B = -20 + 8.7719 + 6.9252 + 4.0498 = -$0.2530M. Interpolate: 13% + 1% × [0.0562 / (0.0562 + 0.2530)] = 13.18%.',
-              formulaLatex: '\\text{IRR}_B \\approx 13\\% + 1\\%\\left(\\frac{0.0562}{0.0562 - (-0.2530)}\\right) = 13.18\\%',
-              result: '13.18%',
-            },
-            {
-              label: 'B1. Problem 11-12: Better Project NPV at 8.5% ($)',
-              detail: 'Compare both NPVs at 8.5%: NPV_S = -1,000 + 870/1.085 + 250/1.085^2 + 25/1.085^3 + 25/1.085^4 = -1,000 + 801.84 + 212.36 + 19.57 + 18.04 = $51.82. NPV_L = -1,000 + 0 + 250/1.085^2 + 400/1.085^3 + 845/1.085^4 = -1,000 + 212.36 + 313.16 + 609.73 = $135.26. Project L wins ($135.26 > $51.82).',
-              formulaLatex: '\\text{NPV}_L = -1{,}000 + \\frac{250}{1.085^2} + \\frac{400}{1.085^3} + \\frac{845}{1.085^4} = \\$135.26 \\;\\; (> \\text{NPV}_S = \\$51.82)',
-              result: '$135.26',
-            },
-            {
-              label: 'B2. Problem 11-12: IRR of Better Project L (%)',
-              detail: 'Solve NPV_L = 0 for CF_L = [-1,000, 0, 250, 400, 845]. At r_1 = 12%: -1,000 + 199.30 + 284.71 + 537.01 = +$21.02. At r_2 = 13%: -1,000 + 195.79 + 277.22 + 518.25 = -$8.74. Interpolate: 12% + 1% × [21.02 / (21.02 + 8.74)] = 12.71% (exact = 12.70%, even though IRR_S = 12.85%).',
-              formulaLatex: '\\text{IRR}_L \\approx 12\\% + 1\\%\\left(\\frac{21.02}{21.02 - (-8.74)}\\right) = 12.71\\% \\;\\;(\\text{exact } 12.70\\%)',
-              result: '12.70%',
-            },
-          ],
-        },
-      },
-    },
-    {
       id: 'cb-c4',
-      number: '04',
-      title: 'Modified Internal Rate of Return (MIRR) (Sec. 11-6)',
+      number: '03',
+      title: 'Reinvestment Rate Assumptions & Modified IRR (MIRR) (Sec. 11-5 & 11-6, Eq. 11.2a)',
       subtitle: 'Reinvesting positive inflows at WACC and collapsing all costs to t = 0.',
       intuition: [
         'Managers love a single percentage return rate, yet regular IRR suffers from two flaws: unrealistic reinvestment at IRR and multiple IRRs when negative cash flows recur later. MIRR fixes BOTH cleanly.',
@@ -561,9 +434,137 @@ export const capitalBudgetingData: ModuleSectionContent = {
       },
     },
     {
+      id: 'cb-c3',
+      number: '04',
+      title: 'NPV Profiles, Crossover Rate & Ranking Conflicts (Sec. 11-7)',
+      subtitle: 'Finding the exact crossover rate where two mutually exclusive projects switch rankings.',
+      intuition: [
+        'Two mutually exclusive projects can clash (`IRR_A > IRR_B`, yet `NPV_B > NPV_A`) for two classic reasons: (1) TIMING differences (Project S returns cash quickly while Project L returns large cash in Years 3–4—like `S` vs `L` or Problem `11-12`), or (2) SCALE differences (Project A costs `$40M` vs `$12M` in Problem `11-16`).',
+        'Whenever WACC sits BELOW the **Crossover Rate** (the IRR of incremental cash flows `ΔCF = CF_L - CF_S`), the longer/larger project has higher NPV even if the shorter/smaller project has higher IRR! Why? Because NPV assumes intermediate inflows reinvest at realistic WACC, whereas IRR assumes unrealistic reinvestment at the higher IRR itself.',
+      ],
+      formulaLatex: '\\sum_{t=0}^N \\frac{CF_{A,t} - CF_{B,t}}{(1 + r_{\\text{cross}})^t} = 0',
+      formulaNote: 'Brigham & Houston 15e Section 11-5 NPV Profiles & Crossover Rate',
+      symbolLegend: [
+        {
+          symbol: 'r_cross',
+          fullForm: 'Crossover Rate',
+          meaning: 'Discount rate where two mutually exclusive projects have identical NPV (NPV_A = NPV_B), found as the IRR of incremental cash flows ΔCF.',
+          formula: 'Σ (CF_{A,t} − CF_{B,t}) / (1 + r_cross)^t = 0',
+        },
+        {
+          symbol: 'ΔCF',
+          fullForm: 'Incremental Cash Flow Stream',
+          meaning: 'Year-by-year cash flow difference (CF_{A,t} − CF_{B,t}) used to compute r_cross.',
+        },
+        {
+          symbol: 'NPV Profile',
+          fullForm: 'Net Present Value Sensitivity Curve',
+          meaning: 'Plot of NPV (vertical axis) vs. WACC (horizontal axis); conflicts between NPV and IRR happen ONLY when WACC < r_cross (always pick higher NPV!).',
+        },
+      ],
+      deepExplanation: [
+        'A lower WACC discounts distant cash flows gently, tilting NPV profiles steeply in favor of larger or back-loaded projects like Project L; a higher WACC crushes distant inflows faster, favoring quick-return projects like Project S.',
+        'Whenever WACC < Crossover Rate, NPV and IRR rank mutually exclusive alternatives oppositely. Always follow the project with higher positive NPV because maximizing total shareholder dollars beats percentage return ratios.',
+      ],
+      walkthrough: {
+        title: 'Table 11.1 Projects S & L Crossover Rate = 11.98%',
+        sourceRef: 'Brigham & Houston 15e · Sec. 11-7 (NPV Profiles)',
+        scenario:
+          'Using Table 11.1 cash flows—Project S: Year 0 = -$1,000, Year 1 = $500, Year 2 = $400, Year 3 = $300, Year 4 = $100 (IRR = 14.489%); Project L: Year 0 = -$1,000, Year 1 = $100, Year 2 = $300, Year 3 = $400, Year 4 = $675 (IRR = 13.549%)—find the exact crossover rate at which NPV_S = NPV_L.',
+        steps: [
+          {
+            label: 'Step 1: Subtract Cash Flows Year by Year (ΔCF = L - S)',
+            detail: 'ΔCF_0 = (-1,000) - (-1,000) = 0; ΔCF_1 = 100 - 500 = -400; ΔCF_2 = 300 - 400 = -100; ΔCF_3 = 400 - 300 = +100; ΔCF_4 = 675 - 100 = +575.',
+            formulaLatex: '\\Delta CF = CF_L - CF_S = [0,\\; -400,\\; -100,\\; +100,\\; +575]',
+            result: '[0, -400, -100, +100, +575]',
+          },
+          {
+            label: 'Step 2: Bracket IRR(ΔCF) by Testing r = 11% and r = 12%',
+            detail: 'At 11%: NPV(ΔCF) = -400/1.11 - 100/1.11^2 + 100/1.11^3 + 575/1.11^4 = -360.36 - 81.16 + 73.12 + 378.77 = +$10.37. At 12%: -357.14 - 79.72 + 71.18 + 365.42 = -$0.26. Interpolate to 11.975% (textbook rounds to 11.98%).',
+            formulaLatex: 'r_{\\text{cross}} \\approx 11\\% + \\frac{10.37}{10.37 - (-0.26)}(1\\%) = 11.975\\% \\;\\;(\\approx 11.98\\%)',
+            result: '11.98%',
+          },
+        ],
+        finalAnswer: 'Crossover Rate = 11.98% → Below 11.98% choose L (higher NPV); above choose S',
+      },
+      commonMistake: {
+        trap: 'Choosing whichever project has higher IRR when WACC is below the crossover rate, or skipping Year-by-Year ΔCF subtraction',
+        whyWrong: 'Picking higher-IRR Project S at WACC = 10% earns $78.82 instead of Project L’s $100.40—throwing away $21.58 per $1,000 invested!',
+        howToAvoid: 'Whenever WACC < Crossover Rate, follow the steeper NPV curve (higher NPV). Remember IRR NEVER changes when WACC moves.',
+      },
+      practice: {
+        mcq: {
+          id: 'cb_c3_mcq',
+          question:
+            'If a firm’s WACC rises significantly (say from 7% to 15%), how does that shift affect two mutually exclusive projects—one long-term (big late inflows) and one short-term (quick early inflows)—and their IRRs (15e Q 11-5)?',
+          options: [
+            'Higher WACC penalizes distant cash flows exponentially, favoring the SHORT-term project in NPV; meanwhile neither project’s IRR changes at all',
+            'Higher WACC favors the long-term project and lowers both IRRs',
+            'IRR rises together with WACC so long-term projects stay preferred',
+            'Crossover rate moves equal to the new WACC',
+          ],
+          correctIndex: 0,
+          explanation:
+            'Discounting late Year-4/5 cash flows by (1 + r)^t crushes long-term NPV faster when r rises, favoring quick-payback projects—and IRR is purely intrinsic to CF_0..CF_N, unaffected by WACC!',
+        },
+        numerical: {
+          id: 'cb_c3_num',
+          title: 'Problems 11-6 & 11-12 · Crossover Rate & Ranking Conflict Winner',
+          sourceRef: '15e Problems 11-6 & 11-12 (App. B Verified)',
+          difficulty: 'Exam Level',
+          marks: 8,
+          prompt:
+            'Problem 11-6 (IRR): Your division is considering two projects with cash flows ($M): Project A = [-$25, $5, $10, $17] and Project B = [-$20, $10, $9, $6]. (b) What are the projects’ IRRs at each WACC (5%, 10%, 15%)?\n\nProblem 11-12 (IRR and NPV): A company is analyzing two mutually exclusive projects, S and L, with the cash flows shown in the table below. The company’s WACC is 8.5%. What is the NPV and IRR of the better project? (Hint: The better project may or may not be the one with the higher IRR.)',
+          givenTable: {
+            headers: ['Project', 'Year 0', 'Year 1', 'Year 2', 'Year 3', 'Year 4'],
+            rows: [
+              ['Project S', '-$1,000', '$870', '$250', '$25', '$25'],
+              ['Project L', '-$1,000', '$0', '$250', '$400', '$845'],
+            ],
+          },
+          parts: [
+            { id: 'irr6_a', label: 'A1. Problem 11-6 Project A IRR (%)', unit: '%', expected: 11.1, tolerance: 0.1, decimals: 2 },
+            { id: 'irr6_b', label: 'A2. Problem 11-6 Project B IRR (%)', unit: '%', expected: 13.18, tolerance: 0.1, decimals: 2 },
+            { id: 'npv12_l', label: 'B1. Problem 11-12 better project NPV_L ($)', unit: '$', expected: 135.26, tolerance: 0.5, decimals: 2 },
+            { id: 'irr12_l', label: 'B2. IRR of the better project L (%)', unit: '%', expected: 12.7, tolerance: 0.15, decimals: 2 },
+          ],
+          hints: [
+            '11-6: Remember WACC = 10% > 7.81% crossover gives B higher NPV ($1.04M vs $0.58M) AND higher IRR (13.18% vs 11.10%), whereas at 5% WACC (< 7.81%) A wins on NPV ($3.52M vs $2.87M)!',
+            '11-12: Compute BOTH NPVs at 8.5%: NPV_S = $51.82 vs NPV_L = $135.26 → Project L is much better despite IRR_L (12.70%) < IRR_S (12.85%)!',
+          ],
+          solutionSteps: [
+            {
+              label: 'A1. Problem 11-6: Project A IRR (%)',
+              detail: 'Using CF_A = [-25, 5, 10, 17]: at r_1 = 10%, NPV_A = -25 + 4.5455 + 8.2645 + 12.7723 = +$0.5823M; at r_2 = 12%, NPV_A = -25 + 4.4643 + 7.9719 + 12.1003 = -$0.4635M. Interpolate: 10% + 2% × [0.5823 / (0.5823 + 0.4635)] = 11.11% (exact = 11.10%).',
+              formulaLatex: '\\text{IRR}_A \\approx 10\\% + 2\\%\\left(\\frac{0.5823}{0.5823 - (-0.4635)}\\right) = 11.11\\% \\;\\;(\\text{exact } 11.10\\%)',
+              result: '11.10%',
+            },
+            {
+              label: 'A2. Problem 11-6: Project B IRR (%)',
+              detail: 'Using CF_B = [-20, 10, 9, 6]: at r_1 = 13%, NPV_B = -20 + 8.8496 + 7.0483 + 4.1583 = +$0.0562M; at r_2 = 14%, NPV_B = -20 + 8.7719 + 6.9252 + 4.0498 = -$0.2530M. Interpolate: 13% + 1% × [0.0562 / (0.0562 + 0.2530)] = 13.18%.',
+              formulaLatex: '\\text{IRR}_B \\approx 13\\% + 1\\%\\left(\\frac{0.0562}{0.0562 - (-0.2530)}\\right) = 13.18\\%',
+              result: '13.18%',
+            },
+            {
+              label: 'B1. Problem 11-12: Better Project NPV at 8.5% ($)',
+              detail: 'Compare both NPVs at 8.5%: NPV_S = -1,000 + 870/1.085 + 250/1.085^2 + 25/1.085^3 + 25/1.085^4 = -1,000 + 801.84 + 212.36 + 19.57 + 18.04 = $51.82. NPV_L = -1,000 + 0 + 250/1.085^2 + 400/1.085^3 + 845/1.085^4 = -1,000 + 212.36 + 313.16 + 609.73 = $135.26. Project L wins ($135.26 > $51.82).',
+              formulaLatex: '\\text{NPV}_L = -1{,}000 + \\frac{250}{1.085^2} + \\frac{400}{1.085^3} + \\frac{845}{1.085^4} = \\$135.26 \\;\\; (> \\text{NPV}_S = \\$51.82)',
+              result: '$135.26',
+            },
+            {
+              label: 'B2. Problem 11-12: IRR of Better Project L (%)',
+              detail: 'Solve NPV_L = 0 for CF_L = [-1,000, 0, 250, 400, 845]. At r_1 = 12%: -1,000 + 199.30 + 284.71 + 537.01 = +$21.02. At r_2 = 13%: -1,000 + 195.79 + 277.22 + 518.25 = -$8.74. Interpolate: 12% + 1% × [21.02 / (21.02 + 8.74)] = 12.71% (exact = 12.70%, even though IRR_S = 12.85%).',
+              formulaLatex: '\\text{IRR}_L \\approx 12\\% + 1\\%\\left(\\frac{21.02}{21.02 - (-8.74)}\\right) = 12.71\\% \\;\\;(\\text{exact } 12.70\\%)',
+              result: '12.70%',
+            },
+          ],
+        },
+      },
+    },
+    {
       id: 'cb-c5',
       number: '05',
-      title: 'Payback & Discounted Payback Period (Sec. 11-7)',
+      title: 'Regular & Discounted Payback Period (Sec. 11-8, Eq. 11.3)',
       subtitle: 'Measuring liquidity recovery time and recognizing all three payback limitations.',
       intuition: [
         'Regular Payback simply asks how many years until cumulative undiscounted cash inflows equal the Year-0 investment: Year Prior + (Unrecovered Balance / Next Year’s Cash Flow). Quick and easy—and great as a rough liquidity or risk screen for capital-constrained small firms (Q 11-7).',
@@ -691,259 +692,123 @@ export const capitalBudgetingData: ModuleSectionContent = {
     {
       id: 'cb-c6',
       number: '06',
-      title: 'Unequal Project Lives: Replacement Chain & Equivalent Annual Annuity (EAA) (Ch 12 · Sec. 12-7)',
-      subtitle: 'Comparing mutually exclusive, repeatable projects with different lifespans.',
+      title: 'Conclusions, Criteria in Practice & Case-Study Workflow (Sec. 11-9 & 11-10)',
+      subtitle: 'Synthesizing all five Ch 11 criteria on a single case-study exam question — NPV, IRR, MIRR, PB & DPB.',
       intuition: [
-        'Suppose mutually exclusive Machine W lasts 2 years (NPV = $20,661) and Machine WW lasts 4 years (NPV = $23,028), and both can be repeated at the end of their lives (Ch 12 ST-3 Wisconsin Dairy). Picking WW from raw 1-cycle NPVs commits the classic Unequal-Life Error—because Machine W gets replaced at t = 2 and generates ANOTHER cycle of value in Years 3–4!',
-        'You have two exact cures in 15e Section 12-7: (1) Replacement Chain (Common Life): replicate shorter projects over the LCM horizon (e.g., two 2-year cycles of W → NPV = $37,736 > $23,028), or (2) Equivalent Annual Annuity (EAA): spread each project’s 1-cycle NPV into a level annual annuity over its own life (`EAA_W = $11,905/yr > EAA_WW = $7,265/yr`). CRITICAL CAVEAT: if replacement costs inflate (like Problem 12-15), use Replacement Chain with explicit inflated costs!',
+        'In 15e Section 11-9 & 11-10, Brigham & Houston explain that large firms such as Boeing and Airbus do NOT throw away IRR, MIRR, or payback — they compute ALL FIVE criteria because each tells a slightly different part of the story. Yet NPV remains the single best criterion because it directly measures dollars added to shareholder wealth.',
+        'Sir’s exam reminder directly flags Capital Budgeting as a case-study question: first verify whether projects are independent or mutually exclusive and normal vs. non-normal; then compute NPV, IRR, MIRR, Payback, and Discounted Payback systematically; check the crossover rate for ranking conflicts; and conclude decisively using NPV!',
       ],
-      formulaLatex: '\\text{EAA} = \\frac{\\text{NPV}_{1\\text{-cycle}}}{\\left[\\frac{(1 + \\text{WACC})^{-n} - 1}{-\\text{WACC}}\\right]}',
-      formulaNote: 'Exact same formula as Ch 5 Amortized Loan PMT = PV / PVIFA(r, n)! (15e Sec. 12-7)',
+      formulaLatex: '\\text{Accept Independent: } \\text{NPV} > 0 \\;(\\Leftrightarrow \\text{IRR} > \\text{WACC}) \\qquad \\text{Mutually Exclusive: Max } \\text{NPV} > 0',
+      formulaNote: 'Brigham & Houston 15e Sec. 11-9 & 11-10 (Table 11.2 Managerial Decision Criteria)',
       symbolLegend: [
         {
-          symbol: 'EAA',
-          fullForm: 'Equivalent Annual Annuity',
-          meaning: 'Converts a repeatable project’s 1-cycle NPV into an equivalent constant annual cash flow over its own life n so unequal-lived machines can be compared directly.',
-          formula: 'EAA = NPV_{1-cycle} / PVIFA(WACC, n)',
+          symbol: 'NPV',
+          fullForm: 'Primary Wealth Criterion',
+          meaning: 'Best single decision metric — gives greatest weight in accept/reject and mutually exclusive rankings.',
         },
         {
-          symbol: 'NPV_{1-cycle}',
-          fullForm: 'Single-Cycle Net Present Value',
-          meaning: 'Standard NPV of one full installation cycle (over life n years) before repeating.',
+          symbol: 'IRR & MIRR',
+          fullForm: 'Percentage Return & Safety Margin Metrics',
+          meaning: 'Measures how far WACC can rise before a project loses value; MIRR avoids unrealistic reinvestment at IRR and multiple IRRs.',
         },
         {
-          symbol: 'LCM',
-          fullForm: 'Least Common Multiple Horizon',
-          meaning: 'Shared replacement horizon for the Replacement Chain method (e.g., 6 years for 2-yr vs. 3-yr projects).',
-        },
-        {
-          symbol: 'n & WACC',
-          fullForm: 'Single-Cycle Life & Cost of Capital',
-          meaning: 'Project life n (e.g., 2 yrs vs. 3 yrs) and discount rate WACC used in PVIFA(WACC, n).',
+          symbol: 'PB & DPB',
+          fullForm: 'Liquidity & Risk Screen Metrics',
+          meaning: 'Show how quickly capital is recovered; useful secondary risk indicators, especially for small or cash-constrained firms.',
         },
       ],
       deepExplanation: [
-        'When two mutually exclusive projects are NOT repeatable (one-time opportunities), simply pick the higher single-cycle NPV. When they ARE repeatable at the end of their useful lives, raw 1-cycle NPVs unfairly handicap the shorter asset (15e Q 12-13).',
-        'Assuming identical real replacement costs, Replacement Chain NPV over the LCM equals EAA discounted over that same LCM—so both approaches yield identical rankings. However, if inflation raises future replacement capital outlay (15e Problem 12-15 Rini Airlines), explicit Replacement Chain is required.',
+        'Table 11.2 (15e Sec. 11-10) traces how corporate practice shifted dramatically over time: Payback dominated decades ago, while discounted cash flow methods (NPV and IRR) rose to the top of managerial practice — with NPV given primary weight whenever methods conflict.',
+        'On any case-study exam question (like Allied Components 11-24 or Problem 11-23), ALWAYS show: (1) cash flow classification (independent vs. mutually exclusive, normal vs. non-normal), (2) all 5 computed numbers with units, (3) crossover rate if rankings conflict, and (4) a clear one-sentence recommendation anchored to shareholder wealth (NPV).',
       ],
       walkthrough: {
-        title: 'Wisconsin Dairy Unequal Lives (Ch 12 ST-3)',
-        sourceRef: 'Brigham & Houston 15e · Ch 12 ST-3 (App. A Verified)',
+        title: '5-Step Capital Budgeting Case-Study Checklist (Sec. 11-1 to 11-10)',
+        sourceRef: 'Brigham & Houston 15e · Ch 11 Tying It All Together',
         scenario:
-          'Wisconsin Dairy Inc. is deciding on its capital budget for the upcoming year. Among the projects being considered are two machines, W and WW. W costs $500,000 and will produce expected after-tax cash flows of $300,000 during the next 2 years. WW also costs $500,000, but it will produce after-tax cash flows of $165,000 during the next 4 years. Both projects have a 10% WACC. Compare (a) independent not repeatable, (b) mutually exclusive not repeatable, and (c) mutually exclusive & repeatable indefinitely via Replacement Chain and EAA.',
+          'When handed a case-study pair of projects (e.g., Projects S & L at a stated WACC), follow this exact five-step exam template to earn full method and interpretation marks.',
         steps: [
           {
-            label: 'Step 1: Single-Cycle NPVs (Deceptive Raw Comparison)',
-            detail: 'Using PVIFA(10%, 2) = 1.735537 and PVIFA(10%, 4) = 3.169865: NPV_W = -500,000 + 300,000(1.735537) = $20,661.16 vs. NPV_WW = -500,000 + 165,000(3.169865) = $23,027.80 (WW looks larger only because of 2 extra years!).',
-            formulaLatex: '\\text{NPV}_{W,\\text{1-cycle}} = \\$20{,}661.16 < \\text{NPV}_{WW} = \\$23{,}027.80',
-            result: 'W: $20,661.16 vs. WW: $23,027.80',
+            label: 'Step 1: Classify Projects & Cash Flow Sign Pattern',
+            detail: 'State whether the two projects are independent (accept all NPV > 0) or mutually exclusive (pick only one), and count sign changes to flag normal (1 change) vs. non-normal (2+ changes → possible multiple IRRs).',
           },
           {
-            label: 'Step 2: 4-Year Replacement Chain & EAA Verdict (W Wins Clearly!)',
-            detail: 'Repeat W at t = 2: Chain NPV_W = 20,661.16 + 20,661.16/1.10^2 = 20,661.16 + 17,075.34 = $37,736.49 (> $23,027.80). By EAA: EAA_W = 20,661.16 / 1.735537 = $11,904.76/yr > EAA_WW = 23,027.80 / 3.169865 = $7,264.60/yr.',
-            formulaLatex: '\\text{Chain NPV}_W = 20{,}661.16 + \\frac{20{,}661.16}{1.10^2} = \\$37{,}736.49, \\qquad \\text{EAA}_W = \\$11{,}904.76 > \\text{EAA}_{WW} = \\$7{,}264.60',
-            result: 'Chain W: $37,736.49; EAA W: $11,904.76/yr',
+            label: 'Step 2: Compute NPV, IRR & MIRR at Given WACC',
+            detail: 'Discount term-by-term for NPV (Eq. 11.1), bracket & linearly interpolate IRR (Eq. 11.2), and compound positive inflows to Year N / discount negative outflows to Year 0 for MIRR (Eq. 11.2a).',
+          },
+          {
+            label: 'Step 3: Compute Regular & Discounted Payback (Eq. 11.3)',
+            detail: 'Track cumulative undiscounted cash flows for Regular Payback and cumulative PV cash flows at WACC for Discounted Payback. Note that both ignore post-payback tail cash flows.',
+          },
+          {
+            label: 'Step 4: Find Crossover Rate & Resolve Any Ranking Conflict',
+            detail: 'Subtract ΔCF = CF_L − CF_S and solve IRR(ΔCF). If WACC < r_cross, NPV and IRR disagree — always break the tie in favor of higher NPV (realistic reinvestment at WACC).',
           },
         ],
-        finalAnswer: 'Both Replacement Chain ($37,736 vs $23,028) & EAA ($11,905 vs $7,265) pick Machine W',
+        finalAnswer: 'Decision rule: Compute all 5 metrics, explain conflicts via reinvestment & crossover rate, recommend highest positive NPV!',
       },
       commonMistake: {
-        trap: 'Comparing raw 1-cycle NPVs on repeatable unequal-life projects, OR forgetting that EAA breaks when replacement prices change due to inflation',
-        whyWrong: 'If Plane A’s replacement cost climbs from $95M to $105M in Year 5 (15e Problem 12-15), dividing the first cycle’s NPV by PVIFA hides that $10M inflation hit!',
-        howToAvoid: 'Check first: Repeatable? Yes → check if constant cost (EAA or Chain both work) vs changing cost (MUST use explicit Replacement Chain).',
+        trap: 'Rejecting a high-NPV project purely because its Payback exceeds a 3-year cutoff, or giving only numbers with no written decision rule',
+        whyWrong: 'Payback ignores both cash flows past the cutoff and (for regular PB) the time value of money; case-study rubrics award marks for explicitly justifying the recommendation with NPV.',
+        howToAvoid: 'Use Payback ONLY as a secondary liquidity note — write a final verdict sentence naming the winning project and its dollar NPV added.',
       },
       practice: {
         mcq: {
           id: 'cb_c6_mcq',
           question:
-            'A company compares mutually exclusive 6-year and 10-year repeatable machines (15e Q 12-13). If management fails to use Replacement Chain or EAA analysis and compares raw single-cycle NPVs, which bias occurs?',
+            'According to Brigham & Houston 15e Sec. 11-9 and 11-10, why do large firms calculate all five capital budgeting methods (NPV, IRR, MIRR, payback, and discounted payback) even though NPV is the single best criterion?',
           options: [
-            'Decision is systematically biased toward the LONGER-lived (10-year) machine because the shorter 6-year machine is missing 4 years of repeated cash flows',
-            'Decision is biased toward the shorter 6-year machine',
-            'There is no bias whenever both projects have the same WACC',
-            'Neither—MIRR automatically adjusts for unequal lives',
+            'Because each metric conveys a somewhat different piece of information (wealth added, percentage safety margin, and liquidity recovery), while NPV still receives the greatest weight',
+            'Because NPV cannot be computed when cash flows are positive',
+            'Because Payback always produces the exact same ranking as NPV',
+            'Because IRR is required by GAAP instead of NPV',
           ],
           correctIndex: 0,
           explanation:
-            'Question 12-13 notes that raw single-cycle NPV puts 10 years of positive cash flows up against only 6 years, unfairly favoring the longer project unless repeated to a 30-year common life or converted to EAA.',
+            '15e Sec. 11-9 notes that NPV measures dollar wealth added, IRR/MIRR measure percentage profitability & safety margins, and Payback/DPB indicate liquidity — so firms inspect all five, giving NPV the greatest weight.',
         },
         numerical: {
           id: 'cb_c6_num',
-          title: 'Problems 12-5 & 12-14 · Faleye EAA & Overton Clothes Unequal Lives',
-          sourceRef: '15e Problems 12-5 & 12-14 (App. B Verified)',
+          title: 'Sec. 11-9 Self-Test · Project P Full 5-Metric Audit',
+          sourceRef: '15e Ch 11 Sec. 11-9 Self-Test (App. Verified)',
           difficulty: 'Exam Level',
-          marks: 9,
+          marks: 10,
           prompt:
-            'Problem 12-5 (Equivalent Annual Annuity): Faleye Consulting is deciding which of two computer systems to purchase. It can purchase state-of-the-art equipment (System A) for $21,000, which will generate cash flows of $6,000 at the end of each of the next 6 years. Alternatively, the company can spend $11,000 for equipment that can be used for 3 years and will generate cash flows of $6,000 at the end of each year (System B). If the company’s WACC is 10% and both "projects" can be repeated indefinitely, which system should be chosen, and what is its EAA? (Compute both EAA_A and EAA_B.)\n\nProblem 12-14 (Unequal Lives): Overton Clothes Inc. is considering the replacement of its old, fully depreciated knitting machine. Two new models are available: (a) Machine 171-3, which has a cost of $171,000, a 3-year expected life, and after-tax cash flows (labor savings and depreciation) of $85,000 per year, and (b) Machine 356-6, which has a cost of $356,000, a 6-year life, and after-tax cash flows of $102,400 per year. Assume that both projects can be repeated. Knitting machine prices are not expected to rise because inflation will be offset by cheaper components (microprocessors) used in the machines. Assume that Overton’s WACC is 13%. Using the replacement chain and EAA approaches, find 171-3’s 6-year Chain NPV, 356-6’s NPV, and winning 356-6’s EAA.',
+            'Project P has a cost of $1,000 at t = 0 and cash inflows of $300 per year for Years 1, 2, and 3, plus $1,000 in Year 4. The project’s cost of capital (WACC) is 15%.\nCompute Project P’s (a) Regular Payback (yrs), (b) Discounted Payback (yrs), (c) NPV ($), (d) IRR (%), and (e) MIRR (%). Would rejecting Project P solely for exceeding a 3-year payback cutoff be a good decision?',
           parts: [
-            { id: 'eaa_f_a', label: 'A1. Faleye System A EAA ($)', unit: '$', expected: 1178.25, tolerance: 5.0, decimals: 2 },
-            { id: 'eaa_f_b', label: 'A2. Faleye System B EAA ($)', unit: '$', expected: 1576.74, tolerance: 5.0, decimals: 2 },
-            { id: 'ov_ch171', label: 'B1. Overton 171-3 6-yr Chain NPV ($)', unit: '$', expected: 50280.15, tolerance: 25.0, decimals: 2 },
-            { id: 'ov_npv356', label: 'B2. Overton 356-6 NPV ($)', unit: '$', expected: 53349.1, tolerance: 25.0, decimals: 2 },
-            { id: 'ov_eaa356', label: 'B3. Overton 356-6 EAA ($)', unit: '$', expected: 13345.45, tolerance: 10.0, decimals: 2 },
+            { id: 'pb_p', label: 'a. Regular Payback (yrs)', unit: 'yrs', expected: 3.10, tolerance: 0.03, decimals: 2 },
+            { id: 'dpb_p', label: 'b. Discounted Payback @ 15% (yrs)', unit: 'yrs', expected: 3.55, tolerance: 0.03, decimals: 2 },
+            { id: 'npv_p', label: 'c. NPV @ 15% ($)', unit: '$', expected: 256.72, tolerance: 1.0, decimals: 2 },
+            { id: 'irr_p', label: 'd. IRR (%)', unit: '%', expected: 24.78, tolerance: 0.2, decimals: 2 },
+            { id: 'mirr_p', label: 'e. MIRR @ 15% (%)', unit: '%', expected: 21.76, tolerance: 0.2, decimals: 2 },
           ],
           hints: [
-            '12-5: NPV_A = -21k + 6k×4.35526 = $5,131.56 → EAA = 5,131.56 / 4.35526 = $1,178.25. Note shortcut for level inflows: 6,000 - (11,000 / PVIFA(10%,3)) = $1,576.74!',
-            '12-14: NPV_171(3yr) = -171k + 85k×2.36115 = $29,697.97 → Chain = 29,697.97(1 + 1/1.13^3) = $50,280.15!',
+            'Regular PB: after Year 3 cumulative CF = $900, leaving $100 to recover out of Year 4’s $1,000.',
+            'Discounted PVs at 15%: [260.87, 226.84, 197.25, 571.75] → sum = $1,256.72.',
           ],
           solutionSteps: [
             {
-              label: 'A1. Problem 12-5: Faleye System A EAA (10%, 6 yrs)',
-              detail: 'PVIFA(10%, 6) = (1 - 1.10^-6)/0.10 = 4.355261. NPV_A = -21,000 + 6,000(4.355261) = -21,000 + 26,131.56 = $5,131.56. Divide by PVIFA(10%, 6): EAA_A = 5,131.56 / 4.355261 = $1,178.25.',
-              formulaLatex: '\\text{EAA}_A = \\frac{-21{,}000 + 6{,}000(4.355261)}{4.355261} = \\frac{5{,}131.56}{4.355261} = \\$1{,}178.25',
-              result: '$1,178.25',
+              label: 'a. Regular Payback (yrs)',
+              detail: 'Cumulative inflows: Yr 1 = $300, Yr 2 = $600, Yr 3 = $900. Unrecovered cost entering Yr 4 = $100 out of $1,000.',
+              formulaLatex: 'PB_P = 3 + \\frac{100}{1{,}000} = 3.10\\text{ yrs}',
+              result: '3.10 yrs',
             },
             {
-              label: 'A2. Problem 12-5: Faleye System B EAA (10%, 3 yrs)',
-              detail: 'PVIFA(10%, 3) = (1 - 1.10^-3)/0.10 = 2.486852. NPV_B = -11,000 + 6,000(2.486852) = -11,000 + 14,921.11 = $3,921.11. Divide by PVIFA(10%, 3): EAA_B = 3,921.11 / 2.486852 = $1,576.74 (> $1,178.25, choose System B!).',
-              formulaLatex: '\\text{EAA}_B = \\frac{-11{,}000 + 6{,}000(2.486852)}{2.486852} = \\frac{3{,}921.11}{2.486852} = \\$1{,}576.74',
-              result: '$1,576.74',
+              label: 'b. Discounted Payback at 15% (yrs)',
+              detail: 'PVs at 15%: $260.87, $226.84, $197.25, $571.75. Cumulative PV after Yr 3 = $684.97; remaining = $315.03 out of $571.75.',
+              formulaLatex: 'DPB_P = 3 + \\frac{315.03}{571.75} = 3.55\\text{ yrs}',
+              result: '3.55 yrs',
             },
             {
-              label: 'B1. Problem 12-14: Overton 171-3 6-Year Replacement Chain NPV (13%)',
-              detail: 'PVIFA(13%, 3) = 2.361153. Single-cycle NPV_171 = -171,000 + 85,000(2.361153) = $29,697.97. Repeat Cycle 2 at t = 3: Chain NPV = 29,697.97 + 29,697.97 / 1.13^3 = 29,697.97 + 20,582.18 = $50,280.15.',
-              formulaLatex: '\\text{Chain NPV}_{171\\text{-}3} = 29{,}697.97 + \\frac{29{,}697.97}{1.13^3} = \\$50{,}280.15',
-              result: '$50,280.15',
+              label: 'c. Net Present Value at 15% ($)',
+              detail: 'Total PV of inflows = $1,256.72 minus $1,000 initial cost = +$256.72 (REJECTING on a 3-yr payback rule throws away $256.72 of shareholder wealth!).',
+              formulaLatex: '\\text{NPV}_P = -1{,}000 + 260.87 + 226.84 + 197.25 + 571.75 = \\$256.72',
+              result: '$256.72',
             },
             {
-              label: 'B2. Problem 12-14: Overton 356-6 6-Year NPV (13%)',
-              detail: 'PVIFA(13%, 6) = (1 - 1.13^-6)/0.13 = 3.997550. NPV_356 = -356,000 + 102,400(3.997550) = -356,000 + 409,349.10 = $53,349.10 (> $50,280.15, choose Machine 356-6!).',
-              formulaLatex: '\\text{NPV}_{356\\text{-}6} = -356{,}000 + 102{,}400(3.997550) = \\$53{,}349.10',
-              result: '$53,349.10',
-            },
-            {
-              label: 'B3. Problem 12-14: Winning Machine 356-6 EAA (13%, 6 yrs)',
-              detail: 'Spread Machine 356-6’s 6-year NPV across 6 years using PVIFA(13%, 6) = 3.997550: EAA_356 = 53,349.10 / 3.997550 = $13,345.45/yr (beats 171-3’s EAA of $12,577.74/yr).',
-              formulaLatex: '\\text{EAA}_{356\\text{-}6} = \\frac{53{,}349.10}{3.997550} = \\$13{,}345.45',
-              result: '$13,345.45',
-            },
-          ],
-        },
-      },
-    },
-    {
-      id: 'cb-c7',
-      number: '07',
-      title: 'Project Cash Flows, App. 12A MACRS & Replacement NPV (Ch 12 & App. 12A)',
-      subtitle: 'Building CF_0..CF_N from scratch: opportunity costs, NOWC recovery, MACRS tax shields & after-tax salvage.',
-      intuition: [
-        'In real exam cases (Ch 12), project cash flows aren’t handed to you—you build them using Module 2’s tax & NOWC rules and discount them at Module 5’s WACC! At t = 0, include Equipment + Shipping/Installation + ΔNOWC + After-Tax Opportunity Cost (e.g. building sale value), while ALWAYS ignoring sunk R&D costs.',
-        'In **Appendix 12A**, MACRS accelerates tax deductions (3-yr: 33%, 45%, 15%, 7%; 5-yr: 20%, 32%, 19%, 12%, 11%, 6%) over FULL Cost + Installation **without subtracting salvage value**. Because Remaining Book Value stays positive on early disposal, After-Tax Salvage = SV - T(SV - Remaining BV)—creating either a tax bill (if SV > BV) or a tax-loss refund (if SV < BV, like Bigbee 12-21!).',
-      ],
-      formulaLatex: '\\text{OCF}_t = \\text{EBITDA}(1 - T) + T(\\text{Depr}_t), \\qquad \\text{AT Salv} = SV - T(SV - BV_{\\text{rem}})',
-      formulaNote: 'Brigham & Houston 15e Chapter 12 & Appendix 12A Project Cash Flow Estimation',
-      symbolLegend: [
-        {
-          symbol: 'OCF_t',
-          fullForm: 'Operating Cash Flow in Year t',
-          meaning: 'After-tax project operating cash flow combining after-tax EBITDA plus the depreciation tax shield T(Depr_t).',
-          formula: 'OCF_t = EBITDA(1 − T) + T(Depr_t)',
-        },
-        {
-          symbol: 'EBITDA & T',
-          fullForm: 'Operating Earnings Before D&A & Tax Rate',
-          meaning: 'Incremental revenue minus cash operating costs (before depreciation), taxed at corporate marginal rate T.',
-        },
-        {
-          symbol: 'MACRS & Depr_t',
-          fullForm: 'Modified Accelerated Cost Recovery System & Year-t Depreciation',
-          meaning: 'IRS front-loaded tax depreciation schedule (e.g., 3-yr MACRS: 33.33%, 44.45%, 14.81%, 7.41%).',
-        },
-        {
-          symbol: 'Basis',
-          fullForm: 'Depreciable Basis',
-          meaning: 'Full installed cost = Equipment Price + Shipping + Installation (NEVER subtract salvage value under MACRS!).',
-        },
-        {
-          symbol: 'SV & BV_rem',
-          fullForm: 'Salvage Value & Remaining Book Value',
-          meaning: 'SV is pre-tax resale price at project end; BV_rem is undepreciated basis left at disposal.',
-        },
-        {
-          symbol: 'AT Salv',
-          fullForm: 'After-Tax Salvage Cash Flow',
-          meaning: 'Net cash received from selling the asset after paying tax on gain (or receiving tax refund if SV < BV_rem!).',
-          formula: 'AT Salv = SV − T(SV − BV_rem)',
-        },
-        {
-          symbol: 'ΔNOWC & |CF_0|',
-          fullForm: 'Working Capital Investment & Initial Outlay',
-          meaning: 'Initial working capital outlay ΔNOWC is spent at t = 0 inside |CF_0| and recovered dollar-for-dollar in the final year.',
-        },
-      ],
-      deepExplanation: [
-        'Under MACRS, half-year convention spreads a 3-year asset across 4 tax years [33%, 45%, 15%, 7%]. Faster Year 1–2 depreciation boosts the PV of Depreciation Tax Shields over Straight-Line (Problem 12-6).',
-        'In Replacement Analysis (Darlington 12-20, Bigbee 12-21), evaluate ONLY incremental cash flows: Year-0 outlay includes net sale proceeds and tax gain/loss on the old machine, annual OCF uses ΔEBITDA(1 - T) + T(Depr_new - Depr_old), and terminal year subtracts any forgone after-tax salvage of the old machine.',
-      ],
-      walkthrough: {
-        title: 'Relevant Initial Outlay & Opportunity Cost (Problem 12-1 · Tannen Industries)',
-        sourceRef: 'Brigham & Houston 15e · Problem 12-1 (App. B Verified)',
-        scenario:
-          'Tannen Industries is considering an expansion requiring $18 million for equipment and $2 million for additional net operating working capital (T = 40%). The company spent and expensed $20,000 on research last year, and plans to house the project in an owned building that could be sold today for $1 million after taxes. Find the relevant Year-0 outlay.',
-        steps: [
-          {
-            label: 'Step 1: Exclude Sunk Costs ($20,000 Prior R&D)',
-            detail: 'Last year’s $20,000 research expense was already incurred regardless of accept/reject—zero incremental relevance.',
-            formulaLatex: '\\text{Sunk R\\&D} = \\$0\\text{ relevant}',
-            result: '$0 (excluded)',
-          },
-          {
-            label: 'Step 2: Sum Equipment + ΔNOWC + After-Tax Building Opportunity Cost',
-            detail: 'Equipment ($18M) + ΔNOWC ($2M) + forgone after-tax building sale ($1M) = $21.00M.',
-            formulaLatex: '|CF_0| = \\text{Equip} + \\Delta\\text{NOWC} + \\text{Opp. Cost} = \\$18\\text{M} + \\$2\\text{M} + \\$1\\text{M} = \\$21.00\\text{M}',
-            result: '$21.00M',
-          },
-        ],
-        finalAnswer: 'Relevant Year-0 initial outlay |CF_0| = $21.00M (sunk $20k ignored)',
-      },
-      commonMistake: {
-        trap: 'Subtracting expected Salvage Value from MACRS depreciable basis, or counting sunk costs while ignoring building opportunity costs',
-        whyWrong: 'MACRS tables ALWAYS sum to 100% of Cost + Installation (never minus salvage), and opportunity cost is real forgone cash today.',
-        howToAvoid: 'Write Basis = Cost + Install (no salvage subtracted!), ignore prior R&D, and include AT building sale value.',
-      },
-      practice: {
-        mcq: {
-          id: 'cb_c7_mcq',
-          question:
-            'In 15e Chapter 12 & Appendix 12A, when replacing an old machine with a new 3-year MACRS machine, which rule is 100% correct?',
-          options: [
-            'Depreciable basis = New Cost + Installation (without subtracting salvage), sunk past R&D is ignored, and selling the old machine below Book Value creates a Year-0 tax-loss refund',
-            'Subtract expected Year-3 Salvage Value before applying [33%, 45%, 15%, 7%] MACRS percentages',
-            'Include last year’s R&D expense inside Year-0 CF_0 and ignore building opportunity cost',
-            'Selling an old machine below Book Value forces an extra cash tax payment at t = 0',
-          ],
-          correctIndex: 0,
-          explanation:
-            'MACRS always depreciates 100% of Cost + Installation, sunk costs are excluded, opportunity costs are included, and selling below BV yields +T(BV − Sale) tax savings.',
-        },
-        numerical: {
-          id: 'cb_c7_num',
-          title: 'Problems 12-1 & 12-6 · Initial Project Outlay & MACRS PV Advantage',
-          sourceRef: '15e Problems 12-1 & 12-6 (App. B Verified)',
-          difficulty: 'Challenge',
-          marks: 9,
-          prompt:
-            'Problem 12-1 (Required Investment): Tannen Industries needs $18 million for equipment and $2 million for additional NOWC (T = 40%). It spent $20,000 on research last year, and will use an owned building salable for $1 million after taxes. Enter the relevant Year-0 outlay |CF_0| ($M).\n\nProblem 12-6 (Depreciation Methods): Charlene is evaluating a 4-year project requiring $800,000 of equipment. Compare 4-year Straight-Line ($200,000/yr) vs. 3-year MACRS [33%, 45%, 15%, 7%]. WACC = 8% and tax rate = 35%. How much higher is the NPV using MACRS ($)?',
-          parts: [
-            { id: 'tannen_cf0', label: 'A. Tannen relevant Year-0 outlay |CF_0| ($M)', unit: '$M', expected: 21.0, tolerance: 0.05, decimals: 2 },
-            { id: 'macrs_adv', label: 'B. PV tax-shield advantage of MACRS ($)', unit: '$', expected: 9478.91, tolerance: 25, decimals: 2 },
-          ],
-          hints: [
-            '12-1: $18M + $2M + $1M opportunity cost = $21.00M ($20k sunk cost ignored).',
-            '12-6: Yearly MACRS depr = [$264k, $360k, $120k, $56k] vs SL $200k → ΔDepr = [+64k, +160k, -80k, -144k] × 0.35 → discount at 8%!',
-          ],
-          solutionSteps: [
-            {
-              label: 'A. Problem 12-1: Tannen Relevant Year-0 Outlay ($M)',
-              detail: 'Include Equipment ($18M) + ΔNOWC ($2M) + After-tax building opportunity cost ($1M) = $21.00M. Exclude last year’s $20,000 sunk R&D expense.',
-              formulaLatex: '|CF_0| = \\$18.00\\text{M} + \\$2.00\\text{M} + \\$1.00\\text{M} = \\$21.00\\text{M}',
-              result: '$21.00M',
-            },
-            {
-              label: 'B. Problem 12-6: Accelerated MACRS PV Tax-Shield Advantage at 8% ($)',
-              detail: 'MACRS depr on $800k = [$264,000; $360,000; $120,000; $56,000] vs. SL $200,000/yr → ΔDepr = [+$64,000; +$160,000; -$80,000; -$144,000]. Multiply by T = 35% → ΔTaxShield = [+$22,400; +$56,000; -$28,000; -$50,400]. Discount at 8%: 22,400/1.08 + 56,000/1.08^2 - 28,000/1.08^3 - 50,400/1.08^4 = 20,740.74 + 48,010.97 - 22,227.30 - 37,045.50 = $9,478.91.',
-              formulaLatex: '\\text{NPV}(\\Delta\\text{Shield}) = \\frac{22{,}400}{1.08} + \\frac{56{,}000}{1.08^2} - \\frac{28{,}000}{1.08^3} - \\frac{50{,}400}{1.08^4} = \\$9{,}478.91',
-              result: '$9,478.91',
+              label: 'd. IRR (%) & e. MIRR (%)',
+              detail: 'Trial-and-error interpolation yields IRR = 24.78% (> 15%). Terminal Value at 15% = 300(1.15^3 + 1.15^2 + 1.15) + 1,000 = $2,197.01 → MIRR = (2,197.01/1,000)^(1/4) − 1 = 21.76%.',
+              formulaLatex: '\\text{IRR}_P = 24.78\\%, \\qquad \\text{MIRR}_P = \\left(\\frac{2{,}197.01}{1{,}000}\\right)^{1/4} - 1 = 21.76\\%',
+              result: 'IRR 24.78% · MIRR 21.76%',
             },
           ],
         },
@@ -951,28 +816,28 @@ export const capitalBudgetingData: ModuleSectionContent = {
     },
   ],
   comparisonTable: {
-    title: '15e Five Chapter 11 Metrics + Section 12-7 Bridge',
+    title: '15e Chapter 11 — Five Capital Budgeting Methods Compared',
     headers: ['Method', 'Reinvestment Rate Assumption', 'Fixes TVM & Full Life?', 'Primary Verdict / Use'],
     rows: [
       {
-        feature: 'NPV (Eq. 11.1)',
+        feature: 'NPV (Sec. 11-2, Eq. 11.1)',
         columns: ['WACC (realistic)', 'YES — full life discounted at WACC', 'GOLD STANDARD for wealth & ranking'],
       },
       {
-        feature: 'IRR (Eq. 11.2)',
+        feature: 'IRR (Sec. 11-3, Eq. 11.2)',
         columns: ['IRR itself (often unrealistic)', 'Breaks on non-normal CFs (multiple IRRs)', 'Good hurdle % ONLY for independent normal'],
       },
       {
-        feature: 'MIRR (Sec. 11-6)',
+        feature: 'MIRR (Sec. 11-6, Eq. 11.2a)',
         columns: ['WACC (realistic)', 'YES — always gives single unique rate', 'Fixes reinvestment & multiple IRR; scale caveat'],
       },
       {
-        feature: 'Payback / Disc. PB',
-        columns: ['N/A (ignores cash flows after PB)', 'Disc. PB fixes TVM, not tail omission', 'Liquidity / small-firm risk screen only'],
+        feature: 'Regular Payback (Sec. 11-8)',
+        columns: ['N/A (ignores cash flows after PB)', 'NO — ignores TVM and tail cash flows', 'Quick liquidity / risk screen only'],
       },
       {
-        feature: 'Chain & EAA (Sec. 12-7)',
-        columns: ['WACC (multi-cycle)', 'Fixes unequal repeatable life spans', 'Chain handles inflation; EAA fast at constant cost'],
+        feature: 'Discounted Payback (Sec. 11-8)',
+        columns: ['WACC (for recovery only)', 'Fixes TVM, still omits tail cash flows', 'Breakeven liquidity screen at WACC'],
       },
     ],
   },
@@ -981,7 +846,7 @@ export const capitalBudgetingData: ModuleSectionContent = {
       id: 'cb-trap-irr-conflict',
       title: 'Trap #1: Picking High IRR Over Higher NPV Below the Crossover Rate',
       summary:
-        'Accepting Project S (IRR 14.5%, NPV $78.82) instead of Project L (IRR 13.5%, NPV $100.40) when mutually exclusive at 10% WACC.',
+        'Accepting Project S (IRR 14.49%, NPV $78.82) instead of Project L (IRR 13.55%, NPV $100.40) when mutually exclusive at 10% WACC.',
       whyItFails:
         'IRR favors small/front-loaded projects, ignoring dollar wealth created in Years 3–4 when capital only costs 10% (< 11.98% crossover).',
       fixSummary:
@@ -991,32 +856,32 @@ export const capitalBudgetingData: ModuleSectionContent = {
       id: 'cb-trap-mirr-t0',
       title: 'Trap #2: Leaving a Future Negative Cash Flow Inside Terminal Value in MIRR',
       summary:
-        'Subtracting a Year-2 (-$250) or Year-7 (-$180) negative flow from Terminal Value instead of discounting it to t = 0 PV of Costs.',
+        'Subtracting a Year-2 (−$250) or Year-7 (−$180) negative flow from Terminal Value instead of discounting it to t = 0 PV of Costs.',
       whyItFails:
-        'By textbook definition (15e Ch 11), PV of Costs sums ALL negative outflows discounted to t = 0 at WACC, while TV compounds ONLY positive inflows to t = N.',
+        'By textbook definition (15e Ch 11 Eq. 11.2a), PV of Costs sums ALL negative outflows discounted to t = 0 at WACC, while TV compounds ONLY positive inflows to t = N.',
       fixSummary:
         'Negative CF_t → discount to t = 0 into PV of Costs. Positive CF_t → compound to t = N into TV.',
       fixFormulaLatex: '\\text{MIRR} = \\left(\\frac{\\sum CIF_t(1+\\text{WACC})^{N-t}}{\\sum |COF_t|/(1+\\text{WACC})^t}\\right)^{1/N} - 1',
     },
     {
-      id: 'cb-trap-unequal-raw-npv',
-      title: 'Trap #3: Comparing Raw 1-Cycle NPVs on Unequal-Life Repeatable Projects',
+      id: 'cb-trap-multiple-irr',
+      title: 'Trap #3: Reporting Only One IRR on a Non-Normal Cash Flow Stream',
       summary:
-        'Picking a 4-year machine (NPV $23,028) over a repeatable 2-year machine (1-cycle NPV $20,661) without repeating the shorter asset.',
+        'Seeing 2+ sign changes (like Project M [−1.6, +10, −10] or Strip Mine 11-19) and blindly quoting only the smaller root as "the IRR."',
       whyItFails:
-        'Ignoring the Year-2 replacement strips away the 2-year machine’s entire second cycle ($17,075 additional PV), reversing the optimal choice.',
+        'Multiple sign changes create multiple real roots where NPV = 0 — standard IRR becomes ambiguous and unreliable.',
       fixSummary:
-        'Use Replacement Chain (or EAA if replacement costs stay constant; NEVER EAA alone when replacement price inflates like 12-15!).',
+        'Count sign changes first! Whenever 2+ sign changes appear, rely on NPV (and MIRR if a percentage rate is requested).',
     },
     {
-      id: 'cb-trap-macrs',
-      title: 'Trap #4: Subtracting Salvage Value From MACRS Basis (or Missing Remaining BV)',
+      id: 'cb-trap-payback-tail',
+      title: 'Trap #4: Rejecting a Positive-NPV Project Because Payback Exceeds Cutoff',
       summary:
-        'Deducting expected Year-3 Salvage Value from Cost + Installation before applying [33%, 45%, 15%, 7%] MACRS rates.',
+        'Rejecting Self-Test Project P (Payback 3.10 yrs, DPB 3.55 yrs) under an arbitrary 3-year payback rule even though NPV = +$256.72.',
       whyItFails:
-        'Under IRS MACRS rules (15e App. 12A), you depreciate 100% of Cost + Installation; stopping at Year 3 leaves 7% Book Value so After-Tax Salvage = SV − T(SV − BV_rem).',
+        'Regular and discounted payback ignore EVERY cash flow occurring after the cutoff year (Project P receives $1,000 in Year 4!).',
       fixSummary:
-        'MACRS Basis = Cost + Installation (NEVER minus salvage!). Check BV_rem on disposal.',
+        'Treat Payback and Discounted Payback strictly as secondary liquidity notes — base the accept/reject verdict on NPV > 0.',
     },
   ],
   examples: [
@@ -1051,26 +916,32 @@ export const capitalBudgetingData: ModuleSectionContent = {
     },
     {
       id: 'cb-ex-2',
-      title: 'Inflation-Adjusted Replacement Chain vs. EAA Trap (Problem 12-15 · Rini Airlines)',
-      sourceRef: 'Brigham & Houston 15e · Problem 12-15 (Sec. 12-7)',
+      title: 'Integrated Case Study: Allied Components Company (15e Case 11-24)',
+      sourceRef: 'Brigham & Houston 15e · Integrated Case 11-24 (Complete 5-Metric Audit)',
       description:
-        'Rini Airlines will serve a 10-year route and must choose repeatable 5-year Plane A (-$95M initial, $35M/yr, rising to -$105M if replaced at t = 5) or 10-year Plane B (-$112M initial, $25M/yr) at WACC = 9%.',
-      givenData: ['Plane A: -$95M at t=0, -$105M at t=5, +$35M/yr × 10', 'Plane B: -$112M at t=0, +$25M/yr × 10', 'WACC = 9%'],
+        'Allied Components evaluates mutually exclusive average-risk 3-year projects at WACC = 10% (in $k): Project L = [−100, +10, +60, +80] and Project S = [−100, +70, +50, +20]. Apply all five Ch 11 decision methods, find the crossover rate, and write the CFO recommendation.',
+      givenData: ['WACC = 10%', 'Project L = [−100, 10, 60, 80] ($k)', 'Project S = [−100, 70, 50, 20] ($k)'],
       steps: [
         {
-          label: 'Step 1: Why EAA Would Mislead Here (Explicit 10-Year Timeline)',
-          detail: 'Plane A’s replacement cost rises by $10M ($105M vs. $95M) at t = 5 due to inflation, violating EAA’s constant replacement-cost assumption. Combine Year-5 inflow (+$35M) and Year-5 replacement outlay (-$105M) into net CF_5 = -$70M.',
-          formulaLatex: 'CF_A = [-95,\\; 35,\\; 35,\\; 35,\\; 35,\\; (35 - 105),\\; 35,\\; 35,\\; 35,\\; 35,\\; 35]',
-          result: 't = 5 net CF_A = -$70M',
+          label: 'Step 1: Project L — NPV, IRR, MIRR, PB & DPB at 10%',
+          detail: 'PVs: 10/1.10 = 9.09; 60/1.21 = 49.59; 80/1.331 = 60.11 → NPV_L = $18.78k. IRR_L = 18.13%. TV_L = 10(1.21) + 60(1.10) + 80 = $158.10k → MIRR_L = (158.10/100)^(1/3) − 1 = 16.50%. PB_L = 2 + 30/80 = 2.38 yrs; DPB_L = 2 + 41.32/60.11 = 2.69 yrs.',
+          formulaLatex: '\\text{NPV}_L = \\$18.78\\text{k}, \\quad \\text{IRR}_L = 18.13\\%, \\quad \\text{MIRR}_L = 16.50\\%, \\quad \\text{PB}_L = 2.38, \\quad \\text{DPB}_L = 2.69',
+          result: 'NPV_L = $18.78k',
         },
         {
-          label: 'Step 2: Compare 10-Year Replacement Chain NPVs at 9%',
-          detail: 'PVIFA(9%, 10) = 6.417658. Plane A: -95 + 35(6.417658) - 105/1.09^5 = -95 + 224.62 - 68.24 = $61.38M. Plane B: -112 + 25(6.417658) = -112 + 160.44 = $48.44M.',
-          formulaLatex: '\\text{NPV}_{A,\\text{chain}} = -95 + 35(6.417658) - \\frac{105}{1.09^5} = \\$61.38\\text{M} \\;\\; (> \\text{NPV}_B = \\$48.44\\text{M})',
-          result: 'Plane A: $61.38M > Plane B: $48.44M',
+          label: 'Step 2: Project S — NPV, IRR, MIRR, PB & DPB at 10%',
+          detail: 'PVs: 70/1.10 = 63.64; 50/1.21 = 41.32; 20/1.331 = 15.03 → NPV_S = $19.98k. IRR_S = 23.56%. TV_S = 70(1.21) + 50(1.10) + 20 = $159.70k → MIRR_S = (159.70/100)^(1/3) − 1 = 16.89%. PB_S = 1 + 30/50 = 1.60 yrs; DPB_S = 1 + 36.36/41.32 = 1.88 yrs.',
+          formulaLatex: '\\text{NPV}_S = \\$19.98\\text{k}, \\quad \\text{IRR}_S = 23.56\\%, \\quad \\text{MIRR}_S = 16.89\\%, \\quad \\text{PB}_S = 1.60, \\quad \\text{DPB}_S = 1.88',
+          result: 'NPV_S = $19.98k',
+        },
+        {
+          label: 'Step 3: Crossover Rate & CFO Case-Study Verdict',
+          detail: 'ΔCF(L − S) = [0, −60, +10, +60] yields crossover rate = 8.68%. At WACC = 10% (> 8.68%), NO conflict exists — Project S wins on all five criteria! Only if WACC drops below 8.68% does NPV flip to Project L (timing conflict with IRR).',
+          formulaLatex: 'r_{\\text{cross}} = 8.68\\% < \\text{WACC} = 10\\% \\implies \\text{Accept Project S (}\\$19.98\\text{k} > \\$18.78\\text{k)}',
+          result: 'Recommend Project S at 10% (flip to L below 8.68%)',
         },
       ],
-      finalAnswer: 'Plane A Chain NPV = $61.38M > Plane B $48.44M (Choose Plane A!)',
+      finalAnswer: 'If independent: accept both S & L. If mutually exclusive at 10%: select Project S ($19.98k > $18.78k).',
     },
   ],
   practiceProblems: [
@@ -1201,50 +1072,35 @@ export const capitalBudgetingData: ModuleSectionContent = {
     },
     {
       id: 'cb_p3',
-      title: 'Problems 11-22 & 12-13 · Reverse-Solved MIRR Outflow & Crockett Unequal Lives',
-      sourceRef: '15e Problems 11-22 & 12-13 (App. B Verified)',
+      title: 'Problem 11-22 · Reverse-Solved MIRR Year-2 Outflow',
+      sourceRef: '15e Problem 11-22 (App. B Verified)',
       difficulty: 'Challenge',
-      marks: 10,
+      marks: 8,
       prompt:
-        'Problem 11-22 (MIRR): A project has the cash flows shown in the table below. This project requires two outflows at Years 0 and 2, but the remaining cash flows are positive. Its WACC is 10%, and its MIRR is 14.14%. What is the Year 2 cash outflow magnitude |X|?\n\nProblem 12-13 (Unequal Lives): Crockett Graphic Designs Inc. is considering two mutually exclusive projects. Both projects require an initial investment of $11,000 and are typical average-risk projects for the firm. Project A has an expected life of 2 years with after-tax cash inflows of $8,000 and $10,000 at the end of Years 1 and 2, respectively. Project B has an expected life of 4 years with after-tax cash inflows of $5,500 at the end of each of the next 4 years. The firm’s WACC is 12%.\nb. Assume that the projects can be repeated and that there are no anticipated changes in the cash flows. Use the replacement chain analysis to determine the NPV of the project selected (Project A).\nc. Using the equivalent annual annuity (EAA) method, compute EAA_A and EAA_B.',
+        'Problem 11-22 (MIRR): A project has the cash flows shown in the table below. This project requires two outflows at Years 0 and 2, but the remaining cash flows are positive. Its WACC is 10%, and its MIRR is 14.14%. What is the Year 2 cash outflow magnitude |X|?',
       givenTable: {
         headers: ['Year 0', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
         rows: [['-$500', '$202', '$X (outflow)', '$196', '$350', '$451']],
       },
       parts: [
-        { id: 'x22', label: 'A. Year-2 cash outflow magnitude |X| ($)', unit: '$', expected: 250.01, tolerance: 0.5, decimals: 2 },
-        { id: 'cr_eaa_a', label: 'B1. Crockett Project A EAA ($)', unit: '$', expected: 2434.72, tolerance: 5.0, decimals: 2 },
-        { id: 'cr_chain_a', label: 'B2. Crockett Project A 4-yr Chain NPV ($)', unit: '$', expected: 7395.09, tolerance: 10.0, decimals: 2 },
-        { id: 'cr_eaa_b', label: 'B3. Crockett Project B EAA ($)', unit: '$', expected: 1878.42, tolerance: 5.0, decimals: 2 },
+        { id: 'x22', label: 'Year-2 cash outflow magnitude |X| ($)', unit: '$', expected: 250.01, tolerance: 0.5, decimals: 2 },
       ],
       hints: [
-        '11-22: TV = 202(1.1)^4 + 196(1.1)^2 + 350(1.1) + 451 = $1,368.78. Then PV_Costs = TV / 1.1414^5 = $706.62 = 500 + |X|/1.10^2 → solve |X|!',
-        '12-13: NPV_A(2yr) = $4,114.80 → Chain = 4,114.80(1 + 1/1.12^2) = $7,395.09; EAA_A = 4,114.80 / PVIFA(12%,2) = $2,434.72.',
+        'TV = 202(1.10)^4 + 196(1.10)^2 + 350(1.10) + 451 = $1,368.91. Then PV_Costs = TV / 1.1414^5 = $706.62 = 500 + |X|/1.10^2 → solve |X|!',
       ],
+      manualFormula: 'PV_Costs = TV / (1 + MIRR)^5; |X| = (PV_Costs − 500) × (1.10)^2',
       solutionSteps: [
         {
-          label: 'A. Problem 11-22: Reverse-Solve Year-2 Outflow |X| ($)',
-          detail: 'Compound positive inflows (t = 1, 3, 4, 5) to t = 5 at 10%: TV = 202(1.10)^4 + 196(1.10)^2 + 350(1.10)^1 + 451 = 295.75 + 237.16 + 385.00 + 451.00 = $1,368.91. Using MIRR = 14.14%: PV_Costs = 1,368.91 / 1.1414^5 = $706.62. Subtract $500 at t = 0: PV(|X|) = 706.62 - 500 = $206.62 = |X|/1.10^2 → |X| = 206.62 × 1.21 = $250.01.',
+          label: 'Step 1: Compound Positive Inflows to Terminal Value (t = 5)',
+          detail: 'TV = 202(1.10)^4 + 196(1.10)^2 + 350(1.10) + 451 = 295.75 + 237.16 + 385.00 + 451.00 = $1,368.91.',
+          formulaLatex: '\\text{TV} = 202(1.10)^4 + 196(1.10)^2 + 350(1.10) + 451 = \\$1{,}368.91',
+          result: '$1,368.91',
+        },
+        {
+          label: 'Step 2: Reverse-Solve Year-2 Outflow Magnitude |X|',
+          detail: 'Using MIRR = 14.14%: PV_Costs = 1,368.91 / 1.1414^5 = $706.62. Subtract $500 at t = 0: PV(|X|) = 206.62 → |X| = 206.62 × 1.10^2 = $250.01.',
           formulaLatex: '\\text{PV}_{\\text{Costs}} = \\frac{1{,}368.91}{1.1414^5} = 706.62 \\implies |X| = (706.62 - 500) \\times 1.10^2 = \\$250.01',
           result: '$250.01',
-        },
-        {
-          label: 'B1. Problem 12-13(c): Crockett Project A EAA at 12% ($)',
-          detail: 'First find Project A’s 2-year single-cycle NPV: NPV_A = -11,000 + 8,000/1.12 + 10,000/1.12^2 = -11,000 + 7,142.86 + 7,971.94 = $4,114.80. Divide by PVIFA(12%, 2) = 1.690051 → EAA_A = 4,114.80 / 1.690051 = $2,434.72.',
-          formulaLatex: '\\text{EAA}_A = \\frac{4{,}114.80}{1.690051} = \\$2{,}434.72',
-          result: '$2,434.72',
-        },
-        {
-          label: 'B2. Problem 12-13(b): Crockett Project A 4-Year Replacement Chain NPV ($)',
-          detail: 'Repeat Project A’s $4,114.80 cycle at t = 2 to match Project B’s 4-year horizon: Chain NPV_A = 4,114.80 + 4,114.80/1.12^2 = 4,114.80 + 3,280.29 = $7,395.09 (> NPV_B = $5,705.42).',
-          formulaLatex: '\\text{Chain NPV}_A = 4{,}114.80 + \\frac{4{,}114.80}{1.12^2} = \\$7{,}395.09',
-          result: '$7,395.09',
-        },
-        {
-          label: 'B3. Problem 12-13(c): Crockett Project B EAA at 12% ($)',
-          detail: 'PVIFA(12%, 4) = 3.037349. NPV_B = -11,000 + 5,500(3.037349) = -11,000 + 16,705.42 = $5,705.42. Divide by PVIFA(12%, 4): EAA_B = 5,705.42 / 3.037349 = $1,878.42 (< EAA_A = $2,434.72, so A wins!).',
-          formulaLatex: '\\text{EAA}_B = \\frac{5{,}705.42}{3.037349} = \\$1{,}878.42',
-          result: '$1,878.42',
         },
       ],
     },
@@ -1510,38 +1366,6 @@ export const capitalBudgetingData: ModuleSectionContent = {
       ],
     },
     {
-      id: 'cb_p8',
-      title: 'Unequal Lives With Rising Replacement Cost (Lesseig 12-16)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problem 12-16',
-      difficulty: 'Challenge',
-      marks: 15,
-      prompt:
-        'Problem 12-16 (Replacement Chain): The Lesseig Company has an opportunity to invest in one of two mutually exclusive machines that will produce a product the company will need for the next 8 years. Machine A costs $8.9 million but will provide after-tax inflows of $4.5 million per year for 4 years. If Machine A were replaced, its cost would be $9.8 million due to inflation and its cash inflows would increase to $4.7 million due to production efficiencies. Machine B costs $13.9 million and will provide after-tax inflows of $4.3 million per year for 8 years. If the WACC is 9%, find the 8-year NPV of Machine A and Machine B to determine which machine should be acquired.',
-      parts: [
-        { id: 'cb_p8_a', label: 'Machine A 8-year Replacement Chain NPV ($M)', unit: '$M', expected: 9.52, tolerance: 0.05, decimals: 2 },
-        { id: 'cb_p8_b', label: 'Machine B 8-year NPV ($M)', unit: '$M', expected: 9.90, tolerance: 0.05, decimals: 2 },
-      ],
-      hints: [
-        'Write the exact 8-year timeline for Machine A: t=0: −8.9; t=1..3: +4.5; t=4: +4.5 − 9.8 = −5.3; t=5..8: +4.7.',
-        'For Machine B: −13.9 + 4.3 × PVIFA(9%, 8) where PVIFA(9%, 8) = 5.53482.',
-      ],
-      manualFormula: 'Write full Year 0..8 timeline when replacement CFs change; NPV = Σ CF_t / 1.09^t',
-      solutionSteps: [
-        {
-          label: 'Machine A 8-Year Replacement Chain NPV at 9% ($M)',
-          detail: 'PVIFA(9%, 4) = (1 - 1.09^-4)/0.09 = 3.239720. Cycle 1 (t=0..4): NPV_1 = -8.9 + 4.5(3.239720) = $5.6787M. Cycle 2 (t=4..8) valued at t=4: NPV_2 = -9.8 + 4.7(3.239720) = $5.4267M; discount 4 years back to t=0: 5.4267 / 1.09^4 = $3.8444M. Total 8-yr Chain NPV = 5.6787 + 3.8444 = $9.52M.',
-          formulaLatex: '\\text{NPV}_{A,\\text{chain}} = \\left[-8.9 + 4.5(3.239720)\\right] + \\frac{-9.8 + 4.7(3.239720)}{1.09^4} = 5.6787 + 3.8444 = \\$9.52\\text{M}',
-          result: '$9.52M',
-        },
-        {
-          label: 'Machine B Direct 8-Year NPV at 9% ($M)',
-          detail: 'PVIFA(9%, 8) = (1 - 1.09^-8)/0.09 = 5.534819. NPV_B = -13.9 + 4.3(5.534819) = -13.9 + 23.7997 = $9.90M (> $9.52M, choose Machine B!).',
-          formulaLatex: '\\text{NPV}_B = -13.9 + 4.3(5.534819) = \\$9.90\\text{M}',
-          result: '$9.90M',
-        },
-      ],
-    },
-    {
       id: 'cb_p9',
       title: 'Store Lease Renegotiation NPV, Breakeven Rent & Crossover APR',
       sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problem 11-18 (App. B Verified)',
@@ -1657,72 +1481,40 @@ export const capitalBudgetingData: ModuleSectionContent = {
     },
     {
       id: 'cb_p11',
-      title: 'Overton Clothes Full Comparison (12-14), Unequal Lives (12-17) & Utility Mitigation (11-9)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 11 & 12 · Problems 12-14, 12-17 & 11-9 (App. B Verified)',
-      difficulty: 'Challenge',
-      marks: 18,
+      title: 'Problem 11-9 · Electric Utility Pollution Mitigation NPV',
+      sourceRef: 'Brigham & Houston 15e, Ch. 11 · Problem 11-9',
+      difficulty: 'Exam Level',
+      marks: 8,
       prompt:
-        'Problem 12-14 (Unequal Lives): Overton Clothes Inc. is considering the replacement of its old, fully depreciated knitting machine. Two new models are available: (a) Machine 171-3, which has a cost of $171,000, a 3-year expected life, and after-tax cash flows (labor savings and depreciation) of $85,000 per year, and (b) Machine 356-6, which has a cost of $356,000, a 6-year life, and after-tax cash flows of $102,400 per year. Assume that both projects can be repeated, and Overton’s WACC is 13%. Find 171-3’s 6-year Chain NPV, 356-6’s 6-year NPV, and winning 356-6’s EAA.\n\nProblem 12-17 (Equivalent Annual Annuity): A firm has two mutually exclusive investment projects to evaluate (cash flows in table below). Projects X and Y are equally risky and may be repeated indefinitely. If the firm’s WACC is 10%, find the NPV and EAA of Project X (the project that adds the most value to the firm).\n\nProblem 11-9 (Ethical Considerations): An electric utility is considering a new power plant in northern Arizona (WACC = 17%). Without mitigation, the plant costs $240M and yields $80M/yr for 5 years. Spending an additional $40M at Year 0 ($280M total) to mitigate air pollution increases annual inflows to $84M for 5 years. Find the NPV ($M) with mitigation.',
-      givenTable: {
-        headers: ['Time', 'Cash Flow X', 'Cash Flow Y'],
-        rows: [
-          ['0', '($80,000)', '($75,000)'],
-          ['1', '$40,000', '$35,000'],
-          ['2', '$60,000', '$35,000'],
-          ['3', '$70,000', '$35,000'],
-          ['4', '—', '$35,000'],
-          ['5', '—', '$5,000'],
-        ],
-      },
+        'Problem 11-9 (Ethical Considerations): An electric utility is considering a new power plant in northern Arizona (WACC = 17%). Without mitigation, the plant costs $240M and yields $80M/yr for 5 years. Spending an additional $40M at Year 0 ($280M total) to mitigate air pollution increases annual inflows to $84M for 5 years. Compute (a) NPV without mitigation ($M), (b) NPV with mitigation ($M), and (c) IRR with mitigation (%).',
       parts: [
-        { id: 'cb_p11_a', label: '12-14: Model 171-3 6-yr Chain NPV ($)', unit: '$', expected: 50280.15, tolerance: 50, decimals: 2 },
-        { id: 'cb_p11_b', label: '12-14: Model 356-6 6-yr NPV ($)', unit: '$', expected: 53349.10, tolerance: 50, decimals: 2 },
-        { id: 'cb_p11_c', label: '12-14: Model 356-6 winning EAA ($/yr)', unit: '$', expected: 13345.45, tolerance: 15, decimals: 2 },
-        { id: 'cb_p11_d', label: '12-17: Project X 3-yr NPV ($)', unit: '$', expected: 58542.45, tolerance: 50, decimals: 2 },
-        { id: 'cb_p11_e', label: '12-17: Project X winning EAA ($/yr)', unit: '$', expected: 23540.79, tolerance: 25, decimals: 2 },
-        { id: 'cb_p11_f', label: '11-9: Plant NPV with mitigation @ 17% ($M)', unit: '$M', expected: -11.25, tolerance: 0.1, decimals: 2 },
+        { id: 'cb_p11_nomit', label: 'a. Plant NPV without mitigation @ 17% ($M)', unit: '$M', expected: 15.95, tolerance: 0.1, decimals: 2 },
+        { id: 'cb_p11_f', label: 'b. Plant NPV with mitigation @ 17% ($M)', unit: '$M', expected: -11.25, tolerance: 0.1, decimals: 2 },
+        { id: 'cb_p11_irr', label: 'c. Plant IRR with mitigation (%)', unit: '%', expected: 15.24, tolerance: 0.15, decimals: 2 },
       ],
       hints: [
-        '12-14: Model 171-3 1-cycle NPV = −171k + 85k×PVIFA(13%,3) = −171k + 85k×2.3611525 = $29,697.97 → 6-yr Chain = 29,697.97(1 + 1/1.13^3) = $50,280.15 (< 356-6’s $53,349.10!).',
-        '12-17: NPV_X = $58,542.45 → EAA_X = 58,542.45 / PVIFA(10%, 3) = 58,542.45 / 2.48685 = $23,540.79 (beats Y’s EAA $10,301).',
+        'PVIFA(17%, 5) = (1 − 1.17^−5)/0.17 = 3.199346.',
+        'Without mitigation: −240 + 80(3.199346). With mitigation: −280 + 84(3.199346).',
       ],
-      manualFormula: 'Chain_3→6 = NPV_3(1 + (1+r)^{-3}); EAA = NPV / PVIFA(r, n)',
+      manualFormula: 'NPV = −Cost + PMT × PVIFA(17%, 5)',
       solutionSteps: [
         {
-          label: '12-14: Model 171-3 6-Year Replacement Chain NPV at 13% ($)',
-          detail: 'PVIFA(13%, 3) = 2.361153. Single-cycle NPV_171 = -171,000 + 85,000(2.361153) = $29,697.97. Repeat Cycle 2 at t = 3: Chain NPV = 29,697.97 + 29,697.97/1.13^3 = 29,697.97 + 20,582.18 = $50,280.15.',
-          formulaLatex: '\\text{Chain NPV}_{171\\text{-}3} = 29{,}697.97 + \\frac{29{,}697.97}{1.13^3} = \\$50{,}280.15',
-          result: '$50,280.15',
+          label: 'a. NPV Without Mitigation at 17% ($M)',
+          detail: 'PVIFA(17%, 5) = 3.199346 → −240 + 80(3.199346) = −240 + 255.95 = +$15.95M.',
+          formulaLatex: '\\text{NPV}_{\\text{no mit}} = -240 + 80(3.199346) = \\$15.95\\text{M}',
+          result: '$15.95M',
         },
         {
-          label: '12-14: Model 356-6 6-Year NPV at 13% ($)',
-          detail: 'PVIFA(13%, 6) = 3.997550. NPV_356 = -356,000 + 102,400(3.997550) = -356,000 + 409,349.10 = $53,349.10 (> $50,280.15, choose Model 356-6!).',
-          formulaLatex: '\\text{NPV}_{356\\text{-}6} = -356{,}000 + 102{,}400(3.997550) = \\$53{,}349.10',
-          result: '$53,349.10',
-        },
-        {
-          label: '12-14: Winning Model 356-6 EAA ($/yr)',
-          detail: 'Divide Model 356-6’s 6-year NPV by PVIFA(13%, 6) = 3.997550: EAA_356 = 53,349.10 / 3.997550 = $13,345.45/yr (beats 171-3’s EAA of $12,577.74/yr).',
-          formulaLatex: '\\text{EAA}_{356\\text{-}6} = \\frac{53{,}349.10}{3.997550} = \\$13{,}345.45',
-          result: '$13,345.45',
-        },
-        {
-          label: '12-17: Project X 3-Year NPV at 10% ($)',
-          detail: 'Discount Project X inflows at 10%: 40,000/1.10 = $36,363.64; 60,000/1.10^2 = $49,586.78; 70,000/1.10^3 = $52,592.04. Sum = $138,542.45; subtract $80,000 outlay = $58,542.45.',
-          formulaLatex: '\\text{NPV}_X = -80{,}000 + \\frac{40{,}000}{1.10} + \\frac{60{,}000}{1.10^2} + \\frac{70{,}000}{1.10^3} = \\$58{,}542.45',
-          result: '$58,542.45',
-        },
-        {
-          label: '12-17: Winning Project X EAA ($/yr)',
-          detail: 'PVIFA(10%, 3) = (1 - 1.10^-3)/0.10 = 2.486852. Divide Project X’s 3-year NPV by 2.486852: EAA_X = 58,542.45 / 2.486852 = $23,540.79/yr (beats Project Y’s EAA of $10,301/yr).',
-          formulaLatex: '\\text{EAA}_X = \\frac{58{,}542.45}{2.486852} = \\$23{,}540.79',
-          result: '$23,540.79',
-        },
-        {
-          label: '11-9: Utility Plant NPV With Mitigation at 17% ($M)',
-          detail: 'PVIFA(17%, 5) = (1 - 1.17^-5)/0.17 = 3.199346. With mitigation ($280M outlay, $84M/yr inflow): NPV = -280 + 84(3.199346) = -280 + 268.7451 = -$11.25M (compared to +$15.95M without mitigation).',
-          formulaLatex: '\\text{NPV}_{11\\text{-}9,\\text{mitig}} = -280 + 84(3.199346) = -\\$11.25\\text{M}',
+          label: 'b. NPV With Mitigation at 17% ($M)',
+          detail: 'Spending $40M extra adds $4M/yr: −280 + 84(3.199346) = −280 + 268.75 = −$11.25M.',
+          formulaLatex: '\\text{NPV}_{\\text{mit}} = -280 + 84(3.199346) = -\\$11.25\\text{M}',
           result: '-$11.25M',
+        },
+        {
+          label: 'c. IRR With Mitigation (%)',
+          detail: 'Target PVIFA = 280 / 84 = 3.33333 → solves to IRR = 15.24% (< 17% WACC).',
+          formulaLatex: '\\text{PVIFA}(r, 5) = \\frac{280}{84} = 3.3333 \\implies \\text{IRR} = 15.24\\%',
+          result: '15.24%',
         },
       ],
     },
@@ -1792,239 +1584,6 @@ export const capitalBudgetingData: ModuleSectionContent = {
           detail: 'Discount Project B inflows at 15% (> IRR_B = 13.18%): -20 + 10/1.15 + 9/1.15^2 + 6/1.15^3 = -20 + 8.6957 + 6.8053 + 3.9451 = -$0.55M (Reject!).',
           formulaLatex: '\\text{NPV}_B(15\\%) = -20 + \\frac{10}{1.15} + \\frac{9}{1.15^2} + \\frac{6}{1.15^3} = -\\$0.55\\text{M}',
           result: '-$0.55M',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p3',
-      title: 'Ch 12 ST-2 · 3-Year MACRS Printer Cartridge Project & After-Tax Salvage NPV',
-      sourceRef: '15e Ch 12 ST-2 (App. A Verified)',
-      difficulty: 'Challenge',
-      marks: 11,
-      prompt:
-        'Ch 12 ST-2 (Project and Risk Analysis): As a financial analyst, you must evaluate a proposed project to produce printer cartridges. The equipment would cost $55,000, plus $10,000 for installation. Annual sales would be 4,000 units at a price of $50 per cartridge, and the project’s life would be 3 years. Current assets would increase by $5,000 and payables by $3,000. At the end of 3 years, the equipment could be sold for $10,000. Depreciation would be based on the MACRS 3-year class, so the applicable rates would be 33%, 45%, 15%, and 7%. Variable costs would be 70% of sales revenues, fixed costs excluding depreciation would be $30,000 per year, the marginal tax rate is 40%, and the corporate WACC is 11%.\na. What is the required investment, that is, the Year 0 project cash flow magnitude |CF_0|?\nc. What is the Year 2 operating cash flow CF_2, and the Year 3 after-tax salvage value (excluding recovery of NOWC)?\nd. If the project is of average risk, what is its NPV?',
-      parts: [
-        { id: 'st2_cf0', label: 'a. Year-0 initial outlay magnitude |CF_0| ($)', unit: '$', expected: 67000, tolerance: 10, decimals: 0 },
-        { id: 'st2_cf2', label: 'b. Year-2 operating cash flow CF_2 ($)', unit: '$', expected: 29700, tolerance: 25, decimals: 0 },
-        { id: 'st2_atsv', label: 'c. After-tax salvage value at Year 3 ($)', unit: '$', expected: 7820, tolerance: 15, decimals: 0 },
-        { id: 'st2_npv', label: 'd. Project NPV at 11% WACC ($)', unit: '$', expected: 4244.52, tolerance: 25, decimals: 2 },
-      ],
-      hints: [
-        'CF_0 = -($65,000 equip+install + $2,000 ΔNOWC) = -$67,000. Do NOT subtract $10k salvage from the $65k MACRS basis!',
-        'EBITDA = 200k(0.30) - 30k = $30,000/yr → OCF_t = $30k(0.60) + 0.40(Depr_t) = $18,000 + 0.40(Depr_t). Remaining BV_3 = 65k × 7% = $4,550!',
-      ],
-      solutionSteps: [
-        {
-          label: 'a. Year-0 Initial Outlay Magnitude |CF_0| ($)',
-          detail: 'Equipment ($55,000) + Installation ($10,000) = $65,000 MACRS depreciable basis (do NOT subtract salvage). Add ΔNOWC = ΔCurrent Assets ($5,000) - ΔPayables ($3,000) = $2,000 → |CF_0| = 65,000 + 2,000 = $67,000.',
-          formulaLatex: '|CF_0| = \\$55{,}000 + \\$10{,}000 + (\\$5{,}000 - \\$3{,}000) = \\$67{,}000',
-          result: '$67,000',
-        },
-        {
-          label: 'b. Year-2 Operating Cash Flow CF_2 ($)',
-          detail: 'Annual Sales = 4,000 × $50 = $200,000; Variable costs (70%) = $140,000; Fixed costs = $30,000 → EBITDA = 200,000 - 140,000 - 30,000 = $30,000/yr. Year-2 MACRS Depr = 45% × $65,000 = $29,250. OCF_2 = 30,000(1 - 0.40) + 0.40(29,250) = 18,000 + 11,700 = $29,700.',
-          formulaLatex: 'CF_2 = \\text{EBITDA}(1 - T) + T(\\text{Depr}_2) = 30{,}000(0.60) + 0.40(29{,}250) = 18{,}000 + 11{,}700 = \\$29{,}700',
-          result: '$29,700',
-        },
-        {
-          label: 'c. After-Tax Salvage Value at Year 3 ($)',
-          detail: 'After 3 years of 3-year MACRS (33% + 45% + 15% = 93% depreciated), Remaining Book Value BV_3 = 7% × $65,000 = $4,550. Tax on salvage gain = 0.40 × ($10,000 - $4,550) = 0.40 × $5,450 = $2,180. AT Salvage = $10,000 - $2,180 = $7,820.',
-          formulaLatex: '\\text{AT Salvage} = SV - T(SV - BV_3) = 10{,}000 - 0.40(10{,}000 - 4{,}550) = \\$7{,}820',
-          result: '$7,820',
-        },
-        {
-          label: 'd. Project NPV at 11% WACC ($)',
-          detail: 'Compute OCF_1 = 18,000 + 0.40(65,000 × 33%) = 18,000 + 8,580 = $26,580; OCF_3 = 18,000 + 0.40(65,000 × 15%) = 18,000 + 3,900 = $21,900. Add ATSV ($7,820) + NOWC recovery ($2,000) → CF_3 = $31,720. Discount at 11%: -67,000 + 26,580/1.11 + 29,700/1.11^2 + 31,720/1.11^3 = -67,000 + 23,945.95 + 24,105.19 + 23,193.39 = $4,244.52.',
-          formulaLatex: '\\text{NPV} = -67{,}000 + \\frac{26{,}580}{1.11} + \\frac{29{,}700}{1.11^2} + \\frac{31{,}720}{1.11^3} = \\$4{,}244.52',
-          result: '$4,244.52',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p9',
-      title: 'Allied Food Products Lemon Juice Integrated Case (Base vs. 5% Inflation · Ch 12-23)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Integrated Case 12-23(a–h)',
-      difficulty: 'Challenge',
-      marks: 20,
-      prompt:
-        'Integrated Case 12-23 (Allied Food Products): Allied Food Products is considering expanding into the fruit juice business with a new fresh lemon juice product in an unused, fully depreciated owned building (no alternative use in part c). The required equipment costs $200,000, plus $40,000 for shipping and installation (3-year MACRS: 33%, 45%, 15%, 7%). Inventories rise by $25,000 while accounts payable increase by $5,000 at t = 0 (recovered at t = 4). Expected life is 4 years with Year-4 salvage value = $25,000, unit sales = 100,000/yr at $2.00/unit, cash operating costs = 60% of sales, tax rate = 40%, and WACC = 10%. In part (h), when 5% annual inflation affects revenues and cash operating costs (Table IC 12.2), Project FCFs for Years 1–4 are [$82.1k, $96.1k, $70.0k, $100.1k]. Compute (a) Year-0 outlay |CF_0| ($k), (a) Base Year-2 operating CF ($k), (c) Base-case NPV ($k) and IRR (%), and (h) 5%-Inflation NPV ($k) and MIRR (%).',
-      parts: [
-        { id: 'tcja_p9_a', label: '12-23a: Total Year-0 outlay |CF_0| ($k)', unit: '$', expected: 260.0, tolerance: 0.5, decimals: 1 },
-        { id: 'tcja_p9_b', label: '12-23a: Base Year-2 operating CF ($k)', unit: '$', expected: 91.2, tolerance: 0.3, decimals: 1 },
-        { id: 'tcja_p9_c', label: '12-23c: Base-case NPV @ 10% ($k)', unit: '$', expected: -4.03, tolerance: 0.25, decimals: 2 },
-        { id: 'tcja_p9_d', label: '12-23c: Base-case IRR (%)', unit: '%', expected: 9.28, tolerance: 0.15, decimals: 2 },
-        { id: 'tcja_p9_e', label: '12-23h: 5%-Inflation NPV ($k)', unit: '$', expected: 15.02, tolerance: 0.3, decimals: 2 },
-        { id: 'tcja_p9_f', label: '12-23h: 5%-Inflation MIRR (%)', unit: '%', expected: 11.56, tolerance: 0.15, decimals: 2 },
-      ],
-      hints: [
-        'Base case: MACRS Depr = [79.2, 108.0, 36.0, 16.8] ($k) → Base EBITDA = $80k → OCF_t = 80(0.6) + 0.4(Depr_t) = [79.68, 91.20, 62.40, 54.72]. At t=4 add ATSV (25×0.6 = $15k) + NOWC ($20k) = $89.72k!',
-        'Notice why Base NPV is negative (-$4.03k) while Inflation NPV is positive (+$15.02k): nominal WACC 10% ALREADY builds in 5% inflation, so uninflated revenues created a mismatch trap!',
-      ],
-      manualFormula: 'OCF_t = EBITDA(1−T) + T·Depr_t; Match nominal WACC with nominal (inflated) CFs!',
-      solutionSteps: [
-        {
-          label: '12-23a: Total Year-0 Outlay |CF_0| ($k)',
-          detail: 'Equipment ($200k) + Shipping & Installation ($40k) = $240k MACRS Basis. Add ΔNOWC = ΔInventories ($25k) - ΔPayables ($5k) = $20k → |CF_0| = 240 + 20 = $260.0k (owned building has no alternative use).',
-          formulaLatex: '|CF_0| = 200 + 40 + (25 - 5) = \\$260.0\\text{k}',
-          result: '$260.0k',
-        },
-        {
-          label: '12-23a: Base Year-2 Operating Cash Flow ($k)',
-          detail: 'Sales = 100k × $2.00 = $200k; Cash operating costs (60%) = $120k → Base EBITDA = $80k/yr. Year-2 MACRS Depr = 45% × $240k = $108.0k. OCF_2 = 80(1 - 0.40) + 0.40(108.0) = 48.0 + 43.2 = $91.2k.',
-          formulaLatex: 'OCF_2 = 80(0.60) + 0.40(240 \\times 0.45) = 48.0 + 43.2 = \\$91.2\\text{k}',
-          result: '$91.2k',
-        },
-        {
-          label: '12-23c: Base-Case NPV at 10% ($k)',
-          detail: 'MACRS Depr = [79.2, 108.0, 36.0, 16.8] ($k) → OCF_{1..4} = 48 + 0.40(Depr) = [79.68, 91.20, 62.40, 54.72]. At t = 4 (BV_4 = 0), add ATSV = 25(1 - 0.40) = $15.0k and NOWC recovery ($20.0k) → CF_4 = $89.72k. Discount at 10%: -260 + 79.68/1.10 + 91.20/1.10^2 + 62.40/1.10^3 + 89.72/1.10^4 = -260 + 72.44 + 75.37 + 46.88 + 61.28 = -$4.03k.',
-          formulaLatex: '\\text{NPV}_{\\text{base}} = -260 + \\frac{79.68}{1.10} + \\frac{91.20}{1.10^2} + \\frac{62.40}{1.10^3} + \\frac{89.72}{1.10^4} = -\\$4.03\\text{k}',
-          result: '-$4.03k',
-        },
-        {
-          label: '12-23c: Base-Case IRR (%)',
-          detail: 'Using Base CFs = [-260, 79.68, 91.20, 62.40, 89.72]: at 9%, NPV = +$1.61k; at 10%, NPV = -$4.03k. Interpolate: 9% + 1.61/(1.61 + 4.03) = 9.29% (exact = 9.28% < 10%, mismatch with nominal WACC!).',
-          formulaLatex: '\\text{IRR}_{\\text{base}} \\approx 9\\% + 1\\%\\left(\\frac{1.61}{1.61 - (-4.03)}\\right) = 9.29\\% \\;\\;(\\text{exact } 9.28\\%)',
-          result: '9.28%',
-        },
-        {
-          label: '12-23h: 5%-Inflation NPV at 10% ($k)',
-          detail: 'Using Table IC 12.2 nominal FCFs [-260, 82.1, 96.1, 70.0, 100.1] ($k): -260 + 82.1/1.10 + 96.1/1.10^2 + 70.0/1.10^3 + 100.1/1.10^4 = -260 + 74.64 + 79.42 + 52.59 + 68.37 = $15.02k (Accept!).',
-          formulaLatex: '\\text{NPV}_{\\text{infl}} = -260 + \\frac{82.1}{1.10} + \\frac{96.1}{1.10^2} + \\frac{70.0}{1.10^3} + \\frac{100.1}{1.10^4} = \\$15.02\\text{k}',
-          result: '$15.02k',
-        },
-        {
-          label: '12-23h: 5%-Inflation MIRR at 10% (%)',
-          detail: 'Compound the 5%-inflated inflows to t = 4 at 10%: TV = 82.1(1.10)^3 + 96.1(1.10)^2 + 70.0(1.10)^1 + 100.1 = 109.28 + 116.28 + 77.00 + 100.10 = $402.66k. Solve (402.66 / 260)^(1/4) - 1 = 11.56%.',
-          formulaLatex: '\\text{MIRR}_{\\text{infl}} = \\left(\\frac{402.66}{260}\\right)^{1/4} - 1 = 11.56\\%',
-          result: '11.56%',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p10',
-      title: 'Replacement Capital Budgeting: Straight-Line Old vs. MACRS New (12-20 & 12-10)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problems 12-20 & 12-10 (App. B Verified)',
-      difficulty: 'Challenge',
-      marks: 20,
-      prompt:
-        'Problem 12-20 (Replacement Analysis): The Darlington Equipment Company purchased a machine 5 years ago at a cost of $85,000. The machine had an expected life of 10 years at purchase and is depreciated straight-line by $8,500 per year (current BV = $42,500). If not replaced, it can be sold for $15,000 at the end of its useful life. A new machine can be purchased for $170,000 including installation, will reduce cash operating expenses by $40,000 per year over its 5-year life, has zero salvage value, and uses 3-year MACRS [33%, 45%, 15%, 7%]. The old machine can be sold today for $55,000, T = 40%, WACC = 9%. Find (a) Year-0 outlay magnitude |CF_0| ($), (b) incremental Year-1 and Year-5 CFs ($), and (c) NPV ($).\n\nProblem 12-10 (Replacement Analysis): The Dauten Toy Corporation uses a machine purchased 2 years ago (6 years remaining life, current BV = $2,100, straight-line depr = $350/yr, can sell today for $2,500 or $500 at Year 6). A replacement machine costs $8,000, has a 6-year life, $800 Year-6 salvage value, uses 5-year MACRS [20%, 32%, 19%, 12%, 11%, 6%], raises sales $1,000/yr, cuts operating costs $1,500/yr, and raises inventories $2,000 while AP rises $500. Tax rate = 40%, WACC = 11%. Find Dauten’s Year-0 outlay |CF_0| ($) and Replacement NPV ($).',
-      parts: [
-        { id: 'tcja_p10_a', label: '12-20a: Darlington Year-0 outlay |CF_0| ($)', unit: '$', expected: 120000, tolerance: 50, decimals: 0 },
-        { id: 'tcja_p10_b', label: '12-20b: Darlington incremental Year-1 CF ($)', unit: '$', expected: 43040, tolerance: 50, decimals: 0 },
-        { id: 'tcja_p10_c', label: '12-20b: Darlington incremental Year-5 CF ($)', unit: '$', expected: 11600, tolerance: 50, decimals: 0 },
-        { id: 'tcja_p10_d', label: '12-20c: Darlington Replacement NPV ($)', unit: '$', expected: 11868.37, tolerance: 35, decimals: 2 },
-        { id: 'tcja_p10_e', label: '12-10: Dauten Year-0 outlay |CF_0| ($)', unit: '$', expected: 7160, tolerance: 15, decimals: 0 },
-        { id: 'tcja_p10_f', label: '12-10: Dauten Replacement NPV @ 11% ($)', unit: '$', expected: 1908.47, tolerance: 15, decimals: 2 },
-      ],
-      hints: [
-        '12-20 Year 0: −170,000 + 55,000 − 0.40(55,000 − 42,500) = −$120,000! Year 1..5: ΔDepr = New_MACRS − $8,500; Year 5 ALSO loses old machine’s after-tax salvage −$15,000(0.6) = −$9,000!',
-        '12-10 Year 0: −8,000 − 1,500(NOWC) + 2,500 − 0.40(2,500 − 2,100) = −$7,160.',
-      ],
-      manualFormula: 'ΔCF_t = ΔSavings(1−T) + T(Depr_new − Depr_old); Subtract forgone old AT salvage at end!',
-      solutionSteps: [
-        {
-          label: '12-20a: Darlington Year-0 Outlay Magnitude |CF_0| ($)',
-          detail: 'New machine (-$170,000) + Old machine sale (+$55,000) - Tax on gain 0.40 × ($55,000 - $42,500 = $12,500 → -$5,000) = -$120,000, so |CF_0| = $120,000.',
-          formulaLatex: '|CF_0| = 170{,}000 - 55{,}000 + 0.40(55{,}000 - 42{,}500) = \\$120{,}000',
-          result: '$120,000',
-        },
-        {
-          label: '12-20b: Darlington Incremental Year-1 CF ($)',
-          detail: 'ΔEBITDA = +$40,000. New Yr-1 MACRS Depr = 33% × $170,000 = $56,100 vs. Old SL Depr = $8,500 → ΔDepr_1 = $47,600. CF_1 = 40,000(1 - 0.40) + 0.40(47,600) = 24,000 + 19,040 = $43,040.',
-          formulaLatex: 'CF_1 = 40{,}000(0.60) + 0.40(56{,}100 - 8{,}500) = 24{,}000 + 19{,}040 = \\$43{,}040',
-          result: '$43,040',
-        },
-        {
-          label: '12-20b: Darlington Incremental Year-5 CF ($)',
-          detail: 'New machine is fully depreciated after Yr 4, so New Depr_5 = $0 vs. Old Depr_5 = $8,500 → ΔDepr_5 = -$8,500 → ΔOCF_5 = 24,000 + 0.40(-8,500) = $20,600. Subtract forgone old Yr-5 after-tax salvage = 15,000(1 - 0.40) = $9,000 → CF_5 = 20,600 - 9,000 = $11,600.',
-          formulaLatex: 'CF_5 = [24{,}000 + 0.40(-8{,}500)] - 15{,}000(0.60) = 20{,}600 - 9{,}000 = \\$11{,}600',
-          result: '$11,600',
-        },
-        {
-          label: '12-20c: Darlington Replacement NPV at 9% ($)',
-          detail: 'Full ΔDepr = [47,600; 68,000; 17,000; 3,400; -8,500] → CF_{1..5} = [43,040; 51,200; 30,800; 25,360; 11,600]. Discount at 9%: -120,000 + 39,486.24 + 43,094.02 + 23,783.25 + 17,965.66 + 7,539.20 = $11,868.37.',
-          formulaLatex: '\\text{NPV}_{12\\text{-}20} = -120{,}000 + \\frac{43{,}040}{1.09} + \\frac{51{,}200}{1.09^2} + \\frac{30{,}800}{1.09^3} + \\frac{25{,}360}{1.09^4} + \\frac{11{,}600}{1.09^5} = \\$11{,}868.37',
-          result: '$11,868.37',
-        },
-        {
-          label: '12-10: Dauten Year-0 Outlay Magnitude |CF_0| ($)',
-          detail: 'New machine (-$8,000) - ΔNOWC ($2,000 - $500 = -$1,500) + Old sale (+$2,500) - Tax on gain 0.40 × ($2,500 - $2,100 = $400 → -$160) = -$7,160, so |CF_0| = $7,160.',
-          formulaLatex: '|CF_0| = 8{,}000 + 1{,}500 - 2{,}500 + 0.40(2{,}500 - 2{,}100) = \\$7{,}160',
-          result: '$7,160',
-        },
-        {
-          label: '12-10: Dauten Replacement NPV at 11% ($)',
-          detail: 'ΔEBITDA = 1,000 + 1,500 = $2,500/yr. New 5-yr MACRS Depr = [1,600; 2,560; 1,520; 960; 880; 480] minus $350 old SL → ΔDepr = [1,250; 2,210; 1,170; 610; 530; 130]. OCF = 1,500 + 0.40(ΔDepr) = [2,000; 2,384; 1,968; 1,744; 1,712; 1,552]. Yr-6 terminal = +1,500 NOWC + 800(0.6) new ATSV - 500(0.6) old ATSV = +$1,680 → CF_6 = $3,232. Discount at 11%: -7,160 + 1,801.80 + 1,934.91 + 1,438.98 + 1,148.83 + 1,015.99 + 1,727.96 = $1,908.47.',
-          formulaLatex: '\\text{NPV}_{12\\text{-}10} = -7{,}160 + \\frac{2{,}000}{1.11} + \\frac{2{,}384}{1.11^2} + \\frac{1{,}968}{1.11^3} + \\frac{1{,}744}{1.11^4} + \\frac{1{,}712}{1.11^5} + \\frac{3{,}232}{1.11^6} = \\$1{,}908.47',
-          result: '$1,908.47',
-        },
-      ],
-    },
-    {
-      id: 'tcja_p11',
-      title: 'Scenario NPV Risk Analysis (12-19) & Tax-Loss Replacement (12-21 Bigbee)',
-      sourceRef: 'Brigham & Houston 15e, Ch. 12 · Problems 12-19 & 12-21',
-      difficulty: 'Challenge',
-      marks: 20,
-      prompt:
-        'Problem 12-19 (New Project Analysis): Holmes Manufacturing is considering a new machine that costs $250,000 and would reduce pretax manufacturing costs by $90,000 annually. Holmes uses 3-year MACRS [33%, 45%, 15%, 7%], expected salvage at end of 5-year operating life is $23,000, NOWC rises $25,000 initially (recovered at t = 5), T = 40%, WACC = 10%. (a) Calculate Base-case NPV and IRR. (c) Using Worst (p=0.35), Base (p=0.35), and Best (p=0.30) scenarios in the table below, compute E[NPV] and σ_NPV.\n\nProblem 12-21 (Replacement Analysis): Bigbee Bottling Company contemplates replacing an old machine (BV = $600,000, 5 yrs left, $120,000/yr SL depr, $0 Year-5 salvage, can sell NOW for $265,000) with a new $1,175,000 machine (5-year MACRS [20%, 32%, 19%, 12%, 11%, 6%], $145,000 Year-5 salvage, $255,000/yr operating cost savings, T = 35%, WACC = 12%). Find (a) Year-0 net outlay magnitude |CF_0| ($) and (d) Replacement NPV ($).',
-      givenTable: {
-        headers: ['Scenario', 'Probability', 'Cost Savings', 'Salvage Value', 'NOWC'],
-        rows: [
-          ['Worst case', '0.35', '$72,000', '$18,000', '$30,000'],
-          ['Base case', '0.35', '$90,000', '$23,000', '$25,000'],
-          ['Best case', '0.30', '$108,000', '$28,000', '$20,000'],
-        ],
-      },
-      parts: [
-        { id: 'tcja_p11_a', label: '12-19a: Holmes Base-case NPV @ 10% ($)', unit: '$', expected: 37035.13, tolerance: 50, decimals: 2 },
-        { id: 'tcja_p11_b', label: '12-19a: Holmes Base-case IRR (%)', unit: '%', expected: 15.30, tolerance: 0.15, decimals: 2 },
-        { id: 'tcja_p11_c', label: '12-19c: Holmes Expected NPV E[NPV] ($)', unit: '$', expected: 34800.20, tolerance: 75, decimals: 2 },
-        { id: 'tcja_p11_d', label: '12-19c: Holmes Scenario SD σ_NPV ($)', unit: '$', expected: 35967.84, tolerance: 100, decimals: 2 },
-        { id: 'tcja_p11_e', label: '12-21a: Bigbee Year-0 outlay |CF_0| ($)', unit: '$', expected: 792750, tolerance: 100, decimals: 0 },
-        { id: 'tcja_p11_f', label: '12-21d: Bigbee Replacement NPV @ 12% ($)', unit: '$', expected: 11819.03, tolerance: 75, decimals: 2 },
-      ],
-      hints: [
-        '12-19c: Worst NPV = −$7,663.52, Base = +$37,035.13, Best = +$81,733.79 → weight by [0.35, 0.35, 0.30]!',
-        '12-21a: Selling old machine at $265k below $600k BV creates a $335k tax loss → tax refund +0.35($335k) = +$117,250! CF_0 = −1,175,000 + 265,000 + 117,250 = −$792,750!',
-      ],
-      manualFormula: 'Tax Shield on Loss = T(BV − Sale); E[NPV] = Σ P_i NPV_i',
-      solutionSteps: [
-        {
-          label: '12-19a: Holmes Base-Case NPV at 10% ($)',
-          detail: 'CF_0 = -(250,000 + 25,000) = -$275,000. 3-yr MACRS Depr = [82,500; 112,500; 37,500; 17,500; 0]. OCF_{1..5} = 90,000(0.60) + 0.40(Depr) = [87,000; 99,000; 69,000; 61,000; 54,000]. At t = 5, add ATSV (23,000 × 0.60 = $13,800) + NOWC ($25,000) → CF_5 = $92,800. Discount at 10%: -275,000 + 79,090.91 + 81,818.18 + 51,840.72 + 41,663.27 + 57,622.04 = $37,035.13.',
-          formulaLatex: '\\text{NPV}_{\\text{base}} = -275{,}000 + \\frac{87{,}000}{1.10} + \\frac{99{,}000}{1.10^2} + \\frac{69{,}000}{1.10^3} + \\frac{61{,}000}{1.10^4} + \\frac{92{,}800}{1.10^5} = \\$37{,}035.13',
-          result: '$37,035.13',
-        },
-        {
-          label: '12-19a: Holmes Base-Case IRR (%)',
-          detail: 'Using Base CFs [-275,000; 87,000; 99,000; 69,000; 61,000; 92,800]: at r_1 = 15%, NPV = +$1,893.97; at r_2 = 16%, NPV = -$4,348.45. Interpolate: 15% + 1,893.97/(1,893.97 + 4,348.45) = 15.30%.',
-          formulaLatex: '\\text{IRR}_{\\text{base}} \\approx 15\\% + 1\\%\\left(\\frac{1{,}893.97}{1{,}893.97 - (-4{,}348.45)}\\right) = 15.30\\%',
-          result: '15.30%',
-        },
-        {
-          label: '12-19c: Holmes Expected NPV E[NPV] ($)',
-          detail: 'Compute scenario NPVs: Worst ($72k savings, $18k SV, $30k NOWC) = -$7,663.52; Base = +$37,035.13; Best ($108k savings, $28k SV, $20k NOWC) = +$81,733.79. Probability-weighted mean: 0.35(-7,663.52) + 0.35(37,035.13) + 0.30(81,733.79) = -2,682.23 + 12,962.30 + 24,520.14 = $34,800.20.',
-          formulaLatex: 'E[\\text{NPV}] = 0.35(-7{,}663.52) + 0.35(37{,}035.13) + 0.30(81{,}733.79) = \\$34{,}800.20',
-          result: '$34,800.20',
-        },
-        {
-          label: '12-19c: Holmes Scenario Standard Deviation σ_NPV ($)',
-          detail: 'Deviations from E[NPV] ($34,800.20): Worst = -42,463.72; Base = +2,234.93; Best = +46,933.59. Variance = 0.35(-42,463.72)^2 + 0.35(2,234.93)^2 + 0.30(46,933.59)^2 = 631,108,653 + 1,748,219 + 660,828,814 = 1,293,685,686. Take square root → σ_NPV = $35,967.84.',
-          formulaLatex: '\\sigma_{\\text{NPV}} = \\sqrt{0.35(-42{,}463.72)^2 + 0.35(2{,}234.93)^2 + 0.30(46{,}933.59)^2} = \\$35{,}967.84',
-          result: '$35,967.84',
-        },
-        {
-          label: '12-21a: Bigbee Year-0 Outlay Magnitude |CF_0| ($)',
-          detail: 'Selling the old machine for $265,000 below its $600,000 BV creates a $335,000 tax loss → tax-loss refund = +0.35($335,000) = +$117,250. Net CF_0 = -$1,175,000 + $265,000 + $117,250 = -$792,750, so |CF_0| = $792,750.',
-          formulaLatex: '|CF_0| = 1{,}175{,}000 - 265{,}000 - 0.35(600{,}000 - 265{,}000) = \\$792{,}750',
-          result: '$792,750',
-        },
-        {
-          label: '12-21d: Bigbee Replacement NPV at 12% ($)',
-          detail: 'New 5-yr MACRS Depr = [235,000; 376,000; 223,250; 141,000; 129,250] (leaving BV_5 = 6% × 1,175,000 = $70,500). ΔDepr = New - $120,000 = [115,000; 256,000; 103,250; 21,000; 9,250]. OCF = 255,000(0.65) + 0.35(ΔDepr) = [206,000; 255,350; 201,887.50; 173,100; 168,987.50]. Yr-5 ATSV = 145,000 - 0.35(145,000 - 70,500) = $118,925 → CF_5 = 168,987.50 + 118,925 = $287,912.50. Discount at 12%: -792,750 + 183,928.57 + 203,563.46 + 143,699.53 + 110,008.18 + 163,369.28 = $11,819.03.',
-          formulaLatex: '\\text{NPV}_{12\\text{-}21} = -792{,}750 + \\frac{206{,}000}{1.12} + \\frac{255{,}350}{1.12^2} + \\frac{201{,}887.50}{1.12^3} + \\frac{173{,}100}{1.12^4} + \\frac{287{,}912.50}{1.12^5} = \\$11{,}819.03',
-          result: '$11,819.03',
         },
       ],
     },

@@ -3,11 +3,9 @@ export type ModuleTier = 'overview' | 'core' | 'bridge' | 'practice';
 export type ModuleId =
   | 'command-center'
   | 'tvm'
-  | 'fcf-tcja'
   | 'risk-return'
   | 'stocks-valuation'
   | 'cost-of-capital'
-  | 'corporate-valuation'
   | 'capital-budgeting'
   | 'cheat-sheet'
   | 'concept-quiz'
@@ -253,10 +251,9 @@ export interface TrapDrillItem {
 export type QuizTopic =
   | 'TVM'
   | 'Risk & Return'
-  | 'Stocks & FCF'
+  | 'Stocks & Valuation'
   | 'Cost of Capital'
-  | 'Capital Budgeting'
-  | 'Tax, FCF & Ratios';
+  | 'Capital Budgeting';
 
 export interface QuizQuestion {
   id: string;
@@ -277,7 +274,7 @@ export interface CheatSheetCard {
   description: string;
   formulas: { label: string; latex: string; note?: string }[];
   formulaLabPage?: {
-    chapterPage: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+    chapterPage: 1 | 2 | 3 | 4 | 5;
     label: string;
   };
 }

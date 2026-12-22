@@ -390,7 +390,7 @@ export function calcWacc(params: {
   );
 }
 
-// ---------- Chapter 11 & Sec 12-7 (15e): Capital Budgeting ----------
+// ---------- Chapter 11 (15e): Capital Budgeting ----------
 
 export function npv(rate: number, cashFlows: number[]): number {
   return cashFlows.reduce((acc, cf, t) => acc + cf / Math.pow(1 + rate, t), 0);

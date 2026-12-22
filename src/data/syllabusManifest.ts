@@ -25,23 +25,27 @@ export interface MockExamManifestEntry {
 
 export const LESSON_IDS: ModuleId[] = [
   "tvm",
-  "fcf-tcja",
   "risk-return",
   "stocks-valuation",
   "cost-of-capital",
-  "corporate-valuation",
   "capital-budgeting"
 ] as ModuleId[];
 
 export const VALID_LESSON_IDS = new Set<string>(LESSON_IDS);
 
-export const TOTAL_LESSON_MODULES = 7;
-export const TOTAL_CONCEPTS = 33;
-export const TOTAL_CONCEPT_CHECKS = 66;
-export const TOTAL_PRACTICE_TASKS = 75;
+export const VALID_CONCEPT_CHECK_IDS = new Set<string>(["tvm_c1_mcq","tvm_c1_num","tvm_c2_mcq","tvm_c2_num","tvm_c3_mcq","tvm_c3_num","tvm_c4_mcq","tvm_c4_num","tvm_c5_mcq","tvm_c5_num","tvm_c6_mcq","tvm_c6_num","rr_c1_mcq","rr_c1_num","rr_c2_mcq","rr_c2_num","rr_c3_mcq","rr_c3_num","rr_c4_mcq","rr_c4_num","rr_c5_mcq","rr_c5_num","stk_c1_mcq","stk_c1_num","stk_c2_mcq","stk_c2_num","stk_c3_mcq","stk_c3_num","stk_c4_mcq","stk_c4_num","stk_c5_mcq","stk_c5_num","coc_c1_mcq","coc_c1_num","coc_c2_mcq","coc_c2_num","coc_c3_mcq","coc_c3_num","coc_c4_mcq","coc_c4_num","coc_c5_mcq","coc_c5_num","cb_c1_mcq","cb_c1_num","cb_c2_mcq","cb_c2_num","cb_c4_mcq","cb_c4_num","cb_c3_mcq","cb_c3_num","cb_c5_mcq","cb_c5_num","cb_c6_mcq","cb_c6_num"]);
+export const VALID_TASK_IDS = new Set<string>(["tvm_p1","tvm_p2","tvm_p3","tvm_p4","tvm_p5","tvm_p6","tvm_p7","tvm_p8","tvm_p9","tvm_p10","tvm_p11","tvm_p12","rr_p1","rr_p2","rr_p3","rr_p4","rr_p5","rr_p6","rr_p7","rr_p8","rr_p9","rr_p10","rr_p11","rr_p12","rr_p13","stk_p1","stk_p3_ddm","stk_p4","stk_p5","stk_p6","stk_p7","stk_p9","stk_p10_ddm","stk_p11","stk_p12","stk_p2","stk_p3","stk_p8","stk_p10","coc_p1","coc_p2","coc_p3","coc_p4","coc_p5","coc_p6","coc_p7","coc_p8","coc_p9","coc_p10","coc_p11","coc_p12","cb_p1","cb_p2","cb_p3","cb_p4","cb_p5","cb_p6","cb_p7","cb_p9","cb_p10","cb_p11","cb_p12"]);
+export const VALID_MOCK_IDS = new Set<string>(["mock-1-standard","mock-3-psx","mock-4-gauntlet","mock-5-expected-core","mock-6-expected-hard"]);
+export const VALID_QUIZ_IDS = new Set<string>(["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19","q20","q21","q22","q23","q24","q25","q26","q27","q28","q29","q30","q31","q32","q33","q34","q35","q41","q42","q43","q44","q45","q46","q47","q48","q49","q50","q51","q52","q53","q54","q55","q56","q57","q58","q59","q60","q61","q62","q63","q64","q65"]);
+export const VALID_TRAP_IDS = new Set<string>(["trap-01","trap-02","trap-03","trap-04","trap-05","trap-06","trap-07","trap-08","trap-09","trap-10","trap-11","trap-12","trap-13","trap-14","trap-15","trap-16","trap-17","trap-18","trap-19","trap-20","trap-21","trap-22","trap-23","trap-24","trap-25"]);
+
+export const TOTAL_LESSON_MODULES = 5;
+export const TOTAL_CONCEPTS = 27;
+export const TOTAL_CONCEPT_CHECKS = 54;
+export const TOTAL_PRACTICE_TASKS = 62;
 export const TOTAL_TRAPS = 25;
-export const TOTAL_MOCK_EXAMS = 6;
-export const TOTAL_QUIZ_QUESTIONS = 70;
+export const TOTAL_MOCK_EXAMS = 5;
+export const TOTAL_QUIZ_QUESTIONS = 60;
 
 export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
   "tvm": {
@@ -80,7 +84,7 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "tvm-c3",
         "number": "03",
-        "title": "Perpetuities & Uneven Cash Flow Streams (Sec. 5-12 to 5-14)",
+        "title": "Perpetuities & Uneven Cash Flow Streams (Sec. 5-11 to 5-14)",
         "subtitle": "Pricing infinite consols cleanly with PMT / I and discounting mixed streams term-by-term.",
         "mcqId": "tvm_c3_mcq",
         "numericalId": "tvm_c3_num"
@@ -108,61 +112,6 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
         "subtitle": "Solving growing savings/inflation deposits, partial years, and college/retirement funding goals on paper.",
         "mcqId": "tvm_c6_mcq",
         "numericalId": "tvm_c6_num"
-      }
-    ]
-  },
-  "fcf-tcja": {
-    "id": "fcf-tcja",
-    "practiceProblemIds": [
-      "tcja_p1",
-      "tcja_p2",
-      "tcja_p4",
-      "tcja_p5",
-      "tcja_p6",
-      "tcja_p7",
-      "tcja_p8",
-      "tcja_p12"
-    ],
-    "concepts": [
-      {
-        "id": "tcja-c1",
-        "number": "01",
-        "title": "Progressive Tax Brackets, Marginal vs. Average Rates & Debt Shield (Sec. 3-5)",
-        "subtitle": "Applying 15e Tables 3.6 & 3.8 accurately on personal and corporate returns.",
-        "mcqId": "tcja_c1_mcq",
-        "numericalId": "tcja_c1_num"
-      },
-      {
-        "id": "tcja-c2",
-        "number": "02",
-        "title": "70% Dividend Exclusion & 2-Yr Carryback / 20-Yr Carryforward Net Operating Loss (NOL) (Sec. 3-5)",
-        "subtitle": "Preventing triple taxation on corporate stock holdings and recovering tax refunds.",
-        "mcqId": "tcja_c2_mcq",
-        "numericalId": "tcja_c2_num"
-      },
-      {
-        "id": "tcja-c3",
-        "number": "03",
-        "title": "Net Operating Working Capital (NOWC), GAAP NWC & Operating vs. Excess Cash Rule (Ch 3 Eq. 3.1)",
-        "subtitle": "Separating free spontaneous credit (AP & Accruals) from Notes Payable and excess cash.",
-        "mcqId": "tcja_c3_mcq",
-        "numericalId": "tcja_c3_num"
-      },
-      {
-        "id": "tcja-c4",
-        "number": "04",
-        "title": "NOPAT, Free Cash Flow (FCF, Eq. 3.3), ROIC, EVA & MVA (Sec. 3-4)",
-        "subtitle": "Measuring true cash generation and economic value created above WACC.",
-        "mcqId": "tcja_c4_mcq",
-        "numericalId": "tcja_c4_num"
-      },
-      {
-        "id": "tcja-c5",
-        "number": "05",
-        "title": "15e Financial Ratios (Sales/Inv), DuPont ROE & EV/EBITDA Multiples (Ch 4)",
-        "subtitle": "Chapter 4 turnover conventions, DuPont ROE decomposition, and Enterprise Value multiples.",
-        "mcqId": "tcja_c5_mcq",
-        "numericalId": "tcja_c5_num"
       }
     ]
   },
@@ -219,7 +168,7 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "rr-c5",
         "number": "05",
-        "title": "Capital Asset Pricing Model (CAPM), Security Market Line (SML) Shifts, Alpha & EMH (Sec. 8-4, 8-5 & Ch 2-7)",
+        "title": "Capital Asset Pricing Model (CAPM), SML Shifts, Alpha & Sec. 8-5 Concerns (Sec. 8-4 & 8-5)",
         "subtitle": "Separating r_M from RP_M, inflation vs. risk-aversion shifts, positive alpha, and empirical tests.",
         "mcqId": "rr_c5_mcq",
         "numericalId": "rr_c5_num"
@@ -238,7 +187,11 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       "stk_p9",
       "stk_p10_ddm",
       "stk_p11",
-      "stk_p12"
+      "stk_p12",
+      "stk_p2",
+      "stk_p3",
+      "stk_p8",
+      "stk_p10"
     ],
     "concepts": [
       {
@@ -260,15 +213,23 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "stk-c3",
         "number": "03",
-        "title": "Nonconstant (Supernormal & Delayed) Dividend Valuation (Sec. 9-6)",
+        "title": "Nonconstant (Supernormal & Delayed) Dividend Valuation (Sec. 9-6, Eq. 9.6)",
         "subtitle": "Discounting explicit transition dividends plus the Horizon Price P_N at Year N.",
         "mcqId": "stk_c3_mcq",
         "numericalId": "stk_c3_num"
       },
       {
-        "id": "stk-c5",
+        "id": "stk-c4",
         "number": "04",
-        "title": "Preferred Stock Valuation, Nominal/Effective Rates & Equilibrium (Sec. 9-8 & 9-9)",
+        "title": "Enterprise-Based Approach: Corporate Valuation (FCF) Model & Multiples (Sec. 9-7, Eq. 9.7–9.9 & Table 9.2)",
+        "subtitle": "Discounting firm-wide Free Cash Flow at WACC, bridging to Equity, and EV/EBITDA valuation.",
+        "mcqId": "stk_c4_mcq",
+        "numericalId": "stk_c4_num"
+      },
+      {
+        "id": "stk-c5",
+        "number": "05",
+        "title": "Preferred Stock Valuation & Market Equilibrium (Sec. 9-8, Eq. 9.10 & App. 9A)",
         "subtitle": "Pricing perpetuity preferred shares, handling quarterly payouts, and market equilibrium dynamics.",
         "mcqId": "stk_c5_mcq",
         "numericalId": "stk_c5_num"
@@ -295,7 +256,7 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "coc-c1",
         "number": "01",
-        "title": "Investor Capital Components & After-Tax Cost of Debt (Sec. 10-1 & 10-2)",
+        "title": "Investor Capital Components & After-Tax Cost of Debt (Sec. 10-2 & 10-3, Eq. 10.2)",
         "subtitle": "Excluding AP/Accruals and computing marginal r_d(1 - T) from current bond YTM.",
         "mcqId": "coc_c1_mcq",
         "numericalId": "coc_c1_num"
@@ -303,7 +264,7 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "coc-c2",
         "number": "02",
-        "title": "Cost of Preferred Stock r_p (Sec. 10-3, Eq. 10.3)",
+        "title": "Cost of Preferred Stock r_p (Sec. 10-4, Eq. 10.3)",
         "subtitle": "Perpetual preferred dividend divided by net issuing price—with zero tax adjustment.",
         "mcqId": "coc_c2_mcq",
         "numericalId": "coc_c2_num"
@@ -311,7 +272,7 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "coc-c3",
         "number": "03",
-        "title": "Cost of Retained Earnings (r_s): CAPM, Discounted Cash Flow (DCF) & Bond-Yield + Risk Premium (Sec. 10-4 to 10-6)",
+        "title": "Cost of Retained Earnings (r_s): CAPM, DCF & Bond-Yield + Risk Premium (Sec. 10-5, Eq. 10.4–10.8)",
         "subtitle": "Triangulating equity cost using three independent textbook methods.",
         "mcqId": "coc_c3_mcq",
         "numericalId": "coc_c3_num"
@@ -319,7 +280,7 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "coc-c4",
         "number": "04",
-        "title": "Flotation Costs (r_e) & Retained Earnings Breakpoint (BP_RE) (Sec. 10-7 & 10-8)",
+        "title": "Flotation Costs (r_e) & Retained Earnings Breakpoint (BP_RE) (Sec. 10-6, Eq. 10.9–10.10)",
         "subtitle": "Accounting for new equity issuing fees and marginal WACC jump points.",
         "mcqId": "coc_c4_mcq",
         "numericalId": "coc_c4_num"
@@ -327,29 +288,10 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "coc-c5",
         "number": "05",
-        "title": "Composite Weighted Average Cost of Capital (WACC), Market-Value Weights & Divisional Risk (Sec. 10-7 & 10-9)",
+        "title": "Composite Weighted Average Cost of Capital (WACC), Market-Value Weights & Divisional Risk (Sec. 10-7 to 10-9)",
         "subtitle": "Allied Table 10.1 synthesis and avoiding single-hurdle-rate capital misallocation.",
         "mcqId": "coc_c5_mcq",
         "numericalId": "coc_c5_num"
-      }
-    ]
-  },
-  "corporate-valuation": {
-    "id": "corporate-valuation",
-    "practiceProblemIds": [
-      "stk_p2",
-      "stk_p3",
-      "stk_p8",
-      "stk_p10"
-    ],
-    "concepts": [
-      {
-        "id": "stk-c4",
-        "number": "01",
-        "title": "Corporate Valuation (FCF) Model & Multiples Alternatives (Sec. 9-7 & Table 9.2)",
-        "subtitle": "Discounting firm-wide Free Cash Flow at WACC, bridging to Equity, and EV/EBITDA valuation.",
-        "mcqId": "stk_c4_mcq",
-        "numericalId": "stk_c4_num"
       }
     ]
   },
@@ -363,15 +305,10 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       "cb_p5",
       "cb_p6",
       "cb_p7",
-      "cb_p8",
       "cb_p9",
       "cb_p10",
       "cb_p11",
-      "cb_p12",
-      "tcja_p3",
-      "tcja_p9",
-      "tcja_p10",
-      "tcja_p11"
+      "cb_p12"
     ],
     "concepts": [
       {
@@ -385,31 +322,31 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "cb-c2",
         "number": "02",
-        "title": "Internal Rate of Return (IRR) & Multiple IRRs (Sec. 11-3 & 11-4)",
+        "title": "Internal Rate of Return (IRR) & Multiple IRRs (Sec. 11-3 & 11-4, Eq. 11.2)",
         "subtitle": "Manual bracketing interpolation and diagnosing non-normal cash flows.",
         "mcqId": "cb_c2_mcq",
         "numericalId": "cb_c2_num"
       },
       {
-        "id": "cb-c3",
-        "number": "03",
-        "title": "NPV Profiles, Crossover Rate & Conflicts (Sec. 11-5)",
-        "subtitle": "Finding the exact crossover rate where two mutually exclusive projects switch rankings.",
-        "mcqId": "cb_c3_mcq",
-        "numericalId": "cb_c3_num"
-      },
-      {
         "id": "cb-c4",
-        "number": "04",
-        "title": "Modified Internal Rate of Return (MIRR) (Sec. 11-6)",
+        "number": "03",
+        "title": "Reinvestment Rate Assumptions & Modified IRR (MIRR) (Sec. 11-5 & 11-6, Eq. 11.2a)",
         "subtitle": "Reinvesting positive inflows at WACC and collapsing all costs to t = 0.",
         "mcqId": "cb_c4_mcq",
         "numericalId": "cb_c4_num"
       },
       {
+        "id": "cb-c3",
+        "number": "04",
+        "title": "NPV Profiles, Crossover Rate & Ranking Conflicts (Sec. 11-7)",
+        "subtitle": "Finding the exact crossover rate where two mutually exclusive projects switch rankings.",
+        "mcqId": "cb_c3_mcq",
+        "numericalId": "cb_c3_num"
+      },
+      {
         "id": "cb-c5",
         "number": "05",
-        "title": "Payback & Discounted Payback Period (Sec. 11-7)",
+        "title": "Regular & Discounted Payback Period (Sec. 11-8, Eq. 11.3)",
         "subtitle": "Measuring liquidity recovery time and recognizing all three payback limitations.",
         "mcqId": "cb_c5_mcq",
         "numericalId": "cb_c5_num"
@@ -417,18 +354,10 @@ export const LESSON_MANIFEST: Partial<Record<ModuleId, LessonManifestEntry>> = {
       {
         "id": "cb-c6",
         "number": "06",
-        "title": "Unequal Project Lives: Replacement Chain & Equivalent Annual Annuity (EAA) (Ch 12 · Sec. 12-7)",
-        "subtitle": "Comparing mutually exclusive, repeatable projects with different lifespans.",
+        "title": "Conclusions, Criteria in Practice & Case-Study Workflow (Sec. 11-9 & 11-10)",
+        "subtitle": "Synthesizing all five Ch 11 criteria on a single case-study exam question — NPV, IRR, MIRR, PB & DPB.",
         "mcqId": "cb_c6_mcq",
         "numericalId": "cb_c6_num"
-      },
-      {
-        "id": "cb-c7",
-        "number": "07",
-        "title": "Project Cash Flows, App. 12A MACRS & Replacement NPV (Ch 12 & App. 12A)",
-        "subtitle": "Building CF_0..CF_N from scratch: opportunity costs, NOWC recovery, MACRS tax shields & after-tax salvage.",
-        "mcqId": "cb_c7_mcq",
-        "numericalId": "cb_c7_num"
       }
     ]
   }
@@ -441,28 +370,23 @@ export const MOCK_EXAM_MANIFEST: MockExamManifestEntry[] = [
     "title": "Mock Final 1: Standard Brigham & Houston 15e Final (Ch 5, 8, 9, 10, 11)"
   },
   {
-    "id": "mock-2-allied",
-    "number": 2,
-    "title": "Mock Final 2: Allied Food Products Integrated 15e Case (Ch 3, 4, 9, 10 & App. 12A)"
-  },
-  {
     "id": "mock-3-psx",
-    "number": 3,
-    "title": "Mock Final 3: Pakistani Market & PSX 15e Applied Paper (PKR)"
+    "number": 2,
+    "title": "Mock Final 2: Pakistani Market & PSX 15e Applied Paper (PKR)"
   },
   {
     "id": "mock-4-gauntlet",
-    "number": 4,
-    "title": "Mock Final 4: Hardest Past-Exam 15e Synthesis Gauntlet"
+    "number": 3,
+    "title": "Mock Final 3: Hardest Past-Exam 15e Synthesis Gauntlet"
   },
   {
     "id": "mock-5-expected-core",
-    "number": 5,
-    "title": "Mock Final 5: Sir’s Predicted Final A — 15e Whiteboard Core (Ch 5, 8, 9, 10, 11)"
+    "number": 4,
+    "title": "Mock Final 4: Sir’s Predicted Final A — 15e Core (Ch 5, 8, 9, 10, 11)"
   },
   {
     "id": "mock-6-expected-hard",
-    "number": 6,
-    "title": "Mock Final 6: Sir’s Predicted Final B — Challenging & Integrated Case 15e Paper"
+    "number": 5,
+    "title": "Mock Final 5: Sir’s Predicted Final B — Challenging & Case-Study 15e Paper"
   }
 ];

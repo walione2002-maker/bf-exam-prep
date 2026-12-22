@@ -2,11 +2,9 @@ import type { ModuleId, ModuleSectionContent } from '../types';
 
 export const LESSON_ORDER: ModuleId[] = [
   'tvm',
-  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
-  'corporate-valuation',
   'capital-budgeting',
 ];
 
@@ -14,17 +12,12 @@ const LESSON_LOADERS: Partial<
   Record<ModuleId, () => Promise<ModuleSectionContent>>
 > = {
   tvm: () => import('./modules/tvmData').then((m) => m.tvmData),
-  'fcf-tcja': () => import('./modules/fcfTcjaData').then((m) => m.fcfTcjaData),
   'risk-return': () =>
     import('./modules/riskReturnData').then((m) => m.riskReturnData),
   'stocks-valuation': () =>
     import('./modules/stocksValuationData').then((m) => m.stocksValuationData),
   'cost-of-capital': () =>
     import('./modules/costOfCapitalData').then((m) => m.costOfCapitalData),
-  'corporate-valuation': () =>
-    import('./modules/corporateValuationData').then(
-      (m) => m.corporateValuationData
-    ),
   'capital-budgeting': () =>
     import('./modules/capitalBudgetingData').then((m) => m.capitalBudgetingData),
 };

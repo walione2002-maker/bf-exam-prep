@@ -57,7 +57,7 @@ export const tvmData: ModuleSectionContent = {
       formulaLatex: 'PVA_{\\text{due}} = PVA_{\\text{ord}}(1+I), \\quad FVA_{\\text{due}} = FVA_{\\text{ord}}(1+I)',
     },
     {
-      title: 'Step 3 — Nonannual Compounding: Always Convert to I_PER and MN (Sec. 5-16)',
+      title: 'Step 3 — Nonannual Compounding: Always Convert to I_PER and MN (Sec. 5-15 & 5-16)',
       detail:
         'Never plug a nominal annual rate I_NOM directly into a semiannual, quarterly, or monthly timeline! Set periodic rate I_PER = I_NOM / M and total periods = N × M. Only when M = 1 (annual compounding) does I_NOM = I_PER = EFF%.',
       formulaLatex: 'FV_N = PV\\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^{MN}, \\quad \\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^M - 1',
@@ -122,7 +122,6 @@ export const tvmData: ModuleSectionContent = {
       deepExplanation: [
         'Look closely at 15e Problem 5-11 (Sawyer Corporation): sales grew from $2.5 million in 2012 to $5.0 million in 2017 over 5 years. A student might claim: "Sales doubled (+100%) in 5 years, so growth was 100% / 5 = 20% per year." Why is that dead wrong? Because at 20% compound annual growth, $2.5M × (1.20)^5 = $6.22M, not $5.0M!',
         'The true compound annual growth rate solves 2.5(1 + g)^5 = 5.0 → g = (5.0 / 2.5)^(1/5) - 1 = 2^0.20 - 1 = 14.87%. Whenever a multiple-choice question says "simple total % divided by years," mark it False immediately!',
-        'Quick Rule-of-72 sanity check on exams: Doubling Years ≈ 72 / I(%). At 4% annual interest (Problem 5-4), Rule of 72 estimates 72 / 4 = 18 years; the exact logarithmic formula gives ln(2) / ln(1.04) = 17.67 years.',
       ],
       walkthrough: {
         title: 'Future Value & Finding the Required Interest Rate (Prob 5-1 & 5-3)',
@@ -335,7 +334,7 @@ export const tvmData: ModuleSectionContent = {
     {
       id: 'tvm-c3',
       number: '03',
-      title: 'Perpetuities & Uneven Cash Flow Streams (Sec. 5-12 to 5-14)',
+      title: 'Perpetuities & Uneven Cash Flow Streams (Sec. 5-11 to 5-14)',
       subtitle: 'Pricing infinite consols cleanly with PMT / I and discounting mixed streams term-by-term.',
       intuition: [
         'A perpetuity (like UK Treasury consols or perpetual preferred shares in Ch 9) promises the exact same dollar PMT every period forever. Even though the sum of infinite dollars is infinity, present value converges to a crisp number because distant cash flows shrink toward zero: PV = PMT / I.',

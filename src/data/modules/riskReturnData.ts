@@ -3,12 +3,12 @@ import type { ModuleSectionContent } from '../../types';
 export const riskReturnData: ModuleSectionContent = {
   id: 'risk-return',
   overview:
-    'Risk and Rates of Return (Brigham & Houston 15e Chapter 8 · Whiteboard Ch 8, plus Ch 2 Sec. 2-7 Market Efficiency) teaches how to measure stand-alone risk (discrete probability σ, historical Est. σ with N − 1, CV, and Sharpe Ratio), quantify diversification and correlation ρ, calculate portfolio Beta, and price securities via the CAPM Security Market Line (SML).',
+    'Risk and Rates of Return (Brigham & Houston 15e · Chapter 8, Sec. 8-1 to 8-6) teaches how to measure stand-alone risk (discrete probability σ, historical Est. σ with N − 1, CV, and Sharpe Ratio), quantify diversification and correlation ρ, calculate portfolio Beta, price securities via the CAPM Security Market Line (SML), and review empirical concerns about Beta and CAPM (Sec. 8-5).',
   learningGoals: [
     'Calculate expected return (r̂), standard deviation (σ), Coefficient of Variation (CV), and Sharpe Ratio from discrete state probabilities.',
     'Compute historical average returns and Estimated Sample Standard Deviation (Est. σ) dividing by (N − 1) per Equation 8.2a.',
     'Explain how combining assets with ρ < +1.0 reduces unsystematic (diversifiable) risk down to systematic market risk.',
-    'Calculate Beta from historical slope or correlation (σ_i / σ_M)ρ, compute portfolio Beta, model SML shifts (inflation vs. risk aversion), and distinguish EMH forms & Fama-French empirical concerns (Sec. 8-5).',
+    'Calculate Beta from historical slope or correlation (σ_i / σ_M)ρ, compute portfolio Beta, model SML shifts (inflation vs. risk aversion), and explain Fama & French’s empirical concerns about Beta and CAPM (Sec. 8-5).',
   ],
   analogy: {
     title: 'Why Holding One Umbrella Seller Is Risky—Until You Pair It With Sunglasses',
@@ -69,9 +69,9 @@ export const riskReturnData: ModuleSectionContent = {
       formulaLatex: '\\Delta r_i = \\Delta IP + b_i(\\Delta RP_M)',
     },
     {
-      title: 'EMH (Sec. 2-7) & Empirical CAPM Critique (Fama-French, Sec. 8-5)',
+      title: 'Empirical CAPM Critique (Fama & French, Sec. 8-5)',
       detail:
-        'Weak EMH = past price patterns cannot earn excess returns; Semistrong EMH = all public info is priced in; Strong EMH = even inside info is priced in (often fails in practice). Section 8-5 notes Fama & French’s finding that Size and Market/Book ratios explain historical stock returns better than beta, though single-factor CAPM remains standard on corporate finance exams.',
+        'Section 8-5 notes Fama & French’s finding that stock returns are related to firm size and market/book ratios (small firms and firms with low market/book ratios earned higher returns), with no historical relationship between returns and beta. Even so, single-factor CAPM remains the most widely used method for estimating required returns.',
     },
   ],
   conceptSections: [
@@ -775,12 +775,12 @@ export const riskReturnData: ModuleSectionContent = {
     {
       id: 'rr-c5',
       number: '05',
-      title: 'Capital Asset Pricing Model (CAPM), Security Market Line (SML) Shifts, Alpha & EMH (Sec. 8-4, 8-5 & Ch 2-7)',
+      title: 'Capital Asset Pricing Model (CAPM), SML Shifts, Alpha & Sec. 8-5 Concerns (Sec. 8-4 & 8-5)',
       subtitle: 'Separating r_M from RP_M, inflation vs. risk-aversion shifts, positive alpha, and empirical tests.',
       intuition: [
         'The Security Market Line (SML, Eq. 8.7) maps systematic risk (b_i) onto minimum required return (r_i = r_RF + (r_M - r_RF)b_i). Any stock whose expected/realized return sits ABOVE the SML earns Positive Alpha (undervalued / outperforming); any stock below the SML earns Negative Alpha.',
         'Watch the two SML movements cleanly: (1) If expected inflation rises by +2%, BOTH r_RF and r_M rise by +2%, leaving RP_M unchanged — the entire SML shifts upward in PARALLEL! (2) If investors become more risk-averse (inflation unchanged), RP_M widens from 5% to 7.5% — the SML ROTATES counterclockwise, hurting high-beta stocks far more than low-beta stocks.',
-        'Know the empirical reality too (15e Sec. 8-5 & Ch 2-7): Weak/Semistrong/Strong EMH explain how quickly prices react to public info, while Fama & French found firm size (small firms) and market/book ratios (low M/B value firms) historically explained returns better than beta alone—though single-factor CAPM remains the dominant tool on exams.',
+        'Know the empirical reality too (15e Sec. 8-5): Fama & French found no historical relationship between stocks’ returns and their market betas—instead, firm size (small firms) and market/book ratios (low market/book firms) earned higher returns. Researchers developed multivariable models as an alternative, yet the basic single-factor CAPM remains the most widely used method in practice.',
       ],
       formulaLatex: 'r_i = r_{RF} + (r_M - r_{RF})b_i = r_{RF} + (RP_M)b_i \\qquad \\Delta r_i = \\Delta IP + b_i(\\Delta RP_M) \\qquad \\alpha_i = \\hat{r}_i - r_i',
       formulaNote: 'Brigham & Houston 15e Eq. 8.6, 8.7 & Section 8-4 / 8-5',
@@ -831,9 +831,9 @@ export const riskReturnData: ModuleSectionContent = {
           formula: 'α_i = r̂_i − r_i',
         },
         {
-          symbol: 'EMH & M/B',
-          fullForm: 'Efficient Markets Hypothesis & Market-to-Book Ratio',
-          meaning: 'EMH (Sec. 2-7) covers Weak, Semistrong, and Strong price efficiency; Fama-French (Sec. 8-5) found firm Size and Market/Book (M/B) also explain returns.',
+          symbol: 'M/B (Sec. 8-5)',
+          fullForm: 'Market-to-Book Ratio (Fama & French Finding)',
+          meaning: 'Fama & French (Sec. 8-5) found small firms and firms with low market/book ratios earned higher historical returns, with no historical relationship to market beta.',
         },
       ],
       deepExplanation: [

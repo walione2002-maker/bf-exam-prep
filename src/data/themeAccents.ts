@@ -67,11 +67,9 @@ const ACADEMIC_AMBER: ModuleAccent = {
 export const MODULE_ACCENTS: Record<ModuleId, ModuleAccent> = {
   'command-center': ACADEMIC_TEAL,
   tvm: ACADEMIC_INDIGO,
-  'fcf-tcja': ACADEMIC_INDIGO,
   'risk-return': ACADEMIC_INDIGO,
   'stocks-valuation': ACADEMIC_INDIGO,
   'cost-of-capital': ACADEMIC_INDIGO,
-  'corporate-valuation': ACADEMIC_INDIGO,
   'capital-budgeting': ACADEMIC_INDIGO,
   'cheat-sheet': ACADEMIC_TEAL,
   'concept-quiz': ACADEMIC_TEAL,

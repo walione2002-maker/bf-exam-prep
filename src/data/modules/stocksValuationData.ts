@@ -3,22 +3,23 @@ import type { ModuleSectionContent } from '../../types';
 export const stocksValuationData: ModuleSectionContent = {
   id: 'stocks-valuation',
   overview:
-    'Equity Valuation: Dividends & Preferred Stock (Brigham & Houston 15e · Ch 9 Sec. 9-1 to 9-6, 9-8, 9-9 & App. 9A) focuses purely on stockholder-level valuation using TVM (Module 1), ROE (Module 2), and CAPM r_s (Module 3)—zero WACC needed! Master Gordon constant/declining growth, yield decomposition, nonconstant horizon price P_N, and perpetual preferred stock (which directly unlock r_p and DCF r_s for WACC in Module 5; Corporate FCF Valuation at WACC follows in Module 6).',
+    'Stocks and Their Valuation (Brigham & Houston 15e · Complete Chapter 9, Sec. 9-1 to 9-8 & Appendix 9A) keeps the entire chapter together in one place! Start with stockholder rights and intrinsic value (Sec. 9-1 to 9-3), master the Discounted Dividend Model for constant & nonconstant growth (Sec. 9-4 to 9-6, Eq. 9.1–9.6), value whole firms via the Enterprise-Based / Corporate FCF Model & EV/EBITDA (Sec. 9-7, Eq. 9.7–9.9), price perpetual preferred stock (Sec. 9-8, Eq. 9.10 & 9.10a), and review stock market equilibrium (Appendix 9A).',
   learningGoals: [
-    'Value constant-growth and declining-growth common stocks using P_0 = D_1 / (r_s - g) and distinguish D_0 from D_1.',
-    'Rearrange Gordon’s formula to solve expected return r_hat_s = D_1/P_0 + g (Dividend Yield + Capital Gains Yield) and future prices P_t.',
-    'Value nonconstant (supernormal and delayed) dividend stocks by discounting explicit dividends plus the terminal Horizon Price P_N back from Year N.',
-    'Price perpetual preferred stocks (V_p = D_p / r_p) including quarterly-dividend nominal vs. effective rates, and analyze Market Equilibrium (App. 9A).',
+    'Distinguish common stockholder rights (voting, preemptive right, classified stock) and market price P_0 vs. intrinsic value P̂_0 (Sec. 9-1 to 9-3).',
+    'Value constant-growth, zero-growth, and declining-growth common stocks using Eq. 9.2–9.5, and decompose expected return r̂_s into Dividend Yield + Capital Gains Yield.',
+    'Value nonconstant (supernormal and delayed) dividend stocks by discounting explicit dividends plus Horizon Value P̂_N back from Year N (Sec. 9-6, Eq. 9.6).',
+    'Apply the Enterprise-Based Corporate Valuation (FCF) Model (Sec. 9-7, Eq. 9.7–9.9) and EV/EBITDA multiples to bridge V_op to Common Equity and price per share.',
+    'Price perpetual preferred stocks (Sec. 9-8, Eq. 9.10 & 9.10a) including quarterly EFF% returns, and analyze Stock Market Equilibrium (Appendix 9A).',
   ],
   analogy: {
-    title: 'Pricing a Bakery Directly From Owner Dividend Checks',
-    headline: 'Discount the common or preferred dividend stream at the equityholders’ required return r_s (from CAPM) — no WACC required yet.',
+    title: 'Two Ways to Value a Bakery: Owner Dividends vs. Whole-Company Free Cash Flow',
+    headline: 'Complete Brigham & Houston 15e Chapter 9 pairs equity-level DDM (at r_s) with entity-level FCF Valuation (at WACC) in one chapter.',
     paragraphs: [
-      'When a company steadily distributes earnings as dividends, valuing a share is pure TVM: discount every expected future dividend back to today at the stockholders’ required return r_s (learned in Module 3 CAPM)—regardless of how long any individual investor plans to hold the shares.',
-      'Even better: flipping these exact two formulas (V_p = D_p/r_p and P_0 = D_1/(r_s - g)) gives r_p = D_p/P_p and r_s = D_1/P_0 + g—the exact component equity costs you need in Module 5 (WACC)! Then in Module 6, once you know WACC, you will value non-dividend firms via the Corporate (FCF) Valuation Model.',
+      'When a company pays steady dividends, valuing a share is pure TVM: discount every expected future dividend back to today at the stockholders’ required return r_s (from Ch 8 CAPM) — regardless of holding period.',
+      'And when a fast-growing company retains all earnings and pays zero dividends (like Brandtly 9-19 or Shome ST-4), Section 9-7 values the ENTIRE operating business via Free Cash Flow discounted at WACC (Ch 10), adds non-operating assets, subtracts Debt & Preferred Stock, and divides by common shares!',
     ],
     takeaway:
-      'Common dividends discount at r_s (equity cost). Preferred dividends (g = 0) discount at r_p. Both prepare you directly for Module 5 (WACC)!',
+      'Keep the pair crystal clear: Common dividends discount at r_s (Sec. 9-4 to 9-6). Firm-wide FCF discounts at WACC (Sec. 9-7). Preferred dividends (g = 0) discount at r_p (Sec. 9-8).',
   },
   keyFormulas: [
     {
@@ -39,7 +40,7 @@ export const stocksValuationData: ModuleSectionContent = {
     {
       label: 'Sustainable Retention Growth & Equilibrium Price Projection',
       latex: 'g = (1 - \\text{Payout})\\times \\text{ROE}, \\qquad \\hat{P}_t = \\hat{P}_0(1 + g)^t',
-      note: 'Links Module 2 DuPont ROE to DDM growth g; used again in Module 5 WACC!',
+      note: 'Brigham & Houston 15e Eq. 9.4 — connects directly to Ch 10 DCF cost of equity!',
     },
   ],
   mentalModelTitle: '15e Dividend Growth, Preferred Stock & Market Equilibrium Framework',
@@ -57,9 +58,9 @@ export const stocksValuationData: ModuleSectionContent = {
       formulaLatex: '\\hat{r}_s = \\underbrace{\\frac{D_{t+1}}{\\hat{P}_t}}_{\\text{Dividend Yield}} + \\underbrace{\\frac{\\hat{P}_{t+1} - \\hat{P}_t}{\\hat{P}_t}}_{\\text{Capital Gains Yield}}',
     },
     {
-      title: '3. Bridge to Module 5 (WACC) & Module 6 (Corporate FCF Model)',
+      title: '3. Sec. 9-1 to 9-3 Foundations & Complete Chapter 9 Flow',
       detail:
-        'Learning DDM and Preferred Stock BEFORE Cost of Capital gives you r_p = D_p/P_p and DCF r_s = D_1/P_0 + g cleanly with zero forward gaps. Once you master WACC in Module 5, Module 6 unlocks the Corporate FCF Model (Ch 9 Sec. 9-7) for non-dividend firms.',
+        'Sec. 9-1 to 9-3 introduce stockholder control, the preemptive right, classified stock, and intrinsic value P̂_0 vs. market price P_0. Then Sec. 9-4 to 9-6 cover DDM, Sec. 9-7 adds the Enterprise-Based FCF Model (discounting FCF at WACC from Ch 10), Sec. 9-8 prices Preferred Stock (Eq. 9.10), and Appendix 9A explains Market Equilibrium.',
     },
   ],
   conceptSections: [
@@ -311,7 +312,7 @@ export const stocksValuationData: ModuleSectionContent = {
     {
       id: 'stk-c3',
       number: '03',
-      title: 'Nonconstant (Supernormal & Delayed) Dividend Valuation (Sec. 9-6)',
+      title: 'Nonconstant (Supernormal & Delayed) Dividend Valuation (Sec. 9-6, Eq. 9.6)',
       subtitle: 'Discounting explicit transition dividends plus the Horizon Price P_N at Year N.',
       intuition: [
         'Fast-growing firms cannot maintain 20%–35% growth forever. In 15e Section 9-6, you identify the Horizon Date N (the final year of nonconstant growth), forecast dividends D_1, D_2, ..., D_N explicitly, and apply Gordon’s constant-growth formula ONE step ahead at t = N: Horizon Price P_N = D_{N+1} / (r_s - g).',
@@ -440,17 +441,158 @@ export const stocksValuationData: ModuleSectionContent = {
       },
     },
     {
-      id: 'stk-c5',
+      id: 'stk-c4',
       number: '04',
-      title: 'Preferred Stock Valuation, Nominal/Effective Rates & Equilibrium (Sec. 9-8 & 9-9)',
+      title: 'Enterprise-Based Approach: Corporate Valuation (FCF) Model & Multiples (Sec. 9-7, Eq. 9.7–9.9 & Table 9.2)',
+      subtitle: 'Discounting firm-wide Free Cash Flow at WACC, bridging to Equity, and EV/EBITDA valuation.',
+      intuition: [
+        'As shown in Allied Food Products (Table 9.2), firms that retain earnings or pay no dividends cannot be valued easily with dividends. The Corporate (Free Cash Flow) Valuation Model first finds Value of Operations (V_op): discount each explicit year’s FCF (FCF = EBIT(1−T) + Depr − CapEx − ΔNOWC) plus Horizon Value HV_N = FCF_N(1 + g) / (WACC - g) back at WACC (from Ch 10).',
+        'Because FCF belongs to ALL capital providers (bondholders, preferred shareholders, and common shareholders) AND ignores cash/marketable securities sitting outside operations, you MUST execute the 3-step Entity Bridge: Total Firm Value = V_op + Nonoperating Assets → Common Equity = Total Firm Value - Market Value of Debt - Preferred Stock → P_0 = Common Equity / Shares.',
+        '15e Section 9-7 also highlights three market-based/accounting alternatives: P/E Multiples, Enterprise Value / EBITDA (TripleJ Corp.), and Economic Value Added (EVA) valuation.',
+      ],
+      formulaLatex: 'V_{op} = \\sum_{t=1}^N \\frac{FCF_t}{(1+\\text{WACC})^t} + \\frac{HV_N}{(1+\\text{WACC})^N}, \\qquad P_0 = \\frac{V_{op} + \\text{NonOp} - \\text{Debt} - \\text{Pref}}{\\text{Shares}}',
+      formulaNote: 'Brigham & Houston 15e Sec. 9-7, Eq. 9.7–9.9 & Table 9.2',
+      symbolLegend: [
+        {
+          symbol: 'V_op',
+          fullForm: 'Value of Operations',
+          meaning: 'Present value of all future operating Free Cash Flows (FCF_t) plus Horizon Value (HV_N), discounted at WACC.',
+          formula: 'V_op = Σ FCF_t / (1 + WACC)^t + HV_N / (1 + WACC)^N',
+        },
+        {
+          symbol: 'FCF_t',
+          fullForm: 'Free Cash Flow in Year t',
+          meaning: 'Operating cash available to all investors in Year t: [EBIT(1 − T) + Depr] − [CapEx + ΔNOWC] (operating cash available to all investors).',
+        },
+        {
+          symbol: 'WACC',
+          fullForm: 'Weighted Average Cost of Capital',
+          meaning: 'Firm-wide after-tax hurdle rate (from Ch 10) used to discount FCFs — NEVER discount FCF at r_s!',
+        },
+        {
+          symbol: 'HV_N',
+          fullForm: 'Horizon (Continuing) Value at Year N',
+          meaning: 'Lump-sum value at end of forecast Year N of all FCFs growing forever at constant rate g.',
+          formula: 'HV_N = FCF_N(1 + g) / (WACC − g)',
+        },
+        {
+          symbol: 'NonOp',
+          fullForm: 'Nonoperating Assets',
+          meaning: 'Short-term marketable securities or excess cash outside core operations, added to V_op before subtracting Debt & Preferred.',
+        },
+        {
+          symbol: 'EV / EBITDA',
+          fullForm: 'Enterprise Value-to-EBITDA Multiple',
+          meaning: 'Market-multiple valuation shortcut: EV = Multiple × EBITDA; Equity Value = EV + Cash − Total Debt.',
+        },
+        {
+          symbol: 'P_0 & Shares',
+          fullForm: 'Intrinsic Stock Price & Common Shares',
+          meaning: 'Divide residual Common Equity Value (V_op + NonOp − Debt − Pref) by Shares Outstanding to get fair share price P_0.',
+        },
+      ],
+      deepExplanation: [
+        'Unlike dividend models (Sec. 9-4 to 9-6) that value ONLY common equity, FCF is generated by all operating assets before servicing interest or dividends—so discounting at WACC yields Value of Operations (V_op).',
+        '15e Sec. 9-7 extends this exact entity logic to EV/EBITDA multiples (TripleJ): EV measures Debt + Equity - Cash, so backing out Debt and adding back Cash/Equivalents recovers Common Equity Value.',
+      ],
+      walkthrough: {
+        title: 'Enterprise Value (EV / EBITDA) Stock Valuation (TripleJ Corporation)',
+        sourceRef: 'Brigham & Houston 15e · Section 9-7 Text Example',
+        scenario:
+          'TripleJ Corp.’s forecasted EBITDA is $3 billion and its industry average EV/EBITDA multiple is 10x. TripleJ has $11 billion market value of debt, $6 billion cash & equivalents, and 1 billion common shares. Estimate its intrinsic stock price.',
+        steps: [
+          {
+            label: 'Step 1: Estimate Total Enterprise Value via Industry Multiple',
+            detail: 'Multiply EBITDA ($3B) by industry EV/EBITDA (10x).',
+            formulaLatex: '\\text{EV} = 10 \\times \\$3\\text{B} = \\$30\\text{B}',
+          },
+          {
+            label: 'Step 2: Bridge EV to Market Value of Equity & Share Price',
+            detail: 'Add cash ($6B) and subtract debt ($11B) → $25B equity across 1B shares.',
+            formulaLatex: '\\text{Equity} = \\$30\\text{B} + \\$6\\text{B} - \\$11\\text{B} = \\$25\\text{B} \\implies \\hat{P}_0 = \\frac{\\$25\\text{B}}{1\\text{B}} = \\$25.00',
+          },
+        ],
+        finalAnswer: 'TripleJ EV = $30B · Common Equity = $25B · Estimated Price = $25.00/share',
+      },
+      commonMistake: {
+        trap: 'Discounting FCFs at r_s instead of WACC, or dividing V_op directly by shares without adjusting for Nonoperating Assets & Debt',
+        whyWrong: 'FCF is pre-financing cash flow shared across debt and equity, so discounting at r_s mismatches risk and leaves debt unsubtracted.',
+        howToAvoid: 'Always memorize the Corporate Bridge: V_op (@ WACC) + NonOp Assets − Debt − Preferred = Common Equity.',
+      },
+      practice: {
+        mcq: {
+          id: 'stk_c4_mcq',
+          question:
+            'When using the Corporate Valuation Model (15e Question 9-8), how do non-operating assets (such as short-term marketable securities above operating cash needs) affect a firm’s intrinsic equity value?',
+          options: [
+            'They are added to Value of Operations (V_op) before subtracting Debt and Preferred Stock',
+            'They are included inside FCF each year and discounted at WACC twice',
+            'They are subtracted from Debt before computing V_op',
+            'They have zero impact because only physical plant creates value',
+          ],
+          correctIndex: 0,
+          explanation:
+            'V_op captures ONLY operating assets generating FCF. Nonoperating marketable securities are real value owned by the firm, so Total Value = V_op + Nonoperating Assets.',
+        },
+        numerical: {
+          id: 'stk_c4_num',
+          title: 'Problems 9-5 & 9-15 · Constant FCF (Scampini) & Multistage FCF (Dantzler)',
+          sourceRef: '15e Problems 9-5 & 9-15 (App. B Verified)',
+          difficulty: 'Exam Level',
+          marks: 9,
+          prompt:
+            '9-5 CORPORATE VALUATION: Scampini Technologies is expected to generate $25 million in free cash flow next year, and FCF is expected to grow at a constant rate of 4% per year indefinitely. Scampini has no debt or preferred stock, and its WACC is 10%. If Scampini has 40 million shares of stock outstanding, what is the stock’s value per share?\n\n9-15 CORPORATE VALUATION: Dantzler Corporation is a fast-growing supplier of office products. Analysts project the following free cash flows (FCFs) during the next 3 years, after which FCF is expected to grow at a constant 5% rate. Dantzler’s WACC is 11%.\n• Year 1: -$11 million | Year 2: $17 million | Year 3: $45 million\na. What is Dantzler’s horizon, or continuing, value? (Hint: Find the value of all free cash flows beyond Year 3 discounted back to Year 3.)\nb. What is the firm’s market value today? Assume that Dantzler has zero non-operating assets.\nc. Suppose Dantzler has $112.60 million of debt and 25 million shares of stock outstanding. What is your estimate of the current price per share?',
+          parts: [
+            { id: 'scampini', label: 'A. Scampini share price P_0 ($)', unit: '$', expected: 10.42, tolerance: 0.05, decimals: 2 },
+            { id: 'hv3', label: 'B1. Dantzler Horizon Value HV_3 ($M)', unit: '$', expected: 787.5, tolerance: 0.5, decimals: 2 },
+            { id: 'vop', label: 'B2. Dantzler Value of Operations V_op ($M)', unit: '$', expected: 612.6, tolerance: 0.5, decimals: 2 },
+            { id: 'p0', label: 'B3. Dantzler price per share P_0 ($)', unit: '$', expected: 20.0, tolerance: 0.1, decimals: 2 },
+          ],
+          hints: [
+            'Scampini: FCF_1 is ALREADY next year’s FCF → V_op = $25M / (0.10 - 0.04) = $416.67M.',
+            'Dantzler: HV_3 = 45(1.05)/(0.11 - 0.05) = $787.50M. Then discount (-11, +17, 45+787.50) at 11%.',
+          ],
+          solutionSteps: [
+            {
+              label: 'Part A (9-5): Scampini Constant-Growth Share Price',
+              detail: 'Since $25M is already next year’s FCF (FCF_1), capitalize it at (WACC − g) = 0.10 − 0.04 = 0.06 to get V_op = $416.67M. With zero debt/preferred and 40M shares, divide directly by 40M.',
+              formulaLatex: 'V_{\\text{op}} = \\frac{\\$25\\text{M}}{0.10 - 0.04} = \\$416.6667\\text{M} \\implies P_0 = \\frac{\\$416.6667\\text{M}}{40\\text{M}} = \\$10.42',
+              result: '$10.42',
+            },
+            {
+              label: 'Part B1 (9-15a): Dantzler Horizon Value at Year 3 (HV_3)',
+              detail: 'Grow Year-3 FCF ($45M) by constant growth g = 5% to get FCF_4 = $47.25M, then divide by (WACC − g) = 0.11 − 0.05 = 0.06.',
+              formulaLatex: 'HV_3 = \\frac{\\$45\\text{M}(1.05)}{0.11 - 0.05} = \\frac{\\$47.25\\text{M}}{0.06} = \\$787.50\\text{M}',
+              result: '$787.50M',
+            },
+            {
+              label: 'Part B2 (9-15b): Dantzler Value of Operations (V_op)',
+              detail: 'Discount each explicit FCF (−$11M, +$17M, +$45M) plus HV_3 ($787.50M) back to t = 0 at WACC = 11%: −11/1.11 = −9.910M; 17/1.2321 = 13.798M; (45 + 787.50)/1.367631 = 608.717M.',
+              formulaLatex: 'V_{\\text{op}} = \\frac{-11}{1.11} + \\frac{17}{1.11^2} + \\frac{45 + 787.50}{1.11^3} = -9.91 + 13.80 + 608.72 = \\$612.60\\text{M}',
+              result: '$612.60M',
+            },
+            {
+              label: 'Part B3 (9-15c): Dantzler Intrinsic Price Per Share (P_0)',
+              detail: 'With zero nonoperating assets, subtract $112.60M market value of debt from V_op ($612.60M) to get $500.00M common equity, then divide by 25M shares.',
+              formulaLatex: 'P_0 = \\frac{\\$612.60\\text{M} - \\$112.60\\text{M}}{25\\text{M}} = \\frac{\\$500.00\\text{M}}{25\\text{M}} = \\$20.00',
+              result: '$20.00',
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'stk-c5',
+      number: '05',
+      title: 'Preferred Stock Valuation & Market Equilibrium (Sec. 9-8, Eq. 9.10 & App. 9A)',
       subtitle: 'Pricing perpetuity preferred shares, handling quarterly payouts, and market equilibrium dynamics.',
       intuition: [
-        '15e denotes perpetual preferred value as V_p = D_p / r_p (Eq. 9.6). Because preferred dividends D_p are fixed forever, preferred stock prices move inversely with required yield r_p just like perpetual bonds—if interest rates rise, preferred prices drop sharply!',
+        '15e denotes perpetual preferred value as V_p = D_p / r_p (Eq. 9.10) and expected yield r̂_p = D_p / V_p (Eq. 9.10a). Because preferred dividends D_p are fixed forever, preferred stock prices move inversely with required yield r_p just like perpetual bonds—if interest rates rise, preferred prices drop sharply!',
         'Watch out for quarterly preferred dividends (Problem 9-9 Avondale): if a stock pays $D_q per quarter and sells at V_p, its Nominal Annual Rate is r_Nom = (4 × D_q) / V_p, whereas its Effective Annual Rate compounds quarterly return: EFF% = (1 + D_q / V_p)^4 - 1.',
-        'In Section 9-9, Market Equilibrium holds when expected return equals required return (r_hat_s = r_s) and market price equals intrinsic value (P_0 = P_hat_0). If new information drops intrinsic value below P_0, investors rush to sell until price falls back to equilibrium.',
+        'In Appendix 9A, Stock Market Equilibrium holds when expected return equals required return (r_hat_s = r_s) and market price equals intrinsic value (P_0 = P_hat_0). If new information drops intrinsic value below P_0, investors rush to sell until price falls back to equilibrium.',
       ],
       formulaLatex: 'V_p = \\frac{D_p}{r_p}, \\qquad r_{\\text{Nom}} = \\frac{4D_q}{V_p}, \\qquad \\text{EFF\\%} = \\left(1 + \\frac{D_q}{V_p}\\right)^4 - 1',
-      formulaNote: 'Brigham & Houston 15e Equations 9.6 & 9.7 and Sec. 9-9 Equilibrium',
+      formulaNote: 'Brigham & Houston 15e Equations 9.10 & 9.10a (Sec. 9-8) and Appendix 9A Equilibrium',
       symbolLegend: [
         {
           symbol: 'V_p',
@@ -475,7 +617,7 @@ export const stocksValuationData: ModuleSectionContent = {
         },
       ],
       deepExplanation: [
-        'Because preferred stock pays fixed perpetual cash flows with zero growth (g = 0), Eq. 9.6 is simply Gordon’s Model with g = 0%. Like long-term perpetual bonds, its market price carries high interest-rate sensitivity.',
+        'Because preferred stock pays fixed perpetual cash flows with zero growth (g = 0), Eq. 9.10 is simply Gordon’s Model with g = 0%. Like long-term perpetual bonds, its market price carries high interest-rate sensitivity.',
         'Always check payout frequency on exam questions: quarterly preferred dividends require distinguishing stated nominal rate (4 × quarterly yield) from Effective Annual Rate EFF%.',
       ],
       walkthrough: {
@@ -554,24 +696,24 @@ export const stocksValuationData: ModuleSectionContent = {
     },
   ],
   comparisonTable: {
-    title: '15e Dividend & Preferred Stock Models Side-by-Side',
-    headers: ['Feature', 'Constant Growth DDM', 'Nonconstant DDM', 'Perpetual Preferred'],
+    title: '15e Chapter 9 Valuation Models Side-by-Side (DDM vs. FCF vs. Preferred)',
+    headers: ['Feature', 'Constant / Nonconstant DDM', 'Sec. 9-7 Corporate FCF Model', 'Perpetual Preferred (9-8)'],
     rows: [
       {
         feature: 'Cash Flow Stream',
-        columns: ['Growing dividends D_t', 'Explicit D_1..D_N + P_N', 'Fixed dividend (D_p)'],
+        columns: ['Dividends D_t (+ Horizon P̂_N)', 'Firm-wide FCF_t (+ Horizon HV_N)', 'Fixed dividend (D_p)'],
       },
       {
         feature: 'Discount Rate',
-        columns: ['Cost of equity (r_s)', 'Cost of equity (r_s)', 'Preferred yield (r_p)'],
+        columns: ['Cost of equity (r_s)', 'Company WACC (Ch 10)', 'Preferred yield (r_p)'],
       },
       {
         feature: 'Valuation Formula',
-        columns: ['P_0 = D_1 / (r_s − g)', 'PV(D_1..D_N) + P_N/(1+r_s)^N', 'V_p = D_p / r_p'],
+        columns: ['P̂_0 = D_1/(r_s − g) or Eq. 9.6', 'V_op = Eq. 9.7; Bridge Eq. 9.9', 'V_p = D_p / r_p (Eq. 9.10)'],
       },
       {
-        feature: 'Rearranged Cost (Mod 5 WACC)',
-        columns: ['r_s = D_1 / P_0 + g', 'N/A (constant stage at N)', 'r_p = D_p / V_p'],
+        feature: 'Output / Ch 10 Bridge',
+        columns: ['Share P̂_0 → r_s = D_1/P_0 + g', 'Equity = V_op + NonOp − Debt − Pref', 'Price V_p → r_p = D_p / V_p'],
       },
     ],
   },
@@ -597,6 +739,26 @@ export const stocksValuationData: ModuleSectionContent = {
       fixSummary:
         'At horizon year N, add cash flows: CF_N = D_N + P_N, then discount the combined sum by (1 + r_s)^N.',
       fixFormulaLatex: 'CF_N = D_N + \\hat{P}_N \\quad \\text{discounted by } (1 + r_s)^N',
+    },
+    {
+      id: 'stk-trap-fcf-nonop',
+      title: 'Trap #3: Forgetting Nonoperating Assets or Subtracting Debt Wrong in FCF Valuation',
+      summary:
+        'Dividing V_op directly by common shares without adding Marketable Securities and subtracting Debt + Preferred Stock.',
+      whyItFails:
+        'V_op covers only operating assets owed to all investors (debt, preferred, and common) while ignoring nonoperating cash/investments.',
+      fixSummary:
+        'Common Equity = V_op + Nonoperating Assets - Debt - Preferred Stock → divide by Common Shares.',
+    },
+    {
+      id: 'corp-trap-rs-vs-wacc',
+      title: 'Trap #4: Discounting Free Cash Flows at r_s Instead of WACC',
+      summary:
+        'Using the stockholders’ required return r_s (e.g., 14% in Abner Airlines 9-20) to discount FCF instead of the firm’s 10% WACC.',
+      whyItFails:
+        'FCF is available to ALL capital providers (bondholders, preferred, and common), so it must be discounted at the blended WACC.',
+      fixSummary:
+        'Always pair FCF with WACC (Ch 10), and pair Dividends with r_s (Sec. 9-4 to 9-6).',
     },
   ],
   examples: [
@@ -657,6 +819,32 @@ export const stocksValuationData: ModuleSectionContent = {
         },
       ],
       finalAnswer: 'P_0 = $25.23 · P_1 = $26.93 · P_2 = $28.64 · P_3 = $30.36',
+    },
+    {
+      id: 'corp-ex-1',
+      title: 'Enterprise-Based FCF Valuation With Negative Early Cash Flows (15e Sec. 9-7 Pattern)',
+      sourceRef: 'Brigham & Houston 15e · Ch 9 Sec. 9-7 & Table 9.2',
+      description:
+        'A fast-growing division projects FCFs of -$10M (Yr 1), +$15M (Yr 2), and +$35M (Yr 3), followed by 5% perpetual growth. WACC = 10% (from Ch 10), Nonoperating marketable securities = $20M, Debt + Preferred = $140M, and 10M shares are outstanding. Find HV_3, V_op, and intrinsic share price P_0.',
+      givenData: ['FCF = [-10, +15, +35], g = 5%', 'WACC = 10%', 'NonOp = $20M, Debt+Pref = $140M, 10M sh'],
+      steps: [
+        {
+          label: 'Step 1: Compute Horizon Value HV_3 at Year 3',
+          detail: 'Use FCF_4 = $35M(1.05) = $36.75M capitalized at (WACC − g) = 0.10 − 0.05 = 0.05.',
+          formulaLatex: 'HV_3 = \\frac{\\$35\\text{M}(1.05)}{0.10 - 0.05} = \\$735.00\\text{M}',
+        },
+        {
+          label: 'Step 2: Discount FCFs and HV_3 at WACC = 10% to Find V_op',
+          detail: 'PV = -10/1.10 + 15/1.10^2 + (35 + 735)/1.10^3 = -9.09 + 12.40 + 578.51 = $581.82M.',
+          formulaLatex: 'V_{\\text{op}} = \\$581.82\\text{M}',
+        },
+        {
+          label: 'Step 3: Execute Entity-to-Equity Bridge',
+          detail: 'Total Value = 581.82 + 20 = $601.82M → Equity = 601.82 − 140 = $461.82M ÷ 10M shares.',
+          formulaLatex: '\\hat{P}_0 = \\frac{\\$581.82 + \\$20 - \\$140}{10} = \\$46.18',
+        },
+      ],
+      finalAnswer: 'HV_3 = $735.00M · V_op = $581.82M · P_0 = $46.18/share',
     },
   ],
   practiceProblems: [
@@ -1171,6 +1359,178 @@ export const stocksValuationData: ModuleSectionContent = {
           detail: 'Lower growth (12% for 5 yrs, 4% long-run) and higher risk (r_s = 14%) reduce P_0 and CGY while raising DY. Project revised dividends: D_1 = $1.75(1.12) = $1.9600, D_2 = $2.1952, D_3 = $2.4586, D_4 = $2.7537, D_5 = $3.0841. Horizon Price P_5 = $3.0841(1.04) / (0.14 - 0.04) = $3.2075 / 0.10 = $32.0746. Discount at 14%: PV(D_1..D_5) = 1.7193 + 1.6891 + 1.6595 + 1.6304 + 1.6018 = $8.3001; PV(P_5) = $32.0746 / 1.14^5 = $16.6586. Total P_0 = $8.3001 + $16.6586 = $24.9587 ≈ $24.96.',
           formulaLatex: '\\hat{P}_{0,\\text{new}} = \\sum_{t=1}^{5} \\frac{D_t}{1.14^t} + \\frac{\\hat{P}_{5,\\text{new}}}{1.14^5} = 8.3001 + \\frac{32.0746}{1.14^5} = 8.3001 + 16.6586 = \\$24.96',
           result: '$24.96',
+        },
+      ],
+    },
+    {
+      id: 'stk_p2',
+      title: 'Problems 9-19 & 9-20 · Brandtly Industries & Abner Airlines Corporate FCF Valuation',
+      sourceRef: '15e Problems 9-19 & 9-20 (App. B Verified)',
+      difficulty: 'Exam Level',
+      marks: 10,
+      prompt:
+        '9-19 CORPORATE VALUATION: Brandtly Industries invests a large sum of money in R&D; as a result, it retains and reinvests all of its earnings. In other words, Brandtly does not pay any dividends, and it has no plans to pay dividends in the near future. A major pension fund is interested in purchasing Brandtly’s stock. The pension fund manager has estimated Brandtly’s free cash flows for the next 4 years as follows: $3 million, $6 million, $8 million, and $16 million. After the fourth year, free cash flow is projected to grow at a constant 3%. Brandtly’s WACC is 9%, the market value of its debt and preferred stock totals $75 million, the firm has $15 million in non-operating assets, and it has 7.5 million shares of common stock outstanding.\na. What is the present value of the free cash flows projected during the next 4 years?\nb. What is the firm’s horizon, or continuing, value?\nc. What is the market value of the company’s operations? What is the firm’s total market value today?\nd. What is an estimate of Brandtly’s price per share?\n\n9-20 CORPORATE VALUE MODEL: Assume that today is December 31, 2018, and that the following information applies to Abner Airlines:\n• After-tax operating income [EBIT(1 − T)] for 2019 is expected to be $400 million.\n• The depreciation expense for 2019 is expected to be $140 million.\n• The capital expenditures for 2019 are expected to be $225 million.\n• No change is expected in net operating working capital.\n• The free cash flow is expected to grow at a constant rate of 6% per year.\n• The required return on equity is 14%.\n• The WACC is 10%.\n• The firm has $200 million of non-operating assets.\n• The market value of the company’s debt is $3.875 billion.\n• 200 million shares of stock are outstanding.\nUsing the corporate valuation model approach, what should be the company’s stock price today?',
+      parts: [
+        { id: 'hv4', label: 'A1. Brandtly Horizon value HV_4 ($M)', unit: '$', expected: 274.67, tolerance: 0.5, decimals: 2 },
+        { id: 'vop19', label: 'A2. Brandtly Value of Operations V_op ($M)', unit: '$', expected: 219.9, tolerance: 0.5, decimals: 2 },
+        { id: 'p019', label: 'A3. Brandtly share price P_0 ($)', unit: '$', expected: 21.32, tolerance: 0.1, decimals: 2 },
+        { id: 'fcf20', label: 'B1. Abner Airlines 2019 FCF_1 ($M)', unit: '$', expected: 315.0, tolerance: 0.5, decimals: 2 },
+        { id: 'p020', label: 'B2. Abner Airlines share price P_0 ($)', unit: '$', expected: 21.0, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        'Brandtly HV_4 = 16(1.03)/(0.09 - 0.03) = $274.67M. Total value = V_op + $15M; subtract $75M debt/pref.',
+        'Abner FCF_1 = EBIT(1-T) + Depr - CapEx - ΔNOWC = 400 + 140 - 225 - 0 = $315M. Discount at 10% WACC (NOT 14% r_s!).',
+      ],
+      solutionSteps: [
+        {
+          label: 'Part A1 (9-19b): Brandtly Horizon Value at Year 4 (HV_4)',
+          detail: 'After Year 4 (FCF_4 = $16M), FCF grows at g = 3% forever. With WACC = 9%, compute FCF_5 = $16M × 1.03 = $16.48M and divide by (0.09 − 0.03) = 0.06.',
+          formulaLatex: 'HV_4 = \\frac{\\$16\\text{M}(1.03)}{0.09 - 0.03} = \\frac{\\$16.48\\text{M}}{0.06} = \\$274.67\\text{M}',
+          result: '$274.67M',
+        },
+        {
+          label: 'Part A2 (9-19a,c): Brandtly Value of Operations (V_op)',
+          detail: 'Discount FCF_1..4 ($3M, $6M, $8M, $16M) at 9%: 3/1.09 + 6/1.09^2 + 8/1.09^3 + 16/1.09^4 = 2.752 + 5.050 + 6.178 + 11.335 = $25.315M. Discount HV_4 ($274.667M) 4 years back: 274.667 / 1.09^4 = $194.581M. Sum = $219.90M.',
+          formulaLatex: 'V_{\\text{op}} = \\$25.315\\text{M} + \\frac{\\$274.667\\text{M}}{(1.09)^4} = \\$25.315\\text{M} + \\$194.581\\text{M} = \\$219.90\\text{M}',
+          result: '$219.90M',
+        },
+        {
+          label: 'Part A3 (9-19d): Brandtly Intrinsic Share Price (P_0)',
+          detail: 'Add $15M nonoperating assets to V_op ($219.90M + $15M = $234.90M total firm value), subtract $75M debt & preferred stock ($159.90M equity), and divide by 7.5M common shares.',
+          formulaLatex: 'P_0 = \\frac{\\$219.90\\text{M} + \\$15\\text{M} - \\$75\\text{M}}{7.5\\text{M}} = \\frac{\\$159.90\\text{M}}{7.5\\text{M}} = \\$21.32',
+          result: '$21.32',
+        },
+        {
+          label: 'Part B1 (9-20): Abner Airlines 2019 Free Cash Flow (FCF_1)',
+          detail: 'Apply FCF = EBIT(1 − T) + Depreciation − Capital Expenditures − ΔNOWC = $400M + $140M − $225M − $0 = $315M.',
+          formulaLatex: 'FCF_1 = \\$400\\text{M} + \\$140\\text{M} - \\$225\\text{M} - \\$0 = \\$315.00\\text{M}',
+          result: '$315.00M',
+        },
+        {
+          label: 'Part B2 (9-20): Abner Airlines Intrinsic Share Price (P_0)',
+          detail: 'Discount constant-growth FCF_1 ($315M, g = 6%) at WACC = 10% (ignore r_s = 14%!): V_op = 315 / (0.10 − 0.06) = $7,875M. Add $200M nonoperating assets and subtract $3,875M debt → $4,200M equity ÷ 200M shares.',
+          formulaLatex: 'V_{\\text{op}} = \\frac{\\$315\\text{M}}{0.10 - 0.06} = \\$7,875\\text{M} \\implies P_0 = \\frac{\\$7,875 + \\$200 - \\$3,875}{200} = \\$21.00',
+          result: '$21.00',
+        },
+      ],
+    },
+    {
+      id: 'stk_p3',
+      title: 'Ch 9 ST-4 · Shome Industries Corporate FCF Valuation',
+      sourceRef: '15e Ch 9 ST-4 (App. A Verified)',
+      difficulty: 'Challenge',
+      marks: 10,
+      prompt:
+        'ST-4 CORPORATE VALUATION: Shome Industries retains and reinvests all its earnings. So, Shome does not pay any dividends, and it has no plans to pay dividends any time soon. A major pension fund is interested in purchasing Shome’s stock. The pension fund manager has estimated Shome’s free cash flows for the next 3 years as follows: $5 million, $9 million, and $12 million. After Year 3, free cash flow is projected to grow at a constant 4%. Shome’s WACC is 10%, the market value of its debt and preferred stock totals $27.2727 million, Shome has $10 million in non-operating assets, and it has 5 million shares of common stock outstanding. What is an estimate of Shome’s stock price?',
+      parts: [
+        { id: 'shome_hv3', label: 'a. Shome Horizon Value HV_3 ($M)', unit: '$M', expected: 208.0, tolerance: 0.25, decimals: 2 },
+        { id: 'shome_vop', label: 'b. Shome Value of Operations V_op ($M)', unit: '$M', expected: 177.27, tolerance: 0.25, decimals: 2 },
+        { id: 'shome_p0', label: 'c. Shome share price P_0 ($)', unit: '$', expected: 32.0, tolerance: 0.1, decimals: 2 },
+      ],
+      hints: [
+        'Shome HV_3 = 12(1.04)/(0.10 - 0.04) = $208.00M. Discount (5, 9, 12+208) at 10%.',
+        'Total Value = V_op + $10M; Equity = Total Value − $27.2727M.',
+      ],
+      manualFormula: 'HV_3 = FCF_3(1+g)/(WACC−g); P_0 = (V_op + NonOp − Debt) / Shares',
+      solutionSteps: [
+        {
+          label: 'Part a: Horizon Value at Year 3 (HV_3)',
+          detail: 'After Year 3 (FCF_3 = $12M), FCF grows at 4% forever with WACC = 10%. Compute FCF_4 = $12M × 1.04 = $12.48M and divide by (0.10 − 0.04) = 0.06.',
+          formulaLatex: 'HV_3 = \\frac{\\$12\\text{M}(1.04)}{0.10 - 0.04} = \\frac{\\$12.48\\text{M}}{0.06} = \\$208.00\\text{M}',
+          result: '$208.00M',
+        },
+        {
+          label: 'Part b: Value of Operations (V_op)',
+          detail: 'Discount Years 1–3 FCFs ($5M, $9M, $12M) plus Year-3 Horizon Value ($208M) at WACC = 10%: 5/1.10 = 4.5455M; 9/1.21 = 7.4380M; 220/1.331 = 165.2893M.',
+          formulaLatex: 'V_{\\text{op}} = \\frac{5}{1.10} + \\frac{9}{1.10^2} + \\frac{12 + 208}{1.10^3} = 4.5455 + 7.4380 + 165.2893 = \\$177.27\\text{M}',
+          result: '$177.27M',
+        },
+        {
+          label: 'Part c: Intrinsic Share Price via Equity Bridge (P_0)',
+          detail: 'Add $10M nonoperating assets ($177.2727M + $10M = $187.2727M), subtract $27.2727M debt & preferred ($160.00M equity), and divide by 5M common shares.',
+          formulaLatex: 'P_0 = \\frac{\\$177.2727\\text{M} + \\$10\\text{M} - \\$27.2727\\text{M}}{5\\text{M}} = \\frac{\\$160.00\\text{M}}{5\\text{M}} = \\$32.00',
+          result: '$32.00',
+        },
+      ],
+    },
+    {
+      id: 'stk_p8',
+      title: '10-Year Corporate Valuation Model (FCF Bridge · 9-22d)',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Problem 9-22(d)',
+      difficulty: 'Challenge',
+      marks: 18,
+      prompt:
+        '9-22 NONCONSTANT GROWTH AND CORPORATE VALUATION (Part d): TTC recently introduced a new line of products that has been wildly successful. On the basis of this success and anticipated future success, the following free cash flows were projected:\n\nAfter the tenth year, TTC’s financial planners anticipate that its free cash flow will grow at a constant rate of 6%. Also, the firm concluded that the new product caused the WACC to fall to 9%. The market value of TTC’s debt is $1,200 million, it uses no preferred stock, it has zero non-operating assets; and there are 20 million shares of common stock outstanding. Use the corporate valuation model to value the stock.',
+      givenTable: {
+        headers: ['Year', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+        rows: [['FCF ($M)', '$5.5', '$12.1', '$23.8', '$44.1', '$69.0', '$88.8', '$107.5', '$128.9', '$147.1', '$161.3']],
+      },
+      parts: [
+        { id: 'stk_p8_a', label: 'Horizon Value at Year 10 (HV_10, $M)', unit: '$M', expected: 5699.27, tolerance: 3, decimals: 2 },
+        { id: 'stk_p8_b', label: 'Value of Operations V_op ($M)', unit: '$M', expected: 2829.44, tolerance: 3, decimals: 2 },
+        { id: 'stk_p8_c', label: 'Estimated intrinsic stock price P_0', unit: '$', expected: 81.47, tolerance: 0.25, decimals: 2 },
+      ],
+      hints: [
+        'HV_10 = FCF_10(1 + g) / (WACC − g) = 161.3(1.06) / (0.09 − 0.06) = 170.978 / 0.03.',
+        'V_op = PV(FCF_1..FCF_10 @ 9%) [$422.00M] + HV_10 / (1.09)^10 [$2,407.43M]. Then subtract $1,200M debt and divide by 20M shares.',
+      ],
+      manualFormula: 'HV_10 = FCF_10(1.06)/(0.09−0.06); P_0 = (V_op − Debt) / Shares',
+      solutionSteps: [
+        {
+          label: 'Part a: Horizon Value at Year 10 (HV_10)',
+          detail: 'After Year 10 (FCF_10 = $161.3M), FCF grows at g = 6% forever with WACC = 9%. Compute FCF_11 = 161.3 × 1.06 = $170.978M and divide by (0.09 − 0.06) = 0.03.',
+          formulaLatex: 'HV_{10} = \\frac{\\$161.3\\text{M}(1.06)}{0.09 - 0.06} = \\frac{\\$170.978\\text{M}}{0.03} = \\$5,699.27\\text{M}',
+          result: '$5,699.27M',
+        },
+        {
+          label: 'Part b: Value of Operations (V_op)',
+          detail: 'Discount each explicit FCF (Years 1–10) at 9%: 5.5/1.09 + 12.1/1.09^2 + ... + 161.3/1.09^10 = $422.00M. Discount HV_10 back 10 years: 5,699.27 / (1.09)^10 = $2,407.43M. Sum both components.',
+          formulaLatex: 'V_{\\text{op}} = \\$422.00\\text{M} + \\frac{\\$5,699.27\\text{M}}{(1.09)^{10}} = \\$422.00\\text{M} + \\$2,407.43\\text{M} = \\$2,829.44\\text{M}',
+          result: '$2,829.44M',
+        },
+        {
+          label: 'Part c: Intrinsic Share Price (P_0)',
+          detail: 'With zero nonoperating assets and no preferred stock, subtract $1,200M debt from V_op ($2,829.44M − $1,200M = $1,629.44M equity) and divide by 20M shares.',
+          formulaLatex: 'P_0 = \\frac{\\$2,829.44\\text{M} - \\$1,200\\text{M}}{20\\text{M}} = \\frac{\\$1,629.44\\text{M}}{20\\text{M}} = \\$81.47',
+          result: '$81.47',
+        },
+      ],
+    },
+    {
+      id: 'stk_p10',
+      title: 'Case 9-23(j) · Bon Temps Corporate FCF Expansion Valuation',
+      sourceRef: 'Brigham & Houston 15e, Ch. 9 · Integrated Case 9-23(j)',
+      difficulty: 'Challenge',
+      marks: 12,
+      prompt:
+        '9-23(j) BON TEMPS CORPORATE FCF EXPANSION: Suppose Bon Temps embarked on an aggressive expansion that requires additional capital. Management decided to finance the expansion by borrowing $40 million and by halting dividend payments to increase retained earnings. Its WACC is now 7%, and the projected free cash flows for the next three years are -$5 million, $10 million, and $20 million. After Year 3, free cash flow is projected to grow at a constant 5%. What is Bon Temps’s market value of operations? If it has 10 million shares of stock, $40 million of debt and preferred stock combined, and $5 million of non-operating assets, what is the price per share?',
+      parts: [
+        { id: 'stk_p10_a', label: '9-23j: Bon Temps HV_3 ($M)', unit: '$M', expected: 1050.0, tolerance: 2, decimals: 2 },
+        { id: 'stk_p10_b', label: '9-23j: Bon Temps Value of Operations ($M)', unit: '$M', expected: 877.5, tolerance: 2, decimals: 2 },
+        { id: 'stk_p10_c', label: '9-23j: Bon Temps stock price P_0', unit: '$', expected: 84.25, tolerance: 0.25, decimals: 2 },
+      ],
+      hints: [
+        '9-23j: HV_3 = 20(1.05)/(0.07 − 0.05) = $1,050M! Remember to ADD +$5M nonoperating assets and SUBTRACT -$40M debt before dividing by 10M shares.',
+      ],
+      manualFormula: 'V_op = Σ FCF_t/(1+WACC)^t + HV_T/(1+WACC)^T; P_0 = (V_op + NonOp − Debt)/Shares',
+      solutionSteps: [
+        {
+          label: 'Part a: Horizon Value at Year 3 (HV_3)',
+          detail: 'After Year 3 (FCF_3 = $20M), FCF grows at 5% forever with WACC = 7%. Compute FCF_4 = $20M × 1.05 = $21.00M and divide by (0.07 − 0.05) = 0.02.',
+          formulaLatex: 'HV_3 = \\frac{\\$20\\text{M}(1.05)}{0.07 - 0.05} = \\frac{\\$21.00\\text{M}}{0.02} = \\$1,050.00\\text{M}',
+          result: '$1,050.00M',
+        },
+        {
+          label: 'Part b: Value of Operations (V_op)',
+          detail: 'Discount Years 1–3 FCFs (−$5M, +$10M, +$20M) plus HV_3 ($1,050M) at WACC = 7%: −5/1.07 = −4.673M; 10/1.07^2 = 8.734M; (20 + 1,050)/1.07^3 = 873.440M.',
+          formulaLatex: 'V_{\\text{op}} = \\frac{-5}{1.07} + \\frac{10}{1.07^2} + \\frac{20 + 1,050}{1.07^3} = -4.673 + 8.734 + 873.440 = \\$877.50\\text{M}',
+          result: '$877.50M',
+        },
+        {
+          label: 'Part c: Intrinsic Share Price via Equity Bridge (P_0)',
+          detail: 'Add $5M nonoperating assets ($877.50M + $5M = $882.50M total value), subtract $40M debt & preferred ($842.50M equity), and divide by 10M shares.',
+          formulaLatex: 'P_0 = \\frac{\\$877.50\\text{M} + \\$5\\text{M} - \\$40\\text{M}}{10\\text{M}} = \\frac{\\$842.50\\text{M}}{10\\text{M}} = \\$84.25',
+          result: '$84.25',
         },
       ],
     },

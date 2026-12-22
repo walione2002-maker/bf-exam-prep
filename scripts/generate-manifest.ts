@@ -2,11 +2,9 @@ import { writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tvmData } from '../src/data/modules/tvmData.ts';
-import { fcfTcjaData } from '../src/data/modules/fcfTcjaData.ts';
 import { riskReturnData } from '../src/data/modules/riskReturnData.ts';
 import { stocksValuationData } from '../src/data/modules/stocksValuationData.ts';
 import { costOfCapitalData } from '../src/data/modules/costOfCapitalData.ts';
-import { corporateValuationData } from '../src/data/modules/corporateValuationData.ts';
 import { capitalBudgetingData } from '../src/data/modules/capitalBudgetingData.ts';
 import { MOCK_EXAMS } from '../src/data/modules/mockExamsData.ts';
 import { QUIZ_QUESTIONS } from '../src/data/modules/quizData.ts';
@@ -18,11 +16,9 @@ const outPath = resolve(__dirname, '../src/data/syllabusManifest.ts');
 
 const ALL_LESSONS: ModuleSectionContent[] = [
   tvmData,
-  fcfTcjaData,
   riskReturnData,
   stocksValuationData,
   costOfCapitalData,
-  corporateValuationData,
   capitalBudgetingData,
 ];
 
@@ -92,6 +88,24 @@ export const LESSON_IDS: ModuleId[] = ${JSON.stringify(
 )} as ModuleId[];
 
 export const VALID_LESSON_IDS = new Set<string>(LESSON_IDS);
+
+export const VALID_CONCEPT_CHECK_IDS = new Set<string>(${JSON.stringify(
+  ALL_LESSONS.flatMap((m) =>
+    (m.conceptSections ?? []).flatMap((c) => [c.practice.mcq.id, c.practice.numerical.id])
+  )
+)});
+export const VALID_TASK_IDS = new Set<string>(${JSON.stringify(
+  ALL_LESSONS.flatMap((m) => m.practiceProblems.map((p) => p.id))
+)});
+export const VALID_MOCK_IDS = new Set<string>(${JSON.stringify(
+  MOCK_EXAMS.map((m) => m.id)
+)});
+export const VALID_QUIZ_IDS = new Set<string>(${JSON.stringify(
+  QUIZ_QUESTIONS.map((q) => q.id)
+)});
+export const VALID_TRAP_IDS = new Set<string>(${JSON.stringify(
+  TRAP_HUNTER_ITEMS.map((t) => t.id)
+)});
 
 export const TOTAL_LESSON_MODULES = ${ALL_LESSONS.length};
 export const TOTAL_CONCEPTS = ${totalConcepts};

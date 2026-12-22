@@ -11,11 +11,9 @@ import { getModuleAccent } from '../data/themeAccents';
 
 const CHEAT_MODULE_IDS = [
   'tvm',
-  'fcf-tcja',
   'risk-return',
   'stocks-valuation',
   'cost-of-capital',
-  'corporate-valuation',
   'capital-budgeting',
 ] as const;
 

@@ -13,7 +13,12 @@ import {
   TOTAL_PRACTICE_TASKS,
   TOTAL_QUIZ_QUESTIONS,
   TOTAL_TRAPS,
+  VALID_CONCEPT_CHECK_IDS,
   VALID_LESSON_IDS,
+  VALID_MOCK_IDS,
+  VALID_QUIZ_IDS,
+  VALID_TASK_IDS,
+  VALID_TRAP_IDS,
 } from '../data/syllabusManifest';
 import type { ProgressState } from '../types';
 import {
@@ -255,21 +260,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const lessonRatio =
       progress.completedLessons.filter((id) => VALID_LESSON_IDS.has(id)).length /
       TOTAL_LESSON_MODULES;
-    const taskCount = Object.values(progress.passedTasks).filter(
-      (s) => s >= 100
+    const taskCount = Object.entries(progress.passedTasks).filter(
+      ([id, s]) => VALID_TASK_IDS.has(id) && s >= 100
     ).length;
     const taskRatio = Math.min(1, taskCount / TOTAL_PRACTICE_TASKS);
-    const conceptCheckCount = (progress.solvedConceptChecks ?? []).length;
+    const conceptCheckCount = (progress.solvedConceptChecks ?? []).filter((id) =>
+      VALID_CONCEPT_CHECK_IDS.has(id)
+    ).length;
     const conceptRatio = Math.min(1, conceptCheckCount / TOTAL_CONCEPT_CHECKS);
-    const trapRatio = Math.min(1, progress.solvedTraps.length / TOTAL_TRAPS);
-    const mockCount = Object.values(progress.passedMocks).filter(
-      (s) => s >= 60
+    const trapCount = progress.solvedTraps.filter((id) =>
+      VALID_TRAP_IDS.has(id)
+    ).length;
+    const trapRatio = Math.min(1, trapCount / TOTAL_TRAPS);
+    const mockCount = Object.entries(progress.passedMocks).filter(
+      ([id, s]) => VALID_MOCK_IDS.has(id) && s >= 60
     ).length;
     const mockRatio = Math.min(1, mockCount / TOTAL_MOCK_EXAMS);
-    const quizRatio = Math.min(
-      1,
-      progress.quizCorrectIds.length / TOTAL_QUIZ_QUESTIONS
-    );
+    const quizCount = progress.quizCorrectIds.filter((id) =>
+      VALID_QUIZ_IDS.has(id)
+    ).length;
+    const quizRatio = Math.min(1, quizCount / TOTAL_QUIZ_QUESTIONS);
 
     const score =
       lessonRatio * 0.2 +

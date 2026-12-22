@@ -74,7 +74,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['17.67 years', '25.00 years', '12.50 years', '8.00 years'],
     correctIndex: 0,
     explanation:
-      'N = ln(2) / ln(1.04) = 0.69315 / 0.03922 = 17.67 years (note Rule of 72 estimates 72/4 = 18.0 years!).',
+      'N = ln(2) / ln(1.04) = 0.69315 / 0.03922 = 17.67 years.',
   },
   {
     id: 'q6',
@@ -209,22 +209,22 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     topic: 'Risk & Return',
     difficulty: 'Core',
     question:
-      'According to 15e Section 8-5 (Fama-French Three-Factor Model), which two firm factors supplement the market factor (r_M - r_RF)?',
+      'In Brigham & Houston 15e Sec. 8-5 ("Some Concerns about Beta and the CAPM"), which two company characteristics did Eugene Fama and Kenneth French find were empirically related to stock returns (unlike beta)?',
     options: [
-      'Firm Size (SMB: Small-Minus-Big) and Book-to-Market ratio (HML: High-Minus-Low)',
-      'Firm Liquidity (Quick Ratio) and Payout Ratio',
-      'EBITDA Margin and Inventory Turnover',
-      'Tax Rate and MACRS 3-yr Life',
+      'Firm size (small firms had higher returns) and market/book ratios (low market/book firms had higher returns)',
+      'Dividend payout ratio and current ratio',
+      'Bond coupon rate and time to maturity',
+      'Accounts payable turnover and cash holdings',
     ],
     correctIndex: 0,
     explanation:
-      'Fama and French added the Small-Minus-Big (size) premium and High-Minus-Low (value/book-to-market) factor to market excess return.',
+      'Fama and French (15e Sec. 8-5, fn. 27) found that small firms and firms with low market/book ratios earned higher returns, while finding no historical relationship between returns and market beta — yet CAPM remains the most widely used model in practice.',
   },
 
   // ---------- STOCKS & FCF VALUATION (15e Ch 9) ----------
   {
     id: 'q15',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Exam Trap',
     question:
       'Holtzman Clothiers JUST PAID D_0 = $2.00, expects g = 5% forever, and sells at $38.00 (15e Prob. 9-3). What is its required return r_s?',
@@ -236,7 +236,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q16',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Calculation',
     question:
       'Maxwell Mining’s ore reserves are depleting, causing dividends to decline at -6% per year constantly (15e Prob. 9-10). If D_0 = $3.00 and r_s = 10%, what is P_0?',
@@ -248,7 +248,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q17',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Exam Trap',
     question:
       'When pricing a multistage stock whose supernormal growth ends in Year 5 (15e Prob. 9-21 WME), you calculate P_5 = D_5(1 + g) / (r_s - g). By what exponent do you discount P_5 back to today?',
@@ -259,7 +259,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q18',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Core',
     question:
       'Why does the Corporate (FCF) Valuation Model discount projected Free Cash Flows at WACC rather than r_s, and what must happen after finding V_op (15e Sec. 9-7 & Q 9-8)?',
@@ -275,7 +275,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q19',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Calculation',
     question:
       'TripleJ Corp. expects EBITDA = $3B in an industry with EV/EBITDA = 10x, holds $6B cash, owes $11B market debt, and has 1B common shares (15e Sec. 9-7). What is its implied stock price?',
@@ -287,7 +287,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q20',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Calculation',
     question:
       'Avondale’s perpetual preferred stock pays $1.00 QUARTERLY and trades at $45.00 (15e Prob. 9-9). Compare its nominal vs. effective annual returns:',
@@ -304,7 +304,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q21',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Core',
     question:
       'Two investors agree completely on D_1, g, and r_s for GE stock, yet Investor A plans to hold for 2 years while Investor B holds for 10 years (15e Q 9-4). How do their prices compare today?',
@@ -422,7 +422,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'Using composite WACC flatly biases investment away from safe divisions (rejecting 9% > 8%) and over-invests in speculative divisions (accepting 11% < 12%).',
   },
 
-  // ---------- CAPITAL BUDGETING & UNEQUAL LIVES (15e Ch 11 & Sec. 12-7) ----------
+  // ---------- CAPITAL BUDGETING (15e Ch 11) ----------
   {
     id: 'q29',
     topic: 'Capital Budgeting',
@@ -453,7 +453,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Descartes’ rule allows as many IRRs as cash-flow sign reversals. Using NPV or MIRR restores one unambiguous accept/reject verdict.',
+      'Two or more cash-flow sign reversals can produce multiple real IRRs where NPV = 0. Using NPV or MIRR restores one unambiguous accept/reject verdict.',
   },
   {
     id: 'q31',
@@ -509,112 +509,32 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     topic: 'Capital Budgeting',
     difficulty: 'Exam Trap',
     question:
-      'Wisconsin Dairy (15e Ch 12 ST-3) evaluates repeatable Machine W (2-yr life, raw NPV = $20,661) vs. Machine WW (4-yr life, raw NPV = $23,028) at 10% WACC. Why is picking WW from raw NPV wrong?',
+      'Project M (15e Sec. 11-4) has non-normal cash flows: −$1.6M at t = 0, +$10M at t = 1, and −$10M at t = 2. It yields TWO real IRRs (25% and 400%). What should management do at WACC = 10%?',
     options: [
-      'Ignoring Machine W’s Year-2 repeat omits its second cycle (4-yr Chain NPV_W = $37,736 and EAA_W = $11,905 > EAA_WW = $7,265)',
-      'Because raw NPV always favors shorter-lived machines',
-      'Because WACC changes every 2 years in Ch 12',
-      'EAA is always larger for the 4-year machine regardless of inflows',
+      'Evaluate NPV directly (−$0.77M at 10% WACC) and reject Project M — never trust a single IRR root on non-normal streams',
+      'Accept Project M because 25% > 10% WACC',
+      'Average the two IRRs (212.5%) and accept Project M',
+      'Ignore the Year-2 outflow and report only Year-1 return',
     ],
     correctIndex: 0,
     explanation:
-      'Repeatable unequal-life projects MUST be compared over a common life (Replacement Chain) or annual annuity (EAA): Machine W dominates once repeated!',
+      'Two sign changes (−, +, −) generate two IRRs (25% and 400%). NPV is positive ONLY between 25% and 400%; at 10% WACC, NPV_M = −1.6 + 10/1.10 − 10/1.21 = −$0.77M, so reject!',
   },
   {
     id: 'q35',
     topic: 'Capital Budgeting',
     difficulty: 'Exam Trap',
     question:
-      'Rini Airlines (15e Prob. 12-15) compares repeatable 5-yr Plane A (-$95M initial, rising to -$105M replacement at Year 5 due to inflation) vs. 10-yr Plane B (-$112M). Should you rely on simple EAA or explicit Replacement Chain?',
+      'Self-Test Project P (15e Sec. 11-9) costs $1,000 and generates $300/yr in Years 1–3 plus $1,000 in Year 4 at WACC = 15% (PB = 3.10 yrs, DPB = 3.55 yrs, NPV = +$256.72, IRR = 24.78%). If a firm uses a strict 3-year payback cutoff, what happens?',
     options: [
-      'Explicit Replacement Chain (adding -$105M at t = 5), because EAA implicitly assumes identical non-inflating replacement costs',
-      'Simple EAA from Cycle 1 because it automatically predicts equipment inflation',
-      'Compare only 5-year raw NPV of Plane A to 10-year NPV of Plane B',
-      'Subtract $105M from $95M at Year 0',
+      'It wrongly rejects Project P and forfeits +$256.72 of shareholder wealth because both Payback and DPB ignore the $1,000 Year-4 inflow',
+      'It accepts Project P because DPB is always shorter than regular PB',
+      'It makes the wealth-maximizing choice because payback is superior to NPV',
+      'Project P has negative NPV whenever payback exceeds 3.00 years',
     ],
     correctIndex: 0,
     explanation:
-      'Whenever replacement price or annual cash flows change on future cycles, EAA is biased—only explicit multi-cycle Replacement Chain models the -$105M Year-5 outflow accurately.',
-  },
-
-  // ---------- TAX, FCF & RATIOS (15e Ch 3, 4 & App. 12A) ----------
-  {
-    id: 'q36',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Core',
-    question:
-      'In 15e Chapter 3 (Sec. 3-5), what corporate tax rate applies to corporate dividends received (<20% stake) in the 40% combined tax bracket vs. corporate bond interest?',
-    options: [
-      '70% of dividends are excluded (12% effective tax at T = 40%), whereas bond interest is 100% taxable at 40%',
-      '50% of dividends are excluded (20% effective tax at T = 40%), while bond interest receives a 70% exclusion',
-      '100% of both dividends and bond interest are tax-exempt',
-      'Dividends are taxed at 40% while municipal bond interest is taxed at 70%',
-    ],
-    correctIndex: 0,
-    explanation:
-      '15e uses the 70% dividend-received exclusion: 30% × 40% = 12% effective tax, leaving 88% after tax vs. 60% on bond interest.',
-  },
-  {
-    id: 'q37',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Exam Trap',
-    question:
-      'How do 15e Problems 3-14 (Arlington: "all cash is excess") and 3-17 (Powell Panther: "no excess cash") treat Cash and Notes Payable in Net Operating Working Capital (NOWC)?',
-    options: [
-      'Always exclude Notes Payable in both; exclude Cash in Arlington (excess cash) and include Cash in Powell Panther (operating cash)',
-      'Exclude Notes Payable AND Cash in all companies no matter what',
-      'Include Notes Payable inside Operating Current Liabilities in both firms',
-      'Include excess cash in NOWC because cash is a current asset on GAAP balance sheets',
-    ],
-    correctIndex: 0,
-    explanation:
-      'NOWC = Operating CA - (AP + Accruals): short-term Notes Payable is NEVER included, while Cash enters ONLY when needed for operations (not when marked excess).',
-  },
-  {
-    id: 'q38',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Calculation',
-    question:
-      'Arlington Corp. (15e Prob. 3-14) has EBIT = $44,000, T = 40%, ΔNOWC = +$8,220, and Net Plant rising from $46,000 to $48,000. What is Free Cash Flow (FCF)?',
-    formulaLatex: '\\text{FCF} = \\text{EBIT}(1 - T) - \\Delta\\text{NOWC} - \\Delta\\text{NFA}',
-    options: ['$16,180', '$26,400', '$18,180', '$22,180'],
-    correctIndex: 0,
-    explanation:
-      'NOPAT = $44,000(0.60) = $26,400. Subtract ΔOperating Capital ($8,220 + $2,000 = $10,220) → FCF = $16,180!',
-  },
-  {
-    id: 'q39',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Exam Trap',
-    question:
-      'Be alert for 15e Chapter 4’s textbook formula convention! In Problem 4-22 (Sales = $450,000, Inventory Turnover = 5.0x, GPM = 25% so COGS = $337,500), how does 15e compute Inventories?',
-    formulaLatex: '\\text{Inventory Turnover} = \\frac{\\text{Sales}}{\\text{Inventories}}',
-    options: [
-      'Sales / 5.0 = $450,000 / 5 = $90,000 (uses Sales, NOT COGS!)',
-      'COGS / 5.0 = $337,500 / 5 = $67,500',
-      'Assets / 5.0 = $60,000',
-      '(Sales + COGS) / 10.0 = $78,750',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Brigham & Houston 15e Chapter 4 defines Inventory Turnover = Sales / Inventories (matching Allied 4.9x and App. B Problem 4-22 Inv = $90,000!).',
-  },
-  {
-    id: 'q40',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Calculation',
-    question:
-      'A 3-year MACRS project (15e Ch 12 ST-2) has equipment + installation basis = $65,000, expected Year-3 Salvage Value = $10,000, and 3-yr MACRS rates [33%, 45%, 15%, 7%] at T = 40%. What are (1) MACRS Basis and (2) Year-3 After-Tax Salvage Value?',
-    formulaLatex: '\\text{AT Salvage} = SV - T(SV - BV_{\\text{rem}}), \\quad BV_{\\text{rem}} = 0.07 \\times \\text{Basis}',
-    options: [
-      'Basis = $65,000; Remaining BV = $4,550; After-Tax Salvage = $7,820',
-      'Basis = $55,000; Remaining BV = $0; After-Tax Salvage = $6,000',
-      'Basis = $55,000; Remaining BV = $4,550; After-Tax Salvage = $10,000',
-      'Basis = $65,000; Remaining BV = $0; After-Tax Salvage = $6,000',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Under App. 12A MACRS, never subtract salvage value from basis ($65,000). After Years 1–3 (93%), 7% remains undepreciated ($4,550), so tax on gain = 0.40(10,000 - 4,550) = $2,180 → AT Salvage = $7,820!',
+      'Both Regular Payback (3.10 yrs) and Discounted Payback (3.55 yrs) are blind to post-payback cash flows. At 15% WACC, Project P adds +$256.72 of NPV and earns 24.78% IRR!',
   },
 
   // ---------- HARD 15e EXPANSION: TVM (q41 - q45) ----------
@@ -791,7 +711,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // ---------- HARD 15e EXPANSION: STOCKS & FCF (q51 - q55) ----------
   {
     id: 'q51',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Calculation',
     question:
       'In 15e Problem 9-13 (Justus Corp.), D_1 = $2.25, b = 0.9, r_RF = 4.9%, RP_M = 5.0%, and current price P_0 = $46.00 in equilibrium. What does the market expect the stock price P_3 to be at the end of Year 3?',
@@ -808,7 +728,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q52',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Exam Trap',
     question:
       'In 15e Problem 9-12(b), Mather Co. has required return r_s = 8% and last dividend D_0 = $1.25. An analyst plugs g = 8% and g = 12% into the constant-growth formula P_0 = D_1 / (r_s - g). Why do those inputs produce nonsense results?',
@@ -824,7 +744,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q53',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Calculation',
     question:
       'In 15e Problem 9-22(d) (TTC Corp.), 10-year projected FCFs ($5.5M to $161.3M in Year 10) grow at a constant 6% after Year 10 at WACC = 9%. Discounting FCF_1..10 plus HV_10 at 9% gives Value of Operations V_op = $2,829.44M. With $1,200M debt, $0 preferred, $0 nonoperating assets, and 20M common shares, what is TTC’s share price P_0?',
@@ -841,7 +761,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q54',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Core',
     question:
       'In 15e Appendix 9A Problem 9A-3 (Chance Chemical: r_RF = 6%, r_M = 9%, D_0 = $2.00), expanding into lower-risk consumer products cuts beta from 1.2 to 0.9 (lowering r_s from 9.6% to 8.7%) but lowers growth g from 6% to 4%. What happens to share price P_0, and how low must beta fall to break even?',
@@ -858,7 +778,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 'q55',
-    topic: 'Stocks & FCF',
+    topic: 'Stocks & Valuation',
     difficulty: 'Calculation',
     question:
       'In 15e Problem 9-23(g) (Bon Temps: D_0 = $2.00, r_s = 9%, supernormal dividend growth [30%, 20%, 10%] for Years 1–3, then 4% constant growth), we find P_0 = $62.78 and D_1 = $2.60. What are Year-1 Expected Dividend Yield (DY_1) and Capital Gains Yield (CGY_1)?',
@@ -982,7 +902,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     topic: 'Capital Budgeting',
     difficulty: 'Exam Trap',
     question:
-      'In 15e Ch 11 Integrated Case 11-24(i) (World’s Fair Pavilion: CF_0 = -$0.8M, CF_1 = +$5.0M, CF_2 = -$5.0M; WACC = 10%), you solve NPV = -$0.39M and MIRR = 5.60%, while Descartes’s sign rule yields TWO IRRs (~25% and ~400%). Should the firm accept this project?',
+      'In 15e Ch 11 Integrated Case 11-24(i) (World’s Fair Pavilion: CF_0 = -$0.8M, CF_1 = +$5.0M, CF_2 = -$5.0M; WACC = 10%), you solve NPV = -$0.39M and MIRR = 5.60%, while the two sign reversals yield TWO IRRs (~25% and ~400%). Should the firm accept this project?',
     formulaLatex: '\\text{NPV} = -0.8 + \\frac{5.0}{1.10} - \\frac{5.0}{1.10^2} = -\\$0.39\\text{M}',
     options: [
       'NO — NPV is -$0.39M (< 0) and MIRR is 5.60% (< 10% WACC); the two IRRs between 25% and 400% only identify the region where borrowing/reinvestment looks artificially good',
@@ -1043,90 +963,5 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctIndex: 0,
     explanation:
       'Back out level payment: $1,000 / PVIFA(16%, 10) = $1,000 / 4.833227 = $206.90/yr. Compound those 10 payments at 8% WACC: TV = $206.90 × 14.486562 = $2,997.29 → MIRR = (2,997.29/1,000)^(0.1) - 1 = 11.60%.',
-  },
-
-  // ---------- HARD 15e EXPANSION: TAX, FCF & RATIOS (q66 - q70) ----------
-  {
-    id: 'q66',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Calculation',
-    question:
-      'In 15e Problem 12-14 (Overton Clothes, WACC = 13%), 6-year Machine 356-6 costs $356,000 and delivers $102,400/yr after-tax cash flow (NPV_6 = $53,349.10), beating 3-year Machine 171-3 (-$171,000, $85,000/yr). What is Machine 356-6’s Equivalent Annual Annuity (EAA)?',
-    formulaLatex: '\\text{EAA}_{356\\text{-}6} = \\frac{\\text{NPV}_6}{\\text{PVIFA}(13\\%, 6)}',
-    options: [
-      '$13,345.45/yr (using 6-year PVIFA at 13% = 3.99755)',
-      '$8,891.52/yr (dividing $53,349.10 naively by 6 years without time value)',
-      '$11,521.40/yr (evaluating Overton EAA at simple 10% instead of 13%)',
-      '$14,910.20/yr (using 5-year PVIFA by mistake)',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Dividing 6-yr NPV $53,349.10 by PVIFA(13%, 6) = 3.997550 converts lump-sum wealth into a constant annual annuity of $13,345.45/yr (beating 171-3’s EAA of $12,674.08/yr).',
-  },
-  {
-    id: 'q67',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Exam Trap',
-    question:
-      'A company is analyzing a new plant (15e Ch 12 Sec. 12-2) and compiles three items: (1) $150,000 paid last year for R&D feasibility testing; (2) an idle warehouse owned by the firm that could currently be sold for $420,000 after tax; and (3) $70,000 annual after-tax profit lost on an existing line due to sales cannibalization. Which belong in project FCF?',
-    options: [
-      'EXCLUDE #1 (sunk cost), INCLUDE -$420,000 at t = 0 (#2 opportunity cost), and INCLUDE -$70,000/yr (#3 externality/cannibalization)',
-      'Include ALL three ($150k, $420k, $70k) because every item relates to the division',
-      'Include #1 and #3, but exclude #2 because no cash check is written to buy the already-owned warehouse',
-      'Exclude #3 cannibalization because existing products fall under a different product manager',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Incremental capital budgeting cash flow asks "with vs without the project": prior R&D (#1) is sunk regardless; giving up a $420k after-tax sale (#2) is a real Year-0 opportunity outflow; lost existing-line profits (#3) are a real negative externality.',
-  },
-  {
-    id: 'q68',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Calculation',
-    question:
-      'In 15e Replacement Problem 12-20 (Darlington Equipment: WACC = 9%, T = 40%), new machine costs $170,000 with 3-yr MACRS rates [33%, 45%, 15%, 7%] and saves $40,000/yr cash opex. Old machine has remaining straight-line depreciation $8,500/yr (BV = $42,500 today) and could sell for $55,000 today. Find Year-0 and Year-1 incremental cash flows.',
-    formulaLatex: 'CF_t = \\Delta\\text{OpSav}(1 - T) + (\\text{Dep}_{\\text{new}, t} - \\text{Dep}_{\\text{old}})T',
-    options: [
-      'CF_0 = -$120,000 (after $5,000 tax on $12,500 gain) and CF_1 = +$43,040 ($24,000 after-tax opex + $19,040 net dep tax shield)',
-      'CF_0 = -$115,000 (ignoring $5,000 gain tax) and CF_1 = +$46,440',
-      'CF_0 = -$120,000 and CF_1 = +$24,000 (omitting ΔDep × T tax shield)',
-      'CF_0 = -$170,000 and CF_1 = +$43,040 (omitting old machine disposal at t = 0)',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Old BV_0 = $85k - 5($8.5k) = $42.5k → Gain = $55k - $42.5k = $12.5k → Tax = $5k → Net old inflow = $50k → CF_0 = -$170k + $50k = -$120,000. Year 1: Dep_new = 0.33($170k) = $56,100; ΔDep = $56,100 - $8,500 = $47,600 → CF_1 = $40,000(0.60) + $47,600(0.40) = $24,000 + $19,040 = $43,040.',
-  },
-  {
-    id: 'q69',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Calculation',
-    question:
-      'In 15e DuPont Case 4-24, a firm reports Net Sales = $795.0M, Net Income = $27.0M, Total Assets = $450.0M, and Common Equity = $315.0M (vs Industry ROE = 12.86%, Total Assets Turnover = 3.0×, Profit Margin = 3.0%). Using the 3-factor DuPont equation, what are the firm’s ROE and primary operational bottleneck?',
-    formulaLatex: '\\text{ROE} = \\underbrace{\\frac{NI}{\\text{Sales}}}_{\\text{PM}} \\times \\underbrace{\\frac{\\text{Sales}}{\\text{TA}}}_{\\text{TATO}} \\times \\underbrace{\\frac{\\text{TA}}{\\text{Equity}}}_{\\text{EM}}',
-    options: [
-      'ROE = 8.57% (PM = 3.40%, TATO = 1.77×, EM = 1.43×) — dragged down by weak Asset Turnover (1.77× vs 3.0× industry)',
-      'ROE = 6.00% (confusing Return on Assets ROA with Return on Equity ROE)',
-      'ROE = 14.30% (using EBITDA $61.5M instead of Net Income $27.0M)',
-      'ROE = 8.57% — caused by sub-industry Profit Margin (3.40% < 3.00%)',
-    ],
-    correctIndex: 0,
-    explanation:
-      'PM = 27/795 = 3.40% (actually beats 3.0% industry!), TATO = 795/450 = 1.77× (far below 3.0× industry!), Equity Multiplier = 450/315 = 1.43×. Multiplying 3.396% × 1.767 × 1.429 = 8.57%.',
-  },
-  {
-    id: 'q70',
-    topic: 'Tax, FCF & Ratios',
-    difficulty: 'Exam Trap',
-    question:
-      'When projecting a 15e Ch 12 capital budgeting cash-flow table (Sec. 12-2), why do you NEVER subtract Interest Expense or Dividends inside annual Project Operating Cash Flows (OCF = EBIT(1 - T) + Dep)?',
-    options: [
-      'Financing costs are ALREADY embedded inside the WACC discount rate — deducting interest in OCF as well would double-count debt financing cost',
-      'Depreciation already shields interest from corporate income taxes automatically',
-      'Corporate tax law prohibits deducting interest when accelerated MACRS is used',
-      'Interest expense only affects the salvage value at the final termination year',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Under Brigham & Houston Ch 3 & Ch 12, WACC blends r_d(1 - T) and r_s across all project cash flows; OCF measures pre-financing asset cash flow EBIT(1 - T) + Dep so NPV cleanly separates investing from financing.',
   },
 ];

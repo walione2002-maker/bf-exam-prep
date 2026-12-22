@@ -23,9 +23,8 @@ type QuizCardTab = 'solve' | 'answer' | 'working';
 const TOPICS: TopicFilter[] = [
   'All',
   'TVM',
-  'Tax, FCF & Ratios',
   'Risk & Return',
-  'Stocks & FCF',
+  'Stocks & Valuation',
   'Cost of Capital',
   'Capital Budgeting',
 ];

@@ -30,8 +30,8 @@ interface SidebarProps {
 
 const TIER_GROUPS: { tier: ModuleTier; label: string }[] = [
   { tier: 'overview', label: 'Start & Study Map' },
-  { tier: 'core', label: 'Study Roadmap (1 → 7)' },
-  { tier: 'practice', label: 'Exam Mastery (8 → 11)' },
+  { tier: 'core', label: '15e Exam Chapters (5, 8–11)' },
+  { tier: 'practice', label: 'Exam Mastery Tools' },
 ];
 
 function isModuleDone(

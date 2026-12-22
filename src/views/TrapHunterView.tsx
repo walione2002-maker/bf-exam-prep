@@ -19,7 +19,6 @@ type TrapTab = 'solve' | 'answer' | 'working';
 const ROADMAP_TRAP_TOPICS = [
   'All',
   'Time Value of Money',
-  'Tax, FCF & Ratios',
   'Risk & Return',
   'Stocks & Valuation',
   'Cost of Capital',
@@ -29,23 +28,19 @@ const ROADMAP_TRAP_TOPICS = [
 type TrapTopicFilter = (typeof ROADMAP_TRAP_TOPICS)[number];
 
 function getTrapRoadmapOrder(trap: (typeof TRAP_HUNTER_ITEMS)[number]): number {
-  if (trap.id === 'trap-10') return 5;
-  if (trap.id === 'trap-25') return 6;
   switch (trap.topic) {
     case 'Time Value of Money':
       return 0;
-    case 'Tax, FCF & Ratios':
-      return 1;
     case 'Risk & Return':
-      return 2;
+      return 1;
     case 'Stocks & Valuation':
-      return 3;
+      return 2;
     case 'Cost of Capital':
-      return 4;
+      return 3;
     case 'Capital Budgeting':
-      return 6;
+      return 4;
     default:
-      return 7;
+      return 5;
   }
 }
 

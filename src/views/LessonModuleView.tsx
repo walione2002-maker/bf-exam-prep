@@ -68,12 +68,10 @@ interface LessonModuleViewProps {
 
 const MODULE_PAGE_MAP: Partial<Record<string, FormulaLabPageNumber>> = {
   tvm: 1,
-  'fcf-tcja': 2,
-  'risk-return': 3,
-  'stocks-valuation': 4,
-  'cost-of-capital': 5,
-  'corporate-valuation': 6,
-  'capital-budgeting': 7,
+  'risk-return': 2,
+  'stocks-valuation': 3,
+  'cost-of-capital': 4,
+  'capital-budgeting': 5,
 };
 
 export function LessonModuleView({

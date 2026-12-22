@@ -24,7 +24,12 @@ import {
   TOTAL_PRACTICE_TASKS,
   TOTAL_QUIZ_QUESTIONS,
   TOTAL_TRAPS,
+  VALID_CONCEPT_CHECK_IDS,
   VALID_LESSON_IDS,
+  VALID_MOCK_IDS,
+  VALID_QUIZ_IDS,
+  VALID_TASK_IDS,
+  VALID_TRAP_IDS,
 } from '../data/syllabusManifest';
 import { useProgress } from '../hooks/useProgress';
 import { MODULES_META } from '../data/navigation';
@@ -42,37 +47,37 @@ const THREE_HOUR_STRATEGY = [
     window: '0:00 – 0:10',
     phase: 'Paper Scan, Formula Margin Notes & Sign Audit',
     detail:
-      'Jot down core TVM factors, CAPM, Gordon, WACC (using w_p r_p & w_c r_s), and NPV equations cleanly, underline corporate tax rates (Allied 40% Fed+State or stated T), convert subannual rates into periodic I/M & M×N, and flag D_0 vs. D_1.',
+      'Jot down core TVM factors (Ch 5), CAPM/SML (Ch 8), Gordon & Sec. 9-7 FCF bridge (Ch 9), WACC (Ch 10), and NPV/IRR/MIRR equations (Ch 11). Convert subannual rates into periodic I/M & M×N, and flag D_0 vs. D_1.',
   },
   {
-    window: '0:10 – 0:50',
-    phase: 'Time Value of Money & Risk / CAPM Foundation',
+    window: '0:10 – 0:45',
+    phase: 'Ch 5 Time Value of Money & Ch 8 Risk / CAPM',
     detail:
-      'Draw timelines first. Multiply Ordinary Annuity factors by (1 + I) ONLY for beginning-of-period payments, use (T - 1) for sample SD, and separate Market Return r_M from Market Risk Premium RP_M.',
+      'Draw timelines first. Multiply Ordinary Annuity factors by (1 + I) ONLY for beginning-of-period payments, use (N − 1) for historical sample Est. σ, and separate Market Return r_M from Market Risk Premium RP_M.',
   },
   {
-    window: '0:50 – 1:40',
-    phase: 'Stocks & Corporate FCF Valuation',
+    window: '0:45 – 1:30',
+    phase: 'Ch 9 Stocks & Their Valuation (DDM, Sec. 9-7 FCF & Preferred)',
     detail:
-      'Compute Horizon Value P_T or HV_T manually at Year T, discount back by (1 + r)^T, add Nonoperating Assets, subtract Debt & Preferred Stock, and divide by shares outstanding.',
+      'Compute Horizon Value P_N or HV_N manually at Year N, discount back by (1 + r)^N, add Non-operating Assets, subtract Debt & Preferred Stock, and divide by shares outstanding.',
   },
   {
-    window: '1:40 – 2:20',
-    phase: 'Cost of Capital (Target Market-Value WACC)',
+    window: '1:30 – 2:10',
+    phase: 'Ch 10 The Cost of Capital (WACC)',
     detail:
-      'Strip Accounts Payable and Accruals from capital weights. Double semiannual YTM (solved via manual linear interpolation) before (1 - T). Apply flotation F only to preferred / new external equity.',
+      'Exclude Accounts Payable and Accruals from capital weights. Double semiannual YTM before (1 − T). Apply flotation F only to preferred / new external equity, and locate the Retained Earnings Breakpoint when needed.',
   },
   {
-    window: '2:20 – 2:50',
-    phase: 'Capital Budgeting (NPV, IRR, MIRR & EAA)',
+    window: '2:10 – 2:50',
+    phase: 'Ch 11 Capital Budgeting Case Study (NPV, IRR, MIRR & Payback)',
     detail:
-      'Compute NPV term-by-term and always pick highest positive NPV on mutually exclusive conflicts; interpolate IRR manually; use MIRR for nonnormal cash flows; use Replacement Chain / EAA for unequal lives.',
+      'Expect a case-study question here: compute NPV term-by-term and pick highest positive NPV on mutually exclusive conflicts; interpolate IRR manually; use MIRR for nonnormal cash flows; compute Regular & Discounted Payback clearly.',
   },
   {
     window: '2:50 – 3:00',
     phase: 'Sanity Check & Algebraic Verification',
     detail:
-      'Confirm g < r_s, verify capital weights sum to 100%, check units ($ vs $M vs %), and confirm every manual formula substitution step is written clearly.',
+      'Confirm g < r_s, verify capital weights sum to 100%, check units ($ vs $M vs %), and verify every manual formula substitution step is written cleanly.',
   },
 ];
 
@@ -86,21 +91,21 @@ interface RoadmapPhase {
 const ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phaseNumber: 'PHASE 1',
-    title: 'Foundations: Time Value, Corporate Taxes, NOWC, FCF & Ratios',
-    subtitle: 'Build the mathematical & accounting toolkit before touching CAPM, Stocks, or WACC.',
-    moduleIds: ['tvm', 'fcf-tcja'],
+    title: 'Foundations: Time Value & Risk / Return (Ch 5 & Ch 8)',
+    subtitle: 'Build the discounting, compounding, volatility, Beta, and CAPM toolkit first.',
+    moduleIds: ['tvm', 'risk-return'],
   },
   {
     phaseNumber: 'PHASE 2',
-    title: 'Risk, Equity Valuation (DDM & Preferred) → Cost of Capital (WACC)',
-    subtitle: 'Learn CAPM r_s, Gordon DDM (r_s = D_1/P_0 + g), and Preferred (r_p = D_p/P_p) BEFORE assembling WACC.',
-    moduleIds: ['risk-return', 'stocks-valuation', 'cost-of-capital'],
+    title: 'Valuation & Hurdle Rate: Stocks & Cost of Capital (Ch 9 & Ch 10)',
+    subtitle: 'Master complete Chapter 9 (incl. Sec. 9-7 & App. 9A) and Chapter 10 WACC in exact book order.',
+    moduleIds: ['stocks-valuation', 'cost-of-capital'],
   },
   {
     phaseNumber: 'PHASE 3',
-    title: 'Enterprise (FCF) Valuation & Capital Budgeting Capstones',
-    subtitle: 'Now that you have WACC AND FCF, value entire companies (Sec. 9-7) and evaluate MACRS projects (Ch 11–12).',
-    moduleIds: ['corporate-valuation', 'capital-budgeting'],
+    title: 'Case-Study Capstone: The Basics of Capital Budgeting (Ch 11)',
+    subtitle: 'Clear all five Ch 11 decision methods (Sec. 11-1 to 11-10) and apply them to full integrated case studies.',
+    moduleIds: ['capital-budgeting'],
   },
 ];
 
@@ -121,11 +126,9 @@ export function CommandCenterView({
   const [confirmReset, setConfirmReset] = useState(false);
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({
     tvm: true,
-    'fcf-tcja': true,
     'risk-return': true,
     'stocks-valuation': true,
     'cost-of-capital': true,
-    'corporate-valuation': true,
     'capital-budgeting': true,
   });
 
@@ -163,9 +166,20 @@ export function CommandCenterView({
   const completedLessonsCount = progress.completedLessons.filter((id) =>
     VALID_LESSON_IDS.has(id)
   ).length;
-  const conceptChecksDone = (progress.solvedConceptChecks ?? []).length;
-  const passedTasksCount = Object.values(progress.passedTasks).filter(
-    (s) => s >= 100
+  const conceptChecksDone = (progress.solvedConceptChecks ?? []).filter((id) =>
+    VALID_CONCEPT_CHECK_IDS.has(id)
+  ).length;
+  const passedTasksCount = Object.entries(progress.passedTasks).filter(
+    ([id, s]) => VALID_TASK_IDS.has(id) && s >= 100
+  ).length;
+  const passedMocksCount = Object.keys(progress.passedMocks).filter((id) =>
+    VALID_MOCK_IDS.has(id)
+  ).length;
+  const quizCorrectCount = progress.quizCorrectIds.filter((id) =>
+    VALID_QUIZ_IDS.has(id)
+  ).length;
+  const solvedTrapsCount = progress.solvedTraps.filter((id) =>
+    VALID_TRAP_IDS.has(id)
   ).length;
 
   const allExpanded = coreModules.every((m) => !!expandedModules[m.id]);
@@ -194,7 +208,7 @@ export function CommandCenterView({
             Business Finance Study Roadmap
           </h2>
           <p className="text-[15.5px] text-[#44403C] dark:text-[#B4BAC8] leading-[1.75] max-w-[66ch]">
-            Every chapter and topic begins with a clear explanation and an exact sample problem &amp; answer from the book so you can reverse-engineer the method before solving. Modules are ordered in strict dependency order (1 → 7).
+            Every chapter and topic begins with a clear explanation and an exact sample problem &amp; verified answer straight from <strong className="text-[#1C1917] dark:text-[#EAEDF3]">Brigham &amp; Houston 15e</strong>. Strictly scoped to the 5 final exam chapters: <strong className="text-[#1C1917] dark:text-[#EAEDF3]">Ch 5, Ch 8, Ch 9, Ch 10 &amp; Ch 11</strong> — every chapter kept together with zero extra chapters.
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -215,7 +229,7 @@ export function CommandCenterView({
                 onClick={() => onNavigate('tvm')}
                 className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition-colors cursor-pointer"
               >
-                <span>Start Chapter 1: Time Value of Money</span>
+                <span>Start Chapter 5: Time Value of Money</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -322,23 +336,23 @@ export function CommandCenterView({
             <div className="p-3 rounded-xl bg-[#FBF9F5] dark:bg-[#13161E] border border-[#E6E1D6] dark:border-[#282E3D]">
               <div className="text-[#57534E] dark:text-[#A1A7B5] font-medium">Mocks · Quiz · Traps</div>
               <div className="font-mono font-bold text-sm text-[#1C1917] dark:text-[#EAEDF3] mt-0.5 tabular-nums">
-                {Object.keys(progress.passedMocks).length}/{TOTAL_MOCK_EXAMS} ·{' '}
-                {progress.quizCorrectIds.length}/{TOTAL_QUIZ_QUESTIONS} ·{' '}
-                {progress.solvedTraps.length}/{TOTAL_TRAPS}
+                {passedMocksCount}/{TOTAL_MOCK_EXAMS} ·{' '}
+                {quizCorrectCount}/{TOTAL_QUIZ_QUESTIONS} ·{' '}
+                {solvedTrapsCount}/{TOTAL_TRAPS}
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Module Overview Cards — Exact Roadmap Order (1 → 7) */}
+      {/* Chapter Overview Cards — Exact 15e Exam Chapters (5, 8, 9, 10, 11) */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-editorial text-xl font-bold text-[#1C1917] dark:text-[#EAEDF3]">
-            Chapters in Study Order (1 → 7)
+            Exam Chapters — Brigham &amp; Houston 15e (Ch 5, 8, 9, 10 &amp; 11)
           </h3>
           <span className="text-xs font-mono text-[#78716C] dark:text-[#8E95A5]">
-            Explanation + Book Sample + Step-by-Step Drills
+            Explanation + Book Sample + Exact EOC Problems
           </span>
         </div>
 
@@ -359,7 +373,7 @@ export function CommandCenterView({
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-md border border-[#E6E1D6] dark:border-[#282E3D] bg-[#FBF9F5] dark:bg-[#13161E] text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300">
-                      Chapter {mod.number} · {mod.chapterRef}
+                      {mod.chapterRef}
                     </span>
                     {done ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -424,30 +438,30 @@ export function CommandCenterView({
           </button>
         </div>
 
-        {/* Dependency Fix Explanation Strip */}
+        {/* Exam Scope & Case-Study Strategy Strip */}
         <div className="px-5 sm:px-6 py-3.5 bg-emerald-50/60 dark:bg-emerald-950/20 border-b border-emerald-200/70 dark:border-emerald-500/20 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div className="space-y-0.5">
             <div className="font-mono font-bold text-emerald-800 dark:text-emerald-300">
-              1. Taxes &amp; NOWC Before WACC
+              1. Strictly 5 Chapters (15e)
             </div>
             <p className="text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Module 2 teaches T = 40%, why AP &amp; Accruals = 0% weight, ROE, and FCF before Module 5 needs them.
+              Every lesson, formula, quiz, trap &amp; mock question comes strictly from Ch 5, Ch 8, Ch 9, Ch 10 &amp; Ch 11.
             </p>
           </div>
           <div className="space-y-0.5">
             <div className="font-mono font-bold text-indigo-800 dark:text-indigo-300">
-              2. Dividends &amp; Preferred Before WACC
+              2. Complete Ch 9 Kept Together
             </div>
             <p className="text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Module 4 teaches P_0 = D_1/(r_s − g) &amp; V_p = D_p/r_p with zero WACC, unlocking r_p and DCF r_s for Module 5.
+              Sections 9-1 to 9-8 (including Sec. 9-7 Enterprise-Based FCF Model) &amp; App. 9A live inside Chapter 9.
             </p>
           </div>
           <div className="space-y-0.5">
-            <div className="font-mono font-bold text-cyan-800 dark:text-cyan-300">
-              3. WACC (Mod 5) Before FCF Valuation (Mod 6)
+            <div className="font-mono font-bold text-amber-800 dark:text-amber-300">
+              3. Ch 11 Case-Study Focus
             </div>
             <p className="text-slate-600 dark:text-zinc-300 leading-relaxed">
-              Corporate FCF Valuation (Ch 9 Sec. 9-7) sits in Module 6 right AFTER WACC—zero forward-reference confusion!
+              Sir’s note: Capital Budgeting comes as a case study — master each Ch 11 method first, then apply all 5 together.
             </p>
           </div>
         </div>
@@ -510,7 +524,7 @@ export function CommandCenterView({
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-100">
-                                {mod.number}. {mod.title}
+                                Ch {mod.number}: {mod.title}
                               </span>
                               <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border ${accent.badgeBg} ${accent.badgeText}`}>
                                 {mod.chapterRef}
@@ -545,7 +559,7 @@ export function CommandCenterView({
                             onClick={() => onNavigate(modId)}
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-700 dark:text-zinc-200 cursor-pointer"
                           >
-                            <span>Open Module</span>
+                            <span>Open Chapter</span>
                             <ArrowRight className="w-3 h-3" />
                           </button>
                           <button
@@ -628,7 +642,7 @@ export function CommandCenterView({
                             >
                               <BookOpen className="w-3.5 h-3.5" />
                               <span>
-                                Module {mod.number} Book EOC Workbook ({stats?.eocDone ?? 0}/
+                                Ch {mod.number} Book EOC Workbook ({stats?.eocDone ?? 0}/
                                 {lesson.practiceProblemIds.length} solved)
                               </span>
                               <ArrowRight className="w-3 h-3" />
@@ -654,7 +668,7 @@ export function CommandCenterView({
             </div>
           ))}
 
-          {/* Phase 4: Practice & Exam Mastery (Modules 8 → 11) */}
+          {/* Phase 4: Practice & Exam Mastery Tools */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
               <div>
@@ -662,11 +676,11 @@ export function CommandCenterView({
                   PHASE 4
                 </span>
                 <h4 className="text-base font-bold text-slate-900 dark:text-zinc-100">
-                  Consolidation, Concept Drill, Trap Hunter &amp; 3-Hour Mock Finals (8 → 11)
+                  Formula Sheet, Concept Drill, Trap Hunter &amp; 3-Hour Mock Finals
                 </h4>
               </div>
               <span className="text-xs text-slate-500 dark:text-zinc-400">
-                Follow in exact order after completing Modules 1 → 7.
+                Use these 4 tools after finishing Chapters 5, 8, 9, 10 &amp; 11.
               </span>
             </div>
 
@@ -675,11 +689,11 @@ export function CommandCenterView({
                 const accent = getModuleAccent(mod.id);
                 let statusText = 'Reference';
                 if (mod.id === 'concept-quiz') {
-                  statusText = `${progress.quizCorrectIds.length}/${TOTAL_QUIZ_QUESTIONS} Solved`;
+                  statusText = `${quizCorrectCount}/${TOTAL_QUIZ_QUESTIONS} Solved`;
                 } else if (mod.id === 'trap-hunter') {
-                  statusText = `${progress.solvedTraps.length}/${TOTAL_TRAPS} Fixed`;
+                  statusText = `${solvedTrapsCount}/${TOTAL_TRAPS} Fixed`;
                 } else if (mod.id === 'mock-finals') {
-                  statusText = `${Object.keys(progress.passedMocks).length}/${TOTAL_MOCK_EXAMS} Passed`;
+                  statusText = `${passedMocksCount}/${TOTAL_MOCK_EXAMS} Passed`;
                 }
                 return (
                   <div key={mod.id} className="p-4 sm:px-5 space-y-2.5">
@@ -744,7 +758,7 @@ export function CommandCenterView({
       {/* Practice Arsenal — 4-Across Full Width */}
       <section className="space-y-4">
         <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100">
-          Exam Practice &amp; Formula Reference (Steps 8 → 11)
+          Exam Practice &amp; Formula Reference (Ch 5, 8, 9, 10 &amp; 11)
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {practiceModules.map((mod) => {
@@ -760,7 +774,7 @@ export function CommandCenterView({
                 <div className="space-y-2 pt-0.5">
                   <div className="flex items-center justify-between">
                     <span className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-mono font-semibold ${accent.badgeBg} ${accent.badgeText}`}>
-                      0{mod.number} · {mod.chapterRef}
+                      {mod.chapterRef}
                     </span>
                     <ArrowRight className={`w-4 h-4 text-slate-400 dark:text-zinc-500 ${accent.cardTitleHover} shrink-0 transition-colors`} />
                   </div>
@@ -786,7 +800,7 @@ export function CommandCenterView({
             className="w-full px-5 py-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex items-center justify-between text-left cursor-pointer"
           >
             <span className="text-sm font-medium text-slate-800 dark:text-zinc-200">
-              Roadmap Order ↔ Brigham &amp; Houston 15e Chapter Crosswalk
+              Roadmap Order ↔ Brigham &amp; Houston 15e Chapter Scope
             </span>
             {showMapping ? (
               <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -798,17 +812,15 @@ export function CommandCenterView({
           {showMapping && (
             <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] space-y-4 text-sm">
               <p className="text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Every syllabus chapter from <strong>Brigham &amp; Houston 15e</strong> (Ch 3, 4, 5, 8, 9, 10, 11, 12) is covered 100%, reordered into Modules 1–7 so every prerequisite is mastered before you use it.
+                Strictly scoped to the 5 final exam chapters of <strong>Brigham &amp; Houston 15e</strong> (<em>Fundamentals of Financial Management</em>) — each chapter kept completely intact with zero out-of-scope chapters.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 {[
-                  { wb: 'Mod 1 = 15e Ch 5', t: 'Time Value of Money (No prereqs)' },
-                  { wb: 'Mod 2 = 15e Ch 3–4', t: 'Taxes, NOWC, FCF & Ratios (Preps WACC & FCF)' },
-                  { wb: 'Mod 3 = 15e Ch 8 (+ 2-7)', t: 'Risk, Return & CAPM (Gives r_s)' },
-                  { wb: 'Mod 4 = 15e Ch 9 (DDM/Pref)', t: 'Dividends & Preferred (Gives DCF r_s & r_p)' },
-                  { wb: 'Mod 5 = 15e Ch 10', t: 'Cost of Capital / WACC (Uses Mods 1–4)' },
-                  { wb: 'Mod 6 = 15e Ch 9 (Sec. 9-7)', t: 'Corporate FCF & EV/EBITDA (Uses Mod 2 + 5)' },
-                  { wb: 'Mod 7 = 15e Ch 11, 12-7 & 12A', t: 'Capital Budgeting, EAA & MACRS (Uses WACC)' },
+                  { wb: '15e Ch 5', t: 'Time Value of Money (Sec. 5-1 to 5-18)' },
+                  { wb: '15e Ch 8', t: 'Risk and Rates of Return (Sec. 8-1 to 8-6)' },
+                  { wb: '15e Ch 9 & App. 9A', t: 'Stocks & Their Valuation (Sec. 9-1 to 9-8 incl. 9-7 FCF)' },
+                  { wb: '15e Ch 10', t: 'The Cost of Capital (Sec. 10-1 to 10-10)' },
+                  { wb: '15e Ch 11', t: 'The Basics of Capital Budgeting (Sec. 11-1 to 11-10)' },
                 ].map((m) => (
                   <div
                     key={m.wb}
