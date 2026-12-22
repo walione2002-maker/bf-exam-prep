@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ArrowUp } from 'lucide-react';
 import type { FormulaLabPageNumber } from './data/formulaLabData';
 import {
@@ -396,6 +397,7 @@ export function App() {
       <ProgressProvider>
         <AppShell />
       </ProgressProvider>
+      <Analytics />
     </ThemeProvider>
   );
 }
