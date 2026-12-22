@@ -1,10 +1,14 @@
 export interface GlossaryEntry {
   term: string;
+  /** Exact KaTeX representation shown in symbol chips, tooltips, and cards so symbols match equations verbatim */
+  latex?: string;
   aliases?: string[];
   shortLabel?: string;
   fullForm: string;
   definition: string;
   formula?: string;
+  /** Exact KaTeX representation of `formula` for crisp equation rendering in tooltips and cards */
+  formulaLatex?: string;
   /** Regex patterns (without global flag) for unambiguous prose matching */
   textPatterns?: string[];
   /** Regex patterns (without global flag) for detecting this symbol inside KaTeX LaTeX */
@@ -17,17 +21,20 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   // =========================================================
   {
     term: 'r̂_p',
+    latex: '\\hat{r}_p',
     aliases: ['E[r_p]'],
     shortLabel: 'Portfolio Expected Return',
     fullForm: 'Expected Rate of Return on a Portfolio',
     definition:
       'Weighted average of the expected returns of all assets held in the portfolio (extends single-asset r̂ to N assets).',
     formula: 'r̂_p = Σ w_i · r̂_i',
+    formulaLatex: '\\hat{r}_p = \\sum w_i \\hat{r}_i',
     textPatterns: ['r\\u0302_p', 'E\\[r_p\\]'],
     latexPatterns: ['\\\\hat\\{r\\}_\\{?p\\}?', 'E\\[r_p\\]'],
   },
   {
     term: 'r̂_i',
+    latex: '\\hat{r}_i',
     aliases: ['r̂_A', 'r̂_B', 'r̂_L', 'r̂_1', 'r̂_2', 'E[r_HT]', 'E[r_Coll]', 'E[r_X]', 'E[r_Y]'],
     shortLabel: 'Asset Expected Return',
     fullForm: 'Expected Rate of Return on Individual Asset i',
@@ -38,17 +45,20 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r̂',
+    latex: '\\hat{r}',
     aliases: ['E[r]'],
     shortLabel: 'Expected Return',
     fullForm: 'Expected Rate of Return ("r-hat")',
     definition:
       'Probability-weighted average future return expected from a single investment across all possible economic states.',
     formula: 'r̂ = Σ P_i · r_i',
+    formulaLatex: '\\hat{r} = \\sum P_i r_i',
     textPatterns: ['r\\u0302(?![_A-Za-z0-9])', 'E\\[r\\]'],
     latexPatterns: ['\\\\hat\\{r\\}(?!_)', 'E\\[r\\]'],
   },
   {
     term: 'r̄_p',
+    latex: '\\bar{r}_p',
     aliases: ['r̄_AB', 'r_AB'],
     shortLabel: 'Hist. Portfolio Avg Return',
     fullForm: 'Historical Portfolio Average Return',
@@ -59,17 +69,20 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r̄',
+    latex: '\\bar{r}',
     aliases: ['r_Avg'],
     shortLabel: 'Hist. Average Return',
     fullForm: 'Historical Arithmetic Average Return ("r-bar")',
     definition:
       'Simple average of N past realized returns — the historical counterpart to forward-looking expected return r̂.',
     formula: 'r̄ = (1 / N) Σ r_t',
+    formulaLatex: '\\bar{r} = \\frac{1}{N} \\sum r_t',
     textPatterns: ['r\\u0304(?:_[A-Za-z0-9]+)?', 'r_Avg'],
     latexPatterns: ['\\\\bar\\{r\\}(?:_\\{?(?:\\\\text\\{Avg\\}|[A-Za-z]+)\\}?)?'],
   },
   {
     term: 'Est. σ_p',
+    latex: '\\text{Est. }\\sigma_p',
     shortLabel: 'Hist. Portfolio Sample SD',
     fullForm: 'Historical Portfolio Sample Standard Deviation',
     definition:
@@ -79,27 +92,32 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'Est. σ',
+    latex: '\\text{Est. }\\sigma',
     shortLabel: 'Sample SD (N − 1)',
     fullForm: 'Estimated Historical Sample Standard Deviation',
     definition:
       'Volatility estimated from past calendar returns using (N − 1) degrees of freedom in the denominator (matches Excel STDEV).',
     formula: 'Est. σ = √[Σ(r_t − r̄)² / (N − 1)]',
+    formulaLatex: '\\text{Est. }\\sigma = \\sqrt{\\frac{\\sum (r_t - \\bar{r})^2}{N - 1}}',
     textPatterns: ['Est\\.\\s*σ(?:_[A-Za-z0-9]+)?'],
     latexPatterns: ['\\\\text\\{Est\\.\\s*\\}\\s*\\\\sigma(?:_\\{?(?:\\\\text\\{hist\\}|\\\\text\\{Rey\\}|[A-Za-z]+)\\}?)?'],
   },
   {
     term: 'σ_p',
+    latex: '\\sigma_p',
     aliases: ['σ_AB', 'σ_{AB}'],
     shortLabel: 'Portfolio SD',
     fullForm: 'Portfolio Standard Deviation',
     definition:
       'Total standalone volatility of a combined portfolio. Unlike r̂_p, σ_p drops strictly below the weighted average w_1σ_1 + w_2σ_2 whenever correlation ρ_12 < +1.0.',
     formula: 'σ_p = √[w_1²σ_1² + w_2²σ_2² + 2w_1w_2ρ_12σ_1σ_2]',
+    formulaLatex: '\\sigma_p = \\sqrt{w_1^2\\sigma_1^2 + w_2^2\\sigma_2^2 + 2w_1w_2\\rho_{12}\\sigma_1\\sigma_2}',
     textPatterns: ['σ_(?:p|AB|\\{AB\\})'],
     latexPatterns: ['\\\\sigma_\\{?(?:p|AB)\\}?'],
   },
   {
     term: 'σ_1, σ_2',
+    latex: '\\sigma_1, \\sigma_2',
     aliases: ['σ_A', 'σ_B', 'σ_i', 'σ_HT', 'σ_Rey'],
     shortLabel: 'Individual Asset SD',
     fullForm: 'Standalone Standard Deviation of an Individual Stock',
@@ -110,6 +128,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'σ_M',
+    latex: '\\sigma_M',
     shortLabel: 'Market SD',
     fullForm: 'Market Portfolio Standard Deviation',
     definition:
@@ -119,6 +138,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'σ²',
+    latex: '\\sigma^2',
     shortLabel: 'Variance',
     fullForm: 'Return Variance (Squared Deviations)',
     definition:
@@ -128,17 +148,20 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'SD (σ)',
+    latex: '\\sigma',
     aliases: ['SD', 'σ'],
     shortLabel: 'Standard Deviation',
     fullForm: 'Standard Deviation (Greek Sigma, σ)',
     definition:
       'Measures total standalone volatility (how widely returns scatter around the mean). Uses P_i for future states and (N − 1) for historical samples.',
     formula: 'σ = √[Σ P_i(r_i − r̂)²]  or  √[Σ(r_t − r̄)² / (N − 1)]',
+    formulaLatex: '\\sigma = \\sqrt{\\sum P_i(r_i - \\hat{r})^2}',
     textPatterns: ['\\bSD\\b', '(?<!Est\\.\\s)σ(?![_²2A-Za-z0-9])'],
     latexPatterns: ['(?<!\\\\text\\{Est\\. \\} )(?<!\\\\text\\{Est\\. \\})\\\\sigma(?![_\\^])'],
   },
   {
     term: 'ρ_12 (rho)',
+    latex: '\\rho_{12}',
     aliases: ['ρ', 'ρ_12', 'ρ_{12}', 'ρ_{i,M}', 'ρ_AB', 'ρ_{AB}'],
     shortLabel: 'Correlation (−1 to +1)',
     fullForm: 'Correlation Coefficient (Greek Rho, ρ)',
@@ -149,6 +172,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'P_i',
+    latex: 'P_i',
     aliases: ['p_i'],
     shortLabel: 'State Probability',
     fullForm: 'Probability of Economic State i',
@@ -159,6 +183,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'P_t, P_{t-1}',
+    latex: 'P_t, P_{t-1}',
     aliases: ['P_t', 'P_{t-1}'],
     shortLabel: 'Stock Price at Period t',
     fullForm: 'Stock Price at End (t) & Start (t − 1) of Period t',
@@ -169,6 +194,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r_t',
+    latex: 'r_t',
     aliases: ['r_{A,t}', 'r_{p,t}', 'r_{i,t}', 'r_{M,t}'],
     shortLabel: 'Year-t Realized Return',
     fullForm: 'Historical Realized Return in Period t',
@@ -179,6 +205,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r_i',
+    latex: 'r_i',
     aliases: ['r_A', 'r_B', 'r_X', 'r_Y', 'r_L', 'r_R', 'r_S', 'r_Coll', 'r_HRI', 'r_LRI'],
     shortLabel: 'Asset Return',
     fullForm: 'Return of Asset i (State Return or CAPM Required Return)',
@@ -189,6 +216,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'w_i',
+    latex: 'w_i',
     aliases: ['w_1', 'w_2', 'w_A', 'w_B', 'w_X', 'w_Y'],
     shortLabel: 'Portfolio Weight',
     fullForm: 'Portfolio Dollar Weight of Asset i',
@@ -205,6 +233,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Standalone risk per unit of expected return (σ ÷ r̂). Useful when comparing investments with different expected returns — lower CV is better.',
     formula: 'CV = σ / r̂',
+    formulaLatex: 'CV = \\frac{\\sigma}{\\hat{r}}',
     textPatterns: ['\\bCV(?:_(?:p|A|B|X|Y))?\\b'],
     latexPatterns: ['\\bCV(?:_\\{?(?:p|A|B|X|Y)\\}?)?\\b'],
   },
@@ -216,28 +245,33 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Measures excess return earned above the risk-free rate per unit of standard deviation. Higher Sharpe ratio means superior stand-alone risk-adjusted performance.',
     formula: 'Sharpe = (r̂ − r_RF) / σ',
+    formulaLatex: '\\text{Sharpe} = \\frac{\\hat{r} - r_{RF}}{\\sigma}',
     textPatterns: ['\\bSharpe(?:_(?:A|B|p|HT|AB))?\\b'],
     latexPatterns: ['\\\\text\\{Sharpe\\}(?:_\\{?(?:A|B|p|\\\\text\\{HT\\}|AB)\\}?)?'],
   },
   {
     term: 'b_p',
+    latex: 'b_p',
     aliases: ['b_old', 'b_new', 'b_target', 'b_Kish'],
     shortLabel: 'Portfolio Beta',
     fullForm: 'Portfolio Beta Coefficient',
     definition:
       'Systematic market risk of a portfolio — unlike σ_p, portfolio beta is an exact dollar-weighted average of individual stock betas: Σ w_i b_i.',
     formula: 'b_p = Σ w_i · b_i',
+    formulaLatex: 'b_p = \\sum w_i b_i',
     textPatterns: ['\\bb_(?:p|old|new|target|Kish|50/50|HU)\\b'],
     latexPatterns: ['\\bb_\\{?(?:p|\\\\text\\{old\\}|\\\\text\\{new\\}|\\\\text\\{target\\}|\\\\text\\{Kish\\}|50/50|\\\\text\\{HU\\})\\}?'],
   },
   {
     term: 'b_i',
+    latex: 'b_i',
     aliases: ['b_A', 'b_B', 'b_L', 'b_X', 'b_Y', 'b_Coll', 'b_Bartman', 'b_Rey', 'Beta'],
     shortLabel: 'Systematic Risk (Beta)',
     fullForm: 'Stock Beta Coefficient',
     definition:
       'Measures how strongly a stock moves relative to the broad market (b = 1.0 moves 1-for-1 with market; b > 1 aggressive; b < 1 defensive; b < 0 countercyclical hedge).',
     formula: 'b_i = (σ_i / σ_M) · ρ_{i,M} = Cov(r_i, r_M) / σ_M²',
+    formulaLatex: 'b_i = \\left(\\frac{\\sigma_i}{\\sigma_M}\\right)\\rho_{i,M} = \\frac{\\text{Cov}(r_i, r_M)}{\\sigma_M^2}',
     textPatterns: ['\\bBeta\\b', '\\bb_(?:i|A|B|C|L|R|S|X|Y|Coll|added|Bartman|Rey|HRI|LRI|M)\\b'],
     latexPatterns: ['\\bb_\\{?(?:i|A|B|C|L|R|S|X|Y|\\\\text\\{Coll\\}|\\\\text\\{Bartman\\}|\\\\text\\{Rey\\}|\\\\text\\{Keller\\}|\\\\text\\{bought\\}|\\\\text\\{sold\\})\\}?'],
   },
@@ -252,27 +286,32 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'RP_M',
+    latex: 'RP_M',
     aliases: ['RPM', 'ΔRP_M'],
     shortLabel: 'Market Risk Premium',
     fullForm: 'Market Risk Premium (r_M − r_RF)',
     definition:
       'Extra return investors demand over the risk-free rate for holding an average-risk stock (b = 1.0). Never subtract r_RF again when RP_M is already given!',
     formula: 'RP_M = r_M − r_RF',
+    formulaLatex: 'RP_M = r_M - r_{RF}',
     textPatterns: ['(?:Δ)?RP_M\\b', '\\bRPM\\b'],
     latexPatterns: ['(?:\\\\Delta)?RP_M'],
   },
   {
     term: 'r_RF',
+    latex: 'r_{RF}',
     shortLabel: 'Risk-Free Rate',
     fullForm: 'Nominal Risk-Free Rate (T-Bill / Treasury Yield)',
     definition:
       'Return on a default-free government Treasury security (r* + IP), forming the y-intercept of the Security Market Line (SML).',
     formula: 'r_RF = r* + IP',
+    formulaLatex: 'r_{RF} = r^* + IP',
     textPatterns: ['\\br_RF\\b'],
     latexPatterns: ['r_\\{?RF\\}?'],
   },
   {
     term: 'r_M',
+    latex: 'r_M',
     shortLabel: 'Expected Market Return',
     fullForm: 'Expected / Required Return on the Market Portfolio',
     definition:
@@ -282,6 +321,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r*',
+    latex: 'r^*',
     shortLabel: 'Real Risk-Free Rate',
     fullForm: 'Real Risk-Free Interest Rate',
     definition:
@@ -291,6 +331,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'IP / ΔIP',
+    latex: 'IP / \\Delta IP',
     aliases: ['ΔIP'],
     shortLabel: 'Inflation Premium',
     fullForm: 'Expected Inflation Premium (and Inflation Shift ΔIP)',
@@ -301,12 +342,14 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'α_i (Alpha)',
+    latex: '\\alpha_i',
     aliases: ['α', 'α_i', 'α_Coll'],
     shortLabel: 'Alpha (Excess Return)',
     fullForm: 'Alpha — Abnormal Return Above CAPM',
     definition:
       'Greek letter alpha: expected/realized return minus CAPM required return (r̂_i − r_i). Positive α plots above the SML (undervalued).',
     formula: 'α_i = r̂_i − r_i',
+    formulaLatex: '\\alpha_i = \\hat{r}_i - r_i',
     textPatterns: ['α(?:_[A-Za-z0-9]+)?'],
     latexPatterns: ['\\\\alpha(?:_\\{?(?:i|\\\\text\\{Coll\\})\\}?)?'],
   },
@@ -317,6 +360,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Equilibrium model linking a stock’s required return to its systematic market risk (Beta). Only non-diversifiable market risk is rewarded.',
     formula: 'r_i = r_RF + b_i(r_M − r_RF) = r_RF + b_i(RP_M)',
+    formulaLatex: 'r_i = r_{RF} + b_i(r_M - r_{RF}) = r_{RF} + b_i(RP_M)',
     textPatterns: ['\\bCAPM\\b'],
   },
   {
@@ -326,6 +370,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Graphical plot of CAPM showing Required Return (y-axis) vs. Beta (x-axis). Intercept is r_RF and slope is the Market Risk Premium (RP_M).',
     formula: 'r_i = r_RF + (RP_M) · b_i',
+    formulaLatex: 'r_i = r_{RF} + (RP_M)b_i',
     textPatterns: ['\\bSML\\b'],
   },
 
@@ -349,6 +394,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Value today of a future cash flow or stream discounted back at the opportunity cost rate.',
     formula: 'PV = FV_N / (1 + I)^N',
+    formulaLatex: 'PV = \\frac{FV_N}{(1 + I)^N}',
     textPatterns: ['\\bPV(?:_(?:0|Uneven|Perp|semi|qtr|t=5))?\\b'],
     latexPatterns: ['\\bPV(?:_\\{?(?:0|\\\\text\\{Uneven\\}|\\\\text\\{Perp\\}|\\\\text\\{semi\\}|\\\\text\\{qtr\\}|t=5)\\}?)?\\b'],
   },
@@ -360,6 +406,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Amount an investment today (or stream of deposits) grows to at a future date after earning compound interest.',
     formula: 'FV_N = PV(1 + I)^N',
+    formulaLatex: 'FV_N = PV(1 + I)^N',
     textPatterns: ['\\bFV(?:_(?:[0-9]+|N|t|Uneven))?\\b'],
     latexPatterns: ['\\bFV(?:_\\{?(?:[0-9]+|N|t|\\\\text\\{Uneven\\})\\}?)?\\b'],
   },
@@ -381,6 +428,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Today’s value of N equal periodic payments. Multiply ordinary PVA by (1 + I) if payments occur at the beginning of each period (Annuity Due).',
     formula: 'PVA_ord = PMT × [1 − (1 + I)^−N] / I',
+    formulaLatex: 'PVA_{\\text{ord}} = PMT \\times \\frac{1 - (1 + I)^{-N}}{I}',
     textPatterns: ['\\bPVIFA\\b', '\\bPVA(?:_(?:ord|due|Grow))?\\b'],
     latexPatterns: ['\\\\text\\{PVIFA\\}', '\\bPVA(?:_\\{?(?:\\\\text\\{ord\\}|\\\\text\\{due\\}|\\\\text\\{Grow\\})\\}?)?\\b'],
   },
@@ -392,43 +440,51 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Accumulated value at period N of N equal periodic payments. Multiply ordinary FVA by (1 + I) for an Annuity Due.',
     formula: 'FVA_ord = PMT × [(1 + I)^N − 1] / I',
+    formulaLatex: 'FVA_{\\text{ord}} = PMT \\times \\frac{(1 + I)^N - 1}{I}',
     textPatterns: ['\\bFVIFA\\b', '\\bFVA(?:_(?:ord|due|Grow))?\\b'],
     latexPatterns: ['\\\\text\\{FVIFA\\}', '\\bFVA(?:_\\{?(?:\\\\text\\{ord\\}|\\\\text\\{due\\}|\\\\text\\{Grow\\})\\}?)?\\b'],
   },
   {
     term: 'EFF% (EAR)',
+    latex: '\\text{EFF\\%}',
     aliases: ['EFF%', 'EAR', 'EFF'],
     shortLabel: 'Effective Annual Rate',
     fullForm: 'Effective Annual Rate (EAR / EFF%)',
     definition:
       'True annual compound interest rate earned or paid after accounting for intra-year compounding (M times/year). Always compare loans using EFF%.',
     formula: 'EFF% = (1 + I_NOM / M)^M − 1',
+    formulaLatex: '\\text{EFF\\%} = \\left(1 + \\frac{I_{\\text{NOM}}}{M}\\right)^M - 1',
     textPatterns: ['EFF%', '\\bEAR\\b'],
     latexPatterns: ['\\\\text\\{EFF(?:\\\\%)?\\}'],
   },
   {
     term: 'I_NOM (APR)',
+    latex: 'I_{\\text{NOM}}',
     aliases: ['APR', 'I_NOM'],
     shortLabel: 'Nominal Annual Rate',
     fullForm: 'Annual Percentage Rate (Quoted Nominal Rate)',
     definition:
       'Stated annual interest rate before intra-year compounding (= I_PER × M). Always divide by M before applying to sub-annual periods.',
     formula: 'APR = I_NOM = I_PER × M',
+    formulaLatex: '\\text{APR} = I_{\\text{NOM}} = I_{\\text{PER}} \\times M',
     textPatterns: ['\\bAPR\\b', '\\bI_NOM(?:,[AB])?\\b'],
     latexPatterns: ['I_\\{\\\\text\\{NOM\\}(?:,[AB])?\\}'],
   },
   {
     term: 'I_PER',
+    latex: 'I_{\\text{PER}}',
     shortLabel: 'Periodic Rate',
     fullForm: 'Periodic Interest Rate per Compounding Period',
     definition:
       'Actual rate applied during one compounding period (month, quarter, half-year): I_NOM ÷ M.',
     formula: 'I_PER = I_NOM / M',
+    formulaLatex: 'I_{\\text{PER}} = \\frac{I_{\\text{NOM}}}{M}',
     textPatterns: ['\\bI_PER\\b'],
     latexPatterns: ['I_\\{\\\\text\\{PER\\}\\}'],
   },
   {
     term: 'I',
+    latex: 'I',
     shortLabel: 'Interest Rate',
     fullForm: 'Periodic Interest / Discount Rate',
     definition:
@@ -437,6 +493,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'M',
+    latex: 'M',
     shortLabel: 'Periods / Year',
     fullForm: 'Compounding Periods per Year',
     definition:
@@ -445,6 +502,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'N',
+    latex: 'N',
     aliases: ['N_total'],
     shortLabel: '# of Periods',
     fullForm: 'Total Number of Compounding Periods / Observations',
@@ -454,6 +512,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'BegBal_t / EndBal_t',
+    latex: '\\text{BegBal}_t / \\text{EndBal}_t',
     aliases: ['BegBal_t', 'EndBal_t', 'Bal_1'],
     shortLabel: 'Loan Balance',
     fullForm: 'Beginning / Ending Unpaid Loan Principal Balance',
@@ -464,6 +523,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'Int_t / Prin_t',
+    latex: '\\text{Int}_t / \\text{Prin}_t',
     aliases: ['Int_t', 'Prin_t'],
     shortLabel: 'Interest vs. Principal',
     fullForm: 'Period-t Interest vs. Principal Repayment',
@@ -474,11 +534,13 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r_real',
+    latex: 'r_{\\text{real}}',
     shortLabel: 'Real Return',
     fullForm: 'Exact Inflation-Adjusted Real Return',
     definition:
       'True purchasing-power return after removing inflation g via Fisher’s exact equation: (1 + I)/(1 + g) − 1.',
     formula: 'r_real = (1 + I) / (1 + g) − 1',
+    formulaLatex: 'r_{\\text{real}} = \\frac{1 + I}{1 + g} - 1',
     textPatterns: ['\\br_real\\b'],
     latexPatterns: ['r_\\{\\\\text\\{real\\}\\}'],
   },
@@ -488,6 +550,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   // =========================================================
   {
     term: 'T',
+    latex: 'T',
     shortLabel: 'Corporate Tax Rate',
     fullForm: 'Marginal Corporate Tax Rate',
     definition:
@@ -512,6 +575,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'After-tax operating profit EBIT(1 − T), the starting point of Free Cash Flow inside Ch 9 Sec. 9-7.',
     formula: 'NOPAT = EBIT × (1 − T)',
+    formulaLatex: '\\text{NOPAT} = \\text{EBIT}(1 - T)',
     textPatterns: ['\\bNOPAT\\b'],
     latexPatterns: ['\\\\text\\{NOPAT\\}'],
   },
@@ -523,6 +587,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Cash flow available to all investors (bondholders + stockholders), discounted at WACC inside Ch 9 Sec. 9-7 Corporate Valuation.',
     formula: 'FCF = [EBIT(1 − T) + Depr] − [CapEx + ΔNOWC]',
+    formulaLatex: 'FCF = [\\text{EBIT}(1 - T) + \\text{Depr}] - [\\text{CapEx} + \\Delta \\text{NOWC}]',
     textPatterns: ['\\bFCF(?:_[0-9t]+)?\\b'],
     latexPatterns: ['(?:\\\\text\\{FCF\\}|FCF)(?:_\\{?[0-9t]+\\}?)?'],
   },
@@ -551,6 +616,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Dollar economic profit after charging investors’ cost of capital; noted as an alternative valuation link in Ch 9 Sec. 9-7.',
     formula: 'EVA = EBIT(1 − T) − (Total Invested Capital × WACC)',
+    formulaLatex: '\\text{EVA} = \\text{EBIT}(1 - T) - (\\text{Capital} \\times \\text{WACC})',
     textPatterns: ['\\bEVA\\b'],
     latexPatterns: ['\\\\text\\{EVA\\}'],
   },
@@ -561,6 +627,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Net income per dollar of common equity; drives sustainable dividend growth g = (1 − Payout) × ROE in Ch 9 Eq. 9.4 & Ch 10.',
     formula: 'ROE = Net Income / Common Equity',
+    formulaLatex: '\\text{ROE} = \\frac{\\text{Net Income}}{\\text{Common Equity}}',
     textPatterns: ['\\bROE\\b'],
     latexPatterns: ['\\\\text\\{ROE\\}'],
   },
@@ -622,6 +689,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'D_0',
+    latex: 'D_0',
     shortLabel: 'Last Paid Dividend',
     fullForm: 'Most Recent Dividend Already Paid (at t = 0)',
     definition:
@@ -631,6 +699,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'D_1',
+    latex: 'D_1',
     shortLabel: 'Next Expected Dividend',
     fullForm: 'Next Year’s Expected Dividend (at t = 1)',
     definition:
@@ -640,6 +709,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'D_t / D_N',
+    latex: 'D_t / D_N',
     aliases: ['D_t', 'D_N', 'D_{N+1}'],
     shortLabel: 'Year-t Dividend',
     fullForm: 'Projected Dividend in Year t or Horizon Year N',
@@ -650,6 +720,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'P̂_0 / P_0',
+    latex: '\\hat{P}_0 / P_0',
     aliases: ['P_0', 'P̂_0'],
     shortLabel: 'Stock Price Today',
     fullForm: 'Intrinsic Value (P̂_0) or Current Market Price (P_0)',
@@ -660,6 +731,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'P̂_N / HV_N',
+    latex: '\\hat{P}_N / HV_N',
     aliases: ['P_N', 'P̂_N', 'HV_N', 'HV'],
     shortLabel: 'Horizon / Terminal Value',
     fullForm: 'Horizon (Continuing) Value at Year N',
@@ -680,6 +752,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'V_p / D_p / D_q',
+    latex: 'V_p / D_p / D_q',
     aliases: ['V_p', 'D_p', 'D_q'],
     shortLabel: 'Preferred Price & Dividend',
     fullForm: 'Preferred Stock Value (V_p) & Annual/Quarterly Dividend (D_p / D_q)',
@@ -690,12 +763,14 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'V_op',
+    latex: 'V_{\\text{op}}',
     aliases: ['Vop'],
     shortLabel: 'Value of Operations',
     fullForm: 'Corporate Value of Operations',
     definition:
       'Present value of expected future Free Cash Flows (plus Horizon Value HV_N) discounted at WACC.',
     formula: 'V_op = Σ FCF_t/(1 + WACC)^t + HV_N/(1 + WACC)^N',
+    formulaLatex: 'V_{\\text{op}} = \\sum \\frac{FCF_t}{(1 + \\text{WACC})^t} + \\frac{HV_N}{(1 + \\text{WACC})^N}',
     textPatterns: ['\\bV_?op\\b'],
     latexPatterns: ['V_\\{?(?:op|\\\\text\\{op\\})\\}?'],
   },
@@ -715,6 +790,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Blended after-tax marginal cost of Debt, Preferred, and Common Equity used as the corporate hurdle rate.',
     formula: 'WACC = w_d·r_d(1 − T) + w_p·r_p + w_c·r_s',
+    formulaLatex: '\\text{WACC} = w_d r_d(1 - T) + w_p r_p + w_c r_s',
     textPatterns: ['\\bWACC(?:_(?:RE|new|Low|High))?\\b'],
     latexPatterns: ['\\\\text\\{WACC\\}(?:_\\{?(?:RE|\\\\text\\{new\\}|\\\\text\\{Low\\}|\\\\text\\{High\\}|[^}]+)\\}?)?'],
   },
@@ -728,6 +804,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r_{d,AT} / r_d',
+    latex: 'r_{d,\\text{AT}} / r_d',
     aliases: ['r_d', 'r_{d,AT}'],
     shortLabel: 'Cost of Debt (Pre/After-Tax)',
     fullForm: 'Pre-Tax Cost of Debt (r_d) & After-Tax Cost r_d(1 − T)',
@@ -738,16 +815,19 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r_p',
+    latex: 'r_p',
     shortLabel: 'Cost of Preferred Stock',
     fullForm: 'Component Cost of Preferred Stock',
     definition:
       'Preferred dividend divided by net preferred proceeds P_p(1 − F_p). Receives NO corporate tax shield!',
     formula: 'r_p = D_p / [P_p(1 − F_p)]',
+    formulaLatex: 'r_p = \\frac{D_p}{P_p(1 - F_p)}',
     textPatterns: ['\\br_p\\b'],
     latexPatterns: ['r_\\{?p\\}?(?![0-9])'],
   },
   {
     term: 'r_s / r̂_s',
+    latex: 'r_s / \\hat{r}_s',
     aliases: ['r_s', 'r̂_s'],
     shortLabel: 'Common Equity Return',
     fullForm: 'Required (r_s) / Expected (r̂_s) Return on Common Stock',
@@ -758,16 +838,19 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'r_e',
+    latex: 'r_e',
     shortLabel: 'Cost of New Common Stock',
     fullForm: 'Cost of Newly Issued External Common Stock (With Flotation F)',
     definition:
       'Higher cost of selling brand-new common shares after deducting underwriting fee F from P_0.',
     formula: 'r_e = D_1 / [P_0(1 − F)] + g',
+    formulaLatex: 'r_e = \\frac{D_1}{P_0(1 - F)} + g',
     textPatterns: ['\\br_e\\b'],
     latexPatterns: ['r_\\{?e\\}?'],
   },
   {
     term: 'F / F_p',
+    latex: 'F / F_p',
     aliases: ['F_p', 'P_{p,net}'],
     shortLabel: 'Flotation Cost %',
     fullForm: 'Underwriting Flotation Cost Percentage',
@@ -778,6 +861,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'w_d, w_p, w_c',
+    latex: 'w_d, w_p, w_c',
     aliases: ['w_d', 'w_p', 'w_c'],
     shortLabel: 'Capital Structure Weights',
     fullForm: 'Target Weights of Debt (w_d), Preferred (w_p) & Common Equity (w_c)',
@@ -788,11 +872,13 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'BP_RE',
+    latex: 'BP_{RE}',
     shortLabel: 'Retained Earnings Breakpoint',
     fullForm: 'Retained Earnings Breakpoint',
     definition:
       'Total capital budget a firm can finance before running out of internal Retained Earnings and stepping up from r_s to r_e.',
     formula: 'BP_RE = Addition to Retained Earnings / w_c',
+    formulaLatex: 'BP_{RE} = \\frac{\\text{Addition to RE}}{w_c}',
     textPatterns: ['\\bBP_RE\\b'],
     latexPatterns: ['BP_\\{?RE\\}?'],
   },
@@ -814,6 +900,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'g',
+    latex: 'g',
     aliases: ['g_super', 'g_n', 'g_L'],
     shortLabel: 'Growth / Inflation Rate',
     fullForm: 'Annual Growth or Inflation Rate',
@@ -833,6 +920,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Present value of all future project inflows minus initial outlay, discounted at WACC. Measures dollar wealth created; always wins ranking conflicts.',
     formula: 'NPV = Σ CF_t / (1 + WACC)^t',
+    formulaLatex: '\\text{NPV} = \\sum \\frac{CF_t}{(1 + \\text{WACC})^t}',
     textPatterns: ['\\bNPV(?:_[A-Za-z0-9-]+)?\\b'],
     latexPatterns: ['(?:\\\\text\\{NPV\\}|NPV)(?:_\\{?[^}]+\\}?)?'],
   },
@@ -843,6 +931,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Discount rate forcing a project’s NPV to equal $0. Can fail on scale/timing conflicts or yield multiple IRRs on non-normal cash flows.',
     formula: 'Σ CF_t / (1 + IRR)^t = 0',
+    formulaLatex: '\\sum \\frac{CF_t}{(1 + \\text{IRR})^t} = 0',
     textPatterns: ['\\bIRRs?\\b'],
     latexPatterns: ['\\\\text\\{IRR\\}(?:_\\{?[0-9A-Za-z]+\\}?)?'],
   },
@@ -853,11 +942,13 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Superior percentage return discounting all outflows to t = 0 at WACC (PV_Costs), compounding inflows to Year N at WACC (TV), and solving (TV / PV_Costs)^(1/N) − 1.',
     formula: 'MIRR = (TV / PV_Costs)^(1/N) − 1',
+    formulaLatex: '\\text{MIRR} = \\left(\\frac{TV}{PV_{\\text{Costs}}}\\right)^{1/N} - 1',
     textPatterns: ['\\bMIRR\\b'],
     latexPatterns: ['\\\\text\\{MIRR\\}(?:_\\{?[A-Za-z0-9-]+\\}?)?'],
   },
   {
     term: 'r_cross',
+    latex: 'r_{\\text{cross}}',
     shortLabel: 'Crossover Rate',
     fullForm: 'NPV Profile Crossover Rate',
     definition:
@@ -867,6 +958,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'CF_t / CF_0',
+    latex: 'CF_t / CF_0',
     aliases: ['CF_t', 'CF_0'],
     shortLabel: 'Cash Flow at Period t',
     fullForm: 'Cash Flow at Time t (and Initial Outlay CF_0)',
@@ -877,6 +969,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'ΔCF',
+    latex: '\\Delta CF',
     shortLabel: 'Incremental Cash Flow',
     fullForm: 'Incremental Cash Flow Difference (CF_A − CF_B)',
     definition:
@@ -886,6 +979,7 @@ export const FINANCE_GLOSSARY: GlossaryEntry[] = [
   },
   {
     term: 'CIF_t / COF_t / TV / PV_Costs',
+    latex: 'CIF_t / COF_t / TV / PV_{\\text{Costs}}',
     aliases: ['CIF_t', 'COF_t', 'PV_Costs'],
     shortLabel: 'MIRR Inflows / Outflows',
     fullForm: 'MIRR Cash Inflows (TV) vs. Outflows (PV_Costs)',

@@ -1,5 +1,5 @@
 import { BookOpen, BookOpenCheck, Link2, Printer, Table2 } from 'lucide-react';
-import { GlossaryText } from '../components/GlossaryText';
+import { GlossaryText, MathOnlyText } from '../components/GlossaryText';
 import { MathBlock } from '../components/MathBlock';
 import type { FormulaLabPageNumber } from '../data/formulaLabData';
 import {
@@ -71,20 +71,20 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
-                  {twin.title}
+                  <MathOnlyText text={twin.title} />
                 </h4>
                 <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30">
                   {twin.chapters}
                 </span>
               </div>
               <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                {twin.memoryTrick}
+                <MathOnlyText text={twin.memoryTrick} />
               </p>
               <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200/80 dark:border-zinc-800 overflow-x-auto">
                 <MathBlock latex={twin.latex} display />
               </div>
               <p className="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                {twin.whyIdentical}
+                <MathOnlyText text={twin.whyIdentical} />
               </p>
             </div>
           ))}
@@ -112,10 +112,10 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
               {MANUAL_SOLVING_ROWS.map((row, idx) => (
                 <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-zinc-900/50">
                   <td className="px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">
-                    {row.topic}
+                    <MathOnlyText text={row.topic} />
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed">
-                    {row.manualMethod}
+                    <MathOnlyText text={row.manualMethod} />
                   </td>
                   <td className="px-4 py-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">
                     <GlossaryText text={row.trapToWatch} />
@@ -148,7 +148,7 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
                   </span>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-zinc-300 mt-1 leading-relaxed">
-                  {card.description}
+                  <MathOnlyText text={card.description} />
                 </p>
               </div>
 
@@ -171,7 +171,7 @@ export function CheatSheetView({ onOpenChapterInLab }: CheatSheetViewProps) {
                   className="p-3 rounded-lg bg-white dark:bg-[#111520] border border-slate-200 dark:border-zinc-800 space-y-1"
                 >
                   <div className={`text-[11px] font-mono font-bold ${accent.badgeText}`}>
-                    {f.label}
+                    <MathOnlyText text={f.label} />
                   </div>
                   <div className="overflow-x-auto">
                     <MathBlock latex={f.latex} display />

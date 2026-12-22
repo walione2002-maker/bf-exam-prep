@@ -134,6 +134,24 @@ html.dark .katex {
   color: #EAEDF3;
 }
 
+.inline-math .katex {
+  color: inherit !important;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.inline-math-chip .katex {
+  color: inherit !important;
+  font-size: 1.14em;
+  line-height: 1;
+}
+
+.inline-math-formula .katex {
+  color: inherit !important;
+  font-size: 1.08em;
+  line-height: 1.25;
+}
+
 /* Clean scrollbars for light & dark mode */
 ::-webkit-scrollbar {
   width: 8px;

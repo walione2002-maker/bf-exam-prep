@@ -100,22 +100,22 @@ export const MANUAL_SOLVING_ROWS: ManualGuideRow[] = [
   },
   {
     topic: 'Loan Amortization (By Hand)',
-    manualMethod: '1) PMT = Loan / PVIFA(I_PER, N)  2) Int_t = BegBal_t × I_PER  3) Prin_t = PMT - Int_t  4) EndBal = BegBal - Prin_t',
+    manualMethod: '1) PMT = Loan / PVIFA(I_PER, N)  2) Int_t = BegBal_t × I_PER  3) Prin_t = PMT - Int_t  4) EndBal_t = BegBal_t - Prin_t',
     trapToWatch: 'Interest is deducted FIRST from fixed PMT; remaining dollars reduce principal each period (Sec. 5-18).',
   },
   {
     topic: 'Bond YTM (Manual Shortcut + Interp.)',
-    manualMethod: 'Approx YTM = [INT + (M - V_B)/N] / [(M + 2V_B)/3]; test 2 bracketing rates r1, r2 & linearly interpolate; semiannual × 2!',
+    manualMethod: 'Approx YTM = [INT + (M - V_B)/N] / [(M + 2V_B)/3]; test 2 bracketing rates r_1, r_2 & linearly interpolate; semiannual × 2!',
     trapToWatch: 'For semiannual bonds: use 2N periods and INT/2, solve periodic rate, then DOUBLE (×2) before multiplying by (1 - T)!',
   },
   {
     topic: 'Uneven CFs, NPV & Manual IRR',
-    manualMethod: 'NPV = Sum[ CF_t / (1+r)^t ] term-by-term; solve 2-yr IRR via quadratic formula or test r1, r2 where NPV flips sign and interpolate',
-    trapToWatch: 'Linear interpolation: IRR ≈ r1 + [NPV1 / (NPV1 - NPV2)] × (r2 - r1). Below Crossover Rate, obey NPV!',
+    manualMethod: 'NPV = Sum[ CF_t / (1+r)^t ] term-by-term; solve 2-yr IRR via quadratic formula or test r_1, r_2 where NPV flips sign and interpolate',
+    trapToWatch: 'Linear interpolation: IRR ≈ r_1 + [NPV_1 / (NPV_1 - NPV_2)] × (r_2 - r_1). Below Crossover Rate, obey NPV!',
   },
   {
     topic: 'Est. σ (N - 1), Sharpe & Beta',
-    manualMethod: 'Est. σ = sqrt[ Sum(r_t - r_avg)^2 / (N - 1) ]  |  Sharpe = (Return - r_RF)/σ  |  b_i = (σ_i/σ_M)ρ',
+    manualMethod: 'Est. σ = sqrt[ Sum(r_t - r̄_Avg)^2 / (N - 1) ]  |  Sharpe = (Return - r_RF)/σ  |  b_i = (σ_i/σ_M)ρ',
     trapToWatch: 'Divide historical squared deviations by (N - 1), NOT N (Eq. 8.2a)! Discrete state SD multiplies directly by P_i.',
   },
 ];

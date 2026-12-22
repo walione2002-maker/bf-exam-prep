@@ -15,6 +15,7 @@ import {
   fvAnnuity,
   pvAnnuity,
 } from '../../utils/financeMath';
+import { InlineMath } from '../InlineMath';
 
 export function TvmTimelineVisualizer() {
   const [mode, setMode] = useState<'annuity' | 'amort'>('annuity');
@@ -114,7 +115,7 @@ export function TvmTimelineVisualizer() {
 
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
           <div className="flex justify-between font-mono">
-            <span className="text-slate-500 dark:text-zinc-400">Rate (I_NOM)</span>
+            <span className="text-slate-500 dark:text-zinc-400">Rate (<InlineMath latex="I_{\text{NOM}}" variant="chip" />)</span>
             <strong className="text-cyan-700 dark:text-cyan-300 tabular-nums">
               {ratePct}%
             </strong>
@@ -132,7 +133,7 @@ export function TvmTimelineVisualizer() {
 
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
           <div className="flex justify-between font-mono">
-            <span className="text-slate-500 dark:text-zinc-400">Years (N)</span>
+            <span className="text-slate-500 dark:text-zinc-400">Years (<InlineMath latex="N" variant="chip" />)</span>
             <strong className="text-slate-900 dark:text-white tabular-nums">
               {years} yrs
             </strong>
@@ -150,7 +151,7 @@ export function TvmTimelineVisualizer() {
 
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
           <div className="flex items-center justify-between font-mono">
-            <span className="text-slate-500 dark:text-zinc-400">Mode / Freq M</span>
+            <span className="text-slate-500 dark:text-zinc-400">Mode / Freq <InlineMath latex="M" variant="chip" /></span>
             {mode === 'annuity' ? (
               <button
                 type="button"
@@ -201,13 +202,13 @@ export function TvmTimelineVisualizer() {
           </div>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A]">
-          <div className="text-slate-500 dark:text-zinc-400">I_PER (I_NOM/M)</div>
+          <div className="text-slate-500 dark:text-zinc-400"><InlineMath latex="I_{\text{PER}} = I_{\text{NOM}}/M" variant="chip" /></div>
           <div className="text-sm font-bold text-cyan-700 dark:text-cyan-300">
             {(ratePct / freq).toFixed(3)}%
           </div>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A]">
-          <div className="text-slate-500 dark:text-zinc-400">EAR (M={freq})</div>
+          <div className="text-slate-500 dark:text-zinc-400">EAR (<InlineMath latex="M" variant="chip" />={freq})</div>
           <div className="text-sm font-bold text-amber-700 dark:text-amber-300">
             {earPct.toFixed(3)}%
           </div>

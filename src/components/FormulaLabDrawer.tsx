@@ -11,7 +11,60 @@ import {
   type FormulaLabPageNumber,
 } from '../data/formulaLabData';
 import { getModuleAccent } from '../data/themeAccents';
+import { proseSymbolToLatex } from '../utils/katexRender';
+import { MathOnlyText } from './GlossaryText';
+import { InlineMath } from './InlineMath';
 import { MathBlock } from './MathBlock';
+
+const FORMULA_LAB_SYMBOL_LATEX: Record<string, string> = {
+  PV: 'PV',
+  FV_N: 'FV_N',
+  I: 'I',
+  '+N ↔ −N': '+N \\leftrightarrow -N',
+  '(FV/PV)^{1/N} - 1': '(FV/PV)^{1/N} - 1',
+  'ln(·)': '\\ln(\\cdot)',
+  PMT: 'PMT',
+  '−N Twin': '-N\\text{ Twin}',
+  N: 'N',
+  '(1 + I)': '(1 + I)',
+  g: 'g',
+  CF_t: 'CF_t',
+  M: 'M',
+  '+M ↔ 1/M': '+M \\leftrightarrow 1/M',
+  BegBal_t: '\\text{BegBal}_t',
+  'N - t': 'N - t',
+  P_i: 'P_i',
+  CV: 'CV',
+  'N - 1': 'N - 1',
+  w_i: 'w_i',
+  'r_{p,t}': 'r_{p,t}',
+  'ρ_12': '\\rho_{12}',
+  'σ_M ≈ 20%': '\\sigma_M \\approx 20\\%',
+  b_i: 'b_i',
+  r_RF: 'r_{RF}',
+  RP_M: 'RP_M',
+  'Alpha (α)': '\\alpha',
+  D_0: 'D_0',
+  D_1: 'D_1',
+  r_s: 'r_s',
+  'D_1 / P_0': 'D_1 / P_0',
+  '(P_1 − P_0)/P_0': '(P_1 - P_0)/P_0',
+  'D_{N+1}': 'D_{N+1}',
+  'P̂_N': '\\hat{P}_N',
+  FCF_t: 'FCF_t',
+  D_p: 'D_p',
+  'V_p, r_p': 'V_p,\\;r_p',
+  'w_d, w_p, w_c': 'w_d,\\;w_p,\\;w_c',
+  T: 'T',
+  P_p: 'P_p',
+  RP_judg: 'RP_{\\text{judg}}',
+  'Retention g': '\\text{Retention }g',
+  CF_0: 'CF_0',
+  r: 'r',
+  'r_1, r_2': 'r_1,\\;r_2',
+  COF_t: 'COF_t',
+  CIF_t: 'CIF_t',
+};
 
 const LAB_PAGE_MODULE_IDS = [
   'tvm',
@@ -183,7 +236,7 @@ export function FormulaLabDrawer({
               {currentChapter.chapterTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
-              {currentChapter.summary}
+              <MathOnlyText text={currentChapter.summary} />
             </p>
           </div>
 
@@ -195,7 +248,7 @@ export function FormulaLabDrawer({
             filteredGroups.map((group) => (
               <section key={group.groupTitle} className="space-y-3">
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 px-1">
-                  {group.groupTitle}
+                  <MathOnlyText text={group.groupTitle} />
                 </h4>
 
                 <div className="space-y-3">
@@ -206,7 +259,7 @@ export function FormulaLabDrawer({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h5 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
-                          {item.title}
+                          <MathOnlyText text={item.title} />
                         </h5>
                         <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                           {item.tag}
@@ -219,21 +272,32 @@ export function FormulaLabDrawer({
 
                       {item.variables.length > 0 && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs pt-0.5">
-                          {item.variables.map((v, vi) => (
-                            <div key={vi} className="flex items-baseline gap-1.5">
-                              <code className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
-                                {v.symbol}:
-                              </code>
-                              <span className="text-slate-600 dark:text-zinc-400">
-                                {v.meaning}
-                              </span>
-                            </div>
-                          ))}
+                          {item.variables.map((v, vi) => {
+                            const symLatex =
+                              FORMULA_LAB_SYMBOL_LATEX[v.symbol] ??
+                              proseSymbolToLatex(v.symbol);
+                            return (
+                              <div key={vi} className="flex items-baseline gap-1.5">
+                                <span className="font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
+                                  {symLatex ? (
+                                    <InlineMath latex={symLatex} variant="chip" />
+                                  ) : (
+                                    <code className="font-mono">{v.symbol}</code>
+                                  )}
+                                  <span>:</span>
+                                </span>
+                                <span className="text-slate-600 dark:text-zinc-400">
+                                  <MathOnlyText text={v.meaning} />
+                                </span>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
 
                       <div className="text-xs text-amber-800 dark:text-amber-200/90 bg-amber-50/70 dark:bg-[#14120F] border border-amber-200/80 dark:border-amber-500/25 rounded-lg px-3 py-2 leading-relaxed">
-                        <strong className="font-semibold">Paper Exam Rule:</strong> {item.examRule}
+                        <strong className="font-semibold">Paper Exam Rule:</strong>{' '}
+                        <MathOnlyText text={item.examRule} />
                       </div>
                     </div>
                   ))}

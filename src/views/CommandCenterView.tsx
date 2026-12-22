@@ -14,6 +14,7 @@ import {
   Target,
 } from 'lucide-react';
 import { prefetchLessonModule } from '../data/lessonsRegistry';
+import { MathOnlyText } from '../components/GlossaryText';
 import {
   LESSON_MANIFEST,
   MOCK_EXAM_MANIFEST,
@@ -877,7 +878,7 @@ export function CommandCenterView({
                       {s.phase}
                     </div>
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
-                      {s.detail}
+                      <MathOnlyText text={s.detail} />
                     </p>
                   </div>
                 </div>

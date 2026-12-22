@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { extractGlossaryEntriesFromLatex } from '../data/glossary';
+import { renderKatexCached } from '../utils/katexRender';
 import { QuickTipChips } from './GlossaryText';
 
 interface MathBlockProps {
@@ -10,33 +10,6 @@ interface MathBlockProps {
   className?: string;
   /** Shows a compact inline symbol quick-key right below display equations (default: same as display). */
   showQuickTips?: boolean;
-}
-
-const KATEX_CACHE_LIMIT = 600;
-const katexHtmlCache = new Map<string, string>();
-
-function renderKatexCached(latex: string, display: boolean): string {
-  const key = `${display ? 'D' : 'I'}:${latex}`;
-  const cached = katexHtmlCache.get(key);
-  if (cached !== undefined) return cached;
-
-  let rendered: string;
-  try {
-    rendered = katex.renderToString(latex, {
-      displayMode: display,
-      throwOnError: false,
-      strict: false,
-    });
-  } catch {
-    rendered = latex;
-  }
-
-  if (katexHtmlCache.size >= KATEX_CACHE_LIMIT) {
-    const oldest = katexHtmlCache.keys().next().value;
-    if (oldest !== undefined) katexHtmlCache.delete(oldest);
-  }
-  katexHtmlCache.set(key, rendered);
-  return rendered;
 }
 
 export const MathBlock = memo(function MathBlock({

@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts';
 import { calcWacc } from '../../utils/financeMath';
+import { InlineMath } from '../InlineMath';
 
 export function WaccCapitalVisualizer() {
   const [wp, setWp] = useState(2);
@@ -61,7 +62,7 @@ export function WaccCapitalVisualizer() {
             Interactive WACC Capital Structure &amp; Debt Tax-Shield Visualizer (15e Ch 10 Allied Default)
           </h4>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Notice that corporate taxes shield ONLY Debt (r_d(1 − T))—Accounts Payable &amp; Accruals carry 0% weight.
+            Notice that corporate taxes shield ONLY Debt (<InlineMath latex="r_d(1 - T)" variant="prose" />)—Accounts Payable &amp; Accruals carry 0% weight.
           </p>
         </div>
 
@@ -89,18 +90,21 @@ export function WaccCapitalVisualizer() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
         {[
-          { l: 'Debt Weight w_d', v: `${safeWd}%`, min: 0, max: 75, step: 1, val: safeWd, set: setWd },
-          { l: 'Pref Weight w_p', v: `${wp}%`, min: 0, max: 25, step: 1, val: wp, set: setWp },
-          { l: 'Pre-Tax r_d', v: `${rd.toFixed(1)}%`, min: 4, max: 16, step: 0.5, val: rd, set: setRd },
-          { l: 'Preferred r_p', v: `${rp.toFixed(1)}%`, min: 5, max: 15, step: 0.1, val: rp, set: setRp },
-          { l: 'Common r_s', v: `${rs.toFixed(1)}%`, min: 8, max: 20, step: 0.5, val: rs, set: setRs },
+          { l: 'Debt Weight ', sym: 'w_d', v: `${safeWd}%`, min: 0, max: 75, step: 1, val: safeWd, set: setWd },
+          { l: 'Pref Weight ', sym: 'w_p', v: `${wp}%`, min: 0, max: 25, step: 1, val: wp, set: setWp },
+          { l: 'Pre-Tax ', sym: 'r_d', v: `${rd.toFixed(1)}%`, min: 4, max: 16, step: 0.5, val: rd, set: setRd },
+          { l: 'Preferred ', sym: 'r_p', v: `${rp.toFixed(1)}%`, min: 5, max: 15, step: 0.1, val: rp, set: setRp },
+          { l: 'Common ', sym: 'r_s', v: `${rs.toFixed(1)}%`, min: 8, max: 20, step: 0.5, val: rs, set: setRs },
         ].map((c) => (
           <div
-            key={c.l}
+            key={c.sym}
             className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5"
           >
             <div className="flex justify-between font-mono">
-              <span className="text-slate-500 dark:text-zinc-400">{c.l}</span>
+              <span className="text-slate-500 dark:text-zinc-400">
+                {c.l}
+                <InlineMath latex={c.sym} variant="chip" />
+              </span>
               <strong className="text-slate-900 dark:text-white">{c.v}</strong>
             </div>
             <input
@@ -118,11 +122,11 @@ export function WaccCapitalVisualizer() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono tabular-nums">
         <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A]">
-          <div className="text-slate-500 dark:text-zinc-400">Equity Weight w_c</div>
+          <div className="text-slate-500 dark:text-zinc-400">Equity Weight <InlineMath latex="w_c" variant="chip" /></div>
           <div className="text-sm font-bold text-slate-900 dark:text-white">{wc}%</div>
         </div>
         <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A]">
-          <div className="text-slate-500 dark:text-zinc-400">After-Tax r_d(1-T)</div>
+          <div className="text-slate-500 dark:text-zinc-400">After-Tax <InlineMath latex="r_d(1-T)" variant="chip" /></div>
           <div className="text-sm font-bold text-cyan-700 dark:text-cyan-300">
             {afterTaxDebt.toFixed(2)}%
           </div>

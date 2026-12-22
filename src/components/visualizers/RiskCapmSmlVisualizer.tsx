@@ -10,6 +10,7 @@ import {
   YAxis,
 } from 'recharts';
 import { capmReturn, twoAssetPortfolioSD } from '../../utils/financeMath';
+import { InlineMath } from '../InlineMath';
 
 export function RiskCapmSmlVisualizer() {
   const [view, setView] = useState<'sml' | 'diversify'>('sml');
@@ -56,7 +57,7 @@ export function RiskCapmSmlVisualizer() {
             Interactive CAPM Security Market Line &amp; Diversification Lab
           </h4>
           <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Test parallel inflation shifts (r_RF), slope shifts (RP_M), mispriced alphas, and correlation ρ.
+            Test parallel inflation shifts (<InlineMath latex="r_{RF}" variant="prose" />), slope shifts (<InlineMath latex="RP_M" variant="prose" />), mispriced alphas, and correlation <InlineMath latex="\rho" variant="prose" />.
           </p>
         </div>
 
@@ -91,7 +92,7 @@ export function RiskCapmSmlVisualizer() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
               <div className="flex justify-between font-mono">
-                <span className="text-slate-500 dark:text-zinc-400">r_RF (Intercept)</span>
+                <span className="text-slate-500 dark:text-zinc-400"><InlineMath latex="r_{RF}" variant="chip" /> (Intercept)</span>
                 <strong className="text-slate-900 dark:text-white">{rfPct.toFixed(1)}%</strong>
               </div>
               <input
@@ -107,7 +108,7 @@ export function RiskCapmSmlVisualizer() {
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
               <div className="flex justify-between font-mono">
-                <span className="text-slate-500 dark:text-zinc-400">RP_M (Slope)</span>
+                <span className="text-slate-500 dark:text-zinc-400"><InlineMath latex="RP_M" variant="chip" /> (Slope)</span>
                 <strong className="text-cyan-700 dark:text-cyan-300">{rpmPct.toFixed(1)}%</strong>
               </div>
               <input
@@ -123,7 +124,7 @@ export function RiskCapmSmlVisualizer() {
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
               <div className="flex justify-between font-mono">
-                <span className="text-slate-500 dark:text-zinc-400">Stock Beta b_i</span>
+                <span className="text-slate-500 dark:text-zinc-400">Stock Beta <InlineMath latex="b_i" variant="chip" /></span>
                 <strong className="text-amber-700 dark:text-amber-300">{beta.toFixed(1)}</strong>
               </div>
               <input
@@ -139,7 +140,7 @@ export function RiskCapmSmlVisualizer() {
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5">
               <div className="flex justify-between font-mono">
-                <span className="text-slate-500 dark:text-zinc-400">Expected r_hat</span>
+                <span className="text-slate-500 dark:text-zinc-400">Expected <InlineMath latex="\hat{r}" variant="chip" /></span>
                 <strong className="text-violet-700 dark:text-violet-300">{expectedPct.toFixed(1)}%</strong>
               </div>
               <input
@@ -164,14 +165,16 @@ export function RiskCapmSmlVisualizer() {
             }`}
           >
             <span>
-              CAPM Required r_i = {reqReturnPct.toFixed(2)}% | Market r_M = {(rfPct + rpmPct).toFixed(2)}%
+              CAPM Required <InlineMath latex="r_i" variant="chip" /> = {reqReturnPct.toFixed(2)}% | Market <InlineMath latex="r_M" variant="chip" /> = {(rfPct + rpmPct).toFixed(2)}%
             </span>
             <strong>
-              {alphaPct >= 0.05
-                ? `ABOVE SML (+${alphaPct.toFixed(2)}% α) → UNDERVALUED (BUY)`
-                : alphaPct <= -0.05
-                  ? `BELOW SML (${alphaPct.toFixed(2)}% α) → OVERVALUED (SELL)`
-                  : 'ON SML → FAIR EQUILIBRIUM'}
+              {alphaPct >= 0.05 ? (
+                <>ABOVE SML (+{alphaPct.toFixed(2)}% <InlineMath latex="\alpha" variant="chip" />) → UNDERVALUED (BUY)</>
+              ) : alphaPct <= -0.05 ? (
+                <>BELOW SML ({alphaPct.toFixed(2)}% <InlineMath latex="\alpha" variant="chip" />) → OVERVALUED (SELL)</>
+              ) : (
+                'ON SML → FAIR EQUILIBRIUM'
+              )}
             </strong>
           </div>
 
@@ -201,9 +204,9 @@ export function RiskCapmSmlVisualizer() {
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] space-y-1.5 text-xs">
             <div className="flex justify-between font-mono">
               <span className="text-slate-500 dark:text-zinc-400">
-                Pairwise Correlation ρ (Asset A σ=25%, Asset B σ=20%)
+                Pairwise Correlation <InlineMath latex="\rho" variant="chip" /> (Asset A <InlineMath latex="\sigma" variant="chip" />=25%, Asset B <InlineMath latex="\sigma" variant="chip" />=20%)
               </span>
-              <strong className="text-cyan-700 dark:text-cyan-300">ρ = {rho.toFixed(2)}</strong>
+              <strong className="text-cyan-700 dark:text-cyan-300"><InlineMath latex="\rho" variant="chip" /> = {rho.toFixed(2)}</strong>
             </div>
             <input
               type="range"
